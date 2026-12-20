@@ -1,0 +1,12 @@
+/* Let go of before it was dragged far enough, a sheet goes back to its edge without going
+   past it (dialog.css says why). Growing to a size it rests at, it still bounces. */
+[data-empty-tortilla-component-name='sheet']
+  > empty-tortilla-dialog
+  > [data-empty-tortilla-component-name='dialog']
+  > [data-part='overlay']
+  > [data-part='panel'] {
+  transition:
+    translate var(--et-duration) var(--et-theme-ease-steady),
+    height var(--et-duration) var(--et-ease-out),
+    width var(--et-duration) var(--et-ease-out);
+}

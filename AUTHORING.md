@@ -113,6 +113,11 @@ reduced motion is switched off in one place by those. Name keyframes
 `et-<component>-<what>`. Something that must keep moving to mean anything (a spinner) says so
 in a comment and slows down under `prefers-reduced-motion` instead of stopping.
 
+What is held to an edge of the window (a drawer) or is the page's layout (a sidebar's width)
+never goes past where it stops: past an edge a gap opens, past a width every line beside it is
+set twice. A theme whose `--et-ease` or `--et-ease-out` overshoots gives those a curve of its
+own without the overshoot, `--et-theme-ease-steady` (see `clay`).
+
 ### 6. Variants, tones and sizes
 
 A headless component has no "primary". A theme's vocabulary is three attributes **on the

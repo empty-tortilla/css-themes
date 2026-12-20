@@ -1,0 +1,5 @@
+/* The sidebar folds and opens without the bounce: its width is the page's layout, and a width
+   that went past and came back would set every line beside it twice. */
+[data-empty-tortilla-component-name='sidebar'] {
+  transition: inline-size var(--et-duration-slow) var(--et-theme-ease-steady);
+}

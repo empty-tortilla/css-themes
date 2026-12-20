@@ -164,6 +164,10 @@
   --et-ease: cubic-bezier(0.34, 1.36, 0.64, 1);
   --et-ease-out: cubic-bezier(0.22, 1.5, 0.4, 1);
   --et-ease-spring: cubic-bezier(0.3, 2, 0.5, 0.85);
+  /* The same curve without the overshoot, for what must not go past where it stops: a
+     drawer held to an edge of the window (past it, a gap opens between the two) and the
+     sidebar's width (past it, every line beside it is set twice). */
+  --et-theme-ease-steady: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* ── Focus: a fat violet ring, well clear of the clay. ──────────────────────────────── */
   --et-ring-width: 3px;

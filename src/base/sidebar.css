@@ -18,7 +18,11 @@
    Collapsed is a width, not a removal: everything stays in the tab order. The rail is as
    wide as one row's icon and its padding, so a row that starts with an icon shows the icon
    and keeps its text, clipped, as its name. What is slotted in the header leaves the rail to
-   the toggle; the footer stays, clipped as the rows are, so what is in it is still in reach. */
+   the toggle; the footer stays, clipped as the rows are, so what is in it is still in reach.
+
+   Folding and opening glide, and so does everything that moves because of them: the toggle,
+   the room before each row's text, the arrow. Nothing jumps to where it will end up and then
+   waits for the panel to get there. */
 empty-tortilla-sidebar {
   display: flex;
   flex: none;
@@ -29,6 +33,11 @@ empty-tortilla-sidebar {
 [data-empty-tortilla-component-name='sidebar'] {
   /* What a row's text keeps clear of the panel's edge: the content's padding and a row's. */
   --_et-gutter: calc(var(--et-space-2) + var(--et-item-padding));
+  /* The rail: an icon, a row's padding and the content's, on each side of it. */
+  --_et-rail: var(
+    --et-sidebar-collapsed-width,
+    calc(var(--_et-gutter) * 2 + var(--et-sidebar-icon-size, 1rem) + var(--et-border-width))
+  );
   /* How far the toggle's chevron is turned: this far it points left, half a turn more, right. */
   --_et-arrow: 45deg;
 
@@ -51,12 +60,8 @@ empty-tortilla-sidebar {
   &[data-side='end'] {
     border-inline-start-width: var(--et-border-width);
   }
-  /* The rail: an icon, a row's padding and the content's, on each side of it. */
   &[data-state='collapsed'] {
-    inline-size: var(
-      --et-sidebar-collapsed-width,
-      calc(var(--_et-gutter) * 2 + var(--et-sidebar-icon-size, 1rem) + var(--et-border-width))
-    );
+    inline-size: var(--_et-rail);
   }
   /* The arrow points the way the panel will move: to its own edge to fold, away to open. */
   &[data-side='start'][data-state='collapsed'],
@@ -68,17 +73,29 @@ empty-tortilla-sidebar {
     display: flex;
     flex: none;
     align-items: center;
-    justify-content: space-between;
+    /* The toggle keeps to the end. While the panel is too narrow for it and what is slotted
+       beside it (on its way to a rail, or from one), the toggle stays there and the rest
+       gives way past the start. */
+    justify-content: flex-end;
     gap: var(--et-space-2);
     min-block-size: calc(var(--et-icon-button-size) + var(--et-space-2) * 2);
     padding: var(--et-space-2) var(--_et-gutter);
     white-space: nowrap;
 
-    /* What the page slots: one line, cut short before it pushes the toggle out. */
+    /* With nothing slotted, the toggle stands at the start. */
+    &:has(> [data-part='toggle']:only-child) {
+      justify-content: flex-start;
+    }
+
+    /* What the page slots: one line in the room the toggle leaves, cut short before it pushes
+       the toggle out. Folding, it stays until the panel is a rail, clipped as the rows are;
+       opening, it is back at once. */
     > :not([data-part='toggle']) {
+      flex: 1 1 auto;
       min-inline-size: 0;
       overflow: hidden;
       text-overflow: ellipsis;
+      transition: display var(--et-duration-slow) allow-discrete;
     }
 
     /* The toggle: an icon button, set in the rows' padding so it stands over their icons
@@ -102,7 +119,8 @@ empty-tortilla-sidebar {
       cursor: pointer;
       transition:
         background-color var(--et-duration-fast) var(--et-ease),
-        color var(--et-duration-fast) var(--et-ease);
+        color var(--et-duration-fast) var(--et-ease),
+        margin var(--et-duration-slow) var(--et-ease);
 
       &:hover {
         background: var(--et-icon-button-hover-bg);
@@ -129,6 +147,7 @@ empty-tortilla-sidebar {
           border: solid currentColor;
           border-width: 0 0 0.09375rem 0.09375rem;
           rotate: var(--_et-arrow);
+          transition: rotate var(--et-duration-slow) var(--et-ease);
         }
         &:dir(rtl)::before {
           rotate: calc(var(--_et-arrow) + 180deg);
@@ -136,16 +155,18 @@ empty-tortilla-sidebar {
       }
     }
   }
-  /* A rail: the toggle alone, in the middle of it. */
+  /* A rail: the toggle alone, in the middle of it. The same margin on both sides makes it
+     exactly as wide as the room inside the header's padding, so it is in the middle however
+     the header lines it up, and it gets there by gliding. */
   &[data-state='collapsed'] > [data-part='header'] {
-    justify-content: center;
-    padding-inline: 0;
-
     > :not([data-part='toggle']) {
       display: none;
     }
     > [data-part='toggle'] {
-      margin-inline: 0;
+      margin-inline: calc(
+        (var(--_et-rail) - var(--et-border-width) - var(--et-icon-button-size)) / 2 -
+          var(--_et-gutter)
+      );
     }
   }
 
@@ -183,7 +204,9 @@ empty-tortilla-sidebar {
       line-height: var(--et-leading-tight);
       text-decoration-line: none;
       white-space: nowrap;
-      transition: background-color var(--et-duration-fast) var(--et-ease);
+      transition:
+        background-color var(--et-duration-fast) var(--et-ease),
+        gap var(--et-duration-slow) var(--et-ease);
 
       /* An icon keeps its size while the panel narrows around it. */
       > * {

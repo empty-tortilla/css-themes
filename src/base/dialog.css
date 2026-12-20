@@ -36,7 +36,10 @@ empty-tortilla-dialog {
   grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   place-items: center;
   padding: var(--et-dialog-gutter, var(--et-space-4));
-  overflow: hidden;
+  /* `clip`, not `hidden`: a box that hides its overflow can still be scrolled, and a browser
+     scrolls it to show what takes focus. A drawer takes focus while it is still outside its
+     edge, so it was scrolled into place at once and never seen to slide. */
+  overflow: clip;
   background: var(--et-overlay);
   backdrop-filter: var(--et-overlay-backdrop);
 

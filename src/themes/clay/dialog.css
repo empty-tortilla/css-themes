@@ -1,0 +1,7 @@
+/* A drawer slides in without the bounce: it is held to an edge of the window, and going past
+   where it rests would open a gap between the two. A dialog in the middle still bounces. */
+[data-empty-tortilla-component-name='dialog']
+  > [data-part='overlay']
+  > [data-part='panel'][data-side][data-state='open'] {
+  animation-timing-function: var(--et-theme-ease-steady);
+}

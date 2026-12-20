@@ -135,6 +135,9 @@
   --et-ease: cubic-bezier(0.3, 0.7, 0.4, 1);
   --et-ease-out: cubic-bezier(0.2, 0.9, 0.3, 1.2);
   --et-ease-spring: cubic-bezier(0.34, 1.8, 0.5, 1);
+  /* The ease-out without its overshoot, for a drawer: it is held to an edge of the window,
+     and going past where it rests would open a gap between the two. */
+  --et-theme-ease-steady: cubic-bezier(0.2, 0.9, 0.3, 1);
 
   /* ── Focus: a dashed violet line (yellow in the dark), clear of the outline. ────────── */
   --et-ring-width: 3px;

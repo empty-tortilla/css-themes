@@ -5,6 +5,12 @@
   --_et-from-translate: 0 1.5rem;
   --_et-from-scale: 0.92;
 
+  /* A drawer slides in without the bounce: it is held to an edge of the window, and going
+     past where it rests would open a gap between the two. */
+  &[data-side][data-state='open'] {
+    animation-timing-function: var(--et-theme-ease-steady);
+  }
+
   padding-block-start: calc(var(--et-modal-padding) + 0.875rem);
   background: var(--et-theme-fringe), var(--et-modal-bg);
 
