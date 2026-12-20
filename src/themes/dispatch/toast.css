@@ -1,0 +1,21 @@
+/* A toast is the page's colours turned round: black, with white text and the tone only in its
+   mark and its countdown. Its buttons are drawn for the black. */
+[data-empty-tortilla-component-name='toast'] {
+  --et-fg: var(--et-theme-on-inverse);
+  --et-description-fg: var(--et-theme-inverse-muted);
+  --et-alert-bg: var(--et-theme-inverse);
+  --et-alert-tint: 0;
+  --et-title-font-size: var(--et-text-md);
+  --et-button-bg: rgb(255 255 255 / 0.16);
+  --et-button-fg: var(--et-theme-on-inverse);
+  --et-button-hover-bg: rgb(255 255 255 / 0.26);
+  --et-button-hover-fg: var(--et-theme-on-inverse);
+  --et-button-active-bg: rgb(255 255 255 / 0.34);
+  --et-icon-button-fg: var(--et-theme-on-inverse);
+  --et-icon-button-hover-bg: rgb(255 255 255 / 0.16);
+  --et-icon-button-hover-fg: var(--et-theme-on-inverse);
+  --et-icon-button-active-bg: rgb(255 255 255 / 0.26);
+  --et-ring: #9dacf7;
+  --et-link-fg: var(--et-theme-on-inverse);
+  --et-link-hover-fg: var(--et-theme-inverse-muted);
+}

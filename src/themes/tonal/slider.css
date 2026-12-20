@@ -1,0 +1,164 @@
+/* The slider: a thick track and a tall, narrow handle that stands clear of it, with a gap on
+   either side. The active part is the accent, the inactive part the secondary container, and
+   a dot of the accent marks where the inactive part stops.
+
+   The painted thumb is a 4px bar; the native thumb under it (which takes the pointer) keeps
+   the width `--_et-thumb` gives it. Half of that is the handle's half and its gap: the active
+   part stops half a thumb before the handle's centre and the inactive part starts half a
+   thumb after it. With one thumb the inactive part is drawn by the range itself (its
+   ::after, as long as the track is past the value: the track is a container for that), so
+   the gap can be empty; with two, the track behind them is, and the handles stand on it. */
+empty-tortilla-slider {
+  &[data-size='sm'] > [data-empty-tortilla-component-name='slider'] {
+    --_et-track: calc(var(--et-track-size) * 2.5);
+    --_et-thumb: 0.75rem;
+  }
+  &[data-size='lg'] > [data-empty-tortilla-component-name='slider'] {
+    --_et-track: calc(var(--et-track-size) * 6);
+    --_et-thumb: 1.25rem;
+  }
+}
+
+[data-empty-tortilla-component-name='slider'] {
+  --_et-track: calc(var(--et-track-size) * 4);
+  --_et-thumb: 1rem;
+  --_et-handle: calc(var(--_et-track) + 1.75rem);
+  --_et-room: max(var(--_et-handle), var(--_et-track));
+  --_et-half: calc(var(--_et-thumb) / 2);
+
+  > [data-part='control'] > [data-part='track'] {
+    container-type: size;
+
+    > [data-part='thumb'] {
+      inset-block-start: calc(50% - var(--_et-handle) / 2);
+      margin-inline-start: -2px;
+      inline-size: 4px;
+      block-size: var(--_et-handle);
+      border-radius: 2px;
+    }
+    /* The end dot, at the far end of the track. */
+    &::after {
+      content: '';
+      position: absolute;
+      inset-block-start: calc(50% - 2px);
+      inset-inline-end: calc(var(--_et-half) * -1 + var(--_et-track) / 2 - 2px);
+      inline-size: 4px;
+      block-size: 4px;
+      border-radius: var(--et-radius-full);
+      background: var(--et-accent);
+      pointer-events: none;
+    }
+  }
+
+  /* ── One thumb, in a row ──────────────────────────────────────────────────────────── */
+  &:not([data-range], [data-orientation='vertical']) > [data-part='control'] > [data-part='track'] {
+    &::before {
+      background: transparent;
+    }
+    > [data-part='range'] {
+      background: linear-gradient(
+        to right,
+        var(--et-fill-bg) calc(100% - var(--_et-half)),
+        transparent 0
+      );
+
+      &:dir(rtl) {
+        background: linear-gradient(
+          to left,
+          var(--et-fill-bg) calc(100% - var(--_et-half)),
+          transparent 0
+        );
+      }
+      /* The start of the fill, before the travel: as long as the value allows. */
+      &::before {
+        inset-inline: calc(var(--_et-half) * -1) auto;
+        inline-size: min(var(--_et-half), 100%);
+        border-start-end-radius: 0;
+        border-end-end-radius: 0;
+        background: var(--et-fill-bg);
+      }
+      /* The inactive part, from the far side of the handle's gap to the end. */
+      &::after {
+        content: '';
+        position: absolute;
+        inset-block: 0;
+        inset-inline-start: calc(100% + var(--_et-half));
+        inline-size: max(0px, calc(100cqi - 100%));
+        border-radius: 2px;
+        border-start-end-radius: var(--et-track-radius);
+        border-end-end-radius: var(--et-track-radius);
+        background: var(--et-track-bg);
+      }
+    }
+  }
+
+  /* ── One thumb, standing ──────────────────────────────────────────────────────────── */
+  &[data-orientation='vertical']:not([data-range]) > [data-part='control'] > [data-part='track'] {
+    &::before {
+      background: transparent;
+    }
+    > [data-part='range'] {
+      background: linear-gradient(
+        to top,
+        var(--et-fill-bg) calc(100% - var(--_et-half)),
+        transparent 0
+      );
+
+      &::before {
+        inset-block: auto calc(var(--_et-half) * -1);
+        block-size: min(var(--_et-half), 100%);
+        background: var(--et-fill-bg);
+      }
+      &::after {
+        content: '';
+        position: absolute;
+        inset-inline: 0;
+        inset-block-end: calc(100% + var(--_et-half));
+        block-size: max(0px, calc(100cqb - 100%));
+        border-radius: var(--et-track-radius) var(--et-track-radius) 2px 2px;
+        background: var(--et-track-bg);
+      }
+    }
+  }
+
+  /* Standing, the handle lies across the track and the stop is at the top. */
+  &[data-orientation='vertical'] {
+    --et-slider-thumb-active-scale: 1 0.5;
+  }
+  &[data-orientation='vertical'] > [data-part='control'] {
+    > [data-part='track'] {
+      > [data-part='thumb'] {
+        inset-inline-start: calc(50% - var(--_et-handle) / 2);
+        margin-block-end: -2px;
+        inline-size: var(--_et-handle);
+        block-size: 4px;
+      }
+      &::after {
+        inset-block-start: calc(var(--_et-half) * -1 + var(--_et-track) / 2 - 2px);
+        inset-inline: calc(50% - 2px) auto;
+      }
+    }
+  }
+}
+
+/* The colour picker's strips are sliders too, but the strip is the track and the thumb is a
+   ring over the colour: they keep the shared sizes, no tall handle and no end dot. */
+[data-empty-tortilla-component-name='color-picker']
+  :is([data-part='hue-slider'], [data-part='alpha-slider'])
+  > empty-tortilla-slider
+  > [data-empty-tortilla-component-name='slider'] {
+  --_et-track: var(--et-slider-track-size, var(--et-track-size));
+  --_et-thumb: var(--et-thumb-size);
+
+  > [data-part='control'] > [data-part='track'] {
+    &::after {
+      content: none;
+    }
+    > [data-part='thumb'] {
+      inset-block-start: calc(50% - var(--_et-thumb) / 2);
+      inline-size: var(--_et-thumb);
+      block-size: var(--_et-thumb);
+      border-radius: var(--et-thumb-radius);
+    }
+  }
+}

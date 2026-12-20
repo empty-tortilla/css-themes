@@ -1,0 +1,23 @@
+/* Disabled, a filled button (primary, danger, soft) is a pale grey plate with pale words and
+   no edge: the coral never shows on a button that cannot be pressed. A plain one is white in
+   a grey hairline (theme.css). */
+empty-tortilla-button {
+  &:is([data-variant='primary'], [data-variant='danger'], [data-variant='soft'])
+    > [data-empty-tortilla-component-name='button'] {
+    --et-button-disabled-bg: var(--et-emphasis);
+    --et-button-disabled-border-color: transparent;
+    --et-button-disabled-fg: var(--et-theme-on-disabled);
+  }
+
+  /* The ghost button is ink words, bold and underlined; under the pointer a pale grey box
+     comes up behind them. */
+  &[data-variant='ghost'] > [data-empty-tortilla-component-name='button'] {
+    padding-inline: calc(var(--_et-padding) / 2);
+
+    > [data-part='label'] {
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.2em;
+    }
+  }
+}

@@ -1,0 +1,10 @@
+/* The header and the footer are ruled off by an engraved line, as a separator is: shade
+   (`--et-card-divider`), with light along its lower side. */
+[data-empty-tortilla-component-name='card'] {
+  > [data-part='header'] {
+    box-shadow: 0 1px 0 var(--et-theme-glow);
+  }
+  > [data-part='footer'] {
+    box-shadow: inset 0 1px 0 var(--et-theme-glow);
+  }
+}

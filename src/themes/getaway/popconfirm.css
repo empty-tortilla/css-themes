@@ -1,0 +1,32 @@
+/* The question is a small dialog, and is drawn as one (dialog.css): the heading in the
+   middle of a band across the top of the panel, on a hairline, and the two buttons in a
+   band at the foot on a hairline of their own, the one that backs out at the start. */
+[data-empty-tortilla-component-name='popconfirm']
+  > empty-tortilla-popover
+  > [data-empty-tortilla-component-name='popover']
+  > [data-part='panel']
+  > [data-part='prompt'] {
+  --_et-pad: var(--et-popconfirm-padding, var(--et-space-4));
+
+  > [data-part='heading'] {
+    margin: calc(var(--_et-pad) * -1) calc(var(--_et-pad) * -1) var(--_et-pad);
+    padding: var(--et-space-4) var(--_et-pad);
+    border-block-end: var(--et-border-width) var(--et-border-style) var(--et-line);
+    font-size: var(--et-text-md);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    text-align: center;
+  }
+  > [data-part='heading'] + [data-part='description'] {
+    margin-block-start: 0;
+  }
+  > [data-part='actions'] {
+    margin: var(--_et-pad) calc(var(--_et-pad) * -1) calc(var(--_et-pad) * -1);
+    padding: var(--et-space-3) var(--_et-pad);
+    border-block-start: var(--et-border-width) var(--et-border-style) var(--et-line);
+
+    > :first-child:not(:only-child) {
+      margin-inline-end: auto;
+    }
+  }
+}

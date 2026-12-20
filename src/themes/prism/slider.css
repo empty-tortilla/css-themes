@@ -1,0 +1,21 @@
+/* A slider is a two-pixel line in the darkest grey up to a hollow ring, and a pale one after
+   it: the progress bar's four pixels are too heavy for something this precise. The ring
+   thickens under the pointer instead of glowing. */
+empty-tortilla-slider {
+  &[data-size='sm'] > [data-empty-tortilla-component-name='slider'] {
+    --_et-track: calc(var(--et-track-size) * 0.5);
+  }
+  &[data-size='lg'] > [data-empty-tortilla-component-name='slider'] {
+    --_et-track: var(--et-track-size);
+  }
+}
+
+[data-empty-tortilla-component-name='slider'] {
+  --_et-track: calc(var(--et-track-size) * 0.5);
+  --et-slider-thumb-hover-shadow: inset 0 0 0 1px var(--et-theme-strong);
+  --et-slider-mark-on-bg: var(--et-theme-on-strong);
+
+  > [data-part='control'] > [data-part='track'] > [data-part='range'] {
+    background: var(--et-theme-strong);
+  }
+}

@@ -1,0 +1,43 @@
+/* The ledge. A button's bottom border is its ledge's colour, so the shadow under it (one lip
+   deep, from the properties) makes one thick, darker bottom edge. Pressed, the button drops
+   by the lip onto it (theme.css). Each variant stands on a ledge of its own colour: green
+   under the primary, red under danger, blue under soft (the shadows are the properties';
+   the bottom border's colour is set here, as no property reaches one side of the edge).
+
+   Any other button's ledge is its own edge a shade darker (in the dark, a shade nearer the
+   slate), keeping the edge's alpha: where a component makes a button edgeless (a ghost, a
+   password field's toggle, a tour's skip), the ledge goes with the edge. */
+[data-empty-tortilla-component-name='button'] {
+  --_et-ledge: light-dark(
+    rgb(from var(--_et-border-color) calc(r * 0.62) calc(g * 0.62) calc(b * 0.62) / alpha),
+    rgb(
+      from var(--_et-border-color) calc(r * 0.5 + 69) calc(g * 0.5 + 82) calc(b * 0.5 + 92) / alpha
+    )
+  );
+
+  border-block-end-color: var(--_et-ledge);
+
+  &[data-state='default']:hover {
+    border-block-end-color: var(--_et-ledge);
+  }
+}
+
+empty-tortilla-button {
+  &[data-variant='primary'] > [data-empty-tortilla-component-name='button'] {
+    --_et-ledge: var(--et-theme-green-ledge);
+  }
+  &[data-variant='danger'] > [data-empty-tortilla-component-name='button'] {
+    --_et-ledge: var(--et-theme-red-ledge);
+  }
+  &[data-variant='soft'] > [data-empty-tortilla-component-name='button'] {
+    --_et-ledge: var(--et-theme-sky-ledge);
+  }
+  /* The ghost has no ledge to sink onto: it stays where it is. */
+  &[data-variant='ghost'] > [data-empty-tortilla-component-name='button'] {
+    --_et-ledge: transparent;
+
+    &[data-state='default']:active {
+      translate: 0 0;
+    }
+  }
+}

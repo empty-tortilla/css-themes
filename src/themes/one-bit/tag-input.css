@@ -1,0 +1,25 @@
+/* The box says its state with its frame, as a text field's does: doubled when invalid,
+   dotted (a line of 50% grey) when read-only. */
+[data-empty-tortilla-component-name='tag-input'] {
+  [data-part='tags-wrapper'] {
+    &[data-state='invalid'],
+    &[data-state='invalid']:hover {
+      box-shadow: var(--et-theme-double);
+    }
+    &[data-state='readonly'] {
+      border-style: dotted;
+    }
+  }
+
+  /* A chip's close box is inverted under the pointer, not tinted grey. */
+  [data-part='tag'] [data-part='close-button'] {
+    &:hover:not(:disabled),
+    &:active:not(:disabled) {
+      background: currentColor;
+
+      &::before {
+        filter: invert(1);
+      }
+    }
+  }
+}

@@ -1,0 +1,306 @@
+/* Nocturne: the Dracula palette, theatrical. Its home is the dark: a night-violet slate,
+   Dracula's selection grey for what is pressed, its comment blue for edges and quiet words,
+   purple for what is chosen and pink as purple's partner. By day it wears Alucard,
+   Dracula's own light variant: a cream page, near-black ink, the purple and pink deepened.
+
+   The drama is in three things. The primary action is a purple-to-pink gradient with dark
+   ink on it, and so is a switch that is on, a progress bar, a chosen day. Focus and
+   selection glow: a soft violet halo round the real ring, or round a selected tab, a pressed
+   toggle. And corners are generous (ten pixels on a control, twelve on a card), with cards
+   and popups edged in a faint violet line that brightens under the pointer. Type is a
+   humanist sans, with a matching mono for code. Toggles spring.
+
+   Where Dracula's own colours fall short of contrast they move a step: the comment blue is
+   lifted for quiet text, and purple text on a purple tint is lightened (`violet-ink`). */
+:where(:root, [data-et-scope]) {
+  /* ── The theme's own values, for its files ──────────────────────────────────────────── */
+  --et-theme-pink: light-dark(#a3144d, #ff79c6);
+  /* The gradient: mid-tones by day, so dark ink reads on it and it still stands off the
+     cream; Dracula's own purple and pink by night. */
+  --et-theme-from: light-dark(#9b76ec, #bd93f9);
+  --et-theme-to: light-dark(#e5579c, #ff79c6);
+  --et-theme-gradient: linear-gradient(115deg, var(--et-theme-from), var(--et-theme-to));
+  --et-theme-gradient-hover: linear-gradient(
+    115deg,
+    light-dark(#a887f0, #caa8fb),
+    light-dark(#ea6dab, #ff93d2)
+  );
+  --et-theme-ink: light-dark(#1f1f1f, #282a36);
+  /* Purple text on a purple tint (a selected tab, a selected row, a soft button). */
+  --et-theme-violet-ink: light-dark(#5238b5, #d4b8fb);
+  /* The glow: a soft halo, never so strong that it muddies the text beside it. */
+  --et-theme-glow-color: light-dark(rgb(100 74 201 / 0.3), rgb(189 147 249 / 0.36));
+  --et-theme-glow: 0 0 14px 2px var(--et-theme-glow-color);
+  /* The faint violet edge of a card or a popup, and the brighter one under the pointer. */
+  --et-theme-edge: color-mix(in srgb, var(--et-accent) 26%, transparent);
+  --et-theme-edge-bright: color-mix(in srgb, var(--et-accent) 70%, transparent);
+
+  /* ── Colour ─────────────────────────────────────────────────────────────────────────── */
+  --et-bg: light-dark(#fffbeb, #282a36);
+  --et-surface: light-dark(#fffdf6, #2d2f3d);
+  --et-subtle: light-dark(#f8f2dc, #21222c);
+  --et-muted: light-dark(#f1ead2, #363849);
+  --et-emphasis: light-dark(#cfcfde, #44475a);
+
+  --et-fg: light-dark(#1f1f1f, #f8f8f2);
+  --et-fg-muted: light-dark(#3b3a36, #e2e2dc);
+  --et-fg-subtle: light-dark(#6c664b, #a3acd8);
+  --et-fg-disabled: light-dark(#ada68e, #6272a4);
+
+  --et-line: light-dark(#e8e0c5, #44475a);
+  --et-line-strong: light-dark(#8e8670, #7c84b6);
+
+  --et-accent: light-dark(#644ac9, #bd93f9);
+  --et-accent-hover: light-dark(#5238b5, #caa8fb);
+  --et-on-accent: light-dark(#ffffff, #282a36);
+  --et-accent-fg: light-dark(#644ac9, #bd93f9);
+  --et-accent-soft: light-dark(#ece6fb, #3b3553);
+
+  --et-danger: light-dark(#cb3a2a, #ff5555);
+  --et-danger-hover: light-dark(#b02f21, #ff6e6e);
+  --et-on-danger: light-dark(#ffffff, #282a36);
+  --et-danger-fg: light-dark(#b5321f, #ff6e6e);
+  --et-danger-soft: light-dark(#fbe3dc, #432a34);
+
+  --et-success: light-dark(#14710a, #50fa7b);
+  --et-success-hover: light-dark(#0f5a07, #69ff94);
+  --et-on-success: light-dark(#ffffff, #282a36);
+  --et-success-fg: light-dark(#14710a, #50fa7b);
+  --et-success-soft: light-dark(#e0efd5, #2a4335);
+
+  --et-warning: light-dark(#a34d14, #ffb86c);
+  --et-warning-hover: light-dark(#873f0f, #ffc887);
+  --et-on-warning: light-dark(#ffffff, #282a36);
+  --et-warning-fg: light-dark(#a34d14, #ffb86c);
+  --et-warning-soft: light-dark(#f9e5d2, #47392f);
+
+  --et-info: light-dark(#036a96, #8be9fd);
+  --et-info-hover: light-dark(#02577b, #a4effe);
+  --et-on-info: light-dark(#ffffff, #282a36);
+  --et-info-fg: light-dark(#036a96, #8be9fd);
+  --et-info-soft: light-dark(#dcecf2, #27414d);
+
+  --et-highlight: light-dark(#f6e7a6, #5c5a35);
+
+  --et-cat-1: light-dark(#644ac9, #bd93f9);
+  --et-cat-2: light-dark(#a3144d, #ff79c6);
+  --et-cat-3: light-dark(#036a96, #8be9fd);
+  --et-cat-4: light-dark(#14710a, #50fa7b);
+  --et-cat-5: light-dark(#a34d14, #ffb86c);
+  --et-cat-6: light-dark(#846e15, #f1fa8c);
+  --et-cat-7: light-dark(#cb3a2a, #ff5555);
+  --et-cat-8: light-dark(#4a5a8f, #7c84b6);
+
+  --et-overlay: light-dark(rgb(31 31 31 / 0.45), rgb(13 13 19 / 0.74));
+
+  /* ── Elevation: deep shadows by night, violet-tinged by day. ────────────────────────── */
+  --et-shadow-color: light-dark(rgb(60 40 90 / 0.14), rgb(8 8 14 / 0.55));
+  --et-shadow-sm: 0 1px 2px var(--et-shadow-color);
+  --et-shadow: 0 10px 28px var(--et-shadow-color), 0 2px 6px var(--et-shadow-color);
+  --et-shadow-up: 0 -10px 28px var(--et-shadow-color);
+  --et-shadow-lg: 0 24px 60px var(--et-shadow-color), 0 6px 16px var(--et-shadow-color);
+
+  /* ── Shape: ten pixels on a control, twelve on what holds them. ─────────────────────── */
+  --et-radius-sm: 6px;
+  --et-radius: 10px;
+  --et-radius-lg: 12px;
+  --et-radius-xl: 12px;
+
+  /* ── Type: a humanist sans, and its mono. ───────────────────────────────────────────── */
+  --et-font: 'Fira Sans', system-ui, sans-serif;
+  --et-font-mono: 'Fira Code', ui-monospace, monospace;
+  --et-leading: 1.5;
+  --et-weight-normal: 400;
+  --et-weight-medium: 500;
+  --et-weight-bold: 600;
+  --et-tracking: 0.005em;
+  --et-heading-weight: 600;
+  --et-heading-tracking: -0.01em;
+
+  /* ── Motion: quick, and toggles overshoot a little. ─────────────────────────────────── */
+  --et-duration-fast: 140ms;
+  --et-duration: 240ms;
+  --et-duration-slow: 380ms;
+  --et-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --et-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --et-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* ── Controls ───────────────────────────────────────────────────────────────────────── */
+  --et-control-padding: 1rem;
+  --et-control-font-weight: 500;
+
+  /* The quiet button is Dracula's selection grey (Alucard's lavender by day); the primary
+     one is the gradient, with dark ink, and glows under the pointer. */
+  --et-button-bg: var(--et-emphasis);
+  --et-button-border-color: transparent;
+  --et-button-hover-bg: light-dark(#c3c3d6, #4e5268);
+  --et-button-active-bg: light-dark(#b8b8cd, #575b74);
+  --et-button-primary-bg: var(--et-theme-gradient);
+  --et-button-primary-fg: var(--et-theme-ink);
+  --et-button-primary-hover-bg: var(--et-theme-gradient-hover);
+  --et-button-primary-hover-shadow: 0 0 18px 1px
+    color-mix(in srgb, var(--et-theme-to) 38%, transparent);
+  --et-button-primary-active-bg: var(--et-theme-gradient);
+  --et-button-primary-active-shadow: none;
+  --et-button-danger-hover-bg: var(--et-danger-hover);
+  --et-button-soft-fg: var(--et-theme-violet-ink);
+  --et-button-soft-hover-bg: light-dark(#e2d9f8, #433b60);
+  --et-button-ghost-hover-bg: var(--et-muted);
+
+  --et-icon-button-radius: var(--et-radius);
+  --et-icon-button-hover-bg: var(--et-muted);
+  --et-icon-button-active-bg: var(--et-emphasis);
+
+  /* A pressed toggle is a violet tint with a violet edge, and glows. */
+  --et-toggle-on-bg: color-mix(in srgb, var(--et-accent) 18%, transparent);
+  --et-toggle-on-fg: var(--et-theme-violet-ink);
+  --et-toggle-on-border-color: var(--et-accent);
+  --et-toggle-on-shadow: 0 0 12px var(--et-theme-glow-color);
+  --et-toggle-on-hover-bg: color-mix(in srgb, var(--et-accent) 26%, transparent);
+
+  /* A field is a well darker than the page, edged in the comment blue; focused, its edge
+     turns purple and it glows, inside the ring. */
+  --et-field-bg: light-dark(#fffefa, #21222c);
+  --et-field-border-color: var(--et-line-strong);
+  --et-field-placeholder: var(--et-fg-subtle);
+  --et-field-hover-border-color: color-mix(in srgb, var(--et-accent) 60%, var(--et-line-strong));
+  --et-field-focus-border-color: var(--et-accent);
+  --et-field-focus-shadow: var(--et-theme-glow);
+  --et-field-readonly-bg: var(--et-subtle);
+  --et-field-adornment-fg: var(--et-fg-subtle);
+
+  --et-label-fg: var(--et-fg-muted);
+
+  --et-check-size: 1.125rem;
+  --et-check-radius: var(--et-radius-sm);
+  --et-check-bg: var(--et-field-bg);
+  --et-check-hover-border-color: var(--et-accent);
+
+  /* A switch is a pill. On, it is the gradient, and its thumb springs across. */
+  --et-switch-width: 2.75rem;
+  --et-switch-height: 1.5rem;
+  --et-switch-bg: light-dark(#cfcfde, #44475a);
+  --et-switch-checked-bg: var(--et-theme-gradient);
+  --et-switch-thumb-bg: light-dark(#5d5a73, #f8f8f2);
+  --et-switch-thumb-checked-bg: light-dark(#ffffff, #282a36);
+  --et-switch-thumb-shadow: 0 1px 3px rgb(0 0 0 / 0.3);
+
+  --et-track-size: 0.375rem;
+  --et-track-bg: light-dark(#e3dcc4, #44475a);
+  --et-thumb-size: 1.125rem;
+  --et-thumb-bg: light-dark(#ffffff, #f8f8f2);
+  --et-thumb-border: 2px solid var(--et-accent);
+  --et-thumb-shadow: 0 0 10px var(--et-theme-glow-color);
+
+  /* Cards and popups: a faint violet edge (card.css brightens a card's under the pointer). */
+  --et-card-border: var(--et-border-width) var(--et-border-style) var(--et-theme-edge);
+
+  --et-popup-border: var(--et-border-width) var(--et-border-style) var(--et-theme-edge);
+  --et-popup-padding: 0.375rem;
+  --et-item-radius: var(--et-radius-sm);
+  --et-item-hover-bg: var(--et-muted);
+  --et-item-active-bg: var(--et-muted);
+  --et-item-selected-bg: color-mix(in srgb, var(--et-accent) 16%, transparent);
+  --et-item-selected-fg: var(--et-theme-violet-ink);
+  --et-item-selected-active-bg: color-mix(in srgb, var(--et-accent) 24%, transparent);
+  --et-item-selected-active-fg: var(--et-theme-violet-ink);
+  /* On a filled row the quiet text is a step stronger, or it fades into the fill. */
+  --et-item-filled-subtle-fg: var(--et-fg-muted);
+
+  /* A dialog floats in a faint violet halo as well as its shadow. */
+  --et-modal-border: var(--et-border-width) var(--et-border-style) var(--et-theme-edge);
+  --et-modal-shadow: 0 24px 60px var(--et-shadow-color), 0 0 48px -8px var(--et-theme-glow-color);
+
+  --et-title-font-weight: 600;
+
+  --et-tooltip-bg: light-dark(#1f1f1f, #191a21);
+  --et-tooltip-fg: light-dark(#fffbeb, #f8f8f2);
+  --et-tooltip-border: var(--et-border-width) var(--et-border-style) var(--et-theme-edge);
+  --et-tooltip-radius: var(--et-radius-sm);
+
+  /* Badges are tinted tags with a softened edge of their tone (badge.css); chips are
+     rounded, not pills. */
+  --et-badge-radius: var(--et-radius-sm);
+  --et-badge-padding: 0.0625rem 0.5rem;
+  --et-chip-radius: var(--et-radius-sm);
+
+  /* Tabs are pills. The selected one is a violet tint with violet words, an edge and a
+     glow inside it (the list clips what is outside). No indicator. */
+  --et-tabs-gap: 0.375rem;
+  --et-tabs-list-border-width: 0;
+  --et-tabs-list-padding: 0.25rem 0;
+  --et-tab-height: 2.25rem;
+  --et-tab-padding: 1rem;
+  --et-tab-radius: var(--et-radius-full);
+  --et-tab-fg: var(--et-fg-subtle);
+  --et-tab-hover-bg: var(--et-muted);
+  --et-tab-selected-bg: color-mix(in srgb, var(--et-accent) 18%, transparent);
+  --et-tab-selected-fg: var(--et-theme-violet-ink);
+  --et-tab-selected-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--et-accent) 55%, transparent),
+    inset 0 0 12px color-mix(in srgb, var(--et-accent) 22%, transparent);
+  --et-tab-indicator-size: 0;
+
+  --et-table-radius: var(--et-radius-lg);
+  --et-table-header-bg: var(--et-subtle);
+  --et-table-header-fg: var(--et-fg-subtle);
+  --et-table-header-font-weight: 600;
+  --et-table-row-hover-bg: color-mix(in srgb, var(--et-accent) 7%, transparent);
+
+  /* A chosen day is the gradient, with dark ink. */
+  --et-day-radius: var(--et-radius-sm);
+  --et-day-selected-bg: var(--et-theme-gradient);
+  --et-day-selected-fg: var(--et-theme-ink);
+
+  /* Links in Dracula's cyan, pink under the pointer. */
+  --et-link-fg: var(--et-info-fg);
+  --et-link-hover-fg: var(--et-theme-pink);
+  --et-link-underline-offset: 0.2em;
+
+  --et-avatar-bg: var(--et-emphasis);
+
+  --et-kbd-bg: var(--et-subtle);
+  --et-kbd-shadow: 0 2px 0 var(--et-line);
+  --et-kbd-radius: var(--et-radius-sm);
+
+  /* Code in Dracula's own syntax colours (Alucard's by day). */
+  --et-code-bg: var(--et-subtle);
+  --et-code-keyword-fg: var(--et-theme-pink);
+  --et-code-string-fg: light-dark(#7a6512, #f1fa8c);
+  --et-code-number-fg: var(--et-accent-fg);
+  --et-code-function-fg: var(--et-success-fg);
+  --et-code-comment-fg: light-dark(#6c664b, #8892c6);
+
+  --et-spinner-thickness: 2.5px;
+
+  /* Alerts: a tint of the tone, edged in it. */
+  --et-alert-border-width: 1px;
+  --et-alert-tint: 0.55;
+  --et-alert-radius: var(--et-radius-lg);
+
+  --et-scrollbar-thumb: var(--et-emphasis);
+}
+
+/* Forced colours drop gradients and glows: the gradient fills take the system's highlight,
+   which says "chosen" as the gradient did. Every edge here is a real border already. */
+@media (forced-colors: active) {
+  :root,
+  [data-et-scope] {
+    --et-button-primary-bg: Highlight;
+    --et-button-primary-hover-bg: Highlight;
+    --et-button-primary-active-bg: Highlight;
+    --et-button-primary-fg: HighlightText;
+    --et-day-selected-bg: Highlight;
+    --et-day-selected-fg: HighlightText;
+  }
+}
+
+:where(
+  [data-et-page],
+  [data-et-page] *,
+  [data-empty-tortilla-component-name],
+  [data-empty-tortilla-component-name] *
+)::selection {
+  background: light-dark(#cfcfde, #44475a);
+  color: var(--et-fg);
+}

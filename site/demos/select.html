@@ -1,0 +1,158 @@
+<section class="demo-section">
+  <h2 class="demo-title">Native (the default): the platform's own list</h2>
+  <div class="demo-grid">
+    <empty-tortilla-select
+      label="Filling"
+      placeholder="Choose a filling"
+      helper-text="One per taco."
+    >
+      <option value="carnitas">Carnitas</option>
+      <option value="pastor">Al pastor</option>
+      <option value="barbacoa">Barbacoa</option>
+      <option value="nopales">Nopales</option>
+    </empty-tortilla-select>
+    <empty-tortilla-select label="Tortilla" value="corn" required>
+      <option value="corn">Corn, pressed to order</option>
+      <option value="flour">Flour</option>
+      <option value="blue">Blue corn</option>
+    </empty-tortilla-select>
+    <empty-tortilla-select label="Pickup time" value="1930">
+      <optgroup label="Lunch">
+        <option value="1300">1:00 pm</option>
+        <option value="1330">1:30 pm</option>
+      </optgroup>
+      <optgroup label="Dinner">
+        <option value="1930">7:30 pm</option>
+        <option value="2000">8:00 pm</option>
+        <option value="2030" disabled>8:30 pm (full)</option>
+      </optgroup>
+    </empty-tortilla-select>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Custom (native="false"), open: one value, and several</h2>
+  <div class="demo-grid">
+    <div class="demo-room tall">
+      <empty-tortilla-select label="Salsa" native="false" value="verde" default-open>
+        <optgroup label="Mild">
+          <option value="verde">Salsa verde</option>
+          <option value="pico">Pico de gallo</option>
+        </optgroup>
+        <optgroup label="Hot">
+          <option value="roja">Salsa roja</option>
+          <option value="macha" disabled>Salsa macha (sold out)</option>
+        </optgroup>
+      </empty-tortilla-select>
+    </div>
+    <div class="demo-room tall">
+      <empty-tortilla-select
+        label="Toppings"
+        multiple
+        value="onion,cilantro"
+        placeholder="Choose toppings"
+        default-open
+      >
+        <option value="onion">Onion</option>
+        <option value="cilantro">Cilantro</option>
+        <option value="radish">Radish</option>
+        <option value="pineapple">Grilled pineapple</option>
+        <option value="avocado" disabled>Avocado (sold out)</option>
+      </empty-tortilla-select>
+    </div>
+    <empty-tortilla-select label="Drink" native="false" placeholder="Nothing yet">
+      <option value="horchata">Horchata</option>
+      <option value="jamaica">Agua de jamaica</option>
+      <option value="tamarindo">Tamarindo</option>
+    </empty-tortilla-select>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">States, native then custom</h2>
+  <div class="demo-grid">
+    <empty-tortilla-select
+      label="Invalid"
+      placeholder="Choose a table"
+      required
+      invalid
+      error-text="Pick a table for the order."
+    >
+      <option value="4">Table 4</option>
+      <option value="6">Table 6</option>
+    </empty-tortilla-select>
+    <empty-tortilla-select label="Read-only" value="bar" readonly>
+      <option value="bar">The bar</option>
+      <option value="patio">The patio</option>
+    </empty-tortilla-select>
+    <empty-tortilla-select label="Disabled" value="closed" disabled>
+      <option value="closed">Kitchen closed</option>
+    </empty-tortilla-select>
+    <empty-tortilla-select
+      label="Invalid"
+      native="false"
+      placeholder="Choose a table"
+      required
+      invalid
+      error-text="Pick a table for the order."
+    >
+      <option value="4">Table 4</option>
+      <option value="6">Table 6</option>
+    </empty-tortilla-select>
+    <empty-tortilla-select label="Read-only" native="false" value="bar" readonly>
+      <option value="bar">The bar</option>
+      <option value="patio">The patio</option>
+    </empty-tortilla-select>
+    <empty-tortilla-select label="Disabled" native="false" value="closed" disabled>
+      <option value="closed">Kitchen closed</option>
+    </empty-tortilla-select>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Sizes, native then custom</h2>
+  <div class="demo-grid">
+    <empty-tortilla-select data-size="sm" label="Small" value="street">
+      <option value="street">Street size</option>
+      <option value="grande">Grande</option>
+    </empty-tortilla-select>
+    <empty-tortilla-select label="Medium" value="street">
+      <option value="street">Street size</option>
+      <option value="grande">Grande</option>
+    </empty-tortilla-select>
+    <empty-tortilla-select data-size="lg" label="Large" value="street">
+      <option value="street">Street size</option>
+      <option value="grande">Grande</option>
+    </empty-tortilla-select>
+    <empty-tortilla-select data-size="sm" label="Small" native="false" value="street">
+      <option value="street">Street size</option>
+      <option value="grande">Grande</option>
+    </empty-tortilla-select>
+    <empty-tortilla-select label="Medium" native="false" value="street">
+      <option value="street">Street size</option>
+      <option value="grande">Grande</option>
+    </empty-tortilla-select>
+    <empty-tortilla-select data-size="lg" label="Large" native="false" value="street">
+      <option value="street">Street size</option>
+      <option value="grande">Grande</option>
+    </empty-tortilla-select>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">A native list box (size="4")</h2>
+  <div class="demo-narrow">
+    <empty-tortilla-select
+      label="Station"
+      size="4"
+      value="grill"
+      helper-text="Where this ticket prints."
+    >
+      <option value="grill">Grill</option>
+      <option value="fryer">Fryer</option>
+      <option value="cold">Cold line</option>
+      <option value="bar">Bar</option>
+      <option value="expo" disabled>Expo (offline)</option>
+    </empty-tortilla-select>
+  </div>
+</section>

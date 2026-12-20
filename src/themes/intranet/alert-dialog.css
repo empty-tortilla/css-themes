@@ -1,0 +1,13 @@
+/* A confirmation: the coloured mark before the title, and the text under the title, not under
+   the mark. */
+[data-empty-tortilla-component-name='alert-dialog'][data-tone]
+  > empty-tortilla-dialog
+  > [data-empty-tortilla-component-name='dialog']
+  > [data-part='overlay']
+  > [data-part='panel']
+  > empty-tortilla-focus-trap
+  > [data-empty-tortilla-component-name='focus-trap']
+  > [data-part='header']
+  + [data-part='description'] {
+  padding-inline-start: calc(var(--et-alert-dialog-icon-size) + var(--et-space-3));
+}

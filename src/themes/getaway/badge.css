@@ -1,0 +1,19 @@
+/* The plain badge is a small white pill that floats a little off what it sits on, its words
+   bold in ink; the accent one floats the same way with its words in raspberry, and as the
+   tone's fill it is the coral of the primary button. The other tones are pale tints on the
+   page, with the words in the tone. */
+empty-tortilla-badge {
+  &:not([data-tone], [data-variant='primary'], [data-variant='ghost'])
+    > [data-empty-tortilla-component-name='badge']:not(:empty),
+  &[data-tone='accent']:not([data-variant='primary'], [data-variant='ghost'])
+    > [data-empty-tortilla-component-name='badge']:not(:empty) {
+    box-shadow: var(--et-theme-pill-lift);
+  }
+  &[data-tone='accent'] > [data-empty-tortilla-component-name='badge'] {
+    --_et-soft: var(--et-badge-bg);
+    --_et-ink: var(--et-theme-blush-fg);
+    --_et-fill: var(--et-theme-coral);
+    --_et-on-fill: var(--et-button-primary-fg);
+    --_et-edge: var(--et-theme-blush-fg);
+  }
+}

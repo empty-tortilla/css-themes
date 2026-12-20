@@ -1,0 +1,429 @@
+/* Rich text: a `contenteditable` editor under a strip of formatting controls, with a list of
+   people (or anything else) that opens at the caret when a trigger character is typed.
+
+   It is drawn through a field (label, helper, error). The field's `control` part is the box
+   here (`--et-field-*`): it holds the `toolbar` part (hidden when nothing is slotted) and
+   the `editor`, and wears the border and the focus ring for both, as a text field's wrapper
+   does for its input. The `placeholder` lies over the editor's first line.
+
+   The toolbar part wraps a composed toolbar; the controls in it are the page's own, slotted
+   (`<button slot="toolbar" data-command="bold">`). A plain <button> is drawn here as an icon
+   button, and as a pressed toggle while its format is on (`aria-pressed="true"`); a component
+   slotted there (a button, a select) keeps its own look.
+
+   What is typed is plain HTML with no part names (headings, lists, quotes, code, links): it
+   is reached by tag, under the editor. A mention is a `<span data-part="mention">` in that
+   text.
+
+   The mention list is a popover (its panel is `fixed`, at the caret) around a `listbox` part
+   that holds a composed listbox and, when nothing matches, the `empty` part. */
+empty-tortilla-rich-text {
+  display: block;
+  min-inline-size: 0;
+}
+
+[data-empty-tortilla-component-name='rich-text'] {
+  min-inline-size: 0;
+
+  /* ── The box ────────────────────────────────────────────────────────────────────────────
+     A grid of one column: the toolbar, then the editor and the placeholder in the same
+     cell. */
+  > empty-tortilla-field > [data-empty-tortilla-component-name='field'] > [data-part='control'] {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    gap: 0;
+    border-width: var(--et-field-border-width);
+    border-style: var(--et-field-border-style);
+    border-color: var(--et-field-border-color);
+    border-radius: var(--et-field-radius);
+    background: var(--et-field-bg);
+    box-shadow: var(--et-field-shadow);
+    color: var(--et-field-fg);
+    transition:
+      background-color var(--et-duration-fast) var(--et-ease),
+      border-color var(--et-duration-fast) var(--et-ease),
+      box-shadow var(--et-duration-fast) var(--et-ease);
+
+    &[data-state='default']:hover,
+    &[data-state='invalid']:hover {
+      border-color: var(--et-field-hover-border-color);
+      background: var(--et-field-hover-bg);
+    }
+    /* The ring is the editor's, drawn round the whole box. A control of the toolbar that
+       takes focus wears its own. */
+    &:has(> [data-part='editor']:focus-visible) {
+      border-color: var(--et-field-focus-border-color);
+      background: var(--et-field-focus-bg);
+      box-shadow: var(--et-field-focus-shadow);
+      outline: var(--et-field-focus-outline);
+      outline-offset: var(--et-field-focus-outline-offset);
+    }
+    &[data-state='invalid'],
+    &[data-state='invalid']:hover {
+      border-color: var(--et-field-invalid-border-color);
+    }
+    &[data-state='readonly'] {
+      background: var(--et-field-readonly-bg);
+    }
+    &[data-state='disabled'] {
+      opacity: var(--et-disabled-opacity);
+      cursor: not-allowed;
+    }
+
+    /* ── The toolbar ──────────────────────────────────────────────────────────────────────
+       A strip across the top of the box. The composed toolbar is that strip from edge to
+       edge: it keeps its row, its gap and its padding (`--et-toolbar-*`), and its card (the
+       border, the corners, the surface, the shadow) is taken off, since the box is drawn
+       here. */
+    > [data-part='toolbar'] {
+      grid-area: 1 / 1;
+      min-inline-size: 0;
+      border-block-end: var(--et-border-width) var(--et-border-style) var(--et-line);
+      border-radius: inherit;
+      border-end-start-radius: 0;
+      border-end-end-radius: 0;
+      background: var(--et-rich-text-toolbar-bg, var(--et-subtle));
+
+      > empty-tortilla-toolbar {
+        inline-size: auto;
+        min-inline-size: 0;
+      }
+      [data-empty-tortilla-component-name='toolbar'] {
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+      }
+
+      /* A plain <button>: an icon button, wide enough for a word. */
+      [data-empty-tortilla-component-name='toolbar'] > button {
+        display: inline-flex;
+        flex: none;
+        align-items: center;
+        justify-content: center;
+        gap: var(--et-space-1);
+        min-inline-size: var(--et-icon-button-size);
+        block-size: var(--et-icon-button-size);
+        margin: 0;
+        padding: 0 var(--et-space-2);
+        border: var(--et-icon-button-border);
+        border-radius: var(--et-icon-button-radius);
+        background: var(--et-icon-button-bg);
+        box-shadow: var(--et-icon-button-shadow);
+        color: var(--et-icon-button-fg);
+        font: inherit;
+        font-size: var(--et-control-font-size);
+        font-weight: var(--et-control-font-weight);
+        line-height: 1;
+        cursor: pointer;
+        transition:
+          background-color var(--et-duration-fast) var(--et-ease),
+          color var(--et-duration-fast) var(--et-ease);
+
+        /* A flex box, so an inline <svg> sits on the centre line, not on a baseline. */
+        > empty-tortilla-icon {
+          display: flex;
+          flex: none;
+        }
+        &:hover:not(:disabled, [aria-disabled='true']) {
+          background: var(--et-icon-button-hover-bg);
+          color: var(--et-icon-button-hover-fg);
+        }
+        &:active:not(:disabled, [aria-disabled='true']) {
+          background: var(--et-icon-button-active-bg);
+          box-shadow: var(--et-icon-button-active-shadow);
+          color: var(--et-icon-button-hover-fg);
+        }
+        /* The format is on at the caret. */
+        &[aria-pressed='true'],
+        &[aria-pressed='true']:hover:not(:disabled, [aria-disabled='true']) {
+          border-color: var(--et-toggle-on-border-color);
+          background: var(--et-toggle-on-bg);
+          box-shadow: var(--et-toggle-on-shadow);
+          color: var(--et-toggle-on-fg);
+        }
+        /* The buttons sit close in the strip: the ring goes inside. */
+        &:focus-visible {
+          outline-offset: calc(var(--et-ring-width) * -1);
+        }
+        /* Forced colours drop the fill that says a format is on: the system's selection
+           colours are asked for by name. */
+        @media (forced-colors: active) {
+          &[aria-pressed='true'],
+          &[aria-pressed='true']:hover:not(:disabled, [aria-disabled='true']) {
+            border-color: Highlight;
+            background: Highlight;
+            color: HighlightText;
+            forced-color-adjust: none;
+          }
+        }
+        /* The component disables them with the editor, and marks them while it is
+           read-only. */
+        &:disabled,
+        &[aria-disabled='true'] {
+          opacity: var(--et-disabled-opacity);
+          cursor: not-allowed;
+        }
+      }
+      /* A plain separator between groups of buttons. */
+      [data-empty-tortilla-component-name='toolbar'] > hr,
+      [data-empty-tortilla-component-name='toolbar'] > [role='separator'] {
+        flex: none;
+        align-self: stretch;
+        inline-size: var(--et-separator-size);
+        block-size: auto;
+        margin: var(--et-space-1);
+        border: 0;
+        background: var(--et-separator-color);
+      }
+    }
+    /* A disabled box is dimmed whole: its buttons are not dimmed twice. */
+    &[data-state='disabled']
+      > [data-part='toolbar']
+      [data-empty-tortilla-component-name='toolbar']
+      > button:disabled {
+      opacity: 1;
+    }
+
+    /* ── The editor ───────────────────────────────────────────────────────────────────────
+       It grows with what is typed. */
+    > [data-part='editor'] {
+      grid-area: 2 / 1;
+      min-inline-size: 0;
+      min-block-size: var(--et-rich-text-min-height, calc(var(--et-field-height) * 3));
+      padding: var(--et-space-2) var(--et-field-padding);
+      border-radius: inherit;
+      /* The box wears the ring; forced-colors mode still shows this one. */
+      outline: 2px solid transparent;
+      outline-offset: -2px;
+      font-size: var(--et-control-font-size);
+      line-height: var(--et-leading);
+      overflow-wrap: break-word;
+      cursor: text;
+
+      &[aria-disabled='true'] {
+        cursor: not-allowed;
+      }
+    }
+    > [data-part='toolbar']:not([hidden]) + [data-part='editor'] {
+      border-start-start-radius: 0;
+      border-start-end-radius: 0;
+    }
+    /* Over the editor's first line, and never in the pointer's way. The component takes it
+       off the page (an inline `display: none`) once there is text. */
+    > [data-part='placeholder'] {
+      grid-area: 2 / 1;
+      align-self: start;
+      min-inline-size: 0;
+      padding: var(--et-space-2) var(--et-field-padding);
+      color: var(--et-field-placeholder);
+      font-size: var(--et-control-font-size);
+      line-height: var(--et-leading);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* ── What is typed ────────────────────────────────────────────────────────────────────
+       Blocks are spaced from the one before; the first sits at the top of the editor. */
+    > [data-part='editor'] {
+      :is(p, ul, ol, blockquote, pre, h1, h2, h3, h4, h5, h6) {
+        margin: var(--et-space-2) 0 0;
+      }
+      :is(h1, h2, h3, h4, h5, h6) {
+        margin-block-start: var(--et-space-4);
+        color: inherit;
+        font-family: var(--et-title-font);
+        font-weight: var(--et-title-font-weight);
+        line-height: var(--et-leading-tight);
+        letter-spacing: var(--et-title-tracking);
+        text-transform: var(--et-title-transform);
+      }
+      > :first-child {
+        margin-block-start: 0;
+      }
+      h1 {
+        font-size: var(--et-text-2xl);
+      }
+      h2 {
+        font-size: var(--et-text-xl);
+      }
+      h3 {
+        font-size: var(--et-text-lg);
+      }
+      h4 {
+        font-size: var(--et-text-md);
+      }
+      h5,
+      h6 {
+        font-size: var(--et-text-sm);
+      }
+      h6 {
+        color: var(--et-fg-muted);
+      }
+      :is(b, strong) {
+        font-weight: var(--et-weight-bold);
+      }
+      :is(ul, ol) {
+        padding-inline-start: var(--et-space-6);
+      }
+      ul {
+        list-style: disc;
+      }
+      ol {
+        list-style: decimal;
+      }
+      li :is(ul, ol) {
+        margin-block-start: var(--et-space-1);
+      }
+      li + li {
+        margin-block-start: var(--et-space-1);
+      }
+      li::marker {
+        color: var(--et-fg-subtle);
+      }
+      blockquote {
+        padding-inline-start: var(--et-space-3);
+        border-inline-start: max(2px, calc(var(--et-border-width) * 3)) var(--et-border-style)
+          var(--et-line-strong);
+        color: var(--et-fg-muted);
+      }
+      :is(code, pre) {
+        font-family: var(--et-font-mono);
+        font-size: 0.9em;
+      }
+      code {
+        padding: 0.125em 0.3em;
+        border-radius: var(--et-radius-sm);
+        background: var(--et-code-bg);
+        color: var(--et-code-fg);
+      }
+      pre {
+        padding: var(--et-space-2) var(--et-space-3);
+        --et-scrollbar-round: min(var(--et-code-radius), var(--et-radius));
+
+        overflow-x: auto;
+        border: var(--et-code-border);
+        border-radius: min(var(--et-code-radius), var(--et-radius));
+        background: var(--et-code-bg);
+        color: var(--et-code-fg);
+        line-height: var(--et-leading);
+        white-space: pre-wrap;
+      }
+      pre code {
+        padding: 0;
+        border-radius: 0;
+        background: transparent;
+        font-size: inherit;
+      }
+      a {
+        color: var(--et-link-fg);
+        font-weight: var(--et-link-font-weight);
+        text-decoration: var(--et-link-decoration);
+        text-decoration-thickness: var(--et-link-underline-thickness);
+        text-underline-offset: var(--et-link-underline-offset);
+      }
+      hr {
+        block-size: 0;
+        margin: var(--et-space-3) 0;
+        border: 0;
+        border-block-start: var(--et-separator-size) var(--et-separator-style)
+          var(--et-separator-color);
+      }
+
+      /* A mention: one character to the caret, a small tinted tag to the eye. A click
+         selects it and opens the list again. */
+      [data-part='mention'] {
+        padding: 0 var(--et-space-1);
+        border-radius: var(--et-radius-sm);
+        background: var(--et-rich-text-mention-bg, var(--et-accent-soft));
+        color: var(--et-rich-text-mention-fg, var(--et-accent-fg));
+        font-weight: var(--et-weight-medium);
+        box-decoration-break: clone;
+        cursor: pointer;
+      }
+      &:is([aria-disabled='true'], [aria-readonly='true']) [data-part='mention'] {
+        cursor: inherit;
+      }
+    }
+
+    /* ── The mention list ─────────────────────────────────────────────────────────────────
+       The popover's tag takes no room in the box: its panel is placed at the caret. */
+    > empty-tortilla-popover {
+      position: absolute;
+
+      /* The list fills the panel and scrolls in it. */
+      > [data-empty-tortilla-component-name='popover'] > [data-part='panel'] {
+        inline-size: var(--et-rich-text-list-width, 16rem);
+        max-inline-size: calc(100vw - 2rem);
+        padding: 0;
+        overflow: hidden;
+      }
+      /* Nothing matches: the component hides the listbox, whose tag has a `display` of its
+         own. */
+      [data-part='listbox'] > empty-tortilla-listbox[hidden] {
+        display: none;
+      }
+      [data-part='listbox'] [data-empty-tortilla-component-name='listbox'] {
+        max-block-size: var(--et-rich-text-list-height, 14rem);
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+      }
+      /* A row. The list has no selection: `aria-selected` is the keyboard's cursor here, so
+         it is painted as the active item, and no row ends with a tick. */
+      [data-part='listbox'] [data-part='option'] {
+        &::after {
+          display: none;
+        }
+        &[aria-selected='true'],
+        &[aria-selected='true']:hover {
+          border-color: var(--et-item-active-border-color);
+          background: var(--et-item-active-bg);
+          color: var(--et-item-active-fg);
+          font-weight: inherit;
+        }
+        /* Forced colours drop the fill, and the list has no focus ring (the caret stays in the
+           text): the cursor is painted in the system's selection colours. */
+        @media (forced-colors: active) {
+          &[aria-selected='true'] {
+            background: Highlight;
+            color: HighlightText;
+            forced-color-adjust: none;
+          }
+          &[aria-selected='true'] > [data-part='option-description'] {
+            color: inherit;
+          }
+        }
+        > [data-part='option-label'] {
+          min-inline-size: 0;
+        }
+        > [data-part='option-description'] {
+          min-inline-size: 0;
+          margin-inline-start: auto;
+          overflow: hidden;
+          color: var(--et-fg-subtle);
+          font-size: var(--et-text-xs);
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
+        /* On the filled row (the cursor, the pointer's), in the colour a theme with strong fills
+           gives it (`--et-item-filled-subtle-fg`). */
+        &:where(:hover, [aria-selected='true']) > [data-part='option-description'] {
+          color: var(--et-item-filled-subtle-fg, var(--et-fg-subtle));
+        }
+        &[aria-disabled='true'] > [data-part='option-description'] {
+          color: inherit;
+        }
+      }
+      /* One quiet line, lined up with the rows' text. */
+      [data-part='listbox'] > [data-part='empty'] {
+        padding: var(--et-space-3) calc(var(--et-popup-padding) + var(--et-item-padding));
+        color: var(--et-fg-subtle);
+        font-size: var(--et-item-font-size);
+        line-height: var(--et-leading-tight);
+      }
+    }
+  }
+}

@@ -1,0 +1,4 @@
+/* The spinner turns in eight hard steps, a readout ticking over rather than a wheel. */
+[data-empty-tortilla-component-name='spinner'] {
+  animation-timing-function: steps(8, end);
+}

@@ -1,0 +1,5 @@
+/* The text has no box of its own here: the composer's edge is its edge. The bar an error
+   grows (theme.css) is the composer's alone, not drawn again round the text inside it. */
+[data-empty-tortilla-component-name='chat-composer'] > [data-part='field'] [data-state] {
+  --et-field-border-width: 0px;
+}

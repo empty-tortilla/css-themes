@@ -1,0 +1,126 @@
+/* Collapsible: one region that opens and closes under its own header (a disclosure).
+
+     [collapsible]                    data-state="open | closed | disabled"
+       [data-part="heading"]          a <div>; `role="heading"` with `heading-level`
+         button[data-part="trigger"]  `aria-expanded`; holds the text and the icon
+           [data-part="trigger-icon"] always rendered; empty unless the page slots one
+       [data-part="content"]          role="region"; `hidden` while closed
+
+   `disabled` takes the place of `open` and `closed` in `data-state`, so what is open is read
+   from the trigger's `aria-expanded` and the content's `hidden`.
+
+   On its own it is a card with a header that opens it. An accordion item is this component
+   with the accordion keeping its state: it says in its own stylesheet what a row of an
+   accordion does differently. */
+empty-tortilla-collapsible {
+  display: block;
+  min-inline-size: 0;
+}
+
+[data-empty-tortilla-component-name='collapsible'] {
+  /* What a header and its content keep clear on each side. */
+  --_et-padding: var(--et-collapsible-padding, var(--et-card-padding));
+
+  overflow: hidden;
+  border: var(--et-card-border);
+  border-radius: var(--et-card-radius);
+  background: var(--et-card-bg);
+  box-shadow: var(--et-card-shadow);
+  color: var(--et-card-fg);
+  font-size: var(--et-font-size);
+  line-height: var(--et-leading);
+
+  > [data-part='heading'] {
+    margin: 0;
+    font: inherit;
+
+    > [data-part='trigger'] {
+      display: flex;
+      align-items: center;
+      gap: var(--et-space-3);
+      inline-size: 100%;
+      /* A control's height and a little more: the header of a card, in step with
+         `data-size`. */
+      min-block-size: calc(var(--et-control-height) + var(--et-space-2));
+      margin: 0;
+      padding: var(--et-space-2) var(--_et-padding);
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      font-size: var(--et-control-font-size);
+      font-weight: var(--et-control-font-weight);
+      line-height: var(--et-leading-tight);
+      text-align: start;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color var(--et-duration-fast) var(--et-ease);
+
+      &:hover:not(:disabled) {
+        background: var(--et-collapsible-trigger-hover-bg, var(--et-subtle));
+      }
+      /* The box clips at its corners: the ring is pulled inside the header. */
+      &:focus-visible {
+        outline-offset: calc(var(--et-ring-width) * -1);
+      }
+      &:disabled {
+        opacity: var(--et-disabled-opacity);
+        cursor: not-allowed;
+      }
+
+      /* At the end of the header, and turned over while open. */
+      > [data-part='trigger-icon'] {
+        display: inline-grid;
+        place-items: center;
+        flex: none;
+        min-inline-size: 1rem;
+        min-block-size: 1rem;
+        margin-inline-start: auto;
+        color: var(--et-field-adornment-fg);
+        transition: rotate var(--et-duration) var(--et-ease);
+      }
+      &[aria-expanded='true'] > [data-part='trigger-icon'] {
+        rotate: 180deg;
+      }
+      /* Nothing slotted: a chevron, two borders of a small box turned 45 degrees and lifted
+         so the shape, not the box, sits on the centre line. */
+      > [data-part='trigger-icon']:empty::before {
+        content: '';
+        inline-size: 0.4375rem;
+        block-size: 0.4375rem;
+        margin-block-start: -0.1875rem;
+        border: solid currentColor;
+        border-width: 0 0.09375rem 0.09375rem 0;
+        rotate: 45deg;
+      }
+    }
+  }
+
+  > [data-part='content'] {
+    padding: var(--et-space-2) var(--_et-padding) var(--_et-padding);
+    color: var(--et-description-fg);
+
+    &[data-state='open'] {
+      animation: et-collapsible-in var(--et-duration) var(--et-ease-out);
+    }
+    /* `hidden-until-found` keeps the closed box on the page for find-in-page to reach, with
+       its content skipped: it must not keep its padding. */
+    &[hidden='until-found'] {
+      padding-block: 0;
+    }
+    /* A paragraph at either end adds no room of its own to the padding. */
+    > :first-child {
+      margin-block-start: 0;
+    }
+    > :last-child {
+      margin-block-end: 0;
+    }
+  }
+}
+
+@keyframes et-collapsible-in {
+  from {
+    opacity: 0;
+    translate: 0 calc(var(--et-space-1) * -1);
+  }
+}

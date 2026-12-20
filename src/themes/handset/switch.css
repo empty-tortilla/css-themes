@@ -1,0 +1,75 @@
+/* The switch says on and off with more than its green: the on side of the track carries a
+   short white bar, the off side a small grey ring (the marks a phone draws when asked to
+   label its switches). Held down, the thumb stretches toward the side it is going to. */
+[data-empty-tortilla-component-name='switch']
+  > [data-part='track']
+  > [data-empty-tortilla-component-name='toggle'] {
+  --_et-knob: calc(var(--et-switch-height) - var(--et-switch-padding) * 2);
+  --_et-stretch: calc(var(--_et-knob) * 0.25);
+
+  /* The marks sit in the middle of the half the thumb has left. */
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    inset-block-start: 50%;
+    translate: -50% -50%;
+    pointer-events: none;
+    transition: opacity var(--et-duration) var(--et-ease);
+  }
+  &::before {
+    inset-inline-start: calc(var(--et-switch-padding) + var(--_et-knob) / 2);
+    inline-size: 1px;
+    block-size: calc(var(--_et-knob) * 0.36);
+    border-radius: 1px;
+    background: #ffffff;
+    opacity: 0;
+  }
+  &::after {
+    inset-inline-end: calc(var(--et-switch-padding) + var(--_et-knob) / 2);
+    translate: 50% -50%;
+    inline-size: calc(var(--_et-knob) * 0.3);
+    block-size: calc(var(--_et-knob) * 0.3);
+    border: 1px solid var(--et-line-strong);
+    border-radius: 50%;
+  }
+  &:dir(rtl)::before {
+    translate: 50% -50%;
+  }
+  &:dir(rtl)::after {
+    translate: -50% -50%;
+  }
+  &[aria-checked='true']::before {
+    opacity: 1;
+  }
+  &[aria-checked='true']::after {
+    opacity: 0;
+  }
+
+  > [data-part='thumb'] {
+    inline-size: var(--_et-knob);
+    transition:
+      translate var(--et-duration-slow) var(--et-ease-spring),
+      inline-size var(--et-duration) var(--et-ease),
+      background-color var(--et-duration) var(--et-ease);
+  }
+  &:active:not(:disabled, [aria-readonly='true']) > [data-part='thumb'] {
+    inline-size: calc(var(--_et-knob) + var(--_et-stretch));
+  }
+  &[aria-checked='true']:active:not(:disabled, [aria-readonly='true']) > [data-part='thumb'] {
+    translate: calc(var(--_et-travel) - var(--_et-stretch)) 0;
+
+    &:dir(rtl) {
+      translate: calc((var(--_et-travel) - var(--_et-stretch)) * -1) 0;
+    }
+  }
+
+  @media (forced-colors: active) {
+    &::before {
+      background: Canvas;
+    }
+    &::after {
+      border-color: ButtonText;
+    }
+  }
+}

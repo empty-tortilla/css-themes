@@ -1,0 +1,81 @@
+/* A button is a block, and the pointer does not tint it: the words underline instead, as a
+   link's would. Pressed, the block goes a step lighter (theme.css). */
+[data-empty-tortilla-component-name='button'] {
+  > [data-part='label'] {
+    text-decoration: underline 2px transparent;
+    text-underline-offset: 0.22em;
+  }
+  &[data-state='default']:hover > [data-part='label'] {
+    text-decoration-color: currentColor;
+  }
+}
+
+/* The button to press first is the pink block, and it ends in a second, darker one, a square
+   as tall as the button, holding an arrow in the words' colour. The darker block is the end
+   of the fill itself, so hover and press keep it; the arrow steps forward under the pointer.
+   A button that is only an icon stays one square. */
+empty-tortilla-button[data-variant='primary']
+  > [data-empty-tortilla-component-name='button']:not(:has(> [data-part='label']:empty)) {
+  --_et-bg: linear-gradient(
+    to left,
+    var(--et-theme-signal-deep) var(--_et-height),
+    var(--et-button-primary-bg) 0
+  );
+  --_et-hover-bg: linear-gradient(
+    to left,
+    var(--et-theme-signal-deep) var(--_et-height),
+    var(--et-button-primary-hover-bg) 0
+  );
+
+  position: relative;
+  padding-inline-end: calc(var(--_et-height) + var(--_et-padding));
+
+  &:dir(rtl) {
+    --_et-bg: linear-gradient(
+      to right,
+      var(--et-theme-signal-deep) var(--_et-height),
+      var(--et-button-primary-bg) 0
+    );
+    --_et-hover-bg: linear-gradient(
+      to right,
+      var(--et-theme-signal-deep) var(--_et-height),
+      var(--et-button-primary-hover-bg) 0
+    );
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    inline-size: var(--_et-height);
+    background: currentColor;
+    clip-path: polygon(
+      30% 46.9%,
+      60.5% 46.9%,
+      48% 34.4%,
+      52.5% 29.9%,
+      72.6% 50%,
+      52.5% 70.1%,
+      48% 65.6%,
+      60.5% 53.1%,
+      30% 53.1%
+    );
+    pointer-events: none;
+    transition: translate var(--et-duration-fast) var(--et-ease);
+
+    @media (forced-colors: active) {
+      background: ButtonText;
+      forced-color-adjust: none;
+    }
+  }
+  &:dir(rtl)::after {
+    scale: -1 1;
+  }
+  &[data-state='default']:hover::after {
+    translate: 0.1875rem 0;
+  }
+  &[data-state='default']:dir(rtl):hover::after {
+    translate: -0.1875rem 0;
+  }
+}

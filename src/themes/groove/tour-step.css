@@ -1,0 +1,14 @@
+/* A step's title wears a window's nameplate (dialog.css): the stripes run on from it. */
+[data-empty-tortilla-component-name='tour-step'] > [data-part='title'] {
+  display: flex;
+  align-items: center;
+  gap: var(--et-space-3);
+
+  &::after {
+    content: '';
+    flex: 1 0 1.5rem;
+    block-size: 0.5625rem;
+    background: var(--et-theme-stripes);
+    pointer-events: none;
+  }
+}

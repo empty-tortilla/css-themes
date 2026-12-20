@@ -1,0 +1,18 @@
+/* A table is set like a card: a 4px rule above it, a black hairline under its header and at
+   its foot, grey hairlines between the rows, and nothing at the sides. Figures line up. */
+[data-empty-tortilla-component-name='data-table-primitive'] {
+  > [data-part='wrapper'] {
+    border-width: 4px 0 1px;
+    border-color: var(--et-line-strong);
+    font-variant-numeric: tabular-nums;
+  }
+  > [data-part='wrapper'] > [data-part='table'] {
+    > [data-part='caption'] {
+      border-block-end-color: var(--et-line-strong);
+    }
+    > thead > tr > th,
+    > thead > tr > td {
+      border-block-end-color: var(--et-line-strong);
+    }
+  }
+}

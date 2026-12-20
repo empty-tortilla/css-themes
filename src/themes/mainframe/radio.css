@@ -1,0 +1,10 @@
+/* A checked radio keeps the page inside its ring: the ring and the dot are the text colour,
+   and the circle is not filled. */
+[data-empty-tortilla-component-name='radio'] [data-part='input'] {
+  color: var(--et-fg);
+
+  &:checked,
+  &:checked:hover:not(:disabled) {
+    background: transparent;
+  }
+}

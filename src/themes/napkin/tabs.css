@@ -1,0 +1,13 @@
+/* The chosen tab is swiped with the highlighter across the lower half of its word (a band
+   tilted a hair, and short of the tab's edges), over the pencil line drawn under it. */
+[data-empty-tortilla-component-name='tabs']
+  > [data-part='list']
+  [data-part='tab'][data-state='selected'] {
+  background: linear-gradient(
+      178.5deg,
+      transparent 47%,
+      var(--et-theme-swipe) 47% 72%,
+      transparent 72%
+    )
+    50% 0 / calc(100% - var(--et-tab-padding) * 1.25) 100% no-repeat;
+}

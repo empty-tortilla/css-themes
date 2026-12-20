@@ -1,0 +1,15 @@
+/* The select's box is a field's: disabled it is drawn in the disabled colour and not
+   faded, and the placeholder is in italic (see text-field.css). */
+[data-empty-tortilla-component-name='select'] {
+  [data-part='select-wrapper'][data-state='disabled'],
+  [data-part='trigger-button'][data-state='disabled'] {
+    border-style: dashed;
+    border-color: var(--et-fg-disabled);
+    color: var(--et-fg-disabled);
+    opacity: 1;
+  }
+  [data-part='select']:has(> option[value='']:disabled:checked),
+  [data-part='trigger-button'] > [data-part='trigger-label'][data-state='empty'] {
+    font-style: italic;
+  }
+}

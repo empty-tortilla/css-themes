@@ -1,0 +1,5 @@
+/* A card stands on its shelf: the bottom border takes the shelf's colour, so with the flat
+   shadow under it the card has one thick, darker bottom edge. */
+[data-empty-tortilla-component-name='card'] {
+  border-block-end-color: var(--et-theme-shelf);
+}

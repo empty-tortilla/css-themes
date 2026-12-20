@@ -1,0 +1,8 @@
+/* The built-in trigger is a button: lettered as one. */
+[data-empty-tortilla-component-name='dropdown-menu']
+  > empty-tortilla-popover
+  > [data-empty-tortilla-component-name='popover']
+  > [data-part='trigger']
+  > [data-part='trigger-button'] {
+  font-family: var(--et-theme-hand);
+}

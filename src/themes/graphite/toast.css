@@ -1,0 +1,22 @@
+/* A toast is a small white card with a hairline and a soft shadow. Its icon is solid: a disc
+   in the text colour (the tone's, for good and bad news) with the mark cut out of it. */
+[data-empty-tortilla-component-name='toast']
+  > empty-tortilla-alert
+  > [data-empty-tortilla-component-name='alert'] {
+  padding: 1rem;
+
+  > [data-part='title'] {
+    font-size: 0.8125rem;
+  }
+  > [data-part='description'] {
+    font-size: 0.8125rem;
+  }
+  > [data-part='icon']:empty {
+    border: 0;
+    background: currentColor;
+
+    &::before {
+      background: var(--et-alert-bg);
+    }
+  }
+}

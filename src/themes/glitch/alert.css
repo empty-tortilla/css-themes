@@ -1,0 +1,55 @@
+/* An alert is a frame with its top end corner cut, edged in its tone, the stripe of its tone
+   down the start, and its mark in a cut square instead of a disc. A warning's stripe is
+   hazard tape, twice as wide. */
+[data-empty-tortilla-component-name='alert'] {
+  --_et-cut: var(--et-theme-cut);
+  /* From the top end corner: the stripe has the other side. */
+  --_et-angle: 225deg;
+
+  border-color: transparent;
+  background:
+    linear-gradient(
+        var(--_et-angle),
+        transparent calc(var(--_et-cut) * 0.7071 - 0.4px),
+        color-mix(in srgb, var(--_et-soft) calc(var(--et-alert-tint, 0) * 100%), var(--et-alert-bg))
+          0
+      )
+      padding-box,
+    linear-gradient(
+        var(--_et-angle),
+        transparent calc(var(--_et-cut) * 0.7071),
+        color-mix(in srgb, var(--_et-tone) 55%, var(--et-alert-bg)) 0
+      )
+      border-box;
+
+  &:dir(rtl) {
+    --_et-angle: 135deg;
+  }
+
+  /* The stripe covers the edge it stands on. */
+  &::before {
+    inset-block: -1px;
+    inset-inline-start: -1px;
+  }
+  &[data-variant='warning']::before {
+    inline-size: calc(var(--et-alert-stripe) * 2);
+    background: var(--et-theme-hazard);
+  }
+
+  > [data-part='icon']:empty {
+    border-radius: 0;
+    clip-path: polygon(
+      0 0,
+      calc(100% - 0.3125rem) 0,
+      100% 0.3125rem,
+      100% 100%,
+      0.3125rem 100%,
+      0 calc(100% - 0.3125rem)
+    );
+  }
+}
+
+empty-tortilla-alert[data-tone='warning'] > [data-empty-tortilla-component-name='alert']::before {
+  inline-size: calc(var(--et-alert-stripe) * 2);
+  background: var(--et-theme-hazard);
+}

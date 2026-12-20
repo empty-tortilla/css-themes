@@ -1,0 +1,183 @@
+/* Toggle: a button that stays pressed. The tag is the box a page lays out; the <button> it
+   renders fills that box, as with a button. Unpressed it is a button (`--et-button-*`);
+   pressed it takes `--et-toggle-on-*`.
+
+   `data-state` is `on` or `off`, and gives way to `disabled` and `readonly`. So pressed is
+   read from what the component tells assistive tech: `aria-pressed`, or `aria-checked` when
+   it is a radio in a toggle group. A disabled or read-only toggle still shows which way it is.
+
+   A switch is this same component with `role="switch"`. Every rule here stops at that role,
+   the tag's included: switch.css draws a switch from nothing.
+
+   On the tag:
+     data-variant="ghost"   no edge and no fill until it is pressed (a toolbar's toggles)
+     data-size="sm | lg"    (the foundation's) */
+empty-tortilla-toggle:not(:has(> [role='switch'])) {
+  display: inline-block;
+  vertical-align: middle;
+
+  &[data-variant='ghost'] > [data-empty-tortilla-component-name='toggle'] {
+    --_et-bg: transparent;
+    --_et-fg: var(--et-button-ghost-fg);
+    --_et-border-color: transparent;
+    --_et-shadow: none;
+    --_et-hover-bg: var(--et-button-ghost-hover-bg);
+    --_et-hover-fg: var(--et-button-ghost-hover-fg, var(--et-button-ghost-fg));
+    --_et-hover-border-color: transparent;
+    --_et-hover-shadow: none;
+    --_et-active-shadow: none;
+    --_et-on-border-color: transparent;
+    --_et-on-shadow: none;
+    /* Disabled, it keeps no plate and no edge, whatever a theme gives a disabled button. */
+    --_et-disabled-bg: transparent;
+    --_et-disabled-border-color: transparent;
+    --_et-disabled-shadow: none;
+  }
+}
+
+[data-empty-tortilla-component-name='toggle']:not([role='switch']) {
+  /* What the variant above changes. */
+  --_et-bg: var(--et-button-bg);
+  --_et-fg: var(--et-button-fg);
+  --_et-border-color: var(--et-button-border-color);
+  --_et-shadow: var(--et-button-shadow);
+  --_et-hover-bg: var(--et-button-hover-bg);
+  --_et-hover-fg: var(--et-button-hover-fg);
+  --_et-hover-border-color: var(--et-button-hover-border-color);
+  --_et-hover-shadow: var(--et-button-hover-shadow);
+  --_et-active-fg: var(--et-button-active-fg, var(--_et-hover-fg));
+  --_et-active-shadow: var(--et-button-active-shadow);
+  --_et-disabled-bg: var(--et-button-disabled-bg, var(--_et-bg));
+  --_et-disabled-fg: var(--et-button-disabled-fg, var(--_et-fg));
+  --_et-disabled-border-color: var(--et-button-disabled-border-color, var(--_et-border-color));
+  --_et-disabled-shadow: var(--et-button-disabled-shadow, var(--_et-shadow));
+  --_et-on-border-color: var(--et-toggle-on-border-color);
+  --_et-on-shadow: var(--et-toggle-on-shadow);
+  /* Pressed and under the pointer: a little of its own text colour in the fill. */
+  --_et-on-hover-bg: var(
+    --et-toggle-on-hover-bg,
+    color-mix(in srgb, var(--et-toggle-on-bg), var(--et-toggle-on-fg) 10%)
+  );
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--et-control-gap);
+  inline-size: 100%;
+  min-inline-size: var(--et-control-height);
+  min-block-size: var(--et-control-height);
+  margin: 0;
+  padding: 0 var(--et-control-padding);
+  border-width: var(--et-button-border-width);
+  border-style: var(--et-button-border-style);
+  border-color: var(--_et-border-color);
+  border-radius: var(--et-button-radius);
+  background: var(--_et-bg);
+  box-shadow: var(--_et-shadow);
+  color: var(--_et-fg);
+  font: inherit;
+  font-family: var(--et-button-font, inherit);
+  font-size: var(--et-control-font-size);
+  font-weight: var(--et-button-font-weight);
+  line-height: var(--et-leading-tight);
+  letter-spacing: var(--et-button-tracking);
+  text-transform: var(--et-button-transform);
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--et-duration-fast) var(--et-ease),
+    border-color var(--et-duration-fast) var(--et-ease),
+    color var(--et-duration-fast) var(--et-ease),
+    box-shadow var(--et-duration-fast) var(--et-ease),
+    translate var(--et-duration-fast) var(--et-ease),
+    scale var(--et-duration-fast) var(--et-ease);
+
+  /* Hover and press only on one that can be used: not disabled, and not read-only (which
+     the component writes as `aria-disabled`, keeping the toggle focusable). */
+  &:hover:not(:disabled, [aria-disabled='true']) {
+    border-color: var(--_et-hover-border-color);
+    background: var(--_et-hover-bg);
+    box-shadow: var(--_et-hover-shadow);
+    color: var(--_et-hover-fg);
+    translate: var(--et-button-hover-translate);
+  }
+  &:active:not(:disabled, [aria-disabled='true']) {
+    background: var(--et-button-active-bg);
+    box-shadow: var(--_et-active-shadow);
+    color: var(--_et-active-fg);
+    translate: var(--et-button-active-translate);
+    scale: var(--et-button-active-scale);
+  }
+  /* The keyboard's focus: the button's glow, if the theme gives one (button.css), pointed at
+     and pressed too. No more weight than the rules it joins. */
+  &:where(:focus-visible) {
+    box-shadow: var(--et-button-focus-shadow, var(--_et-shadow));
+  }
+  &:hover:not(:disabled, [aria-disabled='true']):where(:focus-visible) {
+    box-shadow: var(--et-button-focus-shadow, var(--_et-hover-shadow));
+  }
+  &:active:not(:disabled, [aria-disabled='true']):where(:focus-visible) {
+    box-shadow: var(--et-button-focus-shadow, var(--_et-active-shadow));
+  }
+
+  /* Pressed. */
+  &:is([aria-pressed='true'], [aria-checked='true']) {
+    border-color: var(--_et-on-border-color);
+    background: var(--et-toggle-on-bg);
+    box-shadow: var(--_et-on-shadow);
+    color: var(--et-toggle-on-fg);
+    translate: var(--et-toggle-on-translate, 0 0);
+
+    &:hover:not(:disabled, [aria-disabled='true']),
+    &:active:not(:disabled, [aria-disabled='true']) {
+      border-color: var(--_et-on-border-color);
+      background: var(--_et-on-hover-bg);
+      box-shadow: var(--_et-on-shadow);
+      color: var(--et-toggle-on-fg);
+      translate: var(--et-toggle-on-translate, 0 0);
+    }
+    &:where(:focus-visible),
+    &:is(:hover, :active):not(:disabled, [aria-disabled='true']):where(:focus-visible) {
+      box-shadow: var(--et-button-focus-shadow, var(--_et-on-shadow));
+    }
+  }
+
+  &[data-state='readonly'] {
+    cursor: default;
+  }
+  /* Disabled as a button is (button.css). The colours with no more weight than the toggle's
+     own, so a pressed one still shows which way it is, and a theme's rules win. */
+  &[data-state='disabled'] {
+    opacity: var(--et-button-disabled-opacity, var(--et-disabled-opacity));
+    cursor: not-allowed;
+  }
+  &:where([data-state='disabled']) {
+    border-color: var(--_et-disabled-border-color);
+    background: var(--_et-disabled-bg);
+    box-shadow: var(--_et-disabled-shadow);
+    color: var(--_et-disabled-fg);
+  }
+
+  /* Forced colours keep no fill: pressed is the system's selection, as a selected row is. */
+  @media (forced-colors: active) {
+    &:is([aria-pressed='true'], [aria-checked='true']) {
+      &,
+      &:hover:not(:disabled, [aria-disabled='true']),
+      &:active:not(:disabled, [aria-disabled='true']) {
+        forced-color-adjust: none;
+        border-color: Highlight;
+        background: Highlight;
+        box-shadow: none;
+        color: HighlightText;
+        outline-color: CanvasText;
+      }
+    }
+  }
+
+  /* An icon in it sits on the centre line and keeps its size. */
+  > * {
+    flex-shrink: 0;
+  }
+}

@@ -1,0 +1,8 @@
+/* A selected day or month is lit white; the keyboard's ring, drawn inside it, is black there
+   in either scheme. */
+[data-empty-tortilla-component-name='calendar'] {
+  [data-part='day-button'][data-state='selected']:focus-visible,
+  > [data-part='view-grid'] > [data-part='view-button'][data-state='selected']:focus-visible {
+    outline-color: var(--et-theme-on-select);
+  }
+}

@@ -1,0 +1,45 @@
+/* Spinner: "busy, wait", with nothing to measure. One empty <span>, drawn as a ring: the
+   track all the way round, and a quarter of it in the spinner's colour, turning.
+
+   The `size` prop is written inline (`width` and `height`) and wins over `--et-spinner-size`.
+   Whatever shows a spinner on a fill of its own (a primary button, a scrim) sets
+   `--et-spinner-color` and `--et-spinner-track` around it. */
+empty-tortilla-spinner {
+  display: inline-block;
+  vertical-align: middle;
+
+  /* A page keeps one in the markup, `hidden` until something is busy. */
+  &[hidden] {
+    display: none;
+  }
+}
+
+[data-empty-tortilla-component-name='spinner'] {
+  /* A block: the tag is then exactly the ring, with no line of text around it. */
+  display: block;
+  inline-size: var(--et-spinner-size);
+  block-size: var(--et-spinner-size);
+  border: var(--et-spinner-thickness) solid var(--et-spinner-track);
+  border-block-start-color: var(--et-spinner-color);
+  /* A ring is round under every theme: this is its shape, not a corner the contract rounds. */
+  border-radius: 50%;
+  /* A spinner that stands still says nothing, so it is the one animation the contract's
+     durations do not time: reduced motion would stop it. It keeps its own time (`linear`: a
+     turn has no start to ease away from), and `disableAnimations` still stops it. */
+  animation: et-spinner-turn var(--et-spinner-duration, 0.8s) linear infinite;
+
+  /* Reduced motion: still turning, three times slower. */
+  @media (prefers-reduced-motion: reduce) {
+    animation-duration: calc(var(--et-spinner-duration, 0.8s) * 3);
+  }
+  /* Forced colours paint every side alike: the gap is a side with no border instead. */
+  @media (forced-colors: active) {
+    border-block-start-style: none;
+  }
+}
+
+@keyframes et-spinner-turn {
+  to {
+    rotate: 1turn;
+  }
+}

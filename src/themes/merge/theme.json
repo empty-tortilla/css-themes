@@ -1,0 +1,9 @@
+{
+  "name": "Merge",
+  "summary": "White boxes with hairline borders and grey header bands, a green button among grey ones, coral under the open tab, labels as outlined pills.",
+  "inspiredBy": "A code-hosting site's design system",
+  "group": "Design systems",
+  "tags": ["developer", "hairlines", "dense", "neutral"],
+  "fonts": [],
+  "order": 105
+}

@@ -1,0 +1,230 @@
+/* Pull to refresh: a scrolling list that, pulled down from its top, asks for fresh content.
+
+     [pull-to-refresh]                    data-state="idle | pulling | ready | refreshing |
+                                          disabled"; `--empty-tortilla-pull-distance` (inline):
+                                          how far it is pulled, 0px at rest
+       button[data-part="refresh-button"] the same request for a keyboard; not rendered with
+                                          refresh-button="false"; `aria-busy` while refreshing
+       [data-part="indicator"]            data-state; the `indicator` slot, or the state's words
+       [data-part="content"]              data-state; the box that scrolls, a Tab stop while it
+                                          overflows
+       [data-part="status"]               "Refreshing", for a screen reader; hides itself (inline)
+
+   The component moves nothing: it publishes the distance and the state, and this file does
+   the rest. The content slides down by the distance, and the indicator is the strip that
+   opens over it, exactly as tall. While refreshing the strip holds at its resting height
+   (the property is 0px when the page, not a pull, started the refresh).
+
+   The button has a line of its own over the list, at the end: nothing of the page's is
+   under it. The tag is the box that needs a height: its own, or its container's.
+
+   The indicator's own words get an arrow that turns over once the pull is far enough, and
+   the spinner's ring (spinner.css's, from the same properties) while refreshing. An
+   `indicator` of the page's own is shown as it is. */
+empty-tortilla-pull-to-refresh {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  min-block-size: 0;
+  block-size: 100%;
+}
+
+[data-empty-tortilla-component-name='pull-to-refresh'] {
+  /* How far the content stands off its place, and how tall the indicator's strip is. */
+  --_et-pull: var(--empty-tortilla-pull-distance, 0px);
+  --_et-rest: var(
+    --et-pull-to-refresh-indicator-size,
+    calc(var(--et-control-height) + var(--et-space-2))
+  );
+
+  position: relative;
+  display: grid;
+  flex: 1 1 auto;
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
+  min-inline-size: 0;
+  min-block-size: 0;
+
+  &[data-state='refreshing'] {
+    --_et-pull: var(--_et-rest);
+  }
+
+  > [data-part='refresh-button'] {
+    grid-area: 1 / 1;
+    justify-self: end;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: var(--et-control-height);
+    margin: 0;
+    margin-block-end: var(--et-pull-to-refresh-gap, var(--et-space-2));
+    padding: 0 var(--et-control-padding);
+    border-width: var(--et-button-border-width);
+    border-style: var(--et-button-border-style);
+    border-color: var(--et-button-border-color);
+    border-radius: var(--et-button-radius);
+    background: var(--et-button-bg);
+    box-shadow: var(--et-button-shadow);
+    color: var(--et-button-fg);
+    font: inherit;
+    font-family: var(--et-button-font, inherit);
+    font-size: var(--et-control-font-size);
+    font-weight: var(--et-button-font-weight);
+    line-height: var(--et-leading-tight);
+    letter-spacing: var(--et-button-tracking);
+    text-transform: var(--et-button-transform);
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background-color var(--et-duration-fast) var(--et-ease),
+      border-color var(--et-duration-fast) var(--et-ease),
+      color var(--et-duration-fast) var(--et-ease),
+      box-shadow var(--et-duration-fast) var(--et-ease);
+
+    &:hover:not(:disabled, [aria-busy='true']) {
+      border-color: var(--et-button-hover-border-color);
+      background: var(--et-button-hover-bg);
+      box-shadow: var(--et-button-hover-shadow);
+      color: var(--et-button-hover-fg);
+    }
+    &:active:not(:disabled, [aria-busy='true']) {
+      background: var(--et-button-active-bg);
+      box-shadow: var(--et-button-active-shadow);
+      color: var(--et-button-active-fg, var(--et-button-hover-fg));
+    }
+    /* Already refreshing: it keeps its focus, and a press asks for nothing more. Busy or
+       disabled, it is a disabled button as button.css draws one; the colours with no more
+       weight than the button's own, so a theme's rules for this one win. */
+    &[aria-busy='true'] {
+      opacity: var(--et-button-disabled-opacity, var(--et-disabled-opacity));
+      cursor: progress;
+    }
+    &:disabled {
+      opacity: var(--et-button-disabled-opacity, var(--et-disabled-opacity));
+      cursor: not-allowed;
+    }
+    &:where([aria-busy='true'], :disabled) {
+      border-color: var(--et-button-disabled-border-color, var(--et-button-border-color));
+      background: var(--et-button-disabled-bg, var(--et-button-bg));
+      box-shadow: var(--et-button-disabled-shadow, var(--et-button-shadow));
+      color: var(--et-button-disabled-fg, var(--et-button-fg));
+    }
+  }
+
+  /* The strip the content leaves open: as tall as the pull, its words standing on the
+     content's edge and coming down with it. */
+  > [data-part='indicator'] {
+    grid-area: 2 / 1;
+    align-self: start;
+    display: flex;
+    align-items: end;
+    justify-content: center;
+    gap: var(--et-space-2);
+    block-size: var(--_et-pull);
+    /* Centred in the strip at its resting height; never more than the strip can hold, so a
+       list at rest has no strip at all. */
+    padding-block-end: min(calc((var(--_et-rest) - 1lh) / 2), calc(var(--_et-pull) / 2));
+    overflow: hidden;
+    color: var(--et-pull-to-refresh-fg, var(--et-fg-subtle));
+    font-size: var(--et-text-sm);
+    font-weight: var(--et-weight-medium);
+    line-height: var(--et-leading-tight);
+    white-space: nowrap;
+    pointer-events: none;
+
+    &[data-state='ready'],
+    &[data-state='refreshing'] {
+      color: var(--et-pull-to-refresh-ready-fg, var(--et-accent-fg));
+    }
+
+    /* Its own words (no `indicator` of the page's): an arrow before them, pointing down. */
+    &:not(:has(> slot-fb[hidden]))::before {
+      --_et-mark: 0.4375rem;
+
+      content: '';
+      flex: none;
+      inline-size: var(--_et-mark);
+      block-size: var(--_et-mark);
+      /* On the middle of the words' line, wherever the strip's end is. */
+      margin-block-end: calc((1lh - var(--_et-mark)) / 2);
+      border: solid currentColor;
+      border-width: 0 0.09375rem 0.09375rem 0;
+      translate: 0 -0.125rem;
+      rotate: 45deg;
+    }
+    /* Far enough: the arrow turns over. */
+    &[data-state='ready']:not(:has(> slot-fb[hidden]))::before {
+      translate: 0 0.125rem;
+      rotate: 225deg;
+    }
+    /* Refreshing: the spinner's ring in the arrow's place. It keeps turning under reduced
+       motion, slower, as the spinner does. */
+    &[data-state='refreshing']:not(:has(> slot-fb[hidden]))::before {
+      --_et-mark: var(--et-pull-to-refresh-spinner-size, 1rem);
+
+      border: var(--et-spinner-thickness) solid var(--et-spinner-track);
+      border-block-start-color: var(--et-spinner-color);
+      border-radius: 50%;
+      translate: none;
+      rotate: none;
+      animation: et-pull-to-refresh-turn var(--et-spinner-duration) linear infinite;
+
+      @media (prefers-reduced-motion: reduce) {
+        animation-duration: calc(var(--et-spinner-duration) * 3);
+      }
+      @media (forced-colors: active) {
+        border-block-start-style: none;
+      }
+    }
+  }
+
+  > [data-part='content'] {
+    grid-area: 2 / 1;
+    min-inline-size: 0;
+    min-block-size: 0;
+    overflow: auto;
+    /* The pull is this component's: the browser's own pull-to-refresh, and the page scrolling
+       along behind, stay out of it. */
+    overscroll-behavior-y: contain;
+    translate: 0 var(--_et-pull);
+    /* What slides out past the end of the box is cut off there. The content cuts itself, so
+       that nothing clips the button's focus ring. */
+    clip-path: inset(0 0 var(--_et-pull) 0);
+
+    /* A Tab stop inside a box that clips: the ring is drawn inwards. */
+    &:focus-visible {
+      outline-offset: calc(var(--et-ring-width) * -1);
+    }
+    /* A drag with a mouse is a pull, not a selection. */
+    &[data-state='pulling'],
+    &[data-state='ready'] {
+      user-select: none;
+      cursor: grabbing;
+    }
+  }
+
+  /* A live pull follows the finger, with nothing in between. The way back, and the settle
+     onto the spinner, ease. */
+  > [data-part='indicator']:is(
+      [data-state='idle'],
+      [data-state='refreshing'],
+      [data-state='disabled']
+    ) {
+    transition: block-size var(--et-duration-slow) var(--et-ease);
+  }
+  > [data-part='content']:is(
+      [data-state='idle'],
+      [data-state='refreshing'],
+      [data-state='disabled']
+    ) {
+    transition:
+      translate var(--et-duration-slow) var(--et-ease),
+      clip-path var(--et-duration-slow) var(--et-ease);
+  }
+}
+
+@keyframes et-pull-to-refresh-turn {
+  to {
+    rotate: 1turn;
+  }
+}

@@ -1,0 +1,22 @@
+/* The page under folder tabs: the selected tab's tone, round at every corner, with the tab
+   flowing into its top edge. Beside a column of tabs it is the page again. */
+empty-tortilla-tab-panel {
+  --et-tab-panel-gap: 0px;
+
+  padding: var(--et-space-4) var(--et-space-5);
+  border-radius: var(--et-radius-lg);
+  background: var(--et-tab-selected-bg);
+
+  &[hidden] {
+    padding: 0;
+  }
+}
+
+[data-empty-tortilla-component-name='tabs']:has(> [data-part='list'][aria-orientation='vertical'])
+  > empty-tortilla-tab-panel {
+  --et-tab-panel-gap: var(--et-space-4);
+
+  padding: 0;
+  border-radius: 0;
+  background: none;
+}

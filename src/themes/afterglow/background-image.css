@@ -1,0 +1,7 @@
+/* Words over a picture are a poster's: an italic title. (No bloom: the picture is under
+   it, and the scrim is what it reads on.) */
+[data-empty-tortilla-component-name='background-image']
+  > [data-part='content']
+  > :is(h1, h2, h3, h4, h5, h6) {
+  font-style: italic;
+}

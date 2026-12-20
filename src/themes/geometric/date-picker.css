@@ -1,0 +1,17 @@
+/* The open button's chevron is a triangle (select.css says how). */
+[data-empty-tortilla-component-name='date-picker']
+  [data-part='open-button']
+  > [data-part='icon']
+  > svg[data-state] {
+  background: currentColor;
+  clip-path: var(--et-theme-triangle);
+
+  > path {
+    visibility: hidden;
+  }
+  /* Forced colours would paint the block in the page's colour, and the triangle with it. */
+  @media (forced-colors: active) {
+    forced-color-adjust: none;
+    background: ButtonText;
+  }
+}

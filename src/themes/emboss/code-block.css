@@ -1,0 +1,7 @@
+/* Code sits in a well pressed into the grey. */
+[data-empty-tortilla-component-name='code-block'] {
+  /* The well's rim is drawn inside the edge: a pixel is kept clear for it, so the code's
+     scrollbar does not stand on it. */
+  padding: 1px;
+  box-shadow: var(--et-theme-well);
+}

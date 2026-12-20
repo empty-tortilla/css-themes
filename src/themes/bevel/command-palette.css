@@ -1,0 +1,11 @@
+/* The palette is a window with no heading: its bar says its label (dialog.css draws it).
+   The panel has no padding of its own here, so the bar keeps three pixels off the edge
+   itself, as the first line of the column. */
+[data-empty-tortilla-component-name='command-palette']
+  > empty-tortilla-dialog
+  > [data-empty-tortilla-component-name='dialog']
+  > [data-part='overlay']
+  > [data-part='panel'][aria-label]::before {
+  flex: none;
+  margin: 3px 3px 0;
+}

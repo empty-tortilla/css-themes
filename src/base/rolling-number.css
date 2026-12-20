@@ -1,0 +1,35 @@
+/* Rolling number: text, like an odometer. It needs very little: the font, the size and the
+   colour are whatever surrounds it (a statistic's figure, a heading, a sentence).
+
+   Each figure is a `digit` column one line tall that clips a `strip` of the ten figures; the
+   component slides the strip (its `transform`) to the figure to show. Anything else (a
+   separator, a sign, a currency mark) is a `char`. The columns sit on the baseline of the text
+   around them, and tabular figures keep them from changing width as they roll. */
+empty-tortilla-rolling-number {
+  display: inline-block;
+}
+
+[data-empty-tortilla-component-name='rolling-number'] {
+  display: inline-flex;
+  align-items: baseline;
+  font-variant-numeric: tabular-nums;
+
+  /* One line (`1lh`), whatever the line height around it. */
+  > [data-part='digit'] {
+    display: block;
+    block-size: 1lh;
+    overflow: hidden;
+  }
+  > [data-part='digit'] > [data-part='strip'] {
+    display: flex;
+    flex-direction: column;
+  }
+  > [data-part='digit'] > [data-part='strip'] > span {
+    display: block;
+    block-size: 1lh;
+  }
+  /* A group separator may be a space. */
+  > [data-part='char'] {
+    white-space: pre;
+  }
+}

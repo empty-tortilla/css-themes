@@ -1,0 +1,132 @@
+<section class="demo-section">
+  <h2 class="demo-title">A stack of toasts in a corner, the newest last</h2>
+  <div class="demo-box" style="transform: translateZ(0); min-block-size: 21rem">
+    The dining room
+    <empty-tortilla-toast-provider
+      id="demo-toast-provider-stack"
+      placement="bottom-end"
+      region-label="Kitchen notifications"
+      hotkey=""
+    ></empty-tortilla-toast-provider>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Placements: top or bottom; start, center or end</h2>
+  <div class="demo-stack">
+    <div class="demo-box" style="transform: translateZ(0); min-block-size: 11rem">
+      <empty-tortilla-toast-provider
+        id="demo-toast-provider-top-start"
+        placement="top-start"
+        hotkey=""
+      ></empty-tortilla-toast-provider>
+      <empty-tortilla-toast-provider
+        id="demo-toast-provider-bottom-end"
+        placement="bottom-end"
+        hotkey=""
+      ></empty-tortilla-toast-provider>
+    </div>
+    <div class="demo-box" style="transform: translateZ(0); min-block-size: 11rem">
+      <empty-tortilla-toast-provider
+        id="demo-toast-provider-top-center"
+        placement="top-center"
+        hotkey=""
+      ></empty-tortilla-toast-provider>
+      <empty-tortilla-toast-provider
+        id="demo-toast-provider-bottom-center"
+        placement="bottom-center"
+        hotkey=""
+      ></empty-tortilla-toast-provider>
+    </div>
+    <div class="demo-box" style="transform: translateZ(0); min-block-size: 11rem">
+      <empty-tortilla-toast-provider
+        id="demo-toast-provider-top-end"
+        placement="top-end"
+        hotkey=""
+      ></empty-tortilla-toast-provider>
+      <empty-tortilla-toast-provider
+        id="demo-toast-provider-bottom-start"
+        placement="bottom-start"
+        hotkey=""
+      ></empty-tortilla-toast-provider>
+    </div>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">
+    On the window, over everything: press to add a toast (F6 moves focus to them)
+  </h2>
+  <div class="demo-row">
+    <empty-tortilla-button id="demo-toast-provider-add-success"
+      >Send the order</empty-tortilla-button
+    >
+    <empty-tortilla-button id="demo-toast-provider-add-error"
+      >Decline the card</empty-tortilla-button
+    >
+    <empty-tortilla-button id="demo-toast-provider-add-action">Clear table 7</empty-tortilla-button>
+  </div>
+  <empty-tortilla-toast-provider
+    id="demo-toast-provider-window"
+    placement="top-end"
+    max-visible="4"
+    region-label="Notifications"
+  ></empty-tortilla-toast-provider>
+</section>
+
+<script type="module">
+  // A provider holds no toasts until it is asked for one: these are asked for here.
+  await customElements.whenDefined('empty-tortilla-toast-provider');
+
+  const stack = document.getElementById('demo-toast-provider-stack');
+  await stack.componentOnReady?.();
+  await stack.add({ heading: 'Order 2048 sent to the kitchen', variant: 'success', duration: 0 });
+  await stack.add({
+    heading: 'Table 7 is asking for the bill',
+    description: 'Two tacos al pastor, one horchata.',
+    variant: 'info',
+    actionLabel: 'Print it',
+    closeOnAction: false,
+  });
+  await stack.add({
+    heading: 'The card reader is offline',
+    description: 'Take cash until it is back.',
+    variant: 'error',
+    duration: 0,
+  });
+
+  const placements = {
+    'top-start': 'Top start',
+    'top-center': 'Top center',
+    'top-end': 'Top end',
+    'bottom-start': 'Bottom start',
+    'bottom-center': 'Bottom center',
+    'bottom-end': 'Bottom end',
+  };
+  for (const [placement, heading] of Object.entries(placements)) {
+    const provider = document.getElementById(`demo-toast-provider-${placement}`);
+    await provider.componentOnReady?.();
+    await provider.add({ heading, duration: 0, dismissible: false });
+  }
+
+  const onWindow = document.getElementById('demo-toast-provider-window');
+  await onWindow.componentOnReady?.();
+  const press = (id, toast) =>
+    document.getElementById(id).addEventListener('click', () => onWindow.add(toast()));
+  let order = 2049;
+  press('demo-toast-provider-add-success', () => ({
+    heading: `Order ${order++} sent to the kitchen`,
+    variant: 'success',
+  }));
+  press('demo-toast-provider-add-error', () => ({
+    heading: 'The card was declined',
+    description: 'Ask for another card, or cash.',
+    variant: 'error',
+    duration: 0,
+  }));
+  press('demo-toast-provider-add-action', () => ({
+    heading: 'Table 7 cleared',
+    variant: 'info',
+    actionLabel: 'Undo',
+  }));
+</script>

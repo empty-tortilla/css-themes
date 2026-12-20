@@ -1,0 +1,47 @@
+/* A question beside a control is a small window, as a dialog is (dialog.css): a white pane
+   in a frame of glass, its question the caption on the glass above it. */
+[data-empty-tortilla-component-name='popconfirm']
+  > empty-tortilla-popover
+  > [data-empty-tortilla-component-name='popover']
+  > [data-part='panel'] {
+  --_et-pad: var(--et-popconfirm-padding, var(--et-space-3));
+  --_et-frame: 0.375rem;
+  --_et-caption: 1.625rem;
+  --_et-pane-edge: light-dark(rgb(35 61 89 / 0.45), rgb(0 0 0 / 0.7));
+
+  padding: calc(var(--_et-caption) + var(--_et-pad)) calc(var(--_et-frame) + var(--_et-pad))
+    calc(var(--_et-frame) + var(--_et-pad));
+  border: 1px solid var(--et-theme-glass-edge);
+  border-radius: 6px;
+  background:
+    linear-gradient(var(--et-popup-bg), var(--et-popup-bg)) var(--_et-frame) var(--_et-caption) /
+      calc(100% - var(--_et-frame) * 2) calc(100% - var(--_et-caption) - var(--_et-frame)) no-repeat,
+    linear-gradient(var(--_et-pane-edge), var(--_et-pane-edge)) calc(var(--_et-frame) - 1px)
+      calc(var(--_et-caption) - 1px) / calc(100% - var(--_et-frame) * 2 + 2px)
+      calc(100% - var(--_et-caption) - var(--_et-frame) + 2px) no-repeat,
+    var(--et-theme-glass);
+  box-shadow: var(--et-theme-glass-light), var(--et-popup-shadow);
+  backdrop-filter: var(--et-theme-glass-blur);
+
+  > [data-part='prompt'] > [data-part='heading'] {
+    block-size: var(--_et-caption);
+    margin: calc((var(--_et-caption) + var(--_et-pad)) * -1)
+      calc((var(--_et-frame) + var(--_et-pad)) * -1) var(--_et-pad);
+    padding-inline: calc(var(--_et-frame) + 0.125rem);
+    color: var(--et-theme-glass-fg);
+    font-size: var(--et-text-sm);
+    line-height: var(--_et-caption);
+    text-shadow: var(--et-theme-glass-glow);
+    overflow: hidden;
+    overflow-wrap: normal;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  > [data-part='prompt'] > [data-part='description'] {
+    margin-block-start: 0;
+  }
+
+  @media (forced-colors: active) {
+    backdrop-filter: none;
+  }
+}

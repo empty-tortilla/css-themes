@@ -1,0 +1,5 @@
+/* A link is underlined the way a pen marks a word to come back to: a wave. */
+[data-empty-tortilla-component-name='link']:any-link {
+  text-decoration-style: wavy;
+  text-decoration-skip-ink: none;
+}

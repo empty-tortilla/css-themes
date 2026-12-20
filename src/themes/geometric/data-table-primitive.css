@@ -1,0 +1,10 @@
+/* The header is a band of ink; the footer (the pager) is paper under a ruled line, since what
+   it holds is written for the paper. */
+[data-empty-tortilla-component-name='data-table-primitive']
+  > [data-part='wrapper']
+  > [data-part='table']
+  > tfoot
+  > tr
+  > :is(td, th) {
+  background: var(--et-surface);
+}

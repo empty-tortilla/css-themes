@@ -1,0 +1,13 @@
+/* A checked box is lit from inside: the sheen along its top and a glow in the accent's
+   colour round it. */
+[data-empty-tortilla-component-name='checkbox'] [data-part='input'] {
+  &:checked,
+  &:indeterminate {
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.35),
+      var(--et-theme-glow-sm);
+  }
+  &:disabled {
+    box-shadow: none;
+  }
+}

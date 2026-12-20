@@ -1,0 +1,10 @@
+/* The keyboard's row (and a chosen row under the pointer) is a tapped row of the time: a blue
+   gradient, the words white and engraved. */
+[data-empty-tortilla-component-name='listbox-option'] {
+  &[data-state~='active'],
+  &[aria-selected='true']:hover,
+  &[aria-selected='true'][data-state~='active'] {
+    background-image: var(--et-theme-row-gloss);
+    text-shadow: var(--et-theme-engraved);
+  }
+}

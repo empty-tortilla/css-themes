@@ -1,0 +1,12 @@
+{
+  "name": "Handset",
+  "summary": "Grey grouped page with white rounded groups, blue capsule buttons, green pill switches, segmented tabs, frosted menus and narrow centred alerts.",
+  "inspiredBy": "A phone maker's interface guidelines",
+  "group": "Design systems",
+  "tags": ["grouped", "capsules", "frosted", "system font"],
+  "fonts": [],
+  "order": 103,
+  "contrastNotes": {
+    "switch-checked-bg on bg": "The light green is the one a phone's switch is known by. On and off are told by the side the white thumb stands on and by the white on-mark drawn in the track (switch.css), not by the green."
+  }
+}

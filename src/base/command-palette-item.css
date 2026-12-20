@@ -1,0 +1,10 @@
+/* Command palette item: one command of a command palette. It draws nothing: the palette reads
+   its `value`, `label`, `description`, `keywords` and `disabled`, and the `shortcut` it slots,
+   and renders the row in its own list. The row is command-palette.css's
+   (`[data-part='option']` and, inside it, `item-label`, `item-description`, `item-shortcut`).
+
+   The component hides what it renders itself; the tag is hidden here as well, so its text
+   never shows in the page before the component has loaded. */
+empty-tortilla-command-palette-item {
+  display: none;
+}

@@ -1,0 +1,23 @@
+/* A fat track and a round thumb that swells, with a spring, under the pointer, and more
+   while it is held. */
+[data-empty-tortilla-component-name='slider'] {
+  > [data-part='control'] > [data-part='track'] > [data-part='thumb'] {
+    transition:
+      box-shadow var(--et-duration-fast) var(--et-ease),
+      scale var(--et-duration-slow) var(--et-ease-spring);
+  }
+  &[data-state='default'] > [data-part='control']:hover > [data-part='track'] {
+    > [data-part='thumb']:not([data-thumb]),
+    > [data-part='thumb'][data-active='true'] {
+      scale: 1.12;
+    }
+  }
+  &[data-state='default']
+    > [data-part='control']:has(> [data-part='input']:active)
+    > [data-part='track'] {
+    > [data-part='thumb']:not([data-thumb]),
+    > [data-part='thumb'][data-active='true'] {
+      scale: 1.25;
+    }
+  }
+}

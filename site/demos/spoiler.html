@@ -1,0 +1,41 @@
+<section class="demo-section">
+  <h2 class="demo-title">Concealed, and revealed</h2>
+  <div class="demo-grid">
+    <empty-tortilla-spoiler label="Show the secret ingredient">
+      <p class="demo-text">
+        The salsa macha gets its depth from peanuts toasted in the same oil as the chiles, and a
+        spoonful of piloncillo stirred in at the very end.
+      </p>
+    </empty-tortilla-spoiler>
+    <empty-tortilla-spoiler label="The secret ingredient" default-revealed>
+      <p class="demo-text">
+        The salsa macha gets its depth from peanuts toasted in the same oil as the chiles, and a
+        spoonful of piloncillo stirred in at the very end.
+      </p>
+    </empty-tortilla-spoiler>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">One line, and revealed for good</h2>
+  <div class="demo-grid">
+    <empty-tortilla-spoiler label="Tonight's takings">
+      <p class="demo-text">$8,421.50 across 1,284 orders</p>
+    </empty-tortilla-spoiler>
+    <empty-tortilla-spoiler label="Tonight's takings" default-revealed re-hideable="false">
+      <p class="demo-text">$8,421.50 across 1,284 orders (no way back: the button is gone)</p>
+    </empty-tortilla-spoiler>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">A trigger of your own, above the content</h2>
+  <div class="demo-grid">
+    <empty-tortilla-spoiler>
+      <empty-tortilla-button slot="trigger" data-size="sm" label="Show the supplier's price">
+        <empty-tortilla-icon slot="start-icon" icon="lucide:eye" size="14"></empty-tortilla-icon>
+      </empty-tortilla-button>
+      <p class="demo-text">Molino San Pedro, blue corn masa: $1.85 a kilo, delivered Tuesdays.</p>
+    </empty-tortilla-spoiler>
+  </div>
+</section>

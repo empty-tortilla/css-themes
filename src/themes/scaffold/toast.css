@@ -1,0 +1,16 @@
+/* A toast is not tinted as an alert on the page is: a white box in the translucent edge with
+   a soft shadow, its tone only in the icon. */
+[data-empty-tortilla-component-name='toast']
+  > empty-tortilla-alert
+  > [data-empty-tortilla-component-name='alert'] {
+  --et-alert-bg: var(--et-popup-bg);
+  --et-alert-tint: 0;
+  --et-alert-border-color: var(--et-theme-edge);
+
+  padding: var(--et-space-3);
+  color: var(--et-fg);
+
+  > [data-part='description'] {
+    color: var(--et-description-fg);
+  }
+}

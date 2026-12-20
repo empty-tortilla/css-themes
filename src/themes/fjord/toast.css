@@ -1,0 +1,8 @@
+/* A toast floats, and what floats here has a line round it, not a shadow: a hairline of its
+   own tone, half quieted into the slate, round its tint. */
+[data-empty-tortilla-component-name='toast']
+  > empty-tortilla-alert
+  > [data-empty-tortilla-component-name='alert'] {
+  border-width: var(--et-border-width);
+  border-color: color-mix(in srgb, var(--_et-tone) 55%, var(--et-line));
+}

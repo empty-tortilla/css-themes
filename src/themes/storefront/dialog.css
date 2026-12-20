@@ -1,0 +1,54 @@
+/* A modal is a card in three bands: a grey header strip with the title and the close key,
+   ruled off from the body; the body; and a footer ruled off above, where the actions sit at
+   the end. Header and footer run out to the panel's edge, less the pixel of bevel the panel
+   draws inside itself. An alert dialog and a sheet are this dialog, and take the same. */
+[data-empty-tortilla-component-name='dialog']
+  > [data-part='overlay']
+  > [data-part='panel']
+  > empty-tortilla-focus-trap
+  > [data-empty-tortilla-component-name='focus-trap'] {
+  --_et-reach: calc(1px - var(--et-modal-padding));
+
+  > [data-part='header'] {
+    align-items: center;
+    margin: var(--_et-reach) var(--_et-reach) var(--et-modal-padding);
+    padding: var(--et-space-3) calc(var(--et-modal-padding) - 1px);
+    border-block-end: var(--et-border-width) solid var(--et-line);
+    border-start-start-radius: calc(var(--et-modal-radius) - 1px);
+    border-start-end-radius: calc(var(--et-modal-radius) - 1px);
+    background: var(--et-theme-band-neutral);
+
+    > [data-part='title'] {
+      font-size: var(--et-text-md);
+    }
+    > [data-part='close-button'] {
+      margin-block: calc(var(--et-space-1) * -1);
+    }
+  }
+  /* Under a strip the description is the body's first line, not the title's second. */
+  > [data-part='header'] + [data-part='description'] {
+    margin-block-start: 0;
+    color: var(--et-fg);
+  }
+  > [data-part='footer']:not(:empty) {
+    margin: var(--et-modal-padding) var(--_et-reach) var(--_et-reach);
+    padding: var(--et-space-3) calc(var(--et-modal-padding) - 1px);
+    border-block-start: var(--et-border-width) solid var(--et-line);
+    border-end-start-radius: calc(var(--et-modal-radius) - 1px);
+    border-end-end-radius: calc(var(--et-modal-radius) - 1px);
+    /* A sheet keeps its footer at its far end over what scrolls. */
+    background: var(--et-modal-bg);
+  }
+}
+
+/* A drawer touches its edge of the window: its strip is square where it meets that edge. */
+[data-empty-tortilla-component-name='dialog']
+  > [data-part='overlay']
+  > [data-part='panel'][data-side]
+  > empty-tortilla-focus-trap
+  > [data-empty-tortilla-component-name='focus-trap'] {
+  > [data-part='header'],
+  > [data-part='footer']:not(:empty) {
+    border-radius: 0;
+  }
+}

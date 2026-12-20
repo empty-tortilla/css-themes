@@ -1,0 +1,35 @@
+/* The group is the field box: a value that does not pass is linted with the squiggle in place
+   of the line under the well, as a text field's is (forced colours keep the straight line),
+   and a read-only one has a dashed line. */
+[data-empty-tortilla-component-name='input-group'] {
+  position: relative;
+
+  &[data-state='invalid'],
+  &[data-state='invalid']:hover,
+  &:has(
+    > :not([data-part='start'], [data-part='end']):is(
+        [aria-invalid='true'],
+        :has([aria-invalid='true'])
+      )
+  ) {
+    border-block-end-color: transparent;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset-inline: 0;
+      inset-block-end: -2px;
+      block-size: 3px;
+      background: var(--et-danger);
+      mask: var(--et-theme-squiggle) 0 0 / 6px 3px repeat-x;
+      pointer-events: none;
+    }
+    @media (forced-colors: active) {
+      border-block-end-color: CanvasText;
+    }
+  }
+  &:has(> :is(input, textarea)[readonly]),
+  &:has(> :not([data-part='start'], [data-part='end']) > [data-state='readonly']) {
+    border-block-end-style: dashed;
+  }
+}

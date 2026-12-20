@@ -1,0 +1,10 @@
+/* A tooltip is a small pane of glass over whatever it points at, blurred through. Its point
+   stands half behind the bubble: the bubble is tinted, not clear, so it does not show. */
+empty-tortilla-tooltip
+  > empty-tortilla-popover
+  > [data-empty-tortilla-component-name='popover']
+  > [data-part='panel']
+  > [data-empty-tortilla-component-name='tooltip'] {
+  backdrop-filter: var(--et-theme-blur);
+  box-shadow: var(--et-theme-sheen);
+}

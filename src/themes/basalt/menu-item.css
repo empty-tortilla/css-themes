@@ -1,0 +1,14 @@
+/* Every row of a menu is a button of its own: one pixel of light over it and to its start,
+   black and a dark grey line under it and to its end. The row under the pointer or the
+   keyboard is lit white and keeps its edge. */
+[data-empty-tortilla-component-name='menu-item'] {
+  box-shadow:
+    inset -1px -1px 0 var(--et-theme-black),
+    inset 1px 1px 0 var(--et-theme-hilight),
+    inset -2px -2px 0 var(--et-theme-shade);
+
+  &[aria-disabled='true'],
+  &[aria-disabled='true']:hover {
+    background: var(--et-theme-face);
+  }
+}

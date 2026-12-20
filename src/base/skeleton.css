@@ -1,0 +1,80 @@
+/* Skeleton: the shape of something that has not arrived yet. One empty <span>, in one of
+   three shapes (`data-variant`):
+     text     a line of text: as wide as its container, as tall as the text around it
+     circle   an avatar: `--et-avatar-size` across, with an avatar's corner
+     rect     a block: as wide as its container, one control tall
+   The `width` and `height` props are written inline and win over the sizes here; a circle
+   given only a `width` stays round.
+
+   Image, avatar, figure and others lay a skeleton over themselves while they load: each says,
+   in its own stylesheet, how it fills them.
+
+   The shine's loop takes `--et-skeleton-duration` (1.68s), not the transition durations. */
+empty-tortilla-skeleton {
+  display: block;
+  min-inline-size: 0;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+[data-empty-tortilla-component-name='skeleton'] {
+  position: relative;
+  display: block;
+  max-inline-size: 100%;
+  overflow: hidden;
+  border-radius: var(--et-skeleton-radius);
+  background: var(--et-skeleton-bg);
+  /* A fill is all it is, and forced-colors mode drops fills: this edge is what it keeps. */
+  outline: var(--et-border-width) solid transparent;
+  outline-offset: calc(var(--et-border-width) * -1);
+
+  &[data-variant='text'] {
+    block-size: var(--et-skeleton-text-height, 0.875em);
+  }
+  &[data-variant='circle'] {
+    inline-size: var(--et-skeleton-circle-size, var(--et-avatar-size));
+    aspect-ratio: 1;
+    border-radius: var(--et-avatar-radius);
+  }
+  &[data-variant='rect'] {
+    block-size: var(--et-skeleton-rect-height, var(--et-control-height));
+    border-radius: var(--et-skeleton-rect-radius, var(--et-radius));
+  }
+
+  /* The shine: a band of light that crosses the shape, then rests. It waits outside the
+     shape, so a skeleton that does not move shows none of it. */
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, var(--et-skeleton-shine), transparent);
+    translate: -100% 0;
+    /* `linear`: a loop has no start to ease away from. Its own time, `--et-skeleton-duration`
+       (1.68s, a crossing and a rest): the transition durations a theme sets (to nothing, in
+       a theme with no motion) are not for a loop. */
+    animation: et-skeleton-shine var(--et-skeleton-duration, 1.68s) linear infinite;
+  }
+  &:dir(rtl)::after {
+    animation-direction: reverse;
+  }
+  /* `disableAnimations`. The foundation stops the element itself; this is its ::after. */
+  &[data-no-animation]::after {
+    animation: none;
+  }
+  /* Reduced motion makes the durations next to nothing, which would turn a loop into a
+     flicker: the shine stops instead, and the shape alone says "loading". */
+  @media (prefers-reduced-motion: reduce) {
+    &::after {
+      animation: none;
+    }
+  }
+}
+
+@keyframes et-skeleton-shine {
+  60%,
+  100% {
+    translate: 100% 0;
+  }
+}

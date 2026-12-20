@@ -1,0 +1,56 @@
+/* A box is typed, the way a terminal form draws one: [ ] empty, [x] ticked, [-] mixed. The
+   characters are the input's ::before (a screen reader is told to skip them: the input says
+   checked itself); nothing is drawn, so forced colours keep them as text. Under the
+   keyboard's focus the cell is shown in inverse video, the cursor's block. */
+[data-empty-tortilla-component-name='checkbox'] {
+  [data-part='input'] {
+    inline-size: 3ch;
+    border-color: transparent;
+    background: none;
+    color: var(--et-fg);
+    font-family: var(--et-font);
+    font-size: var(--et-label-font-size);
+    font-weight: var(--et-weight-bold);
+    line-height: var(--et-check-size);
+
+    &::before {
+      content: '[ ]' / '';
+      inline-size: auto;
+      block-size: auto;
+      background: none;
+      clip-path: none;
+      white-space: pre;
+      scale: 1;
+    }
+    &:checked::before {
+      content: '[x]' / '';
+    }
+    &:indeterminate::before {
+      content: '[-]' / '';
+      block-size: auto;
+      border-radius: 0;
+    }
+    &:hover:not(:disabled) {
+      border-color: transparent;
+      text-shadow: 0 0 0.4em var(--et-theme-glow);
+    }
+    &:checked,
+    &:indeterminate {
+      border-color: transparent;
+      background: none;
+    }
+    &[data-state='invalid'] {
+      border-color: transparent;
+      color: var(--et-danger-fg);
+    }
+    &:focus-visible {
+      background: var(--et-fg);
+      color: var(--et-bg);
+      text-shadow: none;
+    }
+  }
+  [data-part='field'] [data-empty-tortilla-component-name='label'] {
+    text-transform: none;
+    letter-spacing: normal;
+  }
+}

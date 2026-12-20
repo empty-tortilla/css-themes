@@ -1,0 +1,19 @@
+/* A floating panel's bar is the drag bar of every window here (dialog.css draws its boxes;
+   its fill comes from --et-floating-panel-header-bg): the boxes go to the window's edge,
+   and the grip is drawn in the bar's pen. */
+[data-empty-tortilla-component-name='floating-panel']
+  > empty-tortilla-dialog
+  > [data-empty-tortilla-component-name='dialog']
+  > [data-part='overlay']
+  > [data-part='panel']
+  > empty-tortilla-focus-trap
+  > [data-empty-tortilla-component-name='focus-trap']
+  > [data-part='header'] {
+  padding-inline: 0;
+  border-block-end-color: var(--et-theme-ink);
+
+  > [data-part='move-handle'] {
+    background: var(--et-theme-bar-fill);
+    color: var(--et-theme-bar-fg);
+  }
+}

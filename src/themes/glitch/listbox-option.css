@@ -1,0 +1,17 @@
+/* The row under the pointer or the keyboard's cursor is lit, with a bar of the ink colour at
+   its start; a chosen row keeps a thinner bar of its own. */
+[data-empty-tortilla-component-name='listbox-option'] {
+  &[aria-selected='true'] {
+    box-shadow: inset 2px 0 0 var(--et-theme-ink);
+  }
+  &:hover,
+  &[data-state~='active'],
+  &[aria-selected='true']:hover,
+  &[aria-selected='true'][data-state~='active'] {
+    box-shadow: inset 3px 0 0 var(--et-theme-ink);
+  }
+  &[aria-disabled='true'],
+  &[aria-disabled='true']:hover {
+    box-shadow: none;
+  }
+}

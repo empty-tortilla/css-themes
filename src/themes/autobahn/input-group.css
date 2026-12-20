@@ -1,0 +1,47 @@
+/* Fields here have no side padding (their text starts on their line's start), so the text
+   beside an addon's word or icon keeps a gap of its own, as a text field's does beside a
+   prefix (text-field.css). Beside a joined control nothing changes: there is a rule there. */
+[data-empty-tortilla-component-name='input-group'] {
+  > [data-part='start']:not(
+      :empty,
+      :has(> :is(empty-tortilla-button, empty-tortilla-select, select):last-child)
+    ) {
+    + :is(input, textarea),
+    + * [data-part='input-wrapper'] > [data-part='input'],
+    + empty-tortilla-select :is([data-part='select'], [data-part='trigger-button']),
+    + select {
+      padding-inline-start: var(--et-space-2);
+    }
+  }
+  > :has(
+    + [data-part='end']:not(
+        :empty,
+        :has(> :is(empty-tortilla-button, empty-tortilla-select, select):first-child)
+      )
+  ) {
+    &:is(input, select, textarea),
+    [data-part='input-wrapper'] > [data-part='input'] {
+      padding-inline-end: var(--et-space-2);
+    }
+  }
+  /* A joined select keeps its text off the rule between it and the next control, and a
+     native select's arrow keeps the text after it at a distance. */
+  > [data-part='start']:has(> :is(empty-tortilla-select, select):last-child) {
+    + :is(input, textarea),
+    + * [data-part='input-wrapper'] > [data-part='input'] {
+      padding-inline-start: var(--et-space-3);
+    }
+  }
+  > [data-part='end'] > select:first-child,
+  > [data-part='end']
+    > empty-tortilla-select:first-child
+    :is([data-part='select'], [data-part='trigger-button']) {
+    padding-inline-start: var(--et-space-3);
+  }
+  > select
+    + [data-part='end']:not(
+      :has(> :is(empty-tortilla-button, empty-tortilla-select, select):first-child)
+    ) {
+    padding-inline-start: var(--et-space-2);
+  }
+}

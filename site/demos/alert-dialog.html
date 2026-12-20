@@ -1,0 +1,105 @@
+<section class="demo-section">
+  <h2 class="demo-title">Opens over the page: press a button</h2>
+  <div class="demo-row">
+    <empty-tortilla-alert-dialog
+      id="demo-alert-dialog-cancel"
+      data-tone="danger"
+      heading="Cancel order 2048?"
+      description="The kitchen has already started on it. The guest is refunded in full."
+      initial-focus="[data-action='keep']"
+    >
+      <empty-tortilla-button slot="trigger" label="Cancel an order"></empty-tortilla-button>
+      <empty-tortilla-button
+        slot="footer"
+        data-action="keep"
+        label="Keep the order"
+      ></empty-tortilla-button>
+      <empty-tortilla-button
+        slot="footer"
+        data-variant="danger"
+        label="Cancel the order"
+      ></empty-tortilla-button>
+    </empty-tortilla-alert-dialog>
+
+    <empty-tortilla-alert-dialog
+      id="demo-alert-dialog-close"
+      data-tone="warning"
+      heading="Close the kitchen early?"
+      description="Four tables are still waiting for their food. New orders stop at once."
+    >
+      <empty-tortilla-button slot="trigger" label="Close the kitchen"></empty-tortilla-button>
+      <empty-tortilla-checkbox label="Tell the tables that are waiting"></empty-tortilla-checkbox>
+      <empty-tortilla-button slot="footer" label="Stay open"></empty-tortilla-button>
+      <empty-tortilla-button
+        slot="footer"
+        data-variant="primary"
+        label="Close the kitchen"
+      ></empty-tortilla-button>
+    </empty-tortilla-alert-dialog>
+
+    <empty-tortilla-alert-dialog
+      id="demo-alert-dialog-plain"
+      heading="Send the order to the kitchen?"
+      description="Two tacos al pastor and one horchata, for table 7."
+    >
+      <empty-tortilla-button slot="trigger" label="No tone"></empty-tortilla-button>
+      <empty-tortilla-button slot="footer" label="Not yet"></empty-tortilla-button>
+      <empty-tortilla-button
+        slot="footer"
+        data-variant="primary"
+        label="Send it"
+      ></empty-tortilla-button>
+    </empty-tortilla-alert-dialog>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">One that can be dismissed: a close button, Escape, a click outside</h2>
+  <div class="demo-row">
+    <empty-tortilla-alert-dialog
+      id="demo-alert-dialog-info"
+      data-tone="info"
+      hide-close-button="false"
+      close-on-escape
+      close-on-overlay-click
+      heading="The menu changes tomorrow"
+      description="Cochinita pibil replaces the mole poblano. Tickets printed tonight keep today's prices."
+    >
+      <empty-tortilla-button slot="trigger" label="Show the notice"></empty-tortilla-button>
+      <empty-tortilla-button
+        slot="footer"
+        data-variant="primary"
+        label="Understood"
+      ></empty-tortilla-button>
+    </empty-tortilla-alert-dialog>
+
+    <empty-tortilla-alert-dialog
+      id="demo-alert-dialog-success"
+      data-tone="success"
+      hide-close-button="false"
+      close-on-escape
+      close-on-overlay-click
+      heading="The till balances"
+      description="Cash and card add up to the day's orders. Print the report now?"
+    >
+      <empty-tortilla-button slot="trigger" label="Close the till"></empty-tortilla-button>
+      <empty-tortilla-button slot="footer" label="Later"></empty-tortilla-button>
+      <empty-tortilla-button
+        slot="footer"
+        data-variant="primary"
+        label="Print the report"
+      ></empty-tortilla-button>
+    </empty-tortilla-alert-dialog>
+  </div>
+</section>
+
+<script type="module">
+  // The actions in a footer close their dialog, as a page's own handlers would.
+  for (const dialog of document.querySelectorAll(
+    'empty-tortilla-alert-dialog[id^="demo-alert-dialog-"]',
+  )) {
+    for (const action of dialog.querySelectorAll('[slot="footer"]')) {
+      action.addEventListener('click', () => dialog.hide());
+    }
+  }
+</script>

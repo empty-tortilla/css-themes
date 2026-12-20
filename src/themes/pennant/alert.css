@@ -1,0 +1,15 @@
+/* An alert is the system's alert box: its icon stands half on a darker stripe down the box's
+   start (the stripe is the contract's, in grey instead of the tone). */
+[data-empty-tortilla-component-name='alert'] {
+  &::before {
+    background: var(--et-theme-stripe);
+    box-shadow: inset -1px 0 0 var(--et-theme-lo);
+  }
+  > [data-part='icon'],
+  > [data-part='title'],
+  > [data-part='description'],
+  > [data-part='actions'],
+  > [data-part='close-button'] {
+    position: relative;
+  }
+}

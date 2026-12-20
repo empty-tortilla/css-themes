@@ -1,0 +1,56 @@
+/* Each tab is a slab with ink on three sides, standing on the list's line. The selected one
+   is yellow and a little taller. */
+[data-empty-tortilla-component-name='tabs'] {
+  > [data-part='list']:not([aria-orientation='vertical']) {
+    align-items: flex-end;
+
+    [data-part='tab'] {
+      border: 3px solid var(--et-theme-ink);
+      border-block-end: 0;
+      background: var(--et-surface);
+    }
+    [data-part='tab'][data-state='default']:hover {
+      background: var(--et-tab-hover-bg);
+    }
+    [data-part='tab'][data-state='selected'] {
+      min-block-size: calc(var(--et-tab-height) + var(--et-space-2));
+      background: var(--et-tab-selected-bg);
+    }
+
+    /* Tabs folded into a menu: the button that opens it is one more slab, yellow and
+       taller while the selected tab is in its menu. */
+    [data-empty-tortilla-component-name='overflow-list']
+      [data-part='more']
+      > empty-tortilla-popover
+      > [data-empty-tortilla-component-name='popover']
+      > [data-part='trigger']
+      > [data-part='trigger-button'] {
+      --_et-bg: var(--et-surface);
+      --_et-border-color: var(--et-theme-ink);
+      --_et-hover-border-color: var(--et-theme-ink);
+
+      border-width: 3px 3px 0;
+      border-style: solid;
+
+      &[data-selected='true'] {
+        --_et-bg: var(--et-tab-selected-bg);
+
+        min-block-size: calc(var(--et-tab-height) + var(--et-space-2));
+      }
+    }
+  }
+  /* In a column the slabs are stacked, and the selected one throws the shadow. */
+  > [data-part='list'][aria-orientation='vertical'] {
+    gap: var(--et-space-2);
+    padding-inline-end: var(--et-space-4);
+
+    [data-part='tab'] {
+      border: 3px solid var(--et-theme-ink);
+      background: var(--et-surface);
+    }
+    [data-part='tab'][data-state='selected'] {
+      background: var(--et-tab-selected-bg);
+      box-shadow: var(--et-theme-hard);
+    }
+  }
+}

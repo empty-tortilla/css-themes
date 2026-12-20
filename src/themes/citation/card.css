@@ -1,0 +1,7 @@
+/* A card is a pale grey box; its header is a blue-grey band with the title bold and centred,
+   and the line under it the box's own edge. */
+[data-empty-tortilla-component-name='card'] > [data-part='header'] {
+  border-block-end-color: var(--et-line);
+  background: var(--et-muted);
+  text-align: center;
+}

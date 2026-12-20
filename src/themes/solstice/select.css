@@ -1,0 +1,33 @@
+/* The field box, as a text field's: a pick that does not pass is linted with the squiggle in
+   place of the line under the well, and a read-only one has a dashed line and no well. */
+[data-empty-tortilla-component-name='select'] {
+  [data-part='trigger-button'] {
+    position: relative;
+  }
+  [data-part='select-wrapper'][data-state='invalid'],
+  [data-part='select-wrapper'][data-state='invalid']:hover,
+  [data-part='trigger-button'][data-state='invalid'],
+  [data-part='trigger-button'][data-state='invalid']:hover {
+    border-block-end-color: transparent;
+
+    @media (forced-colors: active) {
+      border-block-end-color: CanvasText;
+    }
+  }
+  /* The native wrapper's ::after is its chevron: the squiggle is the ::before there. */
+  [data-part='select-wrapper'][data-state='invalid']::before,
+  [data-part='trigger-button'][data-state='invalid']::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: -2px;
+    block-size: 3px;
+    background: var(--et-danger);
+    mask: var(--et-theme-squiggle) 0 0 / 6px 3px repeat-x;
+    pointer-events: none;
+  }
+  [data-part='select-wrapper'][data-state='readonly'],
+  [data-part='trigger-button'][data-state='readonly'] {
+    border-block-end-style: dashed;
+  }
+}

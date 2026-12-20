@@ -1,0 +1,9 @@
+/* A meter with no band of its own fills with the sunset, as a progress bar does, and glows;
+   a band (success, warning, danger…) keeps its neon. */
+[data-empty-tortilla-component-name='meter'] {
+  --_et-fill: var(--et-theme-sunset-fill);
+
+  > [data-part='meter'] > [data-part='track'] > [data-part='fill'] {
+    box-shadow: var(--et-theme-glow-pink);
+  }
+}

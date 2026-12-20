@@ -1,0 +1,30 @@
+/* The thumb is a narrow upright glossy button, not a disc; it takes a blue line under the
+   pointer (the hover shadow, theme.css). A fader's lies on its side. */
+[data-empty-tortilla-component-name='slider'] {
+  > [data-part='control'] > [data-part='track'] > [data-part='thumb'] {
+    inline-size: calc(var(--_et-thumb) * 0.55);
+    margin-inline-start: calc(var(--_et-thumb) * -0.275);
+  }
+  &[data-orientation='vertical']
+    > [data-part='control']
+    > [data-part='track']
+    > [data-part='thumb'] {
+    inline-size: var(--_et-thumb);
+    block-size: calc(var(--_et-thumb) * 0.55);
+    inset-inline-start: calc(50% - var(--_et-thumb) / 2);
+    margin-block-end: calc(var(--_et-thumb) * -0.275);
+    margin-inline-start: 0;
+  }
+}
+
+/* The colour picker's strips are sliders too, but the thumb is a ring over the colour: as
+   wide as it is tall, not a narrow button. */
+[data-empty-tortilla-component-name='color-picker']
+  :is([data-part='hue-slider'], [data-part='alpha-slider'])
+  > empty-tortilla-slider
+  > [data-empty-tortilla-component-name='slider']
+  > [data-part='control']
+  > [data-part='track']
+  > [data-part='thumb'] {
+  inline-size: var(--_et-thumb);
+}

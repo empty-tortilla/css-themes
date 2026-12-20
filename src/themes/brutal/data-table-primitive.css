@@ -1,0 +1,12 @@
+/* The header is a slab of ink; the footer (totals, a pager) is not: it is the pale slab
+   under an ink rule, its words in ink. The shared rule gives it the header's ink and the
+   muted text colour, which cannot be read on it. */
+[data-empty-tortilla-component-name='data-table-primitive']
+  > [data-part='wrapper']
+  > [data-part='table']
+  > tfoot
+  > tr
+  > :is(td, th) {
+  background: var(--et-muted);
+  color: var(--et-fg);
+}

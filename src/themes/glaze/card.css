@@ -1,0 +1,14 @@
+/* A card is a pane: its title is the blue instruction at the top, in regular weight, and
+   its footer the grey strip a window's buttons stand on, as a dialog's is (dialog.css). */
+[data-empty-tortilla-component-name='card'] {
+  > [data-part='header'] {
+    color: var(--et-theme-instruction);
+    font-size: var(--et-text-lg);
+  }
+  > [data-part='footer'] {
+    border-block-start: 1px solid var(--et-theme-command-line);
+    border-end-start-radius: inherit;
+    border-end-end-radius: inherit;
+    background: var(--et-theme-command);
+  }
+}

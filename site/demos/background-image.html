@@ -1,0 +1,77 @@
+<section class="demo-section">
+  <h2 class="demo-title">Words over a picture</h2>
+  <empty-tortilla-background-image
+    src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 400' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3ClinearGradient id='s' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23f4b860'/%3E%3Cstop offset='.6' stop-color='%23e8743b'/%3E%3Cstop offset='1' stop-color='%23b3402a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='800' height='400' fill='url(%23s)'/%3E%3Ccircle cx='590' cy='150' r='62' fill='%23fde9a9'/%3E%3Cpath d='M0 290l120-70 110 50 130-90 150 100 120-60 170 80v100H0z' fill='%238a3b24'/%3E%3Cpath d='M0 330l160-50 180 40 200-60 260 70v70H0z' fill='%235a2a1c'/%3E%3Cpath d='M120 400l14-70 10 40 16-90 12 80 14-50 10 90zM640 400l12-60 10 34 14-76 12 70 12-44 10 76z' fill='%23305c40'/%3E%3C/svg%3E"
+    alt="The agave fields at sunset"
+    min-height="18rem"
+  >
+    <span>Saturday, from 7 pm</span>
+    <h3>Mezcal night on the terrace</h3>
+    <p>
+      Five small producers from Oaxaca, a tasting flight, and tlayudas off the comal until the masa
+      runs out.
+    </p>
+  </empty-tortilla-background-image>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">With the page's own overlay, and with no words at all</h2>
+  <div class="demo-grid">
+    <empty-tortilla-background-image
+      src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 400' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3ClinearGradient id='s' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23f4b860'/%3E%3Cstop offset='.6' stop-color='%23e8743b'/%3E%3Cstop offset='1' stop-color='%23b3402a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='800' height='400' fill='url(%23s)'/%3E%3Ccircle cx='590' cy='150' r='62' fill='%23fde9a9'/%3E%3Cpath d='M0 290l120-70 110 50 130-90 150 100 120-60 170 80v100H0z' fill='%238a3b24'/%3E%3Cpath d='M0 330l160-50 180 40 200-60 260 70v70H0z' fill='%235a2a1c'/%3E%3Cpath d='M120 400l14-70 10 40 16-90 12 80 14-50 10 90zM640 400l12-60 10 34 14-76 12 70 12-44 10 76z' fill='%23305c40'/%3E%3C/svg%3E"
+      min-height="12rem"
+      overlay="var(--et-scrim)"
+    >
+      <h3>Closed on Mondays</h3>
+      <p>The kitchen rests, the trompo is rebuilt.</p>
+    </empty-tortilla-background-image>
+    <empty-tortilla-background-image
+      src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 400' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3ClinearGradient id='s' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23f4b860'/%3E%3Cstop offset='.6' stop-color='%23e8743b'/%3E%3Cstop offset='1' stop-color='%23b3402a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='800' height='400' fill='url(%23s)'/%3E%3Ccircle cx='590' cy='150' r='62' fill='%23fde9a9'/%3E%3Cpath d='M0 290l120-70 110 50 130-90 150 100 120-60 170 80v100H0z' fill='%238a3b24'/%3E%3Cpath d='M0 330l160-50 180 40 200-60 260 70v70H0z' fill='%235a2a1c'/%3E%3Cpath d='M120 400l14-70 10 40 16-90 12 80 14-50 10 90zM640 400l12-60 10 34 14-76 12 70 12-44 10 76z' fill='%23305c40'/%3E%3C/svg%3E"
+      alt="The agave fields at sunset"
+      min-height="12rem"
+    ></empty-tortilla-background-image>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Loading, lost, and replaced by a fallback</h2>
+  <div class="demo-grid">
+    <empty-tortilla-background-image
+      id="demo-background-image-loading"
+      min-height="12rem"
+      show-skeleton
+    >
+      <h3>Tonight's special</h3>
+      <p>Kept loading by the demo.</p>
+    </empty-tortilla-background-image>
+    <empty-tortilla-background-image src="data:image/png;base64,QUJDREVGRw==" min-height="12rem">
+      <h3>Tonight's special</h3>
+      <p>The picture did not arrive: the words stay readable.</p>
+    </empty-tortilla-background-image>
+    <empty-tortilla-background-image
+      src="data:image/png;base64,QUJDREVGRw=="
+      fallback-src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%232f6a4c'/%3E%3Cpath d='M0 40L40 0M-10 30L30 -10M10 50L50 10' stroke='%23275a40' stroke-width='6'/%3E%3C/svg%3E"
+      size="2.5rem"
+      repeat="repeat"
+      min-height="12rem"
+    >
+      <h3>Tonight's special</h3>
+      <p>The picture failed; a pattern stands in for it.</p>
+    </empty-tortilla-background-image>
+  </div>
+</section>
+
+<script type="module">
+  // Keeps one picture loading, so the skeleton can be looked at: the component loads its
+  // picture through an <img> of its own, and this one address is never handed to it.
+  const never = 'demo-never-arrives.jpg';
+  const src = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src');
+  Object.defineProperty(HTMLImageElement.prototype, 'src', {
+    ...src,
+    set(value) {
+      if (String(value).endsWith(never)) return;
+      src.set.call(this, value);
+    },
+  });
+  document.getElementById('demo-background-image-loading').setAttribute('src', never);
+</script>

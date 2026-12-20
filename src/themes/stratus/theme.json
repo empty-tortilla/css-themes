@@ -1,0 +1,10 @@
+{
+  "name": "Stratus",
+  "summary": "A calm, dense console: white round-cornered containers on a pale blue-grey page, an orange pill to press first, and alerts as solid bars of their tone.",
+  "inspiredBy": "A cloud console's design system",
+  "group": "Design systems",
+  "tags": ["light", "dense", "containers", "pills", "orange", "blue"],
+  "fonts": ["https://fonts.googleapis.com/css2?family=Signika:wght@300..700&display=swap"],
+  "fontNote": "Signika, under the SIL Open Font License.",
+  "order": 114
+}

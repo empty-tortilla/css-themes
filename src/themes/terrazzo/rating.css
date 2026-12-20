@@ -1,0 +1,12 @@
+/* Stars are cut-outs: white when empty, yellow when given, each outlined in ink (four hard
+   drop shadows around the cut shape) and standing on a small pink block. */
+[data-empty-tortilla-component-name='rating'] {
+  [data-part='item'] {
+    filter: drop-shadow(1.5px 0 0 var(--et-theme-ink)) drop-shadow(-1.5px 0 0 var(--et-theme-ink))
+      drop-shadow(0 1.5px 0 var(--et-theme-ink)) drop-shadow(0 -1.5px 0 var(--et-theme-ink))
+      drop-shadow(2px 2px 0 var(--et-theme-pink));
+  }
+  [data-part='item'][data-state='filled']::before {
+    rotate: -8deg;
+  }
+}

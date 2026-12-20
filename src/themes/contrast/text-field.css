@@ -1,0 +1,14 @@
+/* A disabled field is dashed (theme.css) and drawn in the disabled colour, not faded. A
+   placeholder is set in italic: it is at 7:1 like the text, so its slant is what says it is
+   not a value. (A field in error grows its bar from theme.css.) */
+[data-empty-tortilla-component-name='text-field'] {
+  [data-part='input-wrapper'][data-state='disabled'] {
+    border-style: dashed;
+    border-color: var(--et-fg-disabled);
+    color: var(--et-fg-disabled);
+    opacity: 1;
+  }
+  [data-part='input']::placeholder {
+    font-style: italic;
+  }
+}

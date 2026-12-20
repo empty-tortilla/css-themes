@@ -1,0 +1,12 @@
+/* Autocomplete: a text field that suggests as you type. Whatever is typed is the value; the
+   list only saves typing.
+
+   It is a combobox one level down, with free text allowed and no button to open it: the tag
+   itself carries the component's name, and its only child is the combobox. The field box, the
+   list, its rows, the typed letters marked in them (`highlightMatches`) and the loading line
+   are drawn by combobox.css, the label, the helper and the error text by the field. So there
+   is nothing to draw here but the box the page lays out. */
+empty-tortilla-autocomplete {
+  display: block;
+  min-inline-size: 0;
+}

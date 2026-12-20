@@ -1,0 +1,28 @@
+/* The search is the palette's header, as a dialog's title is: a cap run to the panel's edges
+   with a hairline under it. It keeps the field's ring while it has focus, drawn inside its
+   edges, since the panel clips what stands outside them. */
+[data-empty-tortilla-component-name='command-palette']
+  > empty-tortilla-dialog
+  > [data-empty-tortilla-component-name='dialog']
+  > [data-part='overlay']
+  > [data-part='panel']
+  > empty-tortilla-focus-trap
+  > [data-empty-tortilla-component-name='focus-trap']
+  > div
+  > [data-part='input-wrapper'] {
+  margin: 0;
+  border-width: 0 0 var(--et-border-width);
+  border-color: var(--et-line);
+  border-radius: 0;
+  background: var(--et-theme-cap);
+
+  &:hover {
+    border-color: var(--et-line);
+    background: var(--et-theme-cap);
+  }
+  &:focus-within {
+    border-color: var(--et-line);
+    background: var(--et-theme-cap);
+    outline-offset: calc(var(--et-ring-width) * -1);
+  }
+}

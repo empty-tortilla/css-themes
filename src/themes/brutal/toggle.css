@@ -1,0 +1,6 @@
+/* A ghost toggle (a toolbar's) has no edge until it is pressed; pressed, it is the yellow
+   slab every pressed toggle is, in its ink edge (yellow alone on the cream page had none). */
+empty-tortilla-toggle:not(:has(> [role='switch']))[data-variant='ghost']
+  > [data-empty-tortilla-component-name='toggle'] {
+  --_et-on-border-color: var(--et-theme-ink);
+}

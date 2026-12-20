@@ -1,0 +1,8 @@
+/* The editor is several lines of text in the grey fill: 18px corners, as a textarea's
+   (text-field.css), not a pill. */
+[data-empty-tortilla-component-name='rich-text']
+  > empty-tortilla-field
+  > [data-empty-tortilla-component-name='field']
+  > [data-part='control'] {
+  border-radius: 18px;
+}

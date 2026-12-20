@@ -1,0 +1,10 @@
+/* Command palette group: a heading for the commands it wraps. It draws nothing: the palette
+   reads its `label` and renders the heading, and the commands under it, in its own list.
+   Both are listbox.css's (`[data-part='group']`, `group-label`, `group-options`), as
+   command-palette.css fits them to the palette.
+
+   The component hides what it renders itself; the tag is hidden here as well, so its
+   commands never show in the page before the component has loaded. */
+empty-tortilla-command-palette-group {
+  display: none;
+}

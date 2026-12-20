@@ -1,0 +1,401 @@
+/* Autobahn: a showroom at night. A black page, white type, 1px lines, square corners and a
+   great deal of room; no colour at all but one red, kept for the needle of an instrument.
+
+   The type does the work. Headings and the small labels are in the expanded width of the
+   family: headings large and light, labels in small capitals tracked wide. Running text is
+   in the normal width of the same family. Buttons are rectangles: the plain one a 1px white
+   outline that fills white under the pointer, the primary a white block, the ghost a word
+   with an arrow that moves on. Fields are a single line under the value. Motion is slow and
+   eased, as a door that closes well.
+
+   The light scheme is the same showroom by day: white floor, black type and lines. */
+:where(:root, [data-et-scope]) {
+  /* ── Helpers ────────────────────────────────────────────────────────────────────────────
+     The red of the needle (a slider's thumb, a knob, a meter's reading), brighter than the
+     danger fill so it reads as a light rather than a warning. The tick marks of a scale.
+     The tracking of every small capital, and the size of a capital set beside a control. */
+  --et-theme-needle: light-dark(#d3142a, #ff3a46);
+  --et-theme-tick: light-dark(#9a9aa0, #66666c);
+  --et-theme-caps: 0.16em;
+  --et-theme-caps-size: calc(var(--et-control-font-size) * 0.86);
+
+  /* ── Colour ─────────────────────────────────────────────────────────────────────────── */
+  --et-bg: light-dark(#ffffff, #0a0a0b);
+  --et-surface: light-dark(#ffffff, #121214);
+  --et-subtle: light-dark(#f5f5f6, #18181a);
+  --et-muted: light-dark(#ececee, #202023);
+  --et-emphasis: light-dark(#dedee1, #2c2c30);
+
+  --et-fg: light-dark(#0b0b0c, #f3f3f4);
+  --et-fg-muted: light-dark(#3c3c40, #c6c6ca);
+  --et-fg-subtle: light-dark(#5e5e64, #9c9ca2);
+  --et-fg-disabled: light-dark(#a4a4a9, #5a5a60);
+
+  --et-line: light-dark(#dadadd, #2b2b2f);
+  --et-line-strong: light-dark(#86868c, #77777e);
+
+  /* No hue: the accent is the text colour itself, white on black and black on white. */
+  --et-accent: light-dark(#0b0b0c, #f3f3f4);
+  --et-accent-hover: light-dark(#2f2f33, #cfcfd3);
+  --et-on-accent: light-dark(#ffffff, #0a0a0b);
+  --et-accent-fg: var(--et-fg);
+  --et-accent-soft: light-dark(#ececee, #202023);
+  --et-ring: var(--et-fg);
+
+  /* The one red. The other tones are kept quiet: a green, an amber and a steel blue with most
+     of their colour taken out. */
+  --et-danger: light-dark(#c3162c, #d42536);
+  --et-danger-hover: light-dark(#9e1124, #b81e2d);
+  --et-on-danger: #ffffff;
+  --et-danger-fg: light-dark(#b0142a, #ff6f78);
+  --et-danger-soft: light-dark(#fbe8ea, #2a1215);
+
+  --et-success: light-dark(#2c6a4e, #74bf98);
+  --et-success-hover: light-dark(#22543d, #8fd0ad);
+  --et-on-success: light-dark(#ffffff, #0a0a0b);
+  --et-success-fg: light-dark(#276147, #86cba6);
+  --et-success-soft: light-dark(#e8f1ec, #13221a);
+
+  --et-warning: light-dark(#8a5a00, #d7a242);
+  --et-warning-hover: light-dark(#6e4800, #e2b45e);
+  --et-on-warning: light-dark(#ffffff, #0a0a0b);
+  --et-warning-fg: light-dark(#7a5000, #e0b25a);
+  --et-warning-soft: light-dark(#f6eedb, #261e10);
+
+  --et-info: light-dark(#2f5c7d, #8ab4d4);
+  --et-info-hover: light-dark(#244865, #a3c5df);
+  --et-on-info: light-dark(#ffffff, #0a0a0b);
+  --et-info-fg: light-dark(#2a5472, #9cc0dc);
+  --et-info-soft: light-dark(#e7eef4, #131c24);
+
+  --et-fg-hover: light-dark(#2f2f33, #d4d4d8);
+  --et-highlight: light-dark(#ece3c2, #4a4120);
+
+  --et-cat-1: light-dark(#3a3a3e, #d0d0d4);
+  --et-cat-2: light-dark(#c3162c, #ff5a63);
+  --et-cat-3: light-dark(#2f5c7d, #8ab4d4);
+  --et-cat-4: light-dark(#76663a, #cdb98a);
+  --et-cat-5: light-dark(#5a4a7a, #b6a6d6);
+  --et-cat-6: light-dark(#2c6a4e, #74bf98);
+  --et-cat-7: light-dark(#6b6b70, #8e8e94);
+  --et-cat-8: light-dark(#8a5a00, #d7a242);
+
+  /* The room goes dark behind a dialog. */
+  --et-overlay: light-dark(rgb(12 12 14 / 0.42), rgb(0 0 0 / 0.78));
+
+  /* ── Elevation ──────────────────────────────────────────────────────────────────────────
+     Nothing is lifted: edges are lines. Popups and dialogs keep a long faint shadow in the
+     light scheme only, where white on white needs it; on black a shadow is not seen. */
+  --et-shadow-color: light-dark(rgb(10 10 12 / 0.08), rgb(0 0 0 / 0));
+  --et-shadow-sm: none;
+  --et-shadow: 0 18px 44px var(--et-shadow-color);
+  --et-shadow-up: 0 -12px 36px var(--et-shadow-color);
+  --et-shadow-lg: 0 30px 80px var(--et-shadow-color);
+
+  /* ── Shape ─────────────────────────────────────────────────────────────────────────────
+     No corner is rounded. Round things that must stay round (a radio, a dial, a spinner)
+     keep the full radius. */
+  --et-radius-sm: 0px;
+  --et-radius: 0px;
+  --et-radius-lg: 0px;
+  --et-radius-xl: 0px;
+
+  /* ── Type ─────────────────────────────────────────────────────────────────────────────── */
+  --et-font: 'Encode Sans', system-ui, sans-serif;
+  --et-font-heading: 'Encode Sans Expanded', 'Encode Sans', system-ui, sans-serif;
+  --et-font-mono: ui-monospace, monospace;
+  --et-text-xs: 0.6875rem;
+  --et-text-sm: 0.8125rem;
+  --et-text-md: 0.9375rem;
+  --et-text-lg: 1.125rem;
+  --et-text-xl: 1.5rem;
+  --et-text-2xl: 2rem;
+  --et-text-3xl: 2.625rem;
+  --et-text-4xl: 3.375rem;
+  --et-font-size: 0.875rem;
+  --et-page-font-size: 1rem;
+  --et-leading: 1.6;
+  --et-leading-tight: 1.25;
+  --et-weight-medium: 500;
+  --et-weight-bold: 600;
+  /* Headings large and light; a title (of a dialog, a card, an alert) is a small capital in
+     the wide cut, tracked out. */
+  --et-heading-weight: 300;
+  --et-heading-tracking: 0em;
+
+  /* ── Space ───────────────────────────────────────────────────────────────────────────── */
+  --et-space-5: 1.5rem;
+  --et-space-6: 2rem;
+  --et-space-8: 2.5rem;
+  --et-space-10: 3rem;
+  --et-space-12: 4rem;
+
+  /* ── Motion: slow, and eased at both ends. ──────────────────────────────────────────── */
+  --et-duration-fast: 220ms;
+  --et-duration: 420ms;
+  --et-duration-slow: 700ms;
+  --et-ease: cubic-bezier(0.3, 0, 0.1, 1);
+  --et-ease-out: cubic-bezier(0.2, 0, 0.1, 1);
+  --et-ease-spring: cubic-bezier(0.3, 0, 0.1, 1);
+
+  /* ── Focus: a white line round the thing, set off from it. ──────────────────────────── */
+  --et-ring-width: 2px;
+  --et-ring-offset: 3px;
+  --et-disabled-opacity: 0.4;
+
+  /* ── Controls ─────────────────────────────────────────────────────────────────────────── */
+  --et-control-height-sm: 2rem;
+  --et-control-height: 2.5rem;
+  --et-control-height-lg: 3rem;
+  --et-control-padding-sm: 0.875rem;
+  --et-control-padding: 1.5rem;
+  --et-control-padding-lg: 2rem;
+  --et-control-gap: 0.75rem;
+
+  /* Buttons are rectangles in tracked capitals (the wide cut and the size: button.css). The
+     plain one is a white outline that fills white, its words turning black. */
+  --et-button-font: var(--et-font-heading);
+  --et-button-bg: transparent;
+  --et-button-fg: var(--et-fg);
+  --et-button-border-color: var(--et-fg);
+  --et-button-transform: uppercase;
+  --et-button-tracking: var(--et-theme-caps);
+  --et-button-hover-bg: var(--et-fg);
+  --et-button-hover-fg: var(--et-on-accent);
+  --et-button-active-bg: var(--et-accent-hover);
+  --et-button-primary-border-color: var(--et-accent);
+  --et-button-primary-active-bg: var(--et-fg-hover);
+  --et-button-danger-border-color: var(--et-danger);
+  --et-button-soft-bg: var(--et-muted);
+  --et-button-soft-fg: var(--et-fg);
+  --et-button-soft-hover-bg: var(--et-emphasis);
+  /* The ghost is a word and an arrow; the arrow moves under the pointer, nothing fills. */
+  --et-button-ghost-hover-bg: transparent;
+
+  --et-icon-button-size: 2.25rem;
+  --et-icon-button-fg: var(--et-fg-muted);
+
+  /* A pressed toggle keeps its white outline and takes a grey fill. */
+  --et-toggle-on-bg: var(--et-emphasis);
+  --et-toggle-on-fg: var(--et-fg);
+  --et-toggle-on-border-color: var(--et-fg);
+  --et-toggle-on-hover-bg: var(--et-line-strong);
+
+  /* A field is the line under its value: no box, no corner, no fill. The line thickens and
+     turns white on focus (a shadow inside it adds the second pixel); the outline it keeps
+     is transparent, for forced colours. */
+  --et-field-height: 2.75rem;
+  --et-field-padding: 0px;
+  --et-field-bg: transparent;
+  --et-field-border-width: 0 0 var(--et-border-width);
+  --et-field-hover-border-color: var(--et-fg-muted);
+  --et-field-focus-border-color: var(--et-fg);
+  --et-field-focus-shadow: inset 0 calc(var(--et-border-width) * -1) 0 var(--et-fg);
+  --et-field-focus-outline: var(--et-ring-width) solid transparent;
+  --et-field-readonly-bg: transparent;
+
+  /* Labels: small wide capitals, tracked out, a step quieter than the text. */
+  --et-label-font: var(--et-font-heading);
+  --et-label-fg: var(--et-fg-muted);
+  --et-label-font-size: 0.75rem;
+  --et-label-transform: uppercase;
+  --et-label-tracking: var(--et-theme-caps);
+  --et-label-gap: 0.625rem;
+  /* The words beside a box, a radio or a switch are running text, not a label. */
+  --et-choice-label-font: var(--et-font);
+  --et-choice-label-fg: var(--et-fg);
+  --et-choice-label-font-size: var(--et-font-size);
+  --et-choice-label-transform: none;
+  --et-choice-label-tracking: normal;
+
+  /* A box is a thin square; checked, its edge turns white and a fine tick appears in it. */
+  --et-check-size: 1.125rem;
+  --et-check-bg: transparent;
+  --et-check-border-width: 1px;
+  --et-check-hover-border-color: var(--et-fg-muted);
+  --et-check-checked-bg: transparent;
+  --et-check-checked-border-color: var(--et-fg);
+  --et-check-checked-fg: var(--et-fg);
+  --et-check-mark: polygon(4% 52%, 10% 46%, 37% 72%, 90% 16%, 96% 22%, 37% 84%);
+  --et-check-mark-scale: 0.72;
+  --et-radio-dot-size: 40%;
+
+  /* The switch is a square slot with a square block in it, white when on. */
+  --et-switch-width: 2.75rem;
+  --et-switch-height: 1.375rem;
+  --et-switch-padding: 0.1875rem;
+  --et-switch-radius: 0px;
+  --et-switch-bg: transparent;
+  --et-switch-border: var(--et-border-width) solid var(--et-line-strong);
+  --et-switch-checked-bg: var(--et-fg);
+  --et-switch-checked-border-color: var(--et-fg);
+  --et-switch-thumb-bg: var(--et-fg-muted);
+  --et-switch-thumb-checked-bg: var(--et-bg);
+  --et-switch-thumb-radius: 0px;
+  --et-switch-thumb-shadow: none;
+
+  /* Scales are a line with a 2px fill. The thumb is a square with the red needle through
+     its middle (slider.css); the ticks along a scale are slider.css, meter.css, knob.css. */
+  --et-track-size: 2px;
+  --et-track-bg: var(--et-line-strong);
+  --et-track-radius: 0px;
+  --et-fill-bg: var(--et-fg);
+  --et-thumb-size: 1.25rem;
+  --et-thumb-bg: var(--et-bg);
+  --et-thumb-border: var(--et-border-width) solid var(--et-fg);
+  --et-thumb-radius: 0px;
+  --et-thumb-shadow: none;
+
+  /* A card is a frame of one line round empty space. */
+  --et-card-bg: transparent;
+  --et-card-border: var(--et-border-width) var(--et-border-style) var(--et-line);
+  --et-card-shadow: none;
+  --et-card-padding: 1.75rem;
+
+  --et-popup-border: var(--et-border-width) var(--et-border-style) var(--et-line);
+  --et-popup-padding: 0px;
+
+  /* Rows run to the popup's edges; the one the pointer is on is a grey band. A selected row
+     is in the medium weight and carries its tick. */
+  --et-item-height: 2.5rem;
+  --et-item-padding: 1rem;
+  --et-item-gap: 0.75rem;
+  --et-item-hover-bg: var(--et-muted);
+  --et-item-active-bg: var(--et-muted);
+  --et-item-selected-fg: var(--et-fg);
+  --et-group-label-transform: uppercase;
+  --et-group-label-tracking: var(--et-theme-caps);
+
+  /* A dialog is a black panel in a line, its title tracked wide. */
+  --et-modal-bg: var(--et-bg);
+  --et-modal-border: var(--et-border-width) var(--et-border-style) var(--et-line-strong);
+  --et-modal-padding: 2rem;
+  --et-modal-width: 32rem;
+
+  --et-title-font-size: var(--et-text-sm);
+  --et-title-font-weight: var(--et-weight-medium);
+  --et-title-tracking: 0.18em;
+  --et-title-transform: uppercase;
+  --et-description-fg: var(--et-fg-muted);
+
+  --et-tooltip-shadow: none;
+  --et-tooltip-padding: 0.5rem 0.75rem;
+
+  /* Badges and chips are outlined, in capitals. */
+  --et-badge-font: var(--et-font-heading);
+  --et-badge-bg: transparent;
+  --et-badge-border: var(--et-border-width) solid var(--et-line-strong);
+  --et-badge-radius: 0px;
+  --et-badge-padding: 0.125rem 0.5rem;
+  --et-badge-transform: uppercase;
+  --et-badge-tracking: 0.12em;
+  --et-chip-height: 2rem;
+  --et-chip-radius: 0px;
+  --et-chip-bg: transparent;
+  --et-chip-border: var(--et-border-width) var(--et-border-style) var(--et-line-strong);
+
+  /* Tabs: tracked capitals over the line, the selected one white on a 2px white line. */
+  --et-tabs-gap: 0px;
+  --et-tab-height: 3rem;
+  --et-tab-padding: 1.25rem;
+  --et-tab-font: var(--et-font-heading);
+  --et-tab-fg: var(--et-fg-subtle);
+  --et-tab-transform: uppercase;
+  --et-tab-tracking: var(--et-theme-caps);
+  --et-tab-indicator-bg: var(--et-fg);
+
+  --et-table-bg: transparent;
+  --et-table-cell-padding: 0.875rem 1rem;
+  /* The page colour, not nothing: a header or footer that stays put must hide the rows under it. */
+  --et-table-header-bg: var(--et-bg);
+  --et-table-header-font: var(--et-font-heading);
+  --et-table-header-fg: var(--et-fg-subtle);
+  --et-table-header-font-weight: var(--et-weight-medium);
+  --et-table-header-transform: uppercase;
+  --et-table-header-tracking: var(--et-theme-caps);
+  --et-table-row-hover-bg: var(--et-subtle);
+  --et-table-row-selected-bg: var(--et-muted);
+
+  --et-day-size: 2.5rem;
+  --et-day-today-border-color: var(--et-line-strong);
+  --et-day-today-fg: var(--et-fg);
+
+  --et-link-fg: var(--et-fg);
+  --et-link-hover-fg: var(--et-fg-muted);
+  --et-link-underline-offset: 0.3em;
+
+  --et-avatar-radius: 0px;
+  --et-avatar-font-weight: var(--et-weight-medium);
+
+  --et-kbd-bg: transparent;
+  --et-kbd-border: var(--et-border-width) var(--et-border-style) var(--et-line-strong);
+  --et-kbd-shadow: none;
+
+  --et-code-border: var(--et-border-width) var(--et-border-style) var(--et-line);
+
+  --et-spinner-color: var(--et-fg);
+  --et-spinner-track: var(--et-line);
+  --et-spinner-thickness: 1.5px;
+
+  /* An alert is a frame with a 2px edge of its tone down the start. */
+  --et-alert-bg: transparent;
+  --et-alert-padding: 1rem 1.25rem;
+  --et-alert-stripe: 2px;
+  --et-alert-border-color: var(--et-line);
+
+  --et-scrollbar-radius: 0px;
+
+  /* ── What single components read ─────────────────────────────────────────────────────── */
+  --et-statistic-value-font-size: var(--et-text-3xl);
+  --et-slider-mark-bg: var(--et-fg-subtle);
+  --et-slider-mark-on-bg: var(--et-bg);
+  --et-slider-thumb-hover-shadow: 0 0 0 0.3125rem color-mix(in srgb, var(--et-fg) 14%, transparent);
+  --et-slider-thumb-active-scale: 1;
+  /* The knob's thumb is a needle (knob.css); this is the room the ring keeps round itself,
+     where its ticks are drawn. */
+  --et-knob-thumb-size: 0.875rem;
+  --et-progress-value-fg: var(--et-fg-muted);
+  --et-meter-value-fg: var(--et-fg-muted);
+  --et-stepper-indicator-radius: 0px;
+  --et-stepper-halo-color: var(--et-muted);
+  --et-carousel-indicator-radius: 0px;
+  --et-carousel-indicator-active-bg: var(--et-fg);
+  --et-chat-scroller-jump-radius: 0px;
+  --et-fab-radius: 0px;
+  --et-sidebar-bg: transparent;
+  --et-floating-panel-header-bg: transparent;
+  --et-input-group-addon-bg: transparent;
+  --et-rich-text-toolbar-bg: transparent;
+  --et-data-table-group-bg: var(--et-subtle);
+  --et-select-listbox-selected-bg: var(--et-muted);
+  --et-collapsible-trigger-hover-bg: var(--et-subtle);
+  --et-editable-hover-bg: var(--et-subtle);
+  --et-scheduler-today-bg: var(--et-subtle);
+  --et-rich-text-mention-bg: var(--et-muted);
+  --et-textarea-animating-bg: var(--et-muted);
+  --et-chat-composer-drop-bg: var(--et-subtle);
+  --et-toast-shadow: var(--et-shadow);
+  --et-sheet-handle-bg: var(--et-line-strong);
+  --et-tour-spotlight-radius: 0px;
+  /* Stars are white, not gold: the only colour here is the needle. */
+  --et-rating-color: var(--et-fg);
+  --et-skeleton-rect-radius: 0px;
+  --et-mark-radius: 0px;
+}
+
+/* A field's text starts where its line does at every size: the sizes would give it back
+   the button's padding. */
+:where(:root, [data-et-scope]) {
+  --et-field-padding-sm: 0px;
+  --et-field-padding-lg: 0px;
+}
+
+:where(
+  [data-et-page],
+  [data-et-page] *,
+  [data-empty-tortilla-component-name],
+  [data-empty-tortilla-component-name] *
+)::selection {
+  background: var(--et-fg);
+  color: var(--et-bg);
+}

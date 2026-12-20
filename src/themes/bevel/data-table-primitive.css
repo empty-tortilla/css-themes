@@ -1,0 +1,25 @@
+/* A list view: paper sunk into the face, under column headers that are buttons. The box
+   scrolls, and a scrollbar stands at the inside of a box's border, over anything drawn
+   inside the edge. So neither line of the sunken edge is an inset shadow here: the inner
+   line is the border, the outer line a shadow outside it, and the box gives up a pixel all
+   round for that shadow. */
+[data-empty-tortilla-component-name='data-table-primitive'] {
+  > [data-part='wrapper'] {
+    margin: 1px;
+    border: 1px solid;
+    border-color: var(--et-theme-dark) var(--et-theme-light) var(--et-theme-light)
+      var(--et-theme-dark);
+    box-shadow:
+      -1px -1px 0 var(--et-theme-shade),
+      1px 1px 0 var(--et-theme-hilight);
+
+    @media (forced-colors: active) {
+      border: 1px solid CanvasText;
+    }
+  }
+  > [data-part='wrapper'] > [data-part='table'] > thead > tr > th,
+  > [data-part='wrapper'] > [data-part='table'] > thead > tr > td {
+    border-block-end: 0;
+    box-shadow: var(--et-theme-raised);
+  }
+}

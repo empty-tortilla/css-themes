@@ -1,0 +1,430 @@
+/* Storefront: a merchant's back office. A light grey page, and on it white cards whose edge
+   is a bevel, not a border: hairlines down the sides, a darker one along the bottom, a lit
+   one along the top, so a card stands on the page like a sheet of card stock. Buttons are
+   keys: the primary one near-black with a sheen at its foot and a light lip at its top, the
+   plain one white with a grey foot; pressing one sinks it. Type is small and dense (13px),
+   corners are 8px on controls and 12px on cards, focus is a blue ring a pixel off the box,
+   and colour is kept for status: soft tone badges with a progress mark, banners with a
+   header strip in the tone.
+
+   The dark scheme is the same office after hours: a charcoal page, grey cards with a lit
+   top edge, and the primary key turned light. */
+:where(:root, [data-et-scope]) {
+  /* ── The bevel and the keys ─────────────────────────────────────────────────────────────
+     A card's edge: sides, foot and lip as inset hairlines, and a pixel of shadow under it. */
+  --et-theme-side: light-dark(rgb(0 0 0 / 0.13), rgb(255 255 255 / 0.07));
+  --et-theme-foot: light-dark(rgb(0 0 0 / 0.17), rgb(0 0 0 / 0.55));
+  --et-theme-lip: light-dark(rgb(205 204 201 / 0.5), rgb(255 255 255 / 0.13));
+  --et-theme-bevel:
+    inset 1px 0 0 var(--et-theme-side), inset -1px 0 0 var(--et-theme-side),
+    inset 0 -1px 0 var(--et-theme-foot), inset 0 1px 0 var(--et-theme-lip);
+  --et-theme-drop: 0 1px 0 light-dark(rgb(27 26 23 / 0.07), rgb(0 0 0 / 0.5));
+  /* The same edge drawn outside the box, for a box whose children have fills of their own
+     (a table's header band would cover an inset edge). */
+  --et-theme-bevel-out:
+    0 0 0 1px light-dark(rgb(0 0 0 / 0.09), rgb(255 255 255 / 0.07)),
+    0 1px 0 1px light-dark(rgb(0 0 0 / 0.08), rgb(0 0 0 / 0.5));
+
+  /* A plain key: a grey foot, a hairline rim, a lit top. */
+  --et-theme-key-foot: light-dark(#b6b5b2, rgb(0 0 0 / 0.65));
+  --et-theme-key-rim: light-dark(rgb(0 0 0 / 0.1), rgb(255 255 255 / 0.08));
+  --et-theme-key-lit: light-dark(#ffffff, rgb(255 255 255 / 0.16));
+  --et-theme-key:
+    inset 0 -1px 0 var(--et-theme-key-foot), inset 0 0 0 1px var(--et-theme-key-rim),
+    inset 0 0.5px 0 1.5px var(--et-theme-key-lit);
+  --et-theme-key-hover:
+    inset 0 1px 0 light-dark(#ecebe8, rgb(255 255 255 / 0.12)),
+    inset -1px 0 0 light-dark(#ecebe8, rgb(255 255 255 / 0.08)),
+    inset 1px 0 0 light-dark(#ecebe8, rgb(255 255 255 / 0.08)),
+    inset 0 -1px 0 light-dark(#cdccc9, rgb(0 0 0 / 0.65));
+  /* Pressed: lit from nowhere, shaded from the top. */
+  --et-theme-key-pressed:
+    inset -1px 0 1px light-dark(rgb(27 26 23 / 0.12), rgb(0 0 0 / 0.3)),
+    inset 1px 0 1px light-dark(rgb(27 26 23 / 0.12), rgb(0 0 0 / 0.3)),
+    inset 0 2px 1px light-dark(rgb(27 26 23 / 0.2), rgb(0 0 0 / 0.5));
+
+  /* The primary key: a sheen at its foot over the fill, a dark rim, a light lip. */
+  --et-theme-sheen: linear-gradient(
+    180deg,
+    transparent 63.5%,
+    light-dark(rgb(255 255 255 / 0.15), rgb(0 0 0 / 0.07)) 100%
+  );
+  --et-theme-key-primary:
+    inset 0 -1px 0 1px light-dark(rgb(0 0 0 / 0.8), rgb(0 0 0 / 0.3)),
+    inset 0 0 0 1px light-dark(rgb(0 0 0 / 0.3), rgb(0 0 0 / 0.08)),
+    inset 0 0.5px 0 1.5px light-dark(rgb(255 255 255 / 0.25), rgb(255 255 255 / 0.9));
+  --et-theme-key-primary-hover:
+    inset 0 1px 0 light-dark(rgb(255 255 255 / 0.24), rgb(255 255 255 / 0.9)),
+    inset 1px 0 0 light-dark(rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.6)),
+    inset -1px 0 0 light-dark(rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.6)),
+    inset 0 -1px 0 light-dark(#000000, rgb(0 0 0 / 0.35)), inset 0 -1px 0 1px var(--et-accent-hover);
+  --et-theme-key-primary-pressed: inset 0 3px 0 light-dark(#000000, #a9a8a5);
+
+  /* A banner's header strip, in the tone: these are the strips' own fills, brighter than
+     the tone fills, each with the text that reads on it. */
+  --et-theme-band-info: light-dark(#a5ccfe, #335788);
+  --et-theme-on-band-info: light-dark(#120f51, #ffffff);
+  --et-theme-band-success: light-dark(#0d846a, #076b55);
+  --et-theme-on-band-success: #ffffff;
+  --et-theme-band-warning: light-dark(#ecc010, #a48204);
+  --et-theme-on-band-warning: light-dark(#201c00, #171301);
+  --et-theme-band-danger: light-dark(#c64e05, #ad3f03);
+  --et-theme-on-band-danger: #ffffff;
+  --et-theme-band-accent: light-dark(#31302d, #e4e3e0);
+  --et-theme-on-band-accent: light-dark(#ffffff, #1b1a17);
+
+  /* The grey strip across the top of a modal. */
+  --et-theme-band-neutral: light-dark(#f4f3f0, #2b2a27);
+
+  /* A toast is the inverse of the page. */
+  --et-theme-ink: light-dark(#31302d, #e4e3e0);
+  --et-theme-on-ink: light-dark(#ffffff, #1b1a17);
+
+  /* ── Colour ─────────────────────────────────────────────────────────────────────────── */
+  --et-bg: light-dark(#f2f1ee, #1b1a17);
+  --et-surface: light-dark(#ffffff, #31302d);
+  --et-subtle: light-dark(#f8f7f4, #2b2a27);
+  --et-muted: light-dark(#ecebe8, #3e3d3a);
+  --et-emphasis: light-dark(#e4e3e0, #4b4a47);
+
+  --et-fg: light-dark(#31302d, #f2f1ee);
+  --et-fg-muted: light-dark(#4b4a47, #d5d4d1);
+  --et-fg-subtle: light-dark(#62615e, #b6b5b2);
+  --et-fg-disabled: light-dark(#b6b5b2, #6c6b68);
+  --et-fg-hover: light-dark(#1b1a17, #ffffff);
+
+  --et-line: light-dark(#e4e3e0, #3e3d3a);
+  --et-line-strong: light-dark(#8b8a87, #8b8a87);
+
+  /* The brand fill is near-black; what is interactive text (a link, today, focus) is blue. */
+  --et-accent: light-dark(#31302d, #e4e3e0);
+  --et-accent-hover: light-dark(#1b1a17, #ffffff);
+  --et-on-accent: light-dark(#ffffff, #1b1a17);
+  --et-accent-fg: light-dark(#4053d7, #89b0ff);
+  --et-accent-soft: light-dark(#eef1fe, #21293f);
+  --et-ring: light-dark(#4053d7, #7197fe);
+
+  --et-danger: light-dark(#b63502, #fa733c);
+  --et-danger-hover: light-dark(#972805, #fb936d);
+  --et-on-danger: light-dark(#ffffff, #190600);
+  --et-danger-fg: light-dark(#8a1901, #fb936d);
+  --et-danger-soft: light-dark(#fddbd2, #4c1803);
+
+  --et-success: light-dark(#0d846a, #1eb18f);
+  --et-success-hover: light-dark(#076b56, #48c5a4);
+  --et-on-success: light-dark(#ffffff, #021711);
+  --et-success-fg: light-dark(#00513d, #6ad5b2);
+  --et-success-soft: light-dark(#c5ffe9, #0b3d31);
+
+  --et-warning: light-dark(#7e6605, #ecc010);
+  --et-warning-hover: light-dark(#645104, #ecd037);
+  --et-on-warning: light-dark(#ffffff, #201c00);
+  --et-warning-fg: light-dark(#574501, #ecd037);
+  --et-warning-soft: light-dark(#f7d9a2, #453705);
+
+  --et-info: light-dark(#276fa1, #63b4f1);
+  --et-info-hover: light-dark(#1f5781, #81c6f6);
+  --et-on-info: light-dark(#ffffff, #071926);
+  --et-info-fg: light-dark(#224f80, #9acff9);
+  --et-info-soft: light-dark(#dce9ff, #1c324d);
+
+  --et-highlight: light-dark(#eaf181, #52520a);
+
+  --et-cat-1: light-dark(#31302d, #e4e3e0);
+  --et-cat-2: light-dark(#4053d7, #89b0ff);
+  --et-cat-3: light-dark(#0d846a, #1eb18f);
+  --et-cat-4: light-dark(#7e6605, #ecc010);
+  --et-cat-5: light-dark(#9947f2, #c797f6);
+  --et-cat-6: light-dark(#b63502, #fa733c);
+  --et-cat-7: light-dark(#276fa1, #63b4f1);
+  --et-cat-8: light-dark(#bf1e64, #fa83af);
+
+  --et-overlay: light-dark(rgb(0 0 0 / 0.5), rgb(0 0 0 / 0.7));
+
+  /* ── Elevation: the bevel, and soft drops below it that grow with the height. ───────── */
+  --et-shadow-color: light-dark(rgb(27 26 23 / 0.2), rgb(0 0 0 / 0.6));
+  --et-shadow-sm: var(--et-theme-drop);
+  --et-shadow:
+    var(--et-theme-bevel), 0 4px 6px -2px var(--et-shadow-color),
+    0 1px 2px light-dark(rgb(27 26 23 / 0.06), rgb(0 0 0 / 0.4));
+  --et-shadow-up: 0 -4px 12px -2px var(--et-shadow-color);
+  --et-shadow-lg:
+    var(--et-theme-bevel), 0 20px 20px -8px light-dark(rgb(27 26 23 / 0.28), rgb(0 0 0 / 0.7));
+
+  /* ── Shape ──────────────────────────────────────────────────────────────────────────── */
+  --et-radius-sm: 4px;
+  --et-radius: 8px;
+  --et-radius-lg: 12px;
+  --et-radius-xl: 16px;
+
+  /* ── Type: one sans, small, with the in-between weights. ────────────────────────────── */
+  --et-font: 'Inter', system-ui, sans-serif;
+  --et-font-mono: ui-monospace, monospace;
+  --et-text-xs: 0.75rem;
+  --et-text-sm: 0.8125rem;
+  --et-text-md: 0.875rem;
+  --et-text-lg: 1rem;
+  --et-text-xl: 1.25rem;
+  --et-text-2xl: 1.5rem;
+  --et-text-3xl: 1.875rem;
+  --et-text-4xl: 2.25rem;
+  --et-page-font-size: var(--et-text-sm);
+  --et-leading: 1.54;
+  --et-leading-tight: 1.25;
+  --et-weight-normal: 450;
+  --et-weight-medium: 550;
+  --et-weight-bold: 650;
+  --et-heading-weight: 650;
+  --et-heading-tracking: 0;
+
+  /* ── Motion: quick, plain easing. ───────────────────────────────────────────────────── */
+  --et-duration-fast: 100ms;
+  --et-duration: 150ms;
+  --et-duration-slow: 250ms;
+  --et-ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --et-ease-out: cubic-bezier(0, 0, 0.58, 1);
+  --et-ease-spring: cubic-bezier(0.25, 0.1, 0.25, 1);
+
+  /* ── Focus: blue, two pixels, one pixel off the box. ────────────────────────────────── */
+  --et-ring-width: 2px;
+  --et-ring-offset: 1px;
+
+  /* ── Controls: thirty-two pixels. ───────────────────────────────────────────────────── */
+  --et-control-height-sm: 1.75rem;
+  --et-control-height: 2rem;
+  --et-control-height-lg: 2.5rem;
+  --et-control-padding-sm: 0.5rem;
+  --et-control-padding: 0.75rem;
+  --et-control-padding-lg: 1rem;
+  --et-control-gap: 0.25rem;
+
+  /* Buttons are keys: the edge is shadows, the border is kept transparent for forced
+     colours. Pressed, a key sinks under a shade from its top. */
+  --et-button-bg: light-dark(#ffffff, #41403d);
+  --et-button-border-color: transparent;
+  --et-button-shadow: var(--et-theme-key);
+  --et-button-hover-bg: light-dark(#f8f7f4, #484744);
+  --et-button-hover-border-color: transparent;
+  --et-button-hover-shadow: var(--et-theme-key-hover);
+  --et-button-active-bg: light-dark(#f4f3f0, #393835);
+  --et-button-active-shadow: var(--et-theme-key-pressed);
+  --et-button-primary-bg: var(--et-theme-sheen), var(--et-accent);
+  --et-button-primary-shadow: var(--et-theme-key-primary);
+  --et-button-primary-hover-bg: var(--et-theme-sheen), var(--et-accent-hover);
+  --et-button-primary-hover-shadow: var(--et-theme-key-primary-hover);
+  --et-button-primary-active-bg: var(--et-accent-hover);
+  --et-button-primary-active-shadow: var(--et-theme-key-primary-pressed);
+  --et-button-danger-bg: var(--et-theme-sheen), var(--et-danger);
+  --et-button-danger-hover-bg: var(--et-theme-sheen), var(--et-danger-hover);
+  --et-button-soft-bg: light-dark(#e4e3e0, #4b4a47);
+  --et-button-soft-fg: var(--et-fg);
+  --et-button-soft-hover-bg: light-dark(#d5d4d1, #565552);
+  --et-button-ghost-hover-bg: light-dark(rgb(0 0 0 / 0.05), rgb(255 255 255 / 0.08));
+
+  --et-icon-button-size: 1.75rem;
+  --et-icon-button-radius: var(--et-radius);
+  --et-icon-button-fg: var(--et-fg-subtle);
+  --et-icon-button-hover-bg: light-dark(rgb(0 0 0 / 0.05), rgb(255 255 255 / 0.08));
+  --et-icon-button-active-bg: light-dark(rgb(0 0 0 / 0.08), rgb(255 255 255 / 0.12));
+
+  /* A pressed toggle stays down: grey, shaded from the top. */
+  --et-toggle-on-bg: light-dark(#e4e3e0, #272623);
+  --et-toggle-on-fg: var(--et-fg);
+  --et-toggle-on-border-color: transparent;
+  --et-toggle-on-shadow: var(--et-theme-key-pressed);
+  --et-toggle-on-hover-bg: light-dark(#dddcd9, #2b2a27);
+
+  /* A field is a white well with a grey stroke that darkens under the pointer. */
+  --et-field-bg: light-dark(#fefdfa, #272623);
+  --et-field-hover-bg: light-dark(#fbfaf7, #2b2a27);
+  --et-field-hover-border-color: light-dark(#62615e, #b6b5b2);
+  --et-field-focus-border-color: light-dark(#31302d, #d5d4d1);
+  --et-field-placeholder: light-dark(#62615e, #a9a8a5);
+  --et-field-readonly-bg: light-dark(#f8f7f4, #2b2a27);
+  --et-field-invalid-border-color: var(--et-danger);
+  --et-field-adornment-fg: light-dark(#62615e, #b6b5b2);
+  --et-input-group-addon-bg: light-dark(#f8f7f4, #2b2a27);
+
+  --et-label-font-weight: var(--et-weight-medium);
+  --et-label-font-size: var(--et-text-sm);
+  --et-label-gap: 0.25rem;
+  --et-helper-fg: var(--et-fg-subtle);
+  --et-helper-font-size: var(--et-text-sm);
+
+  /* Checks: sixteen pixels, four-pixel corners, near-black when on. */
+  --et-check-size: 1rem;
+  --et-check-border-width: 1px;
+  --et-check-bg: light-dark(#fefdfa, #272623);
+  --et-check-hover-border-color: light-dark(#4b4a47, #d5d4d1);
+  --et-check-mark: polygon(12% 50%, 24% 38%, 42% 56%, 77% 21%, 89% 33%, 42% 80%);
+  --et-check-mark-scale: 0.9;
+  --et-radio-dot-size: 38%;
+
+  /* Switch: a short pill whose thumb is a little key. */
+  --et-switch-width: 2.125rem;
+  --et-switch-height: 1.25rem;
+  --et-switch-padding: 0.1875rem;
+  --et-switch-bg: var(--et-line-strong);
+  --et-switch-shadow: inset 0 1px 1px light-dark(rgb(0 0 0 / 0.25), rgb(0 0 0 / 0.5));
+  --et-switch-thumb-bg: #ffffff;
+  --et-switch-thumb-checked-bg: var(--et-on-accent);
+  --et-switch-thumb-shadow: 0 1px 1px rgb(0 0 0 / 0.3), inset 0 -1px 0 rgb(0 0 0 / 0.12);
+
+  --et-track-size: 0.25rem;
+  --et-track-bg: light-dark(#e4e3e0, #4b4a47);
+  --et-thumb-size: 1rem;
+  --et-thumb-bg: light-dark(#ffffff, #f2f1ee);
+  --et-thumb-border: 1px solid light-dark(#8b8a87, #1b1a17);
+  --et-thumb-shadow: var(--et-theme-key), 0 1px 2px light-dark(rgb(0 0 0 / 0.2), rgb(0 0 0 / 0.5));
+  --et-slider-thumb-hover-shadow:
+    var(--et-thumb-shadow), 0 0 0 0.25rem light-dark(rgb(0 0 0 / 0.08), rgb(255 255 255 / 0.12));
+
+  /* Cards: white, twelve-pixel corners, the bevel; one surface, no ruled bands. */
+  --et-card-border: 0 solid transparent;
+  --et-card-shadow: var(--et-theme-bevel), var(--et-theme-drop);
+  --et-card-padding: var(--et-space-4);
+  --et-card-divider: 0 solid transparent;
+
+  --et-popup-border: 0 solid transparent;
+  --et-popup-shadow: var(--et-shadow);
+  --et-popup-padding: 0.375rem;
+
+  --et-item-height: 1.875rem;
+  --et-item-padding: 0.5rem;
+  --et-item-radius: var(--et-radius);
+  --et-item-hover-bg: light-dark(#f2f1ee, #3e3d3a);
+  --et-item-active-bg: light-dark(#ecebe8, #464542);
+  --et-item-selected-bg: light-dark(#ecebe8, #464542);
+  --et-item-selected-fg: var(--et-fg);
+  --et-item-selected-font-weight: var(--et-weight-bold);
+  --et-item-selected-active-bg: light-dark(#e4e3e0, #4e4d4a);
+  --et-item-check-size: 0.8125rem;
+  --et-group-label-fg: var(--et-fg-subtle);
+  --et-group-label-font-size: var(--et-text-xs);
+
+  --et-modal-border: 0 solid transparent;
+  --et-modal-padding: var(--et-space-4);
+  --et-modal-inset: 1px;
+  --et-modal-width: 33rem;
+  /* A floating panel's bars keep off the pixel of bevel drawn inside its edge. */
+  --et-floating-panel-inset: 1px;
+  --et-floating-panel-header-bg: var(--et-theme-band-neutral);
+
+  --et-title-font-size: var(--et-text-md);
+
+  /* The tooltip is a small white card, not a dark bubble. */
+  --et-tooltip-bg: light-dark(#ffffff, #41403d);
+  --et-tooltip-fg: var(--et-fg);
+  --et-tooltip-radius: var(--et-radius);
+  --et-tooltip-shadow:
+    0 0 0 1px light-dark(rgb(0 0 0 / 0.08), rgb(255 255 255 / 0.08)),
+    0 4px 6px -2px var(--et-shadow-color);
+  --et-tooltip-padding: 0.25rem 0.5rem;
+  --et-tooltip-font-weight: var(--et-weight-normal);
+
+  --et-badge-bg: light-dark(#e4e3e0, #4b4a47);
+  --et-badge-fg: light-dark(#31302d, #f2f1ee);
+  --et-badge-radius: var(--et-radius);
+  --et-badge-padding: 0.125rem 0.5rem;
+  --et-badge-font-weight: var(--et-weight-medium);
+  --et-chip-height: 1.625rem;
+  --et-chip-bg: light-dark(#e4e3e0, #4b4a47);
+  --et-chip-radius: var(--et-radius);
+  --et-chip-font-size: var(--et-text-sm);
+
+  /* Tabs: quiet labels, the selected one on a grey pill; no line. */
+  --et-tabs-gap: 0.25rem;
+  --et-tabs-list-border-width: 0;
+  --et-tab-height: var(--et-control-height);
+  --et-tab-radius: var(--et-radius);
+  --et-tab-fg: var(--et-fg-subtle);
+  --et-tab-hover-bg: light-dark(rgb(0 0 0 / 0.05), rgb(255 255 255 / 0.08));
+  --et-tab-selected-bg: light-dark(rgb(0 0 0 / 0.08), rgb(255 255 255 / 0.14));
+  --et-tab-selected-fg: var(--et-fg);
+  --et-tab-indicator-size: 0;
+  --et-tabs-list-vertical-border-width: 0;
+
+  /* A table sits in a card: a grey header band, hairline rows. */
+  --et-table-border-color: light-dark(#ecebe8, #3e3d3a);
+  --et-table-radius: var(--et-radius-lg);
+  --et-table-cell-padding: 0.5rem 0.75rem;
+  --et-table-header-bg: light-dark(#f8f7f4, #2b2a27);
+  --et-table-header-fg: var(--et-fg-subtle);
+  --et-table-header-font-weight: var(--et-weight-medium);
+  --et-table-row-hover-bg: light-dark(#f8f7f4, #393835);
+  --et-table-row-selected-bg: light-dark(#f2f1ee, #41403d);
+  --et-table-shadow: var(--et-theme-bevel-out);
+
+  --et-day-size: 2rem;
+  --et-day-hover-bg: light-dark(#f2f1ee, #3e3d3a);
+  --et-day-today-fg: var(--et-fg);
+  --et-day-today-border-color: var(--et-line-strong);
+  --et-day-range-bg: light-dark(#ecebe8, #464542);
+
+  /* Links are the blue, underlined. */
+  --et-link-hover-fg: light-dark(#2d3c9c, #aac8fe);
+
+  --et-separator-color: light-dark(#e4e3e0, #3e3d3a);
+
+  /* Avatars are rounded squares in a soft colour. */
+  --et-avatar-size: 2rem;
+  --et-avatar-radius: var(--et-radius);
+  --et-avatar-bg: light-dark(#bcfeea, #124a3c);
+  --et-avatar-fg: light-dark(#00513d, #a9f6dc);
+  --et-avatar-font-weight: var(--et-weight-medium);
+
+  --et-kbd-bg: light-dark(#f8f7f4, #41403d);
+  --et-kbd-fg: var(--et-fg-muted);
+  --et-kbd-border: 0 solid transparent;
+  --et-kbd-shadow: var(--et-theme-key);
+  --et-kbd-font: var(--et-font);
+
+  --et-code-bg: light-dark(#f8f7f4, #272623);
+  --et-code-border: var(--et-border-width) solid var(--et-line);
+  --et-code-radius: var(--et-radius);
+
+  --et-skeleton-bg: light-dark(#e4e3e0, #41403d);
+  --et-skeleton-radius: var(--et-radius-sm);
+
+  --et-spinner-color: var(--et-fg);
+  --et-spinner-track: transparent;
+  --et-spinner-thickness: 2.5px;
+
+  /* A banner is a card (alert.css puts the header strip on it). */
+  --et-alert-bg: var(--et-surface);
+  --et-alert-border-width: 0;
+  --et-alert-radius: var(--et-radius-lg);
+  --et-alert-padding: 0.75rem 1rem;
+  --et-alert-shadow: var(--et-theme-bevel), var(--et-theme-drop);
+  --et-alert-icon-size: 1.25rem;
+  --et-alert-tint: 0;
+
+  --et-toast-shadow: var(--et-shadow);
+
+  --et-scrollbar-thumb: light-dark(#b6b5b2, #62615e);
+}
+
+/* Forced colours drop every shadow, and the edges here are shadows: give the boxes real
+   borders back, in the colours the reader chose. */
+@media (forced-colors: active) {
+  :root,
+  [data-et-scope] {
+    --et-card-border: 1px solid CanvasText;
+    --et-popup-border: 1px solid CanvasText;
+    --et-modal-border: 1px solid CanvasText;
+    --et-alert-border-width: 1px;
+    --et-kbd-border: 1px solid CanvasText;
+    --et-tooltip-border: 1px solid CanvasText;
+    --et-switch-border: 1px solid ButtonText;
+  }
+}
+
+:where(
+  [data-et-page],
+  [data-et-page] *,
+  [data-empty-tortilla-component-name],
+  [data-empty-tortilla-component-name] *
+)::selection {
+  background: light-dark(#d7e2fe, #344888);
+  color: var(--et-fg);
+}

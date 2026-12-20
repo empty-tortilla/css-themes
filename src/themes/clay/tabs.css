@@ -1,0 +1,37 @@
+/* The tab strip is a sky-blue groove pressed into the clay, and the selected tab a puffed
+   butter pill sitting in it. Where the browser can tie the indicator to the selected tab,
+   the pill is the indicator: one lump that rolls from tab to tab with a spring, under the
+   labels. Elsewhere the selected tab wears the pill itself (the properties). */
+[data-empty-tortilla-component-name='tabs'] {
+  > [data-part='list'] {
+    box-shadow: var(--et-theme-well);
+  }
+  > [data-part='list'][aria-orientation='vertical'] {
+    border-radius: 24px;
+  }
+
+  @supports (anchor-name: --et-tab-selected) and (anchor-scope: --et-tab-selected) {
+    > [data-part='list'] [data-part='tab'] {
+      z-index: 1;
+    }
+    > [data-part='list'] [data-part='tab'][data-state='selected'] {
+      background: transparent;
+      box-shadow: none;
+    }
+    > [data-part='list'] > [data-part='indicator'],
+    > [data-part='list'][aria-orientation='vertical'] > [data-part='indicator'] {
+      z-index: 0;
+      inset-block: anchor(--et-tab-selected start, 0px) auto;
+      inset-inline: anchor(--et-tab-selected start, 0px) auto;
+      inline-size: anchor-size(--et-tab-selected inline, 0px);
+      block-size: anchor-size(--et-tab-selected block, 0px);
+      border-radius: var(--et-tab-radius);
+      background: var(--et-tab-selected-bg);
+      box-shadow: var(--et-tab-selected-shadow);
+      transition:
+        inset var(--et-duration-slow) var(--et-ease-spring),
+        inline-size var(--et-duration-slow) var(--et-ease),
+        block-size var(--et-duration-slow) var(--et-ease);
+    }
+  }
+}

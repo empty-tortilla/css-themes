@@ -1,0 +1,35 @@
+/* A dialog is a party invitation: lopsided corners, a pink fringe hanging from its top edge
+   (a band and a row of teeth, painted behind the content, clear of it), and it bounces in.
+   Alert dialogs, sheets and floating panels are this panel, so they wear the same fringe. */
+[data-empty-tortilla-component-name='dialog'] > [data-part='overlay'] > [data-part='panel'] {
+  --_et-from-translate: 0 1.5rem;
+  --_et-from-scale: 0.92;
+
+  padding-block-start: calc(var(--et-modal-padding) + 0.875rem);
+  background: var(--et-theme-fringe), var(--et-modal-bg);
+
+  &:not([data-side]) {
+    border-radius: var(--et-theme-corner-modal);
+  }
+
+  /* The close button is a yellow button of its own, outlined, on a pink block. */
+  > empty-tortilla-focus-trap
+    > [data-empty-tortilla-component-name='focus-trap']
+    > [data-part='header']
+    > [data-part='close-button'] {
+    border: 2px solid var(--et-theme-ink);
+    border-radius: var(--et-radius-full);
+    background: var(--et-theme-yellow);
+    box-shadow: 2px 2px 0 var(--et-theme-pink);
+    color: var(--et-theme-on-bright);
+    transition:
+      background-color var(--et-duration-fast) var(--et-ease),
+      rotate var(--et-duration-fast) var(--et-ease-spring);
+
+    &:hover {
+      background: var(--et-theme-yellow);
+      color: var(--et-theme-on-bright);
+      rotate: 90deg;
+    }
+  }
+}

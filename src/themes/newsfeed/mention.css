@@ -1,0 +1,5 @@
+/* Typed into over several lines, the box has a textarea's 18px corners (text-field.css);
+   kept to one line, it stays the pill every field is. */
+[data-empty-tortilla-component-name='mention'] [data-part='input-wrapper']:has(> textarea) {
+  border-radius: 18px;
+}

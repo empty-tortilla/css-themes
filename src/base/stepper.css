@@ -1,0 +1,33 @@
+/* Stepper: where the reader is in a sequence of steps. A <nav> around a `list` that the page
+   fills with `empty-tortilla-stepper-item` (see that stylesheet for a step: its indicator,
+   its text and the line to the next one).
+
+     nav[stepper]                    data-orientation="horizontal | vertical"
+       [data-part="list"]            role="list"
+       [data-part="completed-label"] always `hidden`: what a completed step is described by
+
+   Horizontal, the steps share the width equally, each with its text under its indicator;
+   vertical, they are a column with the text beside the indicator.
+
+   On the tag:
+     data-size="sm | lg"   the foundation's: smaller or larger indicators */
+empty-tortilla-stepper {
+  display: block;
+  min-inline-size: 0;
+}
+
+[data-empty-tortilla-component-name='stepper'] {
+  font-size: var(--et-font-size);
+  line-height: var(--et-leading-tight);
+
+  > [data-part='list'] {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    /* The steps number themselves (see stepper-item.css). */
+    counter-reset: et-stepper;
+  }
+  &[data-orientation='vertical'] > [data-part='list'] {
+    flex-direction: column;
+  }
+}

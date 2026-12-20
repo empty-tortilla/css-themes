@@ -1,0 +1,20 @@
+/* The tone's mark stands in the strip before the open tab (dialog.css), as a file's icon
+   does: square like the editor's problem icons, and clear of the strip's edge. */
+[data-empty-tortilla-component-name='alert-dialog'][data-tone]
+  > empty-tortilla-dialog
+  > [data-empty-tortilla-component-name='dialog']
+  > [data-part='overlay']
+  > [data-part='panel']
+  > empty-tortilla-focus-trap
+  > [data-empty-tortilla-component-name='focus-trap']
+  > [data-part='header'] {
+  &::before,
+  &::after {
+    align-self: center;
+    margin-block: 0 var(--et-space-1);
+    margin-inline: var(--et-space-3) var(--et-space-2);
+  }
+  &::before {
+    border-radius: var(--et-radius-sm);
+  }
+}

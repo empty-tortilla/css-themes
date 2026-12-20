@@ -1,0 +1,10 @@
+/* A step of a tour is a window's content: its title over a hairline of ink, as every
+   window's is (dialog.css). */
+[data-empty-tortilla-component-name='tour-step'] > [data-part='title'] {
+  padding-block-end: var(--et-space-2);
+  border-block-end: 1px solid currentColor;
+
+  & + [data-part='description'] {
+    margin-block-start: var(--et-space-2);
+  }
+}

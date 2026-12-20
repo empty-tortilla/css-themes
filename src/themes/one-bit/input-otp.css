@@ -1,0 +1,14 @@
+/* Each cell says its state with its frame, as a text field's does: doubled when invalid,
+   dotted (a line of 50% grey) when read-only. */
+[data-empty-tortilla-component-name='input-otp'] {
+  [data-part='group'] > [data-part='input'] {
+    &[data-state='invalid'],
+    &[data-state='invalid']:hover,
+    &[data-state='invalid']:focus {
+      box-shadow: var(--et-theme-double);
+    }
+    &[data-state='readonly'] {
+      border-style: dotted;
+    }
+  }
+}

@@ -1,0 +1,39 @@
+/* A table sits straight in its white container, with no frame of its own: a pale header whose
+   cells are split by short rules that stop short of its top and bottom, and rows parted by
+   the split colour. (The frame is kept, transparent, for forced colours.) */
+[data-empty-tortilla-component-name='data-table-primitive'] {
+  > [data-part='wrapper'] {
+    border-color: transparent;
+  }
+  > [data-part='wrapper'] > [data-part='table'] > thead > tr {
+    > th,
+    > td {
+      position: relative;
+    }
+    /* A column that resizes draws its own tick in the same place. */
+    > :is(th, td):not(:last-child):not(:has(> [data-part='resize-handle']))::before {
+      content: '';
+      position: absolute;
+      inset-block-start: 50%;
+      inset-inline-end: 0;
+      inline-size: 1px;
+      block-size: 1.6em;
+      translate: 0 -50%;
+      background: var(--et-line);
+      pointer-events: none;
+    }
+  }
+  /* The header's first and last cells take the container's top corners. */
+  > [data-part='wrapper'] > [data-part='table'] > thead > tr:first-child {
+    > :first-child {
+      border-start-start-radius: var(--et-table-radius);
+    }
+    > :last-child {
+      border-start-end-radius: var(--et-table-radius);
+    }
+  }
+  /* A selected row under the pointer turns a shade deeper. */
+  > [data-part='wrapper'] > [data-part='table'] > tbody > tr[aria-selected='true']:hover {
+    background: var(--et-theme-selected-hover);
+  }
+}

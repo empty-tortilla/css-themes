@@ -1,0 +1,7 @@
+/* A badge is a reference tag: a small ruled box in its tone's ink, the words in it in the
+   text's mono capitals. The soft one is only a tint behind them; the primary one is solid. */
+[data-empty-tortilla-component-name='badge'] {
+  --_et-border: var(--et-border-width) solid var(--_et-edge);
+
+  font-family: var(--et-font-mono);
+}

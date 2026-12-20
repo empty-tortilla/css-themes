@@ -1,0 +1,11 @@
+/* A progress bar is a slot sunk into the screen, filled with the chosen pen from inside its
+   edge. With no value the fill jumps across in steps, as a busy indicator redrawn did. */
+[data-empty-tortilla-component-name='progress'] {
+  > [data-part='track'] {
+    padding: 2px 1px;
+    box-shadow: var(--et-theme-sunken);
+  }
+  > [data-part='track'] > [data-part='bar'][data-state='indeterminate']::before {
+    animation-timing-function: steps(12, end);
+  }
+}

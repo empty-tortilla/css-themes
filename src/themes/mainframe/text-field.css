@@ -1,0 +1,31 @@
+/* An invalid field is framed inside in red, as focus frames it in blue, and carries a red
+   disc with an exclamation mark at its end: the error is a shape, not only a colour. */
+[data-empty-tortilla-component-name='text-field'] {
+  [data-part='input-wrapper'][data-state='invalid'] {
+    &:not(:focus-within) {
+      outline: var(--et-ring-width) solid var(--et-danger);
+      outline-offset: calc(var(--et-ring-width) * -1);
+    }
+    &::after {
+      content: '!';
+      display: grid;
+      flex: none;
+      place-items: center;
+      inline-size: 1rem;
+      block-size: 1rem;
+      margin-inline-end: var(--et-field-padding);
+      border-radius: var(--et-radius-full);
+      background: var(--et-danger);
+      color: var(--et-on-danger);
+      font-size: 0.6875rem;
+      font-weight: var(--et-weight-bold);
+      line-height: 1;
+      pointer-events: none;
+    }
+  }
+  /* A multiline field keeps its mark on the first line. */
+  [data-part='input-wrapper'][data-state='invalid']:has(> textarea)::after {
+    align-self: flex-start;
+    margin-block-start: var(--et-space-3);
+  }
+}

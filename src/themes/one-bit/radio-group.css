@@ -1,0 +1,10 @@
+/* A group with nothing picked that must have something: every circle is doubled, as an
+   invalid box is. */
+[data-empty-tortilla-component-name='radio-group'] {
+  [data-empty-tortilla-component-name='fieldset'][data-state='invalid']
+    > [data-part='items']
+    [data-empty-tortilla-component-name='radio']
+    [data-part='input']:not(:checked, :disabled) {
+    box-shadow: var(--et-theme-double);
+  }
+}

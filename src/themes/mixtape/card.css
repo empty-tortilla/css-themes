@@ -1,0 +1,9 @@
+/* A card is a raised grey that lightens a step under the pointer, as a tile in a shelf of
+   them does. */
+[data-empty-tortilla-component-name='card'] {
+  transition: background-color var(--et-duration) var(--et-ease);
+
+  &:hover {
+    background: var(--et-muted);
+  }
+}

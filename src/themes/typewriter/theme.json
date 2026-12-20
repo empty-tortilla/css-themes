@@ -1,0 +1,15 @@
+{
+  "name": "Typewriter",
+  "summary": "A typed page on cream paper: round keys that sink when struck, fields typed on a dotted line, [x] for a tick, red ribbon underlines and stamped badges.",
+  "inspiredBy": "Manual typewriters and the typed office page",
+  "group": "Movements",
+  "tags": ["typewriter", "paper", "monospace", "retro"],
+  "fonts": [
+    "https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&family=Special+Elite&display=swap"
+  ],
+  "fontNote": "Courier Prime for text, under the SIL Open Font License, and Special Elite for titles, under the Apache License 2.0.",
+  "order": 415,
+  "contrastNotes": {
+    "check-checked-bg on bg": "No box is drawn: a tick is typed, a pair of brackets in the text colour with an x struck between them in the ribbon's red (checkbox.css; radio.css does the same with (o))."
+  }
+}

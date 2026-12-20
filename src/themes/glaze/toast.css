@@ -1,0 +1,11 @@
+/* A toast is the note that rose from beside the clock: white shading to a pale grey, in a
+   grey line with soft corners, as a tip is. The tone is its mark and its countdown. */
+[data-empty-tortilla-component-name='toast'] {
+  border-radius: 5px;
+
+  > empty-tortilla-alert > [data-empty-tortilla-component-name='alert'] {
+    border-color: light-dark(#89959f, #65717d);
+    border-radius: 5px;
+    background: var(--et-theme-tip);
+  }
+}

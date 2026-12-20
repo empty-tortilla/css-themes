@@ -1,0 +1,56 @@
+/* A toast is a black pill with white words (white with black words at night); an error is a
+   red one. The variant's mark is drawn in the words' colour, so the kind of news is told by
+   its shape and not by a colour on the black. The action is a white pill on it. */
+[data-empty-tortilla-component-name='toast'] {
+  --_et-pill-bg: var(--et-tooltip-bg);
+  --_et-pill-fg: var(--et-tooltip-fg);
+
+  border-radius: var(--et-radius-xl);
+
+  &[data-variant='error'] {
+    --_et-pill-bg: var(--et-danger);
+    --_et-pill-fg: var(--et-on-danger);
+  }
+
+  > empty-tortilla-alert > [data-empty-tortilla-component-name='alert'] {
+    border-radius: inherit;
+    background: var(--_et-pill-bg);
+    color: var(--_et-pill-fg);
+
+    > [data-part='description'] {
+      color: inherit;
+    }
+    > [data-part='icon'] {
+      color: inherit;
+
+      &:empty {
+        background: currentColor;
+      }
+      &:empty::before {
+        background: var(--_et-pill-bg);
+      }
+    }
+    > [data-part='close-button'] {
+      color: inherit;
+
+      &:hover,
+      &:active {
+        background: color-mix(in srgb, currentColor 20%, transparent);
+        color: inherit;
+      }
+    }
+    > [data-part='actions'] > [data-part='action-button'] {
+      background: var(--_et-pill-fg);
+      color: var(--_et-pill-bg);
+
+      &:hover,
+      &:active {
+        background: color-mix(in srgb, var(--_et-pill-fg) 85%, var(--_et-pill-bg));
+        color: var(--_et-pill-bg);
+      }
+    }
+  }
+  > [data-part='progress-bar'] {
+    background: color-mix(in srgb, var(--_et-pill-fg) 55%, transparent);
+  }
+}

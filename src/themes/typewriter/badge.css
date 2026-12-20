@@ -1,0 +1,13 @@
+/* A badge is a rubber stamp: no fill, an inked edge in the colour of its words, set a little
+   crooked. The one that must be seen (`primary`) is stamped solid. A dot stays a dot. */
+[data-empty-tortilla-component-name='badge'] {
+  --_et-bg: transparent;
+  --_et-border: 2px solid currentColor;
+
+  rotate: -2deg;
+  font-family: var(--et-font-heading);
+
+  &:empty {
+    rotate: none;
+  }
+}

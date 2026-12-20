@@ -1,0 +1,16 @@
+/* A meter is a section through a level: hatched the other way from a progress bar, closed
+   at the level by a line in the band's ink. Its name is lettered. */
+[data-empty-tortilla-component-name='meter'] {
+  > [data-part='label'] {
+    font-family: var(--et-theme-hand);
+  }
+  > [data-part='meter'] > [data-part='track'] > [data-part='fill'] {
+    border-inline-end: 1px solid var(--_et-fill);
+    background: repeating-linear-gradient(45deg, var(--_et-fill) 0 1px, transparent 1px 4px);
+
+    &[style*='size: 0%'],
+    &[style*='size: 100%'] {
+      border-inline-end-width: 0;
+    }
+  }
+}

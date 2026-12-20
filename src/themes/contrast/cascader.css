@@ -1,0 +1,9 @@
+/* The arrow that says a row opens a column is the row's own colour, so it turns with the
+   row when the row is filled with the accent. A column is wide enough for the large type. */
+[data-empty-tortilla-component-name='cascader'] {
+  --et-cascader-column-width: 14rem;
+
+  [data-part='branch-indicator'] {
+    color: inherit;
+  }
+}

@@ -1,0 +1,6 @@
+/* A list box that is always open is a box of rows, not a pill: the textarea's 18px
+   corners (text-field.css). */
+[data-empty-tortilla-component-name='select']
+  [data-part='select-wrapper']:has(> [data-part='select'][size]:not([size='0'], [size='1'])) {
+  border-radius: 18px;
+}

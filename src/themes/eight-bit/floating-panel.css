@@ -1,0 +1,53 @@
+/* A floating panel is a dialog, so dialog.css draws it as a window. Its bar is no band: it
+   lies across the window's top line, the grip, the title and the close box each on a patch of
+   the window's black cut into that line. */
+[data-empty-tortilla-component-name='floating-panel']
+  > empty-tortilla-dialog
+  > [data-empty-tortilla-component-name='dialog']
+  > [data-part='overlay']
+  > [data-part='panel']
+  > empty-tortilla-focus-trap
+  > [data-empty-tortilla-component-name='focus-trap']
+  > [data-part='header'] {
+  gap: 0;
+  min-block-size: 1.25rem;
+  padding: 0 0.5rem;
+  border-block-end: 0;
+  background: transparent;
+
+  > [data-part='move-handle'] {
+    inline-size: 1.75rem;
+    block-size: 1.25rem;
+    background: var(--et-modal-bg);
+  }
+  > [data-part='title'] {
+    flex: 0 1 auto;
+    margin-inline: 0;
+    padding-inline: 0.25rem 0.5rem;
+    background: var(--et-modal-bg);
+    line-height: 1.25rem;
+  }
+  > [data-part='close-button'] {
+    margin-inline: auto 0;
+  }
+}
+
+/* The buttons at the foot stand on their ledge: room under it, above the window's bottom
+   line. */
+[data-empty-tortilla-component-name='floating-panel']
+  > empty-tortilla-dialog
+  > [data-empty-tortilla-component-name='dialog']
+  > [data-part='overlay']
+  > [data-part='panel']
+  > empty-tortilla-focus-trap
+  > [data-empty-tortilla-component-name='focus-trap'] {
+  > [data-part='footer'],
+  > div:not([data-part]) > [data-part='step-controls'] {
+    padding-block-end: calc(var(--et-space-2) + 12px);
+  }
+  > div:not([data-part]) > [data-part='step-controls'] > [data-part='step-control'] {
+    font-family: var(--et-theme-pixel);
+    font-size: 0.625rem;
+    line-height: 1;
+  }
+}

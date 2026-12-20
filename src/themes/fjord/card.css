@@ -1,0 +1,7 @@
+/* A card's actions stand on the ledge a dialog's do (dialog.css): a band of the page's slate
+   under the hairline, round where the card is. */
+[data-empty-tortilla-component-name='card'] > [data-part='footer'] {
+  border-end-start-radius: calc(var(--et-card-radius) - var(--et-border-width));
+  border-end-end-radius: calc(var(--et-card-radius) - var(--et-border-width));
+  background: var(--et-theme-ledge);
+}

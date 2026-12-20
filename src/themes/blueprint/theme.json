@@ -1,0 +1,12 @@
+{
+  "name": "Blueprint",
+  "summary": "White hairlines on blueprint blue over a drafting grid: hatching for fills, crop marks round cards, title blocks, dimension-line rules, lettered capitals.",
+  "inspiredBy": "Technical drawings and blueprint prints",
+  "group": "Movements",
+  "tags": ["line-drawn", "technical", "grid", "square"],
+  "fonts": [
+    "https://fonts.googleapis.com/css2?family=Architects+Daughter&family=B612+Mono:ital,wght@0,400;0,700;1,400&display=swap"
+  ],
+  "fontNote": "Architects Daughter (the lettering) and B612 Mono (text and values), both under the SIL Open Font License.",
+  "order": 413
+}

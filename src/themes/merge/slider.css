@@ -1,0 +1,7 @@
+/* A slider is an input, so it fills in the blue of what is set; the green is for progress. */
+[data-empty-tortilla-component-name='slider']
+  > [data-part='control']
+  > [data-part='track']
+  > [data-part='range'] {
+  background: var(--et-accent-fg);
+}

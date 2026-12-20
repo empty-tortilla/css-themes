@@ -1,0 +1,5 @@
+/* The icon of an empty state stands on a square of its status colour, not a disc. */
+[data-empty-tortilla-component-name='empty-state']
+  > [data-part='icon']:has(> empty-tortilla-icon, > svg) {
+  border-radius: 0;
+}

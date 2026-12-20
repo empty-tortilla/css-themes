@@ -1,0 +1,16 @@
+/* What is hidden lies under a 50% dither, the grey of this desktop, with the label button in
+   the middle of it; pressed, the button inverts. */
+[data-empty-tortilla-component-name='spoiler'] {
+  > [data-part='trigger'][data-state='concealed'] {
+    background: var(--et-theme-dither);
+  }
+  > [data-part='trigger'][data-state='concealed']:hover > :not([hidden]),
+  > [data-part='trigger'][data-state='revealed']:hover {
+    box-shadow: var(--et-theme-thick);
+  }
+  > [data-part='trigger'][data-state='concealed']:active > :not([hidden]),
+  > [data-part='trigger'][data-state='revealed']:active {
+    background: var(--et-theme-ink);
+    color: var(--et-theme-paper);
+  }
+}

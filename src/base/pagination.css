@@ -1,0 +1,154 @@
+/* Pagination: a <nav> around a list of buttons, one per page, between a previous and a next.
+
+     nav
+       ul[data-part="list"]
+         li[data-part="item"]
+           button[data-part="previous-button"]   `disabled` on the first page
+           button[data-part="page-button"]       `aria-current="page"` and data-state="active" on the current one
+           span[data-part="ellipsis"]            where pages are left out
+           button[data-part="next-button"]       `disabled` on the last page
+
+   Every slot is a square of the control's height, an ellipsis too, and the digits are
+   tabular: the component always renders the same number of slots, so the row keeps its width
+   as the page changes and nothing beside it moves.
+
+   The pages are buttons at their quietest (the ghost button's properties): a row of nine
+   outlined boxes would shout. The current page is a pressed one, the toggle's properties.
+   The current page keeps the weight of the others, so taking the state never changes a
+   slot's width either. */
+empty-tortilla-pagination {
+  display: block;
+  min-inline-size: 0;
+}
+
+[data-empty-tortilla-component-name='pagination'] {
+  > [data-part='list'] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--et-pagination-gap, var(--et-space-1));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  > [data-part='list'] > [data-part='item'] {
+    display: flex;
+  }
+
+  [data-part='page-button'],
+  [data-part='previous-button'],
+  [data-part='next-button'] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--et-control-gap);
+    min-inline-size: var(--et-control-height);
+    min-block-size: var(--et-control-height);
+    margin: 0;
+    padding: 0 var(--et-space-1);
+    /* Drawn in no colour, but there: the current page's edge then takes no room of its own. */
+    border: var(--et-button-border-width) var(--et-button-border-style) transparent;
+    border-radius: var(--et-button-radius);
+    background: transparent;
+    color: var(--et-button-ghost-fg);
+    font: inherit;
+    font-family: var(--et-button-font, inherit);
+    font-size: var(--et-control-font-size);
+    font-weight: var(--et-button-font-weight);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--et-leading-tight);
+    letter-spacing: var(--et-button-tracking);
+    text-transform: var(--et-button-transform);
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      background-color var(--et-duration-fast) var(--et-ease),
+      border-color var(--et-duration-fast) var(--et-ease),
+      color var(--et-duration-fast) var(--et-ease),
+      box-shadow var(--et-duration-fast) var(--et-ease);
+
+    /* The ghost button's states, each fill with its text (button.css). */
+    &:hover:not(:disabled, [aria-current='page']) {
+      background: var(--et-button-ghost-hover-bg);
+      color: var(--et-button-ghost-hover-fg, var(--et-button-ghost-fg));
+    }
+    &:active:not(:disabled, [aria-current='page']) {
+      background: var(--et-button-active-bg);
+      color: var(--et-button-active-fg, var(--et-button-ghost-hover-fg, var(--et-button-ghost-fg)));
+    }
+    &:disabled {
+      opacity: var(--et-button-disabled-opacity, var(--et-disabled-opacity));
+      cursor: not-allowed;
+    }
+    /* A ghost button's disabled look (button.css): no plate, no edge, a theme's text. */
+    &:where(:disabled) {
+      color: var(--et-button-disabled-fg, var(--et-button-ghost-fg));
+    }
+  }
+
+  [data-part='page-button'][aria-current='page'] {
+    border-color: var(--et-toggle-on-border-color);
+    background: var(--et-toggle-on-bg);
+    box-shadow: var(--et-toggle-on-shadow);
+    color: var(--et-toggle-on-fg);
+    /* It is where you are: pressing it goes nowhere. */
+    cursor: default;
+
+    /* Forced colours keep no fill: the system's selection, as a pressed toggle's. */
+    @media (forced-colors: active) {
+      forced-color-adjust: none;
+      border-color: Highlight;
+      background: Highlight;
+      color: HighlightText;
+      outline-color: CanvasText;
+    }
+  }
+
+  /* Words or an icon slotted as `previous` or `next` get a button's padding. */
+  [data-part='previous-button']:has(> [slot]),
+  [data-part='next-button']:has(> [slot]) {
+    padding-inline: var(--et-control-padding);
+  }
+  /* Nothing slotted: the component falls back to a character ("«", "»"). A chevron is drawn
+     in its place, two sides of a small square turned 45 degrees. */
+  [data-part='previous-button'] > slot-fb:not([hidden]),
+  [data-part='next-button'] > slot-fb:not([hidden]) {
+    display: block;
+    inline-size: 0.5rem;
+    block-size: 0.5rem;
+    overflow: hidden;
+    border: 0 solid currentColor;
+    border-block-end-width: 0.09375rem;
+    border-inline-start-width: 0.09375rem;
+    font-size: 0;
+    rotate: 45deg;
+    translate: 0.125rem 0;
+
+    &:dir(rtl) {
+      rotate: -45deg;
+      translate: -0.125rem 0;
+    }
+  }
+  [data-part='next-button'] > slot-fb:not([hidden]) {
+    rotate: -135deg;
+    translate: -0.125rem 0;
+
+    &:dir(rtl) {
+      rotate: 135deg;
+      translate: 0.125rem 0;
+    }
+  }
+
+  [data-part='ellipsis'] {
+    display: inline-grid;
+    place-items: center;
+    min-inline-size: var(--et-control-height);
+    min-block-size: var(--et-control-height);
+    color: var(--et-fg-subtle);
+    font-size: var(--et-control-font-size);
+    line-height: var(--et-leading-tight);
+    user-select: none;
+  }
+}

@@ -1,0 +1,25 @@
+/* A list on the page is a slab of white clay, puffed and casting lilac, as a popup is: no
+   edge. Inside what composes a list (a select's panel, a combobox, a transfer's pane…) the
+   bigger box is the clay, and the list is flat in it. */
+[data-empty-tortilla-component-name='listbox'] {
+  border-color: transparent;
+  box-shadow:
+    var(--et-theme-puff),
+    var(--et-theme-lift) var(--et-theme-cast-lilac);
+}
+:is(
+    [data-empty-tortilla-component-name='select'],
+    [data-empty-tortilla-component-name='combobox'],
+    [data-empty-tortilla-component-name='autocomplete'],
+    [data-empty-tortilla-component-name='cascader'],
+    [data-empty-tortilla-component-name='command-palette'],
+    [data-empty-tortilla-component-name='date-picker'],
+    [data-empty-tortilla-component-name='time-picker'],
+    [data-empty-tortilla-component-name='mention'],
+    [data-empty-tortilla-component-name='rich-text'],
+    [data-empty-tortilla-component-name='transfer'],
+    [data-empty-tortilla-component-name='popover']
+  )
+  [data-empty-tortilla-component-name='listbox'] {
+  box-shadow: none;
+}

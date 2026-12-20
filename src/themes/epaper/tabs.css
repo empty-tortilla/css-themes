@@ -1,0 +1,23 @@
+/* A row of keys in a box of ink: a hairline between each two (and before the "more" key of
+   a row that folds), and the chosen one bold. */
+[data-empty-tortilla-component-name='tabs'] > [data-part='list'] {
+  [data-part='tab'] + [data-part='tab'] {
+    border-inline-start: var(--et-theme-hair);
+  }
+  &[aria-orientation='vertical'] [data-part='tab'] + [data-part='tab'] {
+    border-inline-start: 0;
+    border-block-start: var(--et-theme-hair);
+  }
+  [data-part='tab'][data-state='selected'] {
+    font-weight: 700;
+  }
+  [data-empty-tortilla-component-name='overflow-list']
+    > [data-part='list']
+    > [data-part='more']
+    > empty-tortilla-popover
+    > [data-empty-tortilla-component-name='popover']
+    > [data-part='trigger']
+    > [data-part='trigger-button'] {
+    border-inline-start: var(--et-theme-hair);
+  }
+}

@@ -1,0 +1,116 @@
+<section class="demo-section">
+  <h2 class="demo-title">Open</h2>
+  <div class="demo-grid">
+    <div class="demo-room tall">
+      <empty-tortilla-dropdown-menu label="Order 2048" default-open>
+        <empty-tortilla-menu-item value="edit">
+          <empty-tortilla-icon slot="icon" icon="lucide:pencil" size="16"></empty-tortilla-icon>
+          Edit the order
+          <kbd slot="shortcut">⌘E</kbd>
+        </empty-tortilla-menu-item>
+        <empty-tortilla-menu-item value="duplicate">
+          <empty-tortilla-icon slot="icon" icon="lucide:copy" size="16"></empty-tortilla-icon>
+          Duplicate
+          <kbd slot="shortcut">⌘D</kbd>
+        </empty-tortilla-menu-item>
+        <empty-tortilla-menu-item value="print">
+          <empty-tortilla-icon slot="icon" icon="lucide:printer" size="16"></empty-tortilla-icon>
+          Print the ticket
+          <kbd slot="shortcut">⌘P</kbd>
+        </empty-tortilla-menu-item>
+        <empty-tortilla-menu-item value="refund" disabled>
+          <empty-tortilla-icon slot="icon" icon="lucide:undo-2" size="16"></empty-tortilla-icon>
+          Refund
+        </empty-tortilla-menu-item>
+        <empty-tortilla-separator decorative="false"></empty-tortilla-separator>
+        <empty-tortilla-menu-item value="cancel" data-variant="danger">
+          <empty-tortilla-icon slot="icon" icon="lucide:trash-2" size="16"></empty-tortilla-icon>
+          Cancel the order
+        </empty-tortilla-menu-item>
+      </empty-tortilla-dropdown-menu>
+    </div>
+
+    <div class="demo-room tall">
+      <empty-tortilla-dropdown-menu label="Columns" default-open close-on-select="false">
+        <empty-tortilla-menu-item value="dish" type="menuitemcheckbox" checked
+          >Dish</empty-tortilla-menu-item
+        >
+        <empty-tortilla-menu-item value="table" type="menuitemcheckbox" checked
+          >Table</empty-tortilla-menu-item
+        >
+        <empty-tortilla-menu-item value="server" type="menuitemcheckbox"
+          >Server</empty-tortilla-menu-item
+        >
+        <empty-tortilla-menu-item value="total" type="menuitemcheckbox" checked
+          >Total</empty-tortilla-menu-item
+        >
+        <empty-tortilla-separator decorative="false"></empty-tortilla-separator>
+        <empty-tortilla-menu-item value="reset">Show every column</empty-tortilla-menu-item>
+      </empty-tortilla-dropdown-menu>
+    </div>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Triggers</h2>
+  <div class="demo-row">
+    <empty-tortilla-dropdown-menu label="Sort by">
+      <empty-tortilla-menu-item value="newest" type="menuitemradio" checked
+        >Newest first</empty-tortilla-menu-item
+      >
+      <empty-tortilla-menu-item value="table" type="menuitemradio"
+        >Table number</empty-tortilla-menu-item
+      >
+      <empty-tortilla-menu-item value="total" type="menuitemradio">Total</empty-tortilla-menu-item>
+    </empty-tortilla-dropdown-menu>
+    <empty-tortilla-dropdown-menu data-variant="primary" label="New order">
+      <empty-tortilla-menu-item value="table">For a table</empty-tortilla-menu-item>
+      <empty-tortilla-menu-item value="takeaway">To take away</empty-tortilla-menu-item>
+      <empty-tortilla-menu-item value="delivery">For delivery</empty-tortilla-menu-item>
+    </empty-tortilla-dropdown-menu>
+    <empty-tortilla-dropdown-menu data-variant="soft" label="Export">
+      <empty-tortilla-menu-item value="csv">As a spreadsheet</empty-tortilla-menu-item>
+      <empty-tortilla-menu-item value="pdf">As a PDF</empty-tortilla-menu-item>
+    </empty-tortilla-dropdown-menu>
+    <empty-tortilla-dropdown-menu
+      data-variant="ghost"
+      trigger-aria-label="More actions"
+      placement="bottom-end"
+    >
+      <empty-tortilla-menu-item value="archive">Archive</empty-tortilla-menu-item>
+      <empty-tortilla-menu-item value="share">Share</empty-tortilla-menu-item>
+    </empty-tortilla-dropdown-menu>
+    <empty-tortilla-dropdown-menu menu-label="Table 7" placement="bottom-end">
+      <empty-tortilla-button slot="trigger" aria-label="Actions for table 7">
+        <empty-tortilla-icon
+          slot="start-icon"
+          icon="lucide:ellipsis"
+          size="16"
+        ></empty-tortilla-icon>
+      </empty-tortilla-button>
+      <empty-tortilla-menu-item value="move">Move to another table</empty-tortilla-menu-item>
+      <empty-tortilla-menu-item value="bill">Bring the bill</empty-tortilla-menu-item>
+    </empty-tortilla-dropdown-menu>
+    <empty-tortilla-dropdown-menu label="Closed for the day" disabled>
+      <empty-tortilla-menu-item value="open">Open the kitchen</empty-tortilla-menu-item>
+    </empty-tortilla-dropdown-menu>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Sizes</h2>
+  <div class="demo-row">
+    <empty-tortilla-dropdown-menu data-size="sm" label="Small">
+      <empty-tortilla-menu-item value="one">Tacos</empty-tortilla-menu-item>
+      <empty-tortilla-menu-item value="two">Quesadillas</empty-tortilla-menu-item>
+    </empty-tortilla-dropdown-menu>
+    <empty-tortilla-dropdown-menu label="Medium">
+      <empty-tortilla-menu-item value="one">Tacos</empty-tortilla-menu-item>
+      <empty-tortilla-menu-item value="two">Quesadillas</empty-tortilla-menu-item>
+    </empty-tortilla-dropdown-menu>
+    <empty-tortilla-dropdown-menu data-size="lg" label="Large">
+      <empty-tortilla-menu-item value="one">Tacos</empty-tortilla-menu-item>
+      <empty-tortilla-menu-item value="two">Quesadillas</empty-tortilla-menu-item>
+    </empty-tortilla-dropdown-menu>
+  </div>
+</section>

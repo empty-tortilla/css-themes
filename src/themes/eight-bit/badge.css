@@ -1,0 +1,13 @@
+/* A badge is a small block in the pixel face, its corners stepped by half an art pixel. A
+   badge with nothing in it is a single square pixel. */
+[data-empty-tortilla-component-name='badge'] {
+  --et-badge-ghost-border: 2px solid var(--_et-edge);
+
+  font-family: var(--et-theme-pixel);
+  line-height: 1;
+  clip-path: var(--et-theme-notch);
+
+  &:empty {
+    clip-path: none;
+  }
+}

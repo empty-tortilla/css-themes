@@ -1,0 +1,7 @@
+/* An alert on the page is a frame round nothing; a toast floats over the page, so it is a
+   panel: the popup's black (white by day), in its line, with the tone's edge down the start. */
+[data-empty-tortilla-component-name='toast']
+  > empty-tortilla-alert
+  > [data-empty-tortilla-component-name='alert'] {
+  background: var(--et-popup-bg);
+}

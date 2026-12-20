@@ -1,0 +1,16 @@
+/* A card reads as one open sheet: the header runs straight into the body with no rule
+   between them, and the footer (the row of actions under a post) sits under a hairline that
+   stops at the padding on both sides instead of running to the card's edges. */
+[data-empty-tortilla-component-name='card'] {
+  > [data-part='header'] {
+    padding-block-end: 0;
+    border-block-end: 0;
+  }
+  > [data-part='header'] ~ [data-part='body'] {
+    padding-block-start: var(--et-space-3);
+  }
+  > [data-part='footer'] {
+    margin-inline: var(--et-card-padding);
+    padding-inline: 0;
+  }
+}

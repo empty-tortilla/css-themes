@@ -1,0 +1,38 @@
+<section class="demo-section">
+  <h2 class="demo-title">Plain, required, and with something beside the text</h2>
+  <div class="demo-stack">
+    <empty-tortilla-label label="Table number"></empty-tortilla-label>
+    <empty-tortilla-label label="Name on the order" required></empty-tortilla-label>
+    <empty-tortilla-label
+      label="Delivery address"
+      required
+      required-indicator-text="(required)"
+    ></empty-tortilla-label>
+    <empty-tortilla-label label="Heat">
+      <empty-tortilla-icon slot="start" icon="lucide:flame" size="14"></empty-tortilla-icon>
+    </empty-tortilla-label>
+    <empty-tortilla-label label="Allergies">
+      <span slot="end">Optional</span>
+    </empty-tortilla-label>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">The state of the control it names</h2>
+  <div class="demo-stack">
+    <empty-tortilla-label label="Email" state="invalid" required></empty-tortilla-label>
+    <empty-tortilla-label label="Closed for the day" state="disabled"></empty-tortilla-label>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Where it is met: over a control, in a field</h2>
+  <div class="demo-stack demo-narrow">
+    <empty-tortilla-text-field
+      label="Name on the order"
+      required
+      placeholder="Frida"
+    ></empty-tortilla-text-field>
+    <empty-tortilla-checkbox label="Extra salsa on the side"></empty-tortilla-checkbox>
+  </div>
+</section>

@@ -1,0 +1,21 @@
+/* Off, the switch is a groove with a white ball in it; on, the groove fills up into a puffed
+   violet pill and the ball rolls over, springing past its stop and back. Pressed, the ball
+   squashes. */
+[data-empty-tortilla-component-name='switch'] {
+  > [data-part='track'] > [data-empty-tortilla-component-name='toggle'][aria-checked='true'] {
+    box-shadow:
+      var(--et-theme-puff),
+      var(--et-theme-lift-sm) var(--et-theme-cast-violet);
+  }
+
+  [data-part='thumb'] {
+    transition:
+      translate var(--et-duration-slow) var(--et-ease-spring),
+      scale var(--et-duration) var(--et-ease-spring);
+  }
+  > [data-part='track']
+    > [data-empty-tortilla-component-name='toggle']:active:not(:disabled, [aria-readonly='true'])
+    > [data-part='thumb'] {
+    scale: 1.2 0.85;
+  }
+}

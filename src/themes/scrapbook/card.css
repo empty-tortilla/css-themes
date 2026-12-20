@@ -1,0 +1,9 @@
+/* A card is a grey board with no edge, flat until the pointer is over it: then it lifts on a
+   soft, wide shadow. */
+[data-empty-tortilla-component-name='card'] {
+  transition: box-shadow var(--et-duration) var(--et-ease);
+
+  &:hover {
+    box-shadow: var(--et-theme-lift);
+  }
+}

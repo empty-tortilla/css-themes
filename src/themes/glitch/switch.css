@@ -1,0 +1,14 @@
+/* A switch is a slot with a square block in it. With the keyboard on it, the outline gets the
+   targeting box's corners, as every control here does. */
+[data-empty-tortilla-component-name='switch']
+  > [data-part='track']
+  > [data-empty-tortilla-component-name='toggle'] {
+  &:focus-visible::after {
+    content: '';
+    position: absolute;
+    inset: calc((var(--et-ring-offset) + var(--et-ring-width)) * -1 - 1px);
+    background: var(--et-theme-brackets);
+    color: var(--et-ring);
+    pointer-events: none;
+  }
+}

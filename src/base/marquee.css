@@ -1,0 +1,149 @@
+/* Marquee: a ticker. The page's content (`content`) and a copy of it (`content-clone`) side by
+   side in a `track` that the component slides, so the loop has no seam; the outer element
+   clips it. With `controls`, a `play-pause-button` comes first, and the content passes under
+   it. Under reduced motion (or `disableAnimations`) the state is `static`: one copy, standing
+   still, in a box that scrolls sideways.
+
+   The marquee is a strip with no box of its own: the page decides what it runs across. What
+   is here is the rhythm and the edges.
+     - The component's `gap` is the space between the two copies. The same space is put
+       between the things in a copy, so the loop is even all the way round.
+     - While it moves, what enters and leaves fades at the edges (`--et-marquee-fade`, 0 for a
+       hard edge) instead of being cut by them.
+     - The pause button hides what passes under it with a patch of the ground the marquee
+       runs across: the page's colour, or `--et-marquee-ground` where it is something else.
+
+   The copy holds each component as a <span> with the component's attributes: what a theme
+   says on a tag (`data-tone`, `data-variant`) reaches the first copy only. */
+empty-tortilla-marquee {
+  display: block;
+  min-inline-size: 0;
+}
+
+[data-empty-tortilla-component-name='marquee'] {
+  --_et-fade: var(--et-marquee-fade, var(--et-space-8));
+
+  display: flex;
+  align-items: center;
+  max-inline-size: 100%;
+
+  /* A mask reads only how opaque the gradient is: `currentColor` stands for "all of it". */
+  &[data-state='animating'] {
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      currentColor var(--_et-fade),
+      currentColor calc(100% - var(--_et-fade)),
+      transparent
+    );
+  }
+  /* With the button, the content goes under it at the start: only the far edge fades. */
+  &[data-state='animating']:has(> [data-part='play-pause-button']) {
+    mask-image: linear-gradient(to right, currentColor calc(100% - var(--_et-fade)), transparent);
+
+    &:dir(rtl) {
+      mask-image: linear-gradient(to left, currentColor calc(100% - var(--_et-fade)), transparent);
+    }
+  }
+  /* Standing still, it scrolls by hand. */
+  &[data-state='static'] {
+  }
+
+  > [data-part='track'] {
+    flex: none;
+    align-items: center;
+  }
+  > [data-part='track'] > [data-part='content'],
+  > [data-part='track'] > [data-part='content-clone'] {
+    align-items: center;
+    /* The track's gap, which the component writes inline. */
+    gap: inherit;
+    white-space: nowrap;
+  }
+
+  /* Pause and play. The content passes under the button, so the button has to hide it, and
+     a theme's plain button may be see-through, or have no fill at all (an outlined one). So
+     the button stands on a patch of the ground it is on, and the theme's fill is laid over
+     that patch. The ground is the page's colour; a marquee that runs across something else
+     is told so with `--et-marquee-ground`. */
+  > [data-part='play-pause-button'] {
+    position: relative;
+    isolation: isolate;
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    inline-size: var(--et-icon-button-size);
+    block-size: var(--et-icon-button-size);
+    margin: 0;
+    margin-inline-end: var(--et-space-2);
+    padding: 0;
+    border-width: var(--et-button-border-width);
+    border-style: var(--et-button-border-style);
+    border-color: var(--et-button-border-color);
+    border-radius: var(--et-icon-button-radius);
+    background: var(--et-marquee-ground, var(--et-bg));
+    color: var(--et-button-fg);
+    font: inherit;
+    line-height: 1;
+    cursor: pointer;
+    transition:
+      border-color var(--et-duration-fast) var(--et-ease),
+      color var(--et-duration-fast) var(--et-ease);
+
+    /* The fill, over the patch and under the sign. */
+    &::before {
+      content: '';
+      position: absolute;
+      inset: calc(var(--et-button-border-width) * -1);
+      z-index: -1;
+      border-radius: inherit;
+      background: var(--et-button-bg);
+      pointer-events: none;
+      transition: background-color var(--et-duration-fast) var(--et-ease);
+    }
+
+    /* Each fill with its text (button.css). */
+    &:hover {
+      border-color: var(--et-button-hover-border-color);
+      color: var(--et-button-hover-fg);
+
+      &::before {
+        background: var(--et-button-hover-bg);
+      }
+    }
+    &:active {
+      color: var(--et-button-active-fg, var(--et-button-hover-fg));
+
+      &::before {
+        background: var(--et-button-active-bg);
+      }
+    }
+    /* The outer element clips: the ring is drawn inside the button. */
+    &:focus-visible {
+      outline-offset: calc(var(--et-ring-width) * -2);
+    }
+
+    /* Nothing slotted: the component falls back to a character ("⏸", "▶"). The glyph is
+       drawn in its place: two bars while it plays, a triangle while it is paused. */
+    > slot-fb:not([hidden]) {
+      display: block;
+      box-sizing: border-box;
+      inline-size: 0.625rem;
+      block-size: 0.75rem;
+      overflow: hidden;
+      border-inline: 0.1875rem solid currentColor;
+      font-size: 0;
+    }
+    &[data-state='paused'] > slot-fb:not([hidden]) {
+      border: 0;
+      background: currentColor;
+      clip-path: polygon(0 0, 100% 50%, 0 100%);
+      translate: 0.0625rem 0;
+
+      /* Forced colours keep no fill: the triangle in the button's text colour. */
+      @media (forced-colors: active) {
+        background: ButtonText;
+      }
+    }
+  }
+}

@@ -1,0 +1,9 @@
+/* A knob is a dial, and a dial is round: its face and the ring of its track keep their
+   circle (the cut corners would leave a ring only at four points). What travels on it, the
+   indicator, is a diamond like every other thumb. */
+[data-empty-tortilla-component-name='knob'] {
+  [data-part='dial'],
+  [data-part='dial'] > [data-part='track'] {
+    corner-shape: round;
+  }
+}

@@ -1,0 +1,22 @@
+/* A popconfirm is a question on the centre line, as a dialog's is: the heading, its
+   description and the two answers under them, a size down from a dialog's. */
+[data-empty-tortilla-component-name='popconfirm']
+  > empty-tortilla-popover
+  > [data-empty-tortilla-component-name='popover']
+  > [data-part='panel']
+  > [data-part='prompt'] {
+  --et-title-font-size: var(--et-text-lg);
+
+  text-align: center;
+
+  > [data-part='actions'] {
+    justify-content: center;
+  }
+}
+
+/* The answer at work shows a ring that turns: it stays round, a shape, not a corner to cut. */
+[data-empty-tortilla-component-name='popconfirm']
+  [data-part='actions']
+  > [data-part='confirm-button'][aria-disabled='true']::before {
+  corner-shape: round;
+}

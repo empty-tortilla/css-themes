@@ -1,0 +1,9 @@
+/* A thumb is a diamond, the radio's shape (radio.css): a square stood on its point, yellow
+   with an ink edge. Its ring turns with it. */
+[data-empty-tortilla-component-name='slider']
+  > [data-part='control']
+  > [data-part='track']
+  > [data-part='thumb'] {
+  rotate: 45deg;
+  scale: 0.9;
+}

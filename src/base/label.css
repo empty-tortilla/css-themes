@@ -1,0 +1,38 @@
+/* Label: the name of a control, above it in a field or beside it (checkbox, radio, switch).
+   Rendered as a <label>, or as whatever `as` names (a fieldset's <legend>).
+
+   `--et-label-font` sets labels in a typeface of their own (unset: the text around them).
+   Beside a checkbox, a radio or a switch, `--et-choice-label-*` say otherwise (checkbox.css). */
+[data-empty-tortilla-component-name='label'] {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--et-space-1);
+  margin: 0;
+  padding: 0;
+  color: var(--et-label-fg);
+  font-family: var(--et-label-font, inherit);
+  font-size: var(--et-label-font-size);
+  font-weight: var(--et-label-font-weight);
+  line-height: var(--et-leading-tight);
+  letter-spacing: var(--et-label-tracking);
+  text-transform: var(--et-label-transform);
+
+  /* The start and end wrappers are always rendered: an unused one must not take a gap. */
+  > [data-part='start']:empty,
+  > [data-part='end']:empty {
+    display: none;
+  }
+  > [data-part='start'],
+  > [data-part='end'] {
+    display: inline-flex;
+    align-self: center;
+    color: var(--et-fg-subtle);
+    font-weight: var(--et-weight-normal);
+  }
+  > [data-part='required-indicator'] {
+    color: var(--et-required-fg);
+  }
+  &[data-state='disabled'] {
+    color: var(--et-fg-disabled);
+  }
+}

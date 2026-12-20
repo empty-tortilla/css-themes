@@ -1,0 +1,12 @@
+/* A floating panel's bar is its window's title: over a hairline of ink, as every window's
+   title is (dialog.css). */
+[data-empty-tortilla-component-name='floating-panel']
+  > empty-tortilla-dialog
+  > [data-empty-tortilla-component-name='dialog']
+  > [data-part='overlay']
+  > [data-part='panel']
+  > empty-tortilla-focus-trap
+  > [data-empty-tortilla-component-name='focus-trap']
+  > [data-part='header'] {
+  border-block-end-color: currentColor;
+}

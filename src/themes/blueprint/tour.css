@@ -1,0 +1,20 @@
+/* The tour's own buttons are lettered as buttons are; the way out is dashed, as a ghost
+   button is. */
+[data-empty-tortilla-component-name='tour']
+  > empty-tortilla-popover
+  > [data-empty-tortilla-component-name='popover']
+  > [data-part='panel']
+  > div
+  > [data-part='step-panel']
+  > slot-fb[name='controls']
+  > [data-part='controls'] {
+  > button {
+    font-family: var(--et-theme-hand);
+  }
+  > [data-part='skip-button'] {
+    --_et-border-color: var(--et-line);
+    --_et-hover-border-color: var(--et-theme-ink);
+
+    border-style: dashed;
+  }
+}

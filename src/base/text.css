@@ -1,0 +1,78 @@
+/* Text: the type scale. One element, whose tag follows `variant` (or `as`) and which carries
+   the variant as `data-variant`:
+     h1 … h6      headings, in `--et-font-heading`, from `--et-text-4xl` down to `--et-text-md`
+     body         a paragraph of the page's own text
+     caption      small print: under a picture, beside a figure
+     blockquote   a quotation, set off by a bar
+
+   It sets type and nothing else. The colour is whatever the text around it has (only a caption
+   is quieter), and there are no margins: the page spaces its text, as it does everything. */
+empty-tortilla-text {
+  display: block;
+  min-inline-size: 0;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+[data-empty-tortilla-component-name='text'] {
+  display: block;
+  margin: 0;
+  padding: 0;
+  font-size: var(--et-page-font-size);
+  font-weight: var(--et-weight-normal);
+  line-height: var(--et-leading);
+  letter-spacing: var(--et-tracking);
+  /* A long word (an address, a file name) breaks rather than widen the page. */
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+
+  &:is(
+    [data-variant='h1'],
+    [data-variant='h2'],
+    [data-variant='h3'],
+    [data-variant='h4'],
+    [data-variant='h5'],
+    [data-variant='h6']
+  ) {
+    font-family: var(--et-font-heading);
+    font-weight: var(--et-heading-weight);
+    line-height: var(--et-leading-tight);
+    letter-spacing: var(--et-heading-tracking);
+    text-transform: var(--et-heading-transform);
+    text-wrap: balance;
+  }
+  &[data-variant='h1'] {
+    font-size: var(--et-text-4xl);
+  }
+  &[data-variant='h2'] {
+    font-size: var(--et-text-3xl);
+  }
+  &[data-variant='h3'] {
+    font-size: var(--et-text-2xl);
+  }
+  &[data-variant='h4'] {
+    font-size: var(--et-text-xl);
+  }
+  &[data-variant='h5'] {
+    font-size: var(--et-text-lg);
+  }
+  &[data-variant='h6'] {
+    font-size: var(--et-text-md);
+  }
+
+  &[data-variant='caption'] {
+    color: var(--et-fg-subtle);
+    font-size: var(--et-text-xs);
+  }
+
+  &[data-variant='blockquote'] {
+    padding-inline-start: var(--et-space-4);
+    border-inline-start: var(
+      --et-text-quote-border,
+      calc(var(--et-border-width) + 2px) var(--et-border-style) var(--et-accent)
+    );
+    font-size: var(--et-text-lg);
+  }
+}

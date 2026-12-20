@@ -1,0 +1,51 @@
+<section class="demo-section">
+  <h2 class="demo-title">Shapes</h2>
+  <div class="demo-row">
+    <empty-tortilla-skeleton variant="circle"></empty-tortilla-skeleton>
+    <empty-tortilla-skeleton variant="text" width="12rem"></empty-tortilla-skeleton>
+    <empty-tortilla-skeleton variant="rect" width="7rem"></empty-tortilla-skeleton>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">An order, loading</h2>
+  <div class="demo-stack demo-narrow">
+    <div class="demo-row">
+      <empty-tortilla-skeleton
+        variant="circle"
+        loading-label="Loading the order"
+      ></empty-tortilla-skeleton>
+      <div class="demo-stack" style="flex: 1; gap: var(--et-space-2)">
+        <empty-tortilla-skeleton live="off" width="70%"></empty-tortilla-skeleton>
+        <empty-tortilla-skeleton live="off" width="45%"></empty-tortilla-skeleton>
+      </div>
+    </div>
+    <empty-tortilla-skeleton live="off" variant="rect" height="9rem"></empty-tortilla-skeleton>
+    <div class="demo-stack" style="gap: var(--et-space-2)">
+      <empty-tortilla-skeleton live="off"></empty-tortilla-skeleton>
+      <empty-tortilla-skeleton live="off"></empty-tortilla-skeleton>
+      <empty-tortilla-skeleton live="off" width="60%"></empty-tortilla-skeleton>
+    </div>
+    <div class="demo-row">
+      <empty-tortilla-skeleton live="off" variant="rect" width="6rem"></empty-tortilla-skeleton>
+      <empty-tortilla-skeleton live="off" variant="rect" width="6rem"></empty-tortilla-skeleton>
+    </div>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Standing still</h2>
+  <div class="demo-row">
+    <empty-tortilla-skeleton
+      variant="circle"
+      disable-animations
+      live="off"
+    ></empty-tortilla-skeleton>
+    <empty-tortilla-skeleton
+      variant="text"
+      width="12rem"
+      disable-animations
+      live="off"
+    ></empty-tortilla-skeleton>
+  </div>
+</section>

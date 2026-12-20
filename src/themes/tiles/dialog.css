@@ -1,0 +1,58 @@
+/* A dialog is a band: a strip of cobalt right across the window, in the middle of it, with
+   its content in a column at the centre of the strip. Drawers and the panels that are built
+   on a dialog (a sheet, a floating panel, a command palette) stay boxes. */
+:not(
+    [data-empty-tortilla-component-name='sheet'],
+    [data-empty-tortilla-component-name='floating-panel'],
+    [data-empty-tortilla-component-name='command-palette']
+  )
+  > empty-tortilla-dialog
+  > [data-empty-tortilla-component-name='dialog']
+  > [data-part='overlay']:has(> [data-part='panel']:not([data-side])) {
+  padding-inline: 0;
+
+  > [data-part='panel'] {
+    /* On the colour, cobalt would vanish in the dark: white stands in for it there. */
+    --et-accent: light-dark(#0a76bc, #ffffff);
+    --et-accent-hover: light-dark(#045c9a, #e4e6eb);
+    --et-on-accent: light-dark(#ffffff, #045c9a);
+    --et-accent-fg: light-dark(#045c9a, #ffffff);
+    --et-line: light-dark(rgb(0 0 0 / 0.25), rgb(255 255 255 / 0.4));
+    --et-button-hover-bg: light-dark(rgb(0 0 0 / 0.08), rgb(255 255 255 / 0.16));
+    --et-button-soft-bg: light-dark(rgb(255 255 255 / 0.6), rgb(0 0 0 / 0.3));
+    --et-button-ghost-hover-bg: light-dark(rgb(0 0 0 / 0.08), rgb(255 255 255 / 0.16));
+    --et-button-primary-bg: light-dark(#0a76bc, #ffffff);
+    --et-button-primary-fg: light-dark(#ffffff, #045c9a);
+    --et-button-primary-hover-bg: light-dark(#045c9a, #e4e6eb);
+    --et-button-primary-active-bg: light-dark(#000000, #ffffff);
+    --et-icon-button-hover-bg: light-dark(rgb(0 0 0 / 0.08), rgb(255 255 255 / 0.16));
+    --et-toggle-on-bg: light-dark(#0a76bc, #ffffff);
+    --et-toggle-on-fg: light-dark(#ffffff, #045c9a);
+    --et-toggle-on-border-color: light-dark(#0a76bc, #ffffff);
+    --et-toggle-on-hover-bg: light-dark(#045c9a, #e4e6eb);
+    --et-check-bg: transparent;
+    --et-check-checked-bg: transparent;
+    --et-switch-bg: transparent;
+    --et-switch-checked-bg: light-dark(#0a76bc, #ffffff);
+    --et-switch-thumb-checked-bg: #000000;
+    --et-track-bg: light-dark(rgb(0 0 0 / 0.12), rgb(0 0 0 / 0.35));
+    --et-fill-bg: light-dark(#0a76bc, #ffffff);
+    --et-tab-fg: var(--et-theme-on-tile-muted);
+    --et-table-bg: transparent;
+    --et-table-header-bg: transparent;
+    --et-table-border-color: light-dark(rgb(0 0 0 / 0.25), rgb(255 255 255 / 0.4));
+    --et-table-row-hover-bg: light-dark(rgb(0 0 0 / 0.06), rgb(255 255 255 / 0.1));
+    --et-day-selected-bg: light-dark(#0a76bc, #ffffff);
+    --et-day-selected-fg: light-dark(#ffffff, #045c9a);
+    --et-link-fg: light-dark(#045c9a, #ffffff);
+    --et-link-hover-fg: var(--et-fg);
+    --et-avatar-bg: light-dark(#0a76bc, rgb(0 0 0 / 0.35));
+    --et-spinner-color: light-dark(#0a76bc, #ffffff);
+
+    inline-size: 100%;
+    padding-inline: max(var(--et-modal-padding), calc((100% - var(--et-modal-width)) / 2));
+    border-color: transparent;
+    background: var(--et-theme-tile);
+    color: var(--et-fg);
+  }
+}

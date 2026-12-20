@@ -1,0 +1,122 @@
+/* A banner with a title is a card with a header strip: the strip runs edge to edge across the
+   top in the tone's own colour and holds the icon (inverted, a disc of the strip's text
+   colour), the title and the close button; the description and the actions sit on the white
+   card below it. With only a title the strip is the whole banner.
+
+   The strip is the box's ::after, placed as a grid item over the first row and pulled out
+   into the padding by negative margins, behind the parts (the box is isolated, so a
+   negative z-index stays inside it).
+
+   A banner with no title is the quieter kind that sits inside content: a tint of the tone,
+   no bevel, the icon in the tone's colour. */
+[data-empty-tortilla-component-name='alert'] {
+  --_et-band: var(--et-theme-band-info);
+  --_et-on-band: var(--et-theme-on-band-info);
+  --_et-strip: 0.625rem;
+
+  &[data-variant='success'] {
+    --_et-band: var(--et-theme-band-success);
+    --_et-on-band: var(--et-theme-on-band-success);
+  }
+  &[data-variant='warning'] {
+    --_et-band: var(--et-theme-band-warning);
+    --_et-on-band: var(--et-theme-on-band-warning);
+  }
+  &[data-variant='error'] {
+    --_et-band: var(--et-theme-band-danger);
+    --_et-on-band: var(--et-theme-on-band-danger);
+  }
+}
+
+empty-tortilla-alert {
+  &[data-tone='accent'] > [data-empty-tortilla-component-name='alert'] {
+    --_et-band: var(--et-theme-band-accent);
+    --_et-on-band: var(--et-theme-on-band-accent);
+  }
+  &[data-tone='info'] > [data-empty-tortilla-component-name='alert'] {
+    --_et-band: var(--et-theme-band-info);
+    --_et-on-band: var(--et-theme-on-band-info);
+  }
+  &[data-tone='success'] > [data-empty-tortilla-component-name='alert'] {
+    --_et-band: var(--et-theme-band-success);
+    --_et-on-band: var(--et-theme-on-band-success);
+  }
+  &[data-tone='warning'] > [data-empty-tortilla-component-name='alert'] {
+    --_et-band: var(--et-theme-band-warning);
+    --_et-on-band: var(--et-theme-on-band-warning);
+  }
+  &[data-tone='danger'] > [data-empty-tortilla-component-name='alert'] {
+    --_et-band: var(--et-theme-band-danger);
+    --_et-on-band: var(--et-theme-on-band-danger);
+  }
+}
+
+/* With a title: the strip. (A toast is an alert too; toast.css dresses that one.) */
+empty-tortilla-alert:not([data-empty-tortilla-component-name='toast'] > *)
+  > [data-empty-tortilla-component-name='alert']:has(> [data-part='title']:not(:empty)) {
+  isolation: isolate;
+  padding: var(--_et-strip) var(--et-space-4);
+
+  &::after {
+    content: '';
+    grid-area: 1 / 1 / 2 / -1;
+    align-self: stretch;
+    justify-self: stretch;
+    z-index: -1;
+    margin-block: calc(var(--_et-strip) * -1);
+    margin-inline: calc(var(--et-space-4) * -1);
+    border-start-start-radius: var(--et-alert-radius);
+    border-start-end-radius: var(--et-alert-radius);
+    background: var(--_et-band);
+    pointer-events: none;
+  }
+  /* Nothing under the title: the strip is the whole banner, round at every corner. */
+  &:not(:has(> [data-part='description']:not(:empty), > [data-part='actions']:not(:empty)))::after {
+    border-radius: var(--et-alert-radius);
+  }
+
+  > [data-part='title'] {
+    grid-row: 1;
+    color: var(--_et-on-band);
+    font-size: var(--et-text-sm);
+  }
+  > [data-part='icon'] {
+    color: var(--_et-on-band);
+
+    &:empty {
+      background: var(--_et-on-band);
+    }
+    &:empty::before {
+      background: var(--_et-band);
+    }
+  }
+  > [data-part='close-button'] {
+    color: var(--_et-on-band);
+
+    &:hover,
+    &:active {
+      background: color-mix(in srgb, var(--_et-on-band) 14%, transparent);
+      color: var(--_et-on-band);
+    }
+  }
+  /* What follows the strip keeps clear of it. */
+  > [data-part='description']:not(:empty),
+  > [data-part='description']:empty + [data-part='actions'] {
+    margin-block-start: calc(var(--_et-strip) * 2 - var(--et-space-1));
+  }
+  > [data-part='description'] {
+    color: var(--et-fg);
+  }
+}
+
+/* Without a title: a tint, flat on what it sits on. */
+empty-tortilla-alert
+  > [data-empty-tortilla-component-name='alert']:not(:has(> [data-part='title']:not(:empty))) {
+  --et-alert-tint: 1;
+
+  box-shadow: none;
+
+  > [data-part='description'] {
+    color: var(--et-fg);
+  }
+}

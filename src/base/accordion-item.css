@@ -1,0 +1,33 @@
+/* Accordion item: one section of an accordion. It renders no element of its own, only an
+   `empty-tortilla-collapsible`, so the tag is the outer element: it carries the name and
+   `data-state="open | closed | disabled"`.
+
+     empty-tortilla-accordion-item[data-state]
+       collapsible                      (collapsible.css draws the header, the chevron and
+         [data-part="heading"]           the content: none of that is repeated here)
+           button[data-part="trigger"]
+         [data-part="content"]
+
+   On its own a collapsible is a card. In an accordion the accordion is the card and this is
+   a row of it: the collapsible gives up its border, corners, fill and shadow, and a hairline
+   parts each row from the one above. `--et-accordion-divider` is that hairline. */
+empty-tortilla-accordion-item {
+  display: block;
+  min-inline-size: 0;
+
+  & + & {
+    border-block-start: var(
+      --et-accordion-divider,
+      var(--et-border-width) var(--et-border-style) var(--et-line)
+    );
+  }
+}
+
+[data-empty-tortilla-component-name='accordion-item'] {
+  > empty-tortilla-collapsible > [data-empty-tortilla-component-name='collapsible'] {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+}

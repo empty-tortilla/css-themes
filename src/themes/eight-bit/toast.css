@@ -1,0 +1,28 @@
+/* A toast is a message box that floats: framed in its tone's colour, its countdown a row of
+   whole pixels along the bottom, its action a button in the pixel face. */
+[data-empty-tortilla-component-name='toast'] {
+  --et-toast-progress-size: 4px;
+
+  box-shadow:
+    0 -4px 0 0 var(--_et-tone),
+    0 4px 0 0 var(--_et-tone),
+    -4px 0 0 0 var(--_et-tone),
+    4px 0 0 0 var(--_et-tone);
+
+  > empty-tortilla-alert > [data-empty-tortilla-component-name='alert'] {
+    margin: 0;
+
+    > [data-part='actions'] > [data-part='action-button'] {
+      margin-block-end: 8px;
+      font-family: var(--et-theme-pixel);
+      font-size: 0.625rem;
+      line-height: 1;
+    }
+  }
+  > [data-part='progress-bar'] {
+    animation-timing-function: steps(24, end);
+  }
+  @media (forced-colors: active) {
+    border: 2px solid CanvasText;
+  }
+}

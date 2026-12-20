@@ -1,0 +1,25 @@
+/* The card under the dividers: the selected tab's card, ruled on three sides (the fourth is
+   the rule the tabs stand on). Beside a column of tabs it is the page again. */
+empty-tortilla-tab-panel {
+  --et-tab-panel-gap: 0px;
+
+  padding: var(--et-space-4) var(--et-space-5);
+  border: 2px solid var(--et-line-strong);
+  border-block-start: 0;
+  border-radius: 0 0 var(--et-radius-lg) var(--et-radius-lg);
+  background: var(--et-surface);
+
+  &[hidden] {
+    padding: 0;
+    border: 0;
+  }
+}
+
+[data-empty-tortilla-component-name='tabs']:has(> [data-part='list'][aria-orientation='vertical'])
+  > empty-tortilla-tab-panel {
+  --et-tab-panel-gap: var(--et-space-4);
+
+  padding: 0;
+  border: 0;
+  background: none;
+}

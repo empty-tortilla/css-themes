@@ -1,0 +1,296 @@
+/* Image cropper: a frame to drag and resize over a picture, and what is outside it dimmed.
+
+     [image-cropper]                  data-state="default | invalid | readonly | disabled",
+                                      data-loaded="true" once the picture is in
+       [data-part="stage"]            hugs the picture; the frame is placed in it (inline)
+         [data-part="image"]          the <img>
+         [data-part="crop"]           the frame, focusable; data-dragging="move | resize"
+           [data-part="handle"]       eight of them, data-edge="nw | n | ne | e | se | s | sw | w"
+       [data-part="controls"]         `showControls`: a group of `control-button`s that move
+                                      and resize the frame without a drag (data-action)
+
+   The label, the helper and the error text are drawn by the field the component renders
+   itself through. The component is as wide as its picture: the helper, the error and the
+   buttons wrap at that width, they do not widen it.
+
+   The picture keeps its own size and shape, up to the width there is and up to
+   `--et-image-cropper-max-height`. Give the tag a `max-inline-size` for a narrower one: not
+   the image, whose width the component caps itself.
+
+   Everything drawn on the picture (the frame, the thirds, the handles) is in the colour the
+   contract keeps for what lies over media, light in both schemes, and the handles wear a dark
+   edge: they show on a pale picture and on a dark one. The dimming is the frame's own shadow,
+   which the stage clips; so a handle is drawn inside the frame, where it stays whole when the
+   frame touches the picture's edge. The compass points of `data-edge` are the picture's, not
+   the text's: the handles are placed with physical sides, in a right-to-left page too. */
+empty-tortilla-image-cropper {
+  display: block;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+}
+
+[data-empty-tortilla-component-name='image-cropper'] {
+  --_et-on: var(--et-image-cropper-frame-color, var(--et-on-media));
+  --_et-grid: var(
+    --et-image-cropper-grid-color,
+    color-mix(in srgb, var(--_et-on) 45%, transparent)
+  );
+  /* The square a handle answers the pointer in, and how thick its mark is drawn. */
+  --_et-handle: var(--et-image-cropper-handle-size, 1.5rem);
+  --_et-mark: var(--et-image-cropper-handle-thickness, 3px);
+
+  min-inline-size: 0;
+
+  /* As wide as the picture, whatever the words under it: these take the width they are
+     given and ask for none. */
+  > empty-tortilla-field > [data-empty-tortilla-component-name='field'] > [data-part='helper'],
+  > empty-tortilla-field > [data-empty-tortilla-component-name='field'] > [data-part='error'],
+  [data-part='controls'] {
+    inline-size: 0;
+    min-inline-size: 100%;
+  }
+
+  /* ── The picture ────────────────────────────────────────────────────────────────────── */
+  [data-part='stage'] {
+    align-self: flex-start;
+    /* Clips the dimming, which is the frame's shadow. */
+    overflow: hidden;
+    border-radius: var(--et-image-cropper-radius, var(--et-radius));
+    vertical-align: top;
+  }
+  [data-part='image'] {
+    max-block-size: var(--et-image-cropper-max-height, 20rem);
+    user-select: none;
+  }
+  /* No picture yet: the place it will take, inside a line of the style
+     `--et-image-cropper-empty-outline-style` (dashed). */
+  &:not([data-loaded='true']) [data-part='stage'] {
+    inline-size: var(--et-image-cropper-empty-width, 16rem);
+    min-block-size: var(--et-image-cropper-empty-height, 8rem);
+    background: var(--et-subtle);
+    outline-width: var(--et-border-width);
+    outline-style: var(--et-image-cropper-empty-outline-style, dashed);
+    outline-color: var(--et-line-strong);
+    outline-offset: calc(var(--et-border-width) * -1);
+  }
+  &[data-state='invalid'] [data-part='stage'] {
+    outline: var(--et-ring-width) solid var(--et-field-invalid-border-color);
+    outline-offset: 0;
+  }
+  &[data-state='invalid']:not([data-loaded='true']) [data-part='stage'] {
+    outline-width: var(--et-border-width);
+    outline-style: var(--et-image-cropper-empty-outline-style, dashed);
+    outline-color: var(--et-field-invalid-border-color);
+    outline-offset: calc(var(--et-border-width) * -1);
+  }
+  &[data-state='disabled'] [data-part='stage'] {
+    opacity: var(--et-disabled-opacity);
+  }
+
+  /* ── The frame ──────────────────────────────────────────────────────────────────────────
+     A hairline, the thirds inside it, and around it the dimming. The outline is the frame
+     where shadows are not painted (forced colours); with the keyboard it is the ring, inside
+     the frame: the stage would clip one outside. */
+  [data-part='crop'] {
+    background:
+      linear-gradient(
+        to right,
+        transparent calc(100% / 3 - var(--et-border-width) / 2),
+        var(--_et-grid) 0 calc(100% / 3 + var(--et-border-width) / 2),
+        transparent 0 calc(200% / 3 - var(--et-border-width) / 2),
+        var(--_et-grid) 0 calc(200% / 3 + var(--et-border-width) / 2),
+        transparent 0
+      ),
+      linear-gradient(
+        to bottom,
+        transparent calc(100% / 3 - var(--et-border-width) / 2),
+        var(--_et-grid) 0 calc(100% / 3 + var(--et-border-width) / 2),
+        transparent 0 calc(200% / 3 - var(--et-border-width) / 2),
+        var(--_et-grid) 0 calc(200% / 3 + var(--et-border-width) / 2),
+        transparent 0
+      );
+    box-shadow:
+      inset 0 0 0 var(--et-border-width) var(--_et-on),
+      0 0 0 100vmax var(--et-image-cropper-mask, var(--et-scrim));
+    outline: var(--et-border-width) solid transparent;
+    outline-offset: calc(var(--et-border-width) * -1);
+    cursor: move;
+
+    /* On a picture no one colour is sure to show: the hairline thickens to the ring's
+       width, and the ring lies against it. */
+    &:focus-visible {
+      box-shadow:
+        inset 0 0 0 var(--et-ring-width) var(--_et-on),
+        0 0 0 100vmax var(--et-image-cropper-mask, var(--et-scrim));
+      outline: var(--et-ring-width) var(--et-ring-style) var(--et-ring);
+      outline-offset: calc(var(--et-ring-width) * -2);
+    }
+  }
+  &[data-state='readonly'] [data-part='crop'] {
+    cursor: default;
+  }
+  &[data-state='disabled'] [data-part='crop'] {
+    cursor: not-allowed;
+  }
+
+  /* ── The handles ────────────────────────────────────────────────────────────────────────
+     The component centres each on its corner or side and leaves the size to the stylesheet.
+     The box is what the pointer catches; the mark is drawn in the half of it that lies inside
+     the frame: an angle in a corner, a bar on a side. */
+  [data-part='handle'] {
+    inline-size: var(--_et-handle);
+    block-size: var(--_et-handle);
+
+    &::before {
+      content: '';
+      position: absolute;
+      /* A dark edge that follows the mark's shape. */
+      filter: drop-shadow(0 0 1px var(--et-scrim));
+    }
+    &:is([data-edge='nw'], [data-edge='ne'], [data-edge='se'], [data-edge='sw'])::before {
+      width: 50%;
+      height: 50%;
+      border: 0 solid var(--_et-on);
+    }
+    &[data-edge='nw'] {
+      cursor: nwse-resize;
+
+      &::before {
+        top: 50%;
+        left: 50%;
+        border-top-width: var(--_et-mark);
+        border-left-width: var(--_et-mark);
+      }
+    }
+    &[data-edge='ne'] {
+      cursor: nesw-resize;
+
+      &::before {
+        top: 50%;
+        right: 50%;
+        border-top-width: var(--_et-mark);
+        border-right-width: var(--_et-mark);
+      }
+    }
+    &[data-edge='se'] {
+      cursor: nwse-resize;
+
+      &::before {
+        right: 50%;
+        bottom: 50%;
+        border-right-width: var(--_et-mark);
+        border-bottom-width: var(--_et-mark);
+      }
+    }
+    &[data-edge='sw'] {
+      cursor: nesw-resize;
+
+      &::before {
+        bottom: 50%;
+        left: 50%;
+        border-bottom-width: var(--_et-mark);
+        border-left-width: var(--_et-mark);
+      }
+    }
+    &:is([data-edge='n'], [data-edge='s']) {
+      cursor: ns-resize;
+
+      &::before {
+        right: 0;
+        left: 0;
+        height: var(--_et-mark);
+        background: var(--_et-on);
+      }
+    }
+    &:is([data-edge='e'], [data-edge='w']) {
+      cursor: ew-resize;
+
+      &::before {
+        top: 0;
+        bottom: 0;
+        width: var(--_et-mark);
+        background: var(--_et-on);
+      }
+    }
+    &[data-edge='n']::before {
+      top: 50%;
+    }
+    &[data-edge='s']::before {
+      bottom: 50%;
+    }
+    &[data-edge='e']::before {
+      right: 50%;
+    }
+    &[data-edge='w']::before {
+      left: 50%;
+    }
+  }
+  /* A frame that cannot be changed has nothing to pull. */
+  &:is([data-state='readonly'], [data-state='disabled']) [data-part='handle'] {
+    display: none;
+  }
+
+  /* ── The buttons ────────────────────────────────────────────────────────────────────────
+     Eight of them, in pairs: columns of one width, as many as fit. */
+  [data-part='controls'] {
+    display: grid;
+    grid-template-columns: repeat(
+      auto-fill,
+      minmax(min(100%, var(--et-image-cropper-control-min-width, 6.5rem)), 1fr)
+    );
+    gap: var(--et-space-1);
+    margin-block-start: var(--et-space-1);
+  }
+  [data-part='control-button'] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: var(--et-control-height);
+    margin: 0;
+    padding: var(--et-space-1) var(--et-control-padding);
+    border-width: var(--et-button-border-width);
+    border-style: var(--et-button-border-style);
+    border-color: var(--et-button-border-color);
+    border-radius: var(--et-button-radius);
+    background: var(--et-button-bg);
+    box-shadow: var(--et-button-shadow);
+    color: var(--et-button-fg);
+    font: inherit;
+    font-family: var(--et-button-font, inherit);
+    font-size: var(--et-control-font-size);
+    font-weight: var(--et-button-font-weight);
+    line-height: var(--et-leading-tight);
+    letter-spacing: var(--et-button-tracking);
+    text-transform: var(--et-button-transform);
+    cursor: pointer;
+    transition:
+      background-color var(--et-duration-fast) var(--et-ease),
+      border-color var(--et-duration-fast) var(--et-ease),
+      color var(--et-duration-fast) var(--et-ease),
+      box-shadow var(--et-duration-fast) var(--et-ease);
+
+    &:hover:not(:disabled) {
+      border-color: var(--et-button-hover-border-color);
+      background: var(--et-button-hover-bg);
+      box-shadow: var(--et-button-hover-shadow);
+      color: var(--et-button-hover-fg);
+    }
+    &:active:not(:disabled) {
+      background: var(--et-button-active-bg);
+      box-shadow: var(--et-button-active-shadow);
+      color: var(--et-button-active-fg, var(--et-button-hover-fg));
+    }
+    /* Disabled as a button is (button.css); the colours with no more weight than the rules
+       above, so a theme's own for these buttons win. */
+    &:disabled {
+      opacity: var(--et-button-disabled-opacity, var(--et-disabled-opacity));
+      cursor: not-allowed;
+    }
+    &:where(:disabled) {
+      border-color: var(--et-button-disabled-border-color, var(--et-button-border-color));
+      background: var(--et-button-disabled-bg, var(--et-button-bg));
+      box-shadow: var(--et-button-disabled-shadow, var(--et-button-shadow));
+      color: var(--et-button-disabled-fg, var(--et-button-fg));
+    }
+  }
+}

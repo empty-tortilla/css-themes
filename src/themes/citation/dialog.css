@@ -1,0 +1,16 @@
+/* A dialog's title is bold, over a hairline the width of the panel's content. Sheets, alert
+   dialogs, the command palette and floating panels are this component, and share it. */
+[data-empty-tortilla-component-name='dialog']
+  > [data-part='overlay']
+  > [data-part='panel']
+  > empty-tortilla-focus-trap
+  > [data-empty-tortilla-component-name='focus-trap'] {
+  > [data-part='header'] {
+    padding-block-end: var(--et-space-3);
+    border-block-end: var(--et-border-width) var(--et-border-style) var(--et-line);
+  }
+  /* The description stays under the line, not pulled up onto it. */
+  > [data-part='header'] + [data-part='description'] {
+    margin-block-start: 0;
+  }
+}

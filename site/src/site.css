@@ -1,0 +1,1658 @@
+/* Page design. Nothing in here reaches the demo components: those are styled only by
+   filling.css, so the "Filling" switch is an honest test.
+
+   Every colour is a `light-dark()` pair, so the page follows `color-scheme`: `light dark`
+   tracks the operating system, and the Theme setting in the header only has to pin
+   `color-scheme` on the root (the inline script in each page's <head> does it before first
+   paint, src/page.ts after that).
+
+   Text tokens (`ink`, `ink-soft`, `pepper`, `pepper-deep`) meet 4.5:1 on `flour`, `paper`
+   and `line-soft` in both themes; `edge` and the focus ring meet 3:1 on `flour` and
+   `paper`. `line` and `line-soft` only separate, and `corn` is decoration: on a light
+   page it stays under 3:1, so nothing depends on it alone. */
+:root {
+  color-scheme: light dark;
+
+  --flour: light-dark(#f3f2ec, #151916); /* the page */
+  --paper: light-dark(#ffffff, #1e241f); /* raised: the demo band, code, inputs */
+  --ink: light-dark(#1e241f, #edebe3);
+  --ink-soft: light-dark(#5d645c, #a9ada2);
+  --line: light-dark(#d5d3c9, #3c443d);
+  --line-soft: light-dark(#e6e4dc, #2a312b);
+  --edge: light-dark(#85887c, #727a70); /* the boundary of a form control */
+  --pepper: light-dark(#2f6a4c, #86cba4);
+  --pepper-deep: light-dark(#234f39, #a9dcc0);
+  --corn: #e9b824;
+  --corn-soft: light-dark(#fbefc2, #3d3312);
+  --sans: 'Bricolage Grotesque', system-ui, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --gutter: clamp(16px, 4vw, 48px);
+  /* One page column for everything: sections are this wide and centred; the bands that run
+     edge to edge (header, demo, footer) line their contents up with it. Paragraphs fill the
+     width of what holds them. */
+  --page: 1200px;
+  /* Inline padding of a full-width band whose contents line up with the page column. */
+  --band-inset: max(var(--gutter), (100% - var(--page)) / 2);
+}
+/* A browser without `light-dark()` drops every pair above. It gets the light page, and no
+   Theme setting that could not do anything. */
+@supports not (color: light-dark(#000, #fff)) {
+  :root {
+    color-scheme: light;
+    --flour: #f3f2ec;
+    --paper: #ffffff;
+    --ink: #1e241f;
+    --ink-soft: #5d645c;
+    --line: #d5d3c9;
+    --line-soft: #e6e4dc;
+    --edge: #85887c;
+    --pepper: #2f6a4c;
+    --pepper-deep: #234f39;
+    --corn-soft: #fbefc2;
+  }
+  .theme {
+    display: none;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* The header and the footer are sticky: anchors and focused elements stop between them,
+     never under either. src/page.ts keeps --header-height and --footer-height to their real
+     heights (both wrap on a phone). */
+  scroll-padding-top: calc(var(--header-height, 64px) + 12px);
+  scroll-padding-bottom: calc(var(--footer-height, 52px) + 12px);
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--flour);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.5;
+  font-optical-sizing: auto;
+}
+
+a {
+  color: var(--pepper);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+a:hover {
+  color: var(--pepper-deep);
+}
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--pepper);
+  outline-offset: 2px;
+}
+/* The skip link's target: focus lands here so the next Tab continues from the content,
+   and a ring around the whole page would say nothing. */
+main:focus-visible {
+  outline: none;
+}
+
+code {
+  font-family: var(--mono);
+  font-size: 0.88em;
+}
+/* A long attribute or tag name breaks rather than widening the page on a phone. */
+:not(pre) > code {
+  overflow-wrap: break-word;
+}
+pre {
+  margin: 0;
+  padding: 14px 16px;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--paper);
+  font-family: var(--mono);
+  font-size: 13.5px;
+  line-height: 1.55;
+  tab-size: 2;
+}
+pre code {
+  font-size: inherit;
+}
+
+/* Tables scroll inside their own box, never the page. */
+.table-scroll {
+  overflow-x: auto;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* First Tab stop on both pages; off-screen until it has focus. */
+.skip {
+  position: absolute;
+  top: 8px;
+  left: var(--gutter);
+  z-index: 30; /* above the sticky header */
+  padding: 8px 14px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--flour);
+  font-weight: 500;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+.skip:hover {
+  color: var(--flour);
+}
+.skip:focus {
+  transform: none;
+}
+
+/* Library components used as blocks: their hosts are inline by default. */
+empty-tortilla-card,
+empty-tortilla-code-block,
+empty-tortilla-descriptions,
+empty-tortilla-data-table-primitive,
+empty-tortilla-accordion {
+  display: block;
+}
+/* A code block's actions (a copy button) sit over its top-right corner. */
+[data-empty-tortilla-component-name='code-block'] {
+  position: relative;
+}
+[data-empty-tortilla-component-name='code-block'] > [data-part='actions'] {
+  position: absolute;
+  top: 8px;
+  /* Clear of the vertical scrollbar: the code block publishes its width (0px when there is none
+     or it floats over the content). Physical `right`: the code is always left to right. */
+  right: calc(10px + var(--empty-tortilla-code-block-scrollbar-width, 0px));
+  z-index: 1;
+}
+.install [data-empty-tortilla-component-name='code-block'] > [data-part='actions'] {
+  position: static;
+}
+
+/* An external link (empty-tortilla-link `external`) wears the external-link icon after its text,
+   in its `end-icon` slot; a screen reader hears "(opens in a new tab)" instead. */
+[data-empty-tortilla-component-name='link'] > [data-part='end-icon']:has(.external-mark) {
+  display: inline-flex;
+  margin-inline-start: 4px;
+  vertical-align: -0.1em;
+}
+.external-mark {
+  display: inline-flex;
+  align-items: center;
+  opacity: 0.75;
+}
+.external-mark empty-tortilla-icon,
+.external-mark [data-empty-tortilla-component-name='icon'] {
+  display: block;
+}
+
+/* ── header ─────────────────────────────────────────────────────────────── */
+/* Sticky, on a frosted strip of the page colour. Under a modal dialog's overlay (z-index 50),
+   over everything else on the page. */
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+  padding: 16px var(--gutter);
+  padding-inline: var(--band-inset);
+  border-bottom: 1px solid var(--line-soft);
+  background: color-mix(in srgb, var(--flour) 85%, transparent);
+  -webkit-backdrop-filter: blur(12px) saturate(1.4);
+  backdrop-filter: blur(12px) saturate(1.4);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .top {
+    background: var(--flour);
+  }
+}
+@media (max-width: 720px) {
+  /* Two rows on a phone: less padding, so the header takes less of a small screen. */
+  .top {
+    padding-block: 10px;
+  }
+}
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+  margin-right: auto;
+  white-space: nowrap;
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+/* The link's icon slots are empty here; laid out, they would add a gap before the mark, and
+   the mark would not line up with the links under it. */
+.wordmark > [data-part$='-icon']:empty {
+  display: none;
+}
+/* The wordmark is an empty-tortilla-link: its host is the flex item that pushes the rest right. */
+.top > .brand {
+  margin-right: auto;
+}
+/* The logo's mark: a round in the text colour with one edge folded over, corn side up. On a
+   dark page the fold gets a seam in the page colour, which keeps the corn apart from the
+   light round. */
+.wordmark svg {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+}
+.wordmark .fold {
+  fill: var(--corn);
+  stroke: light-dark(transparent, var(--flour));
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.top nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  font-size: 15px;
+}
+.top nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  color: var(--ink-soft);
+  text-decoration: none;
+}
+.top nav a:hover {
+  color: var(--ink);
+}
+/* The current page (components) or the section being read (the idea, reuse). */
+.top nav a[aria-current] {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 6px;
+}
+/* When the header's items do not fit on one row (src/page.ts sets data-stacked), the wordmark
+   and the Theme setting share the first row and the links take the second. */
+.top[data-stacked] nav {
+  order: 1;
+  flex-basis: 100%;
+}
+/* The smallest phones: a smaller wordmark and gap, so it still shares a row with the Theme
+   setting. */
+@media (max-width: 360px) {
+  .top {
+    column-gap: 12px;
+  }
+  .wordmark {
+    font-size: 16px;
+  }
+}
+
+/* The Theme setting: an empty-tortilla-toggle-group (single) drawn as one segmented control. */
+.theme {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.theme [data-empty-tortilla-component-name='toggle'] {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: none;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+.theme svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.theme [data-empty-tortilla-component-name='toggle']:hover {
+  color: var(--ink);
+}
+.theme [data-empty-tortilla-component-name='toggle'][data-state='on'] {
+  background: var(--ink);
+  color: var(--flour);
+}
+@media (forced-colors: active) {
+  /* Backgrounds are dropped in forced colours; the chosen segment still has to show. */
+  .theme [data-empty-tortilla-component-name='toggle'][data-state='on'] {
+    background: Highlight;
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
+}
+
+/* The version picker: an empty-tortilla-select with the component's own list
+   (`native="false"`), the last of the header's links. On one row it sits between the links
+   and the Theme setting. When the links take their own rows it goes to the end of their last
+   line, or to a line of its own when that one is full: it wraps, and is never hidden. As
+   tall as a link, so a row keeps its height. The list hangs under it, from its end edge. */
+.version-host {
+  display: block;
+  align-self: center;
+}
+.top[data-stacked] .version-host {
+  margin-inline-start: auto;
+}
+.version {
+  position: relative;
+}
+.version [data-part='trigger-button'] {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-sizing: border-box;
+  height: 28px;
+  margin: 0;
+  padding: 0 6px 0 8px;
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.version [data-part='trigger-button']:focus-visible {
+  outline: 2px solid var(--pepper);
+  outline-offset: 2px;
+}
+.version [data-part='chevron'] {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  color: var(--ink-soft);
+}
+.version [data-part='chevron'][data-open] {
+  transform: rotate(180deg);
+}
+.version [data-part='panel'] {
+  z-index: 30;
+  box-sizing: border-box;
+  min-width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.16);
+}
+/* The list's host is an inline box around a block by default: a block, so the rows are what
+   sits under the pointer in every reading of the page. */
+.version empty-tortilla-listbox {
+  display: block;
+}
+.version [role='listbox'] {
+  box-sizing: border-box;
+  max-height: min(18rem, 60vh);
+  overflow: auto;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  /* Focus is on the list while it is open and the cursor row shows where; the ring is kept
+     for forced colours, where it is drawn. */
+  outline: 2px solid transparent;
+}
+.version [role='option'] {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-sizing: border-box;
+  height: 32px;
+  padding: 0 8px;
+  border-radius: 5px;
+  color: var(--ink);
+  font-size: 14px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+/* The cursor row, by keyboard or pointer. */
+.version [role='option']:hover,
+.version [role='option'][data-state~='active'] {
+  background: var(--line-soft);
+}
+/* The version being viewed: a check at the end of its row (two borders of a small box turned
+   45 degrees), there on every row and transparent until chosen, so rows keep one width. */
+.version [role='option']::after {
+  content: '';
+  flex: none;
+  box-sizing: border-box;
+  width: 6px;
+  height: 10px;
+  margin-inline-start: auto;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  translate: 0 -1px;
+  rotate: 45deg;
+  opacity: 0;
+}
+.version [role='option'][aria-selected='true']::after {
+  opacity: 1;
+}
+@media (forced-colors: active) {
+  /* Backgrounds are dropped in forced colours; the cursor row still has to show. */
+  .version [role='option'][data-state~='active'] {
+    background: Highlight;
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
+}
+
+/* ── a snapshot's notice ────────────────────────────────────────────────── */
+/* A release's snapshot says which version it is, under the header (src/versions.ts): an
+   empty-tortilla-alert on a band of the accent, its words lined up with the page column.
+   It scrolls away with the page; the picker in the header goes on naming the version. */
+.version-notice {
+  flex: none;
+  padding: 8px var(--band-inset);
+  border-bottom: 1px solid var(--line-soft);
+  background: var(--corn-soft);
+  font-size: 15px;
+}
+.version-alert {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 10px;
+}
+/* The alert's icon and title are not used here. */
+.version-alert > [data-part='icon'],
+.version-alert > [data-part='title'] {
+  display: none;
+}
+
+/* ── hero ───────────────────────────────────────────────────────────────── */
+main {
+  padding: 0 var(--gutter);
+}
+.hero,
+.prose {
+  max-width: var(--page);
+  margin-inline: auto;
+}
+/* The first view is the hero alone: it fills the window between the sticky header and footer,
+   its content centred in that space. */
+.hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: calc(100vh - var(--header-height, 67px) - var(--footer-height, 52px));
+  min-height: calc(100svh - var(--header-height, 67px) - var(--footer-height, 52px));
+  padding: 32px 0;
+}
+.hero h1 {
+  max-width: 900px;
+}
+h1 {
+  margin: 0 0 20px;
+  font-size: clamp(40px, 7.2vw, 88px);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.lede {
+  margin: 0;
+  font-size: clamp(18px, 2.1vw, 22px);
+  line-height: 1.45;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 12px;
+  margin-top: 32px;
+}
+/* The install line: an empty-tortilla-code-block, its copy button inside on the right. */
+.install {
+  display: block;
+}
+.install [data-empty-tortilla-component-name='code-block'] {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--paper);
+}
+.install [data-part='pre'] {
+  order: -1;
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  padding: 0 4px 0 16px;
+  border: 0;
+  background: none;
+}
+.install [data-part='actions'] {
+  padding-inline-end: 6px;
+}
+@media (max-width: 340px) {
+  /* The install line fits a 320px screen whole instead of scrolling for its last letter. */
+  .install [data-part='pre'] {
+    padding-inline-start: 12px;
+    font-size: 13px;
+  }
+}
+.cta {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 18px;
+  min-height: 46px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--flour);
+  font-weight: 500;
+  text-decoration: none;
+}
+.cta:hover {
+  background: light-dark(#000, #fff);
+  color: light-dark(#fff, #000);
+}
+
+/* ── demo ───────────────────────────────────────────────────────────────── */
+/* Edge to edge, out of main's gutter; its contents line up with the page column. (Padding
+   percentages are of main's content box, which is the window less two gutters.) */
+.demo {
+  margin: 0 calc(-1 * var(--gutter));
+  padding: 32px max(var(--gutter), (100% + 2 * var(--gutter) - var(--page)) / 2) 40px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+}
+.demo-bar {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    'title switch'
+    'hint switch';
+  align-items: center;
+  column-gap: 24px;
+  margin-bottom: 24px;
+}
+@media (max-width: 480px) {
+  /* Beside a three-line title the switch squeezed the text column until a long word (or
+     user text spacing) pushed the page sideways; under the hint it has the row to itself. */
+  .demo-bar {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'title' 'hint' 'switch';
+  }
+  #filling-mode {
+    justify-self: start;
+    margin-top: 16px;
+  }
+}
+.demo-bar h2 {
+  grid-area: title;
+  margin: 0;
+  overflow-wrap: break-word;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.demo-hint {
+  grid-area: hint;
+  margin: 4px 0 0;
+  color: var(--ink-soft);
+  font-size: 15px;
+}
+#filling-mode {
+  grid-area: switch;
+}
+/* Styled / Unstyled: the one library component on the page that is not inside the demo.
+   Its look is the page's own, not filling.css. */
+.mode-switch {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--flour);
+}
+.mode-switch [data-empty-tortilla-component-name='toggle'] {
+  min-height: 38px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 7px;
+  background: none;
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.mode-switch [data-empty-tortilla-component-name='toggle']:hover {
+  color: var(--ink);
+}
+.mode-switch [data-empty-tortilla-component-name='toggle'][data-state='on'] {
+  background: var(--ink);
+  color: var(--flour);
+}
+@media (forced-colors: active) {
+  .mode-switch [data-empty-tortilla-component-name='toggle'][data-state='on'] {
+    background: Highlight;
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
+}
+
+/* What shows depends on the mode: captions say which side of the switch you are on. */
+.demo[data-mode='styled'] [data-when='unstyled'],
+.demo[data-mode='unstyled'] [data-when='styled'] {
+  display: none;
+}
+
+.demo-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+@media (max-width: 860px) {
+  .demo-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.stage-column {
+  min-width: 0;
+}
+/* The caption over the stage: a corn chip while filling.css is on, a dashed one when the
+   components stand bare. */
+.stage-label {
+  display: flex;
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.chip {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.chip-on {
+  background: var(--corn-soft);
+  color: var(--ink);
+}
+.chip-off {
+  border: 1px dashed var(--edge);
+  color: var(--ink-soft);
+}
+.stage {
+  min-height: 360px;
+  padding: 20px 24px 24px;
+  border: 1px dashed var(--edge);
+  border-radius: 14px;
+}
+/* Unstyled, the stage is hatched: an empty plate, nothing on it but what the browser draws. */
+.demo[data-mode='unstyled'] .stage {
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent 0 9px,
+    color-mix(in srgb, var(--line) 45%, transparent) 9px 10px
+  );
+}
+@media (max-width: 480px) {
+  .stage {
+    padding: 16px 16px 20px;
+  }
+}
+/* Layout only, deliberately outside the demo stylesheet: where things sit is the page's
+   business, what they look like is the filling's. */
+.stage .panel {
+  display: grid;
+  gap: 18px;
+  padding-top: 20px;
+}
+.stage .row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.stage .grow {
+  flex: 1;
+  min-width: 0;
+}
+.stage .profile {
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  gap: 16px;
+}
+.stage .profile empty-tortilla-avatar {
+  margin-top: 4px;
+}
+.stage .field-label {
+  display: block;
+}
+
+.source {
+  margin: 0;
+  min-width: 0;
+}
+.source figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 16px;
+  padding: 0 4px 8px;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+.source-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.source-name .chip {
+  padding: 1px 8px;
+  font-family: var(--sans);
+  font-size: 12px;
+}
+.copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  /* The same 7px on every side: the icon and the label are both 14px tall boxes. */
+  padding: 7px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 14px;
+  cursor: pointer;
+}
+/* The icon and label wrappers are inline by default; as flex items their line boxes can't nudge
+   the icon off the label's centre line. */
+.copy > [data-part] {
+  display: inline-flex;
+  align-items: center;
+}
+/* An empty icon wrapper (the unused end icon) would still take a gap. */
+.copy > [data-part]:empty {
+  display: none;
+}
+.copy:hover {
+  border-color: var(--edge);
+}
+.copy-icon {
+  display: inline-flex;
+}
+.copy-icon empty-tortilla-icon,
+.copy-icon [data-empty-tortilla-component-name='icon'] {
+  display: block;
+}
+
+.source-code [data-part='pre'] {
+  padding-top: 44px;
+}
+#css-source {
+  display: block;
+}
+
+/* The stylesheet, highlighted (src/highlight-css.ts): numbered lines that wrap rather than
+   scroll sideways, each continuation indented under its own line. */
+.source pre {
+  max-height: 560px;
+  overflow: auto;
+  padding: 12px 0;
+  background: var(--flour);
+  counter-reset: line;
+  font-size: 13px;
+  line-height: 1.65;
+}
+/* Each line keeps its spaces; the line breaks between the lines collapse, since each line
+   is a block of its own. Selecting and copying still gives one line per line. */
+.source code {
+  display: block;
+  white-space: normal;
+}
+.source .ln {
+  display: block;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 0 16px 0 calc(3.5em + 2ch);
+  text-indent: -2ch;
+}
+.source .ln::before {
+  content: counter(line);
+  content: counter(line) / '';
+  counter-increment: line;
+  display: inline-block;
+  width: 3.5em;
+  margin-inline-start: -3.5em;
+  padding-inline-end: 1.5em;
+  text-indent: 0;
+  text-align: right;
+  color: var(--ink-soft);
+  opacity: 0.6;
+  user-select: none;
+}
+.source .ln:hover {
+  background: color-mix(in srgb, var(--corn) 10%, transparent);
+}
+/* Token colours, for every highlighted block: each meets 4.5:1 on flour and paper in both
+   themes. */
+.t-comment {
+  color: var(--ink-soft);
+  font-style: italic;
+}
+.t-selector {
+  color: light-dark(#2f6a4c, #86cba4);
+}
+.t-tag {
+  color: light-dark(#7a3e8f, #d7a6ec);
+}
+.t-string {
+  color: light-dark(#8a4b00, #f2b46b);
+}
+.t-property {
+  color: light-dark(#245a8a, #8cc4f2);
+}
+.t-number {
+  color: light-dark(#a3322a, #ff9d8f);
+}
+.t-keyword {
+  color: light-dark(#2f6a4c, #86cba4);
+}
+.t-func {
+  color: light-dark(#6d4aa8, #c3abff);
+}
+.t-punct {
+  color: var(--ink-soft);
+}
+/* The colour a value names, beside it. */
+.source .swatch {
+  display: inline-block;
+  width: 0.85em;
+  height: 0.85em;
+  margin-inline-end: 0.35em;
+  border: 1px solid light-dark(rgb(0 0 0 / 0.25), rgb(255 255 255 / 0.3));
+  border-radius: 3px;
+  background: var(--swatch);
+  vertical-align: -0.1em;
+  text-indent: 0;
+}
+@media (forced-colors: active) {
+  .source .swatch {
+    forced-color-adjust: none;
+  }
+}
+/* Unstyled, the file is still there to read, but plainly not in use: grey, dashed. Greyscale
+   keeps each colour's lightness, so the text keeps its contrast. */
+.demo[data-mode='unstyled'] .source pre {
+  border: 1px dashed var(--edge);
+  filter: grayscale(1);
+}
+
+/* ── prose sections ─────────────────────────────────────────────────────── */
+.prose {
+  padding: clamp(48px, 7vw, 88px) 0 0;
+}
+.prose:last-child {
+  padding-bottom: 96px;
+}
+.prose h2 {
+  margin: 0 0 20px;
+  font-size: clamp(28px, 3.6vw, 40px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.prose p {
+  margin: 0 0 18px;
+  text-wrap: pretty;
+}
+
+/* The styling contract, one colour per attribute: its card, its illustration's accent, and
+   its marks in the code. Soft for backgrounds under text, strong for edges and shapes. */
+.idea {
+  --mark-part: var(--corn-soft);
+  --mark-part-strong: var(--corn);
+  --mark-state: light-dark(#d9eee1, #1d3a2a);
+  --mark-state-strong: var(--pepper);
+  --mark-name: light-dark(#e9e2f4, #2f2840);
+  --mark-name-strong: light-dark(#6b4fa8, #b9a3ec);
+}
+
+/* The tortilla and the filling. The shell is corn in both themes; the filling is the page's
+   pepper and a chili red. */
+.tacos {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  margin: 32px 0 36px;
+}
+@media (max-width: 640px) {
+  .tacos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.taco {
+  padding: 20px 22px 22px;
+  border: 1px solid var(--line-soft);
+  border-radius: 16px;
+  background: var(--paper);
+}
+.taco svg {
+  display: block;
+  width: min(100%, 280px);
+  margin: 0 auto 12px;
+}
+.taco-shell {
+  fill: var(--corn);
+}
+.taco-shell > path:first-child {
+  stroke: #b8890f;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.taco-shell circle {
+  fill: #b8890f;
+  opacity: 0.45;
+}
+.taco-room {
+  fill: none;
+  stroke: var(--edge);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 5;
+  stroke-linecap: round;
+}
+.taco-greens {
+  fill: light-dark(#3f8f5f, #5fae7f);
+}
+.taco-chili {
+  fill: light-dark(#d0452f, #e8604a);
+}
+.taco-cream {
+  fill: none;
+  stroke: light-dark(#fffdf5, #f3efe2);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+.taco-caption {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 15px;
+  text-align: center;
+}
+.taco-caption strong {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--ink);
+  font-size: 16px;
+}
+.taco-plus {
+  color: var(--ink-soft);
+  font-size: 32px;
+  font-weight: 300;
+  line-height: 1;
+  text-align: center;
+}
+
+/* What you write → what ends up in the page. */
+.figure-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.6fr);
+  align-items: center;
+  gap: 12px;
+  margin: 28px 0 32px;
+}
+.figure-pair figure {
+  align-self: start;
+  margin: 0;
+  min-width: 0;
+}
+.figure-pair figcaption {
+  margin-bottom: 8px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.pair-arrow {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin-top: 28px;
+  border-radius: 50%;
+  background: var(--corn-soft);
+  color: var(--ink);
+}
+.pair-arrow svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+@media (max-width: 760px) {
+  .figure-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pair-arrow {
+    justify-self: center;
+    margin: 0;
+    transform: rotate(90deg);
+  }
+}
+/* The contract's attributes in the code, in their card's colour. */
+.idea mark {
+  padding: 1px 2px;
+  border-radius: 4px;
+  color: inherit;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.idea .m-part {
+  background: var(--mark-part);
+}
+.idea .m-state {
+  background: var(--mark-state);
+}
+.idea .m-name {
+  background: var(--mark-name);
+}
+@media (forced-colors: active) {
+  .idea mark {
+    border: 1px solid CanvasText;
+  }
+}
+
+/* The contract: three cards, each with its picture. */
+.contract {
+  margin: 0 0 32px;
+}
+.contract [data-empty-tortilla-component-name='descriptions'] {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin: 0;
+}
+.contract [data-part='item'] {
+  display: flex;
+  flex-direction: column;
+  padding: 18px 20px 20px;
+  border: 1px solid var(--line-soft);
+  border-top: 4px solid var(--accent);
+  border-radius: 14px;
+  background: var(--paper);
+}
+/* Each card takes its colour from the definition it holds. */
+.contract [data-part='item']:has(.contract-part) {
+  --accent: var(--mark-part-strong);
+  --soft: var(--mark-part);
+}
+.contract [data-part='item']:has(.contract-state) {
+  --accent: var(--mark-state-strong);
+  --soft: var(--mark-state);
+}
+.contract [data-part='item']:has(.contract-name) {
+  --accent: var(--mark-name-strong);
+  --soft: var(--mark-name);
+}
+.contract [data-part='term'] {
+  align-self: start;
+  margin-bottom: 12px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--soft);
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.contract [data-part='description'] {
+  margin: 0;
+}
+.contract svg {
+  display: block;
+  width: 100%;
+  max-width: 260px;
+  height: auto;
+  margin-bottom: 14px;
+}
+.contract p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 15px;
+}
+.contract p code {
+  color: var(--ink);
+}
+/* The pictures: a switch taken apart, in two states, and boxed with its name. */
+.ill-track {
+  fill: var(--line);
+}
+.ill-thumb {
+  fill: var(--paper);
+  stroke: var(--edge);
+  stroke-width: 1.5;
+}
+.ill-track.ill-on {
+  fill: var(--corn);
+}
+.ill-thumb.ill-on {
+  fill: #1e241f; /* on corn, in both themes */
+  stroke: none;
+}
+.ill-lead {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 3;
+}
+.ill-label {
+  fill: var(--ink);
+  font-family: var(--mono);
+  font-size: 14px;
+}
+.ill-box {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 4;
+}
+.ill-tag {
+  fill: var(--accent);
+}
+.ill-tag-text {
+  fill: var(--paper);
+  font-size: 12px;
+  font-weight: 500;
+  text-anchor: middle;
+}
+.ill-text {
+  fill: var(--line);
+}
+
+/* Everything else: what the library does across components, in four groups. */
+.feature-groups {
+  display: grid;
+  gap: 28px;
+}
+.feature-group h3 {
+  margin: 0 0 12px;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+/* A group's status line, between its heading and its cards (or its accordion). Two classes,
+   so it wins over `.prose p`. */
+.feature-group .feature-group-note {
+  margin: -6px 0 12px;
+  color: var(--ink-soft);
+  font-size: 15px;
+}
+/* One row per group, every card the same width: each group has as many columns as the largest
+   group has cards (main.ts sets --columns, and turns every group into its accordion at once when
+   a card would be narrower than it can be read at). A shorter group leaves its last columns
+   empty. */
+.features {
+  display: grid;
+  grid-template-columns: repeat(var(--columns, 4), minmax(0, 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.features li {
+  display: flex;
+}
+.feature {
+  flex: 1;
+}
+.feature [data-empty-tortilla-component-name='card'] {
+  height: 100%;
+  padding: 16px 18px 18px;
+  border: 1px solid var(--line-soft);
+  border-radius: 14px;
+  background: var(--paper);
+  color: var(--ink-soft);
+  font-size: 15px;
+}
+/* A title can carry a status badge after its words; it drops under them in a narrow card. */
+.feature h4 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin: 12px 0 4px;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  font-weight: 600;
+}
+/* The status badge of a feature that is not finished: an empty-tortilla-badge in the corn
+   tint. The words carry the meaning; the colour is decoration. */
+.wip-badge {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--corn-soft);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.feature p {
+  margin: 0;
+}
+
+/* Only one of the two is shown: the other is `hidden`, which a display rule would override. */
+.features[hidden],
+.features-accordion[hidden] {
+  display: none;
+}
+
+/* The same group as an accordion, when its row does not fit. */
+.features-accordion [data-empty-tortilla-component-name='accordion'] {
+  display: grid;
+  gap: 8px;
+}
+.features-accordion empty-tortilla-accordion-item {
+  display: block;
+  border: 1px solid var(--line-soft);
+  border-radius: 14px;
+  background: var(--paper);
+}
+.features-accordion [data-part='heading'] {
+  margin: 0;
+}
+.features-accordion [data-part='trigger'] {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 12px;
+  min-height: 52px;
+  padding: 9px 14px;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: start;
+  cursor: pointer;
+}
+.features-accordion [data-part='trigger']:focus-visible {
+  outline: 2px solid var(--pepper);
+  outline-offset: -2px;
+}
+.feature-trigger {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 12px;
+}
+/* The title's words, then its status badge if it has one: the badge drops under the words
+   rather than squeezing them onto two lines. */
+.feature-trigger-title {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+}
+.features-accordion [data-part='trigger-icon'] {
+  display: grid;
+  color: var(--ink-soft);
+  transition: transform 150ms;
+}
+.features-accordion [data-part='trigger-icon'][data-state='open'] {
+  transform: rotate(180deg);
+}
+.features-accordion [data-part='content'] {
+  padding: 0 18px 16px 64px;
+  color: var(--ink-soft);
+  font-size: 15px;
+}
+.features-accordion [data-part='content'][data-state='closed'] {
+  display: none;
+}
+.features-accordion p {
+  margin: 0;
+}
+.feature-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--corn-soft);
+  color: var(--ink);
+}
+.feature-icon svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.feature-icon circle:not(.ring) {
+  fill: currentColor;
+  stroke: none;
+}
+
+/* Reuse tabs, styled by the page: each framework's tab wears its mark. */
+.code-tabs {
+  display: block;
+  margin: 28px 0;
+}
+.code-tabs [data-part='list'] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin-bottom: -1px;
+}
+.code-tabs [data-part='tab'] {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid transparent;
+  border-bottom: 0;
+  border-radius: 6px 6px 0 0;
+  background: none;
+  font: inherit;
+  font-size: 15px;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+.code-tabs [data-part='tab']:hover {
+  color: var(--ink);
+}
+.code-tabs [data-part='tab'][data-state='selected'] {
+  border-color: var(--line);
+  background: var(--paper);
+  /* The line and the paper are too faint to say "selected" on their own. */
+  box-shadow: inset 0 2px 0 var(--pepper);
+  color: var(--ink);
+}
+.code-tabs [data-part='indicator'] {
+  display: none;
+}
+
+/* The marks' symbols, defined once and reused. */
+.sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+.fw-icon {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  /* The tortilla mark's round (the framework logos bring their own colours). */
+  color: var(--ink);
+}
+.fw-icon [data-empty-tortilla-component-name='icon'] {
+  display: block;
+}
+svg.fw-icon {
+  display: block;
+}
+
+/* A snippet: the file it would live in and the package it needs, over the code. */
+.snippet {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 0 6px 6px 6px;
+  background: var(--paper);
+}
+.snippet figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 16px;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--line-soft);
+  background: var(--flour);
+  font-family: var(--mono);
+  font-size: 13px;
+}
+.snippet-file {
+  color: var(--ink);
+  font-weight: 500;
+}
+.snippet-install {
+  color: var(--ink-soft);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.snippet-install::before {
+  content: '$ ';
+  content: '$ ' / '';
+  color: var(--ink-soft);
+}
+@media (max-width: 640px) {
+  /* A narrow snippet leaves the copy button room above the first line. */
+  .snippet [data-part='pre'] {
+    padding-top: 44px;
+  }
+}
+.snippet pre {
+  border: 0;
+  border-radius: 0;
+}
+
+/* The packages table: each package beside its framework's mark. */
+.pkg {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.packages {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+.packages th,
+.packages td {
+  padding: 10px 12px 10px 0;
+  border-bottom: 1px solid var(--line-soft);
+  text-align: left;
+  vertical-align: top;
+}
+.packages th {
+  font-weight: 600;
+}
+.packages td:first-child {
+  white-space: nowrap;
+}
+.packages td:last-child {
+  min-width: 180px;
+}
+
+/* Component index: one card per category (an empty-tortilla-card), packed by
+   empty-tortilla-masonry (its grid, gap and spans are set by the component). */
+.index {
+  display: block;
+  margin-top: 12px;
+}
+.category [data-empty-tortilla-component-name='card'] {
+  padding: 18px 20px 20px;
+  border: 1px solid var(--line-soft);
+  border-radius: 14px;
+  background: var(--paper);
+}
+.category-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.category h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+/* The count is an empty-tortilla-badge: its host is the flex item pushed to the end. */
+.category-head empty-tortilla-badge {
+  margin-inline-start: auto;
+}
+.category-count {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--line-soft);
+  color: var(--ink-soft);
+  font-size: 13px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+/* Two classes, so it wins over `.prose p` (which would take the space above it away). */
+.category .category-about {
+  margin: 14px 0 16px;
+  color: var(--ink-soft);
+  font-size: 15px;
+  line-height: 1.55;
+}
+.category ul {
+  margin: 0;
+  padding: 16px 0 0;
+  border-top: 1px solid var(--line-soft);
+  list-style: none;
+  columns: 2;
+  column-gap: 16px;
+  font-size: 15px;
+  line-height: 1.75;
+}
+.category li {
+  break-inside: avoid;
+  overflow-wrap: break-word;
+}
+.category a {
+  /* inline-block: the link is as tall as its line, a 24px target. */
+  display: inline-block;
+  color: var(--ink);
+  text-decoration: none;
+}
+.category a:hover {
+  color: var(--pepper);
+  text-decoration: underline;
+}
+
+/* ── footer ─────────────────────────────────────────────────────────────── */
+/* Sticky at the bottom of the window, as the header is at the top: the same frosted strip of
+   the page colour, under a modal dialog's overlay (z-index 50). */
+.foot {
+  position: sticky;
+  bottom: 0;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 24px;
+  padding: 12px var(--band-inset);
+  border-top: 1px solid var(--line-soft);
+  background: color-mix(in srgb, var(--flour) 85%, transparent);
+  -webkit-backdrop-filter: blur(12px) saturate(1.4);
+  backdrop-filter: blur(12px) saturate(1.4);
+  color: var(--ink-soft);
+  font-size: 15px;
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .foot {
+    background: var(--flour);
+  }
+}
+@media (max-width: 720px) {
+  /* A phone: smaller, the links on one line and the credit on the line under them. */
+  .foot {
+    gap: 0 16px;
+    padding-block: 6px;
+    font-size: 13px;
+  }
+  .foot .made {
+    flex-basis: 100%;
+    margin-inline-start: 0;
+  }
+  .foot a,
+  .made .eiilo {
+    padding-block: 1px;
+  }
+}
+.foot a {
+  display: inline-block;
+  padding: 2px 0;
+}
+/* "Made with ♥ from" eiilo's wordmark, at the end of the line. */
+/* On the text's baseline: the logo is sized to the letters' cap height and its frame is cropped to
+   the drawing, so its foot sits on the line the words stand on. */
+.made {
+  /* Ordinary inline text, so the spaces between the words (and the hidden "love") stay. */
+  margin-inline-start: auto;
+}
+.made .heart {
+  color: light-dark(#c8432f, #ff8a7a);
+}
+.made .eiilo {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  margin-inline-start: 2px;
+  padding: 2px 0;
+}
+.made svg {
+  display: block;
+  width: auto;
+  height: 0.75em;
+}

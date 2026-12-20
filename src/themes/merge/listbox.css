@@ -1,0 +1,27 @@
+/* A row the list renders itself is marked as a slotted one is (listbox-option.css). Not in a
+   list of many choices: there a select draws a checkbox in that place; nor where
+   `aria-selected` is the keyboard's cursor (listbox-option.css); nor in a time picker's
+   columns, strips of cells where the chosen one is filled. */
+[data-empty-tortilla-component-name='listbox']:not([aria-multiselectable='true'])
+  [data-part='option'] {
+  position: relative;
+
+  &[aria-selected='true']:not(
+      [data-empty-tortilla-component-name='transfer'] *,
+      [data-empty-tortilla-component-name='mention'] *,
+      [data-empty-tortilla-component-name='rich-text'] *,
+      [data-empty-tortilla-component-name='command-palette'] *,
+      [data-part='column-list'] *
+    )::before {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: calc(var(--et-popup-padding) * -1);
+    inline-size: 4px;
+    block-size: min(1.5rem, 100%);
+    margin-block: auto;
+    border-radius: 6px;
+    background: var(--et-accent);
+    pointer-events: none;
+  }
+}

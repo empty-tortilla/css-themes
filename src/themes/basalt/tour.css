@@ -1,0 +1,21 @@
+/* The card of a tour is a small panel: the title of the step on show is its title bar,
+   black across the top inside the frame, out to the card's edges. */
+[data-empty-tortilla-component-name='tour']
+  > empty-tortilla-popover
+  > [data-empty-tortilla-component-name='popover']
+  > [data-part='panel']
+  > div
+  > [data-part='step-panel']
+  > [data-part='body']
+  > empty-tortilla-tour-step
+  > [data-empty-tortilla-component-name='tour-step']
+  > [data-part='title'] {
+  margin: calc(var(--et-tour-padding, var(--et-space-4)) * -1)
+    calc(var(--et-tour-padding, var(--et-space-4)) * -1) var(--et-space-3);
+  padding: 0.375rem var(--et-space-3);
+  background: var(--et-theme-title);
+  color: var(--et-theme-on-title);
+  font-size: var(--et-text-sm);
+  font-weight: var(--et-weight-bold);
+  text-align: center;
+}

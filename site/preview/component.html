@@ -1,0 +1,37 @@
+<!doctype html>
+<!-- A theme reaches nothing that is not the library's unless it is asked to: `data-et-scheme`
+     says the page follows the system's light or dark, `data-et-page` that it takes the
+     theme's ground, text and type. -->
+<html lang="en" data-et-scheme="auto">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Component preview</title>
+    <script>
+      // The theme and the colour scheme, before first paint. src/preview/runtime.ts takes
+      // over from here (and corrects a theme id that names no theme).
+      (function () {
+        var params = new URLSearchParams(location.search);
+        var theme = params.get('theme') || '';
+        if (!/^[a-z0-9-]+$/.test(theme)) theme = '%DEFAULT_THEME%';
+        var scheme = params.get('scheme');
+        if (scheme === 'light' || scheme === 'dark') {
+          document.documentElement.style.colorScheme = scheme;
+        }
+        document.write(
+          '<link id="et-theme" rel="stylesheet" href="../themes/' + theme + '.css" />',
+        );
+      })();
+    </script>
+    <link rel="stylesheet" href="../src/prehydrate.css" />
+    <link rel="stylesheet" href="../src/preview/preview.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  </head>
+  <body data-et-page>
+    <main id="stage" class="stage"></main>
+    <script type="module" src="../src/preview/component.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,18 @@
+/* A progress bar is hatched: diagonal strokes in the bar's colour (pencil, or the tone's),
+   closed at the far end by an upright stroke, so where it stops is a line, not a fade. */
+[data-empty-tortilla-component-name='progress'] > [data-part='track'] > [data-part='bar'] {
+  background: repeating-linear-gradient(-45deg, var(--_et-fill) 0 2px, transparent 2px 5.5px);
+  box-shadow: inset -2px 0 0 var(--_et-fill);
+
+  &:dir(rtl) {
+    box-shadow: inset 2px 0 0 var(--_et-fill);
+  }
+  &[data-state='indeterminate'] {
+    background: none;
+    box-shadow: none;
+
+    &::before {
+      background: repeating-linear-gradient(-45deg, var(--_et-fill) 0 2px, transparent 2px 5.5px);
+    }
+  }
+}

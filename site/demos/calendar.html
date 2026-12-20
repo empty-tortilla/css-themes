@@ -1,0 +1,90 @@
+<section class="demo-section">
+  <h2 class="demo-title">A date, and a range</h2>
+  <div class="demo-row start">
+    <empty-tortilla-calendar
+      id="demo-calendar-today"
+      aria-label="Pickup day"
+    ></empty-tortilla-calendar>
+    <empty-tortilla-calendar
+      aria-label="Catering dates"
+      range
+      focused-date="2026-04-15"
+      value="2026-04-08/2026-04-17"
+    ></empty-tortilla-calendar>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Two months</h2>
+  <div class="demo-row start">
+    <empty-tortilla-calendar
+      aria-label="Holiday closure"
+      range
+      number-of-months="2"
+      first-day-of-week="1"
+      focused-date="2026-12-24"
+      value="2026-12-24/2027-01-04"
+    ></empty-tortilla-calendar>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Month and year selector</h2>
+  <div class="demo-row start">
+    <empty-tortilla-calendar
+      aria-label="Opening day"
+      view-selector
+      focused-date="2026-05-05"
+      value="2026-05-05"
+    ></empty-tortilla-calendar>
+    <empty-tortilla-calendar
+      id="demo-calendar-months"
+      aria-label="Anniversary"
+      view-selector
+      focused-date="2026-09-16"
+      value="2026-05-05"
+    ></empty-tortilla-calendar>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Unavailable days, read-only, disabled</h2>
+  <div class="demo-row start">
+    <empty-tortilla-calendar
+      aria-label="Delivery day"
+      focused-date="2026-04-15"
+      value="2026-04-14"
+      min-date="2026-04-06"
+      max-date="2026-04-25"
+      disabled-dates="2026-04-10, 2026-04-16, 2026-04-17"
+    ></empty-tortilla-calendar>
+    <empty-tortilla-calendar
+      aria-label="Booked"
+      readonly
+      focused-date="2026-04-15"
+      value="2026-04-21"
+    ></empty-tortilla-calendar>
+    <empty-tortilla-calendar
+      aria-label="Closed"
+      disabled
+      focused-date="2026-04-15"
+      value="2026-04-21"
+    ></empty-tortilla-calendar>
+  </div>
+</section>
+<script type="module">
+  // The first calendar shows this month, so today's mark is on it; a day near it is picked.
+  const now = new Date();
+  const day = now.getDate() > 15 ? now.getDate() - 4 : now.getDate() + 4;
+  const iso = (d) =>
+    `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  document.getElementById('demo-calendar-today').value = iso(
+    new Date(now.getFullYear(), now.getMonth(), day),
+  );
+
+  // The second selector is shown one step in: the months of the year.
+  const months = document.getElementById('demo-calendar-months');
+  await customElements.whenDefined('empty-tortilla-calendar');
+  await months.componentOnReady?.();
+  months.querySelector("button[data-part='month-year']")?.click();
+</script>

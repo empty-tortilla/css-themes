@@ -1,0 +1,10 @@
+{
+  "name": "Ledger",
+  "summary": "White panels floating on soft blue shadows over a pale page, blue-violet pill buttons with a small arrow, a slanted colour wash and navy code.",
+  "inspiredBy": "A payments company's design language",
+  "group": "Design systems",
+  "tags": ["airy", "floating", "pills", "gradient"],
+  "fonts": ["https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&display=swap"],
+  "fontNote": "Hanken Grotesk, under the SIL Open Font License.",
+  "order": 120
+}

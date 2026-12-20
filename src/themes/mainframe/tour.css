@@ -1,0 +1,57 @@
+/* The card's buttons are its floor, as a modal's are: edge to edge along the bottom in equal
+   parts, labels at the top start, the progress on its own line above them. Focus is drawn
+   inside each; the first step's "back" is flat grey, not faint; the quiet "skip" is held
+   down in grey. Buttons the page slots as `controls` are left as they are. */
+[data-empty-tortilla-component-name='tour']
+  > empty-tortilla-popover
+  > [data-empty-tortilla-component-name='popover']
+  > [data-part='panel']
+  > div
+  > [data-part='step-panel'] {
+  &:has(> slot-fb[name='controls'] > [data-part='controls']) {
+    padding-block-end: 0;
+
+    > [data-part='progress'] {
+      flex: 0 0 100%;
+    }
+  }
+
+  > slot-fb[name='controls'] {
+    flex: 0 0 auto;
+    inline-size: calc(100% + var(--et-tour-padding, var(--et-space-4)) * 2);
+    margin-inline: calc(var(--et-tour-padding, var(--et-space-4)) * -1);
+    margin-block-start: var(--et-space-5);
+  }
+
+  > slot-fb[name='controls'] > [data-part='controls'] {
+    flex-wrap: nowrap;
+    gap: 0;
+
+    > button {
+      flex: 1 1 0;
+      align-items: flex-start;
+      justify-content: flex-start;
+      min-inline-size: 0;
+      min-block-size: 4rem;
+      padding-block: 0.875rem;
+      font-size: var(--et-text-sm);
+      white-space: normal;
+      text-align: start;
+
+      &:focus-visible {
+        outline-offset: calc(var(--et-ring-width) * -1);
+        box-shadow: inset 0 0 0 calc(var(--et-ring-width) + 1px) var(--et-theme-focus-inset);
+      }
+      &:disabled {
+        --_et-border-color: transparent;
+
+        background: var(--et-theme-disabled-bg);
+        color: var(--et-theme-disabled-fg);
+        opacity: 1;
+      }
+    }
+    > [data-part='skip-button'] {
+      --_et-active-bg: var(--et-emphasis);
+    }
+  }
+}

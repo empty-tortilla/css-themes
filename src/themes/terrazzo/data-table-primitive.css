@@ -1,0 +1,13 @@
+/* The foot of a table is a band, like a group's row (theme.css), and not the header's yellow,
+   with its text in the body's muted colour: the shared sheet paints it as the header, and
+   the header's ink does not read on the band in the dark. (The sorted heading keeps the
+   header's ink through `--et-table-header-active-fg`, in theme.css.) */
+[data-empty-tortilla-component-name='data-table-primitive']
+  > [data-part='wrapper']
+  > [data-part='table'] {
+  > tfoot > tr > td,
+  > tfoot > tr > th {
+    background: var(--et-theme-band);
+    color: var(--et-fg-muted);
+  }
+}

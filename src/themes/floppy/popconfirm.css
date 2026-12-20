@@ -1,0 +1,24 @@
+/* A popconfirm is a small message window: its question is the drag bar, across the top of the
+   panel, the words on a patch of plain bar and the lines after them. */
+[data-empty-tortilla-component-name='popconfirm']
+  > empty-tortilla-popover
+  > [data-empty-tortilla-component-name='popover']
+  > [data-part='panel']
+  > [data-part='prompt']
+  > [data-part='heading'] {
+  --_et-pad: var(--et-popconfirm-padding, var(--et-space-4));
+
+  display: flex;
+  gap: var(--et-space-2);
+  margin: calc(var(--_et-pad) * -1) calc(var(--_et-pad) * -1) var(--et-space-3);
+  padding: 0.375rem 0 0.375rem var(--et-space-2);
+  background: var(--et-theme-bar-fill);
+  color: var(--et-theme-bar-fg);
+
+  &::after {
+    content: '';
+    flex: 1 0 1.5rem;
+    margin-block: -0.375rem;
+    background: var(--et-theme-bar);
+  }
+}

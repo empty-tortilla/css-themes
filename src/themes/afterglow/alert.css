@@ -1,0 +1,4 @@
+/* An alert's title is a sign: italic capitals. Toasts are alerts, so theirs are too. */
+[data-empty-tortilla-component-name='alert'] > [data-part='title'] {
+  font-style: italic;
+}

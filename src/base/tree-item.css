@@ -1,0 +1,314 @@
+/* Tree item: one node of a tree. It renders a row (`item`, the `role="treeitem"`) and, when
+   items are nested in it, the group that holds them (`children`, `hidden` while the branch is
+   closed).
+
+   In the row, in order: the twisty that opens a branch (`indicator`, branches only), the box
+   of a checkable tree (`checkbox`), and the `label`, which holds the `icon` slot and the text.
+   The row is an item (`--et-item-*`) and the box a check (`--et-check-*`), so a tree looks
+   like the lists and the checkboxes around it.
+
+   Each level is indented by its `children` group, so one rule serves any depth, and a guide
+   line runs down from the middle of the twisty. The tree writes `aria-selected`,
+   `aria-expanded`, `aria-checked` and `aria-disabled` on the row.
+
+   A horizontal tree draws the same parts as a chart: see tree.css. */
+empty-tortilla-tree-item {
+  display: block;
+  min-inline-size: 0;
+}
+
+[data-empty-tortilla-component-name='tree-item'] {
+  /* The twisty's box, and how far one level steps in: by default, to under its parent's label. */
+  --_et-twisty: var(--et-tree-indicator-size, 1.25rem);
+  --_et-indent: var(--et-tree-indent, calc(var(--_et-twisty) + var(--et-item-gap)));
+
+  min-inline-size: 0;
+
+  > [data-part='item'] {
+    display: flex;
+    align-items: center;
+    gap: var(--et-item-gap);
+    min-block-size: var(--et-item-height);
+    padding: var(--et-space-1) var(--et-item-padding);
+    border-width: var(--et-item-border-width);
+    border-style: var(--et-border-style);
+    border-color: var(--et-item-border-color);
+    border-radius: var(--et-item-radius);
+    color: var(--et-item-fg);
+    font-size: var(--et-item-font-size);
+    line-height: var(--et-leading-tight);
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+
+    /* A leaf has no twisty: it is padded by the twisty's width, so the labels of one level
+       line up. */
+    &:not([aria-expanded]) {
+      padding-inline-start: calc(var(--et-item-padding) + var(--_et-twisty) + var(--et-item-gap));
+    }
+    /* Hover only on what can be used: not a disabled row, not a row of a disabled tree. */
+    &:hover:not(
+        [aria-disabled='true'],
+        :where([data-empty-tortilla-component-name='tree'][data-state='disabled']) *
+      ) {
+      border-color: var(--et-item-active-border-color);
+      background: var(--et-item-hover-bg);
+      color: var(--et-item-hover-fg);
+    }
+    /* The keyboard's cursor is real focus here (a roving tabindex): the row is filled as an
+       active item is, and wears the ring inside itself, since rows touch, in the colour a
+       theme with strong fills gives it (`--et-item-ring`). */
+    &:focus-visible {
+      border-color: var(--et-item-active-border-color);
+      outline-color: var(--et-item-ring, var(--et-ring));
+      outline-offset: calc(var(--et-ring-width) * -1);
+      background: var(--et-item-active-bg);
+      color: var(--et-item-active-fg);
+    }
+    &[aria-selected='true'] {
+      border-color: var(--et-item-selected-border-color);
+      background: var(--et-item-selected-bg);
+      color: var(--et-item-selected-fg);
+      font-weight: var(--et-item-selected-font-weight);
+    }
+    &[aria-selected='true']:hover:not(
+        [aria-disabled='true'],
+        :where([data-empty-tortilla-component-name='tree'][data-state='disabled']) *
+      ),
+    &[aria-selected='true']:focus-visible {
+      border-color: var(--et-item-active-border-color);
+      background: var(--et-item-selected-active-bg);
+      color: var(--et-item-selected-active-fg);
+    }
+    /* The mark at the end of a selected row. It is always there, so selecting moves nothing. */
+    &::after {
+      content: '';
+      flex: none;
+      inline-size: var(--et-item-check-size);
+      block-size: var(--et-item-check-size);
+      margin-inline-start: auto;
+      background: currentColor;
+      clip-path: var(--et-item-check-mark);
+      opacity: 0;
+    }
+    &[aria-selected='true']::after {
+      opacity: 1;
+    }
+    /* In a checkable tree the box is the mark: a second tick would read as its echo. */
+    &[aria-checked]::after {
+      display: none;
+    }
+    &[aria-disabled='true'] {
+      color: var(--et-item-disabled-fg);
+      cursor: not-allowed;
+    }
+  }
+
+  /* The twisty. Empty, it gets a chevron from here; whatever is slotted into it (pointing to
+     the end of the line) turns the same way when the branch opens. */
+  > [data-part='item'] > [data-part='indicator'] {
+    position: relative;
+    display: grid;
+    flex: none;
+    place-items: center;
+    inline-size: var(--_et-twisty);
+    block-size: var(--_et-twisty);
+    border-radius: var(--et-item-radius);
+    color: var(--et-fg-subtle);
+    transition:
+      rotate var(--et-duration) var(--et-ease),
+      background-color var(--et-duration-fast) var(--et-ease),
+      color var(--et-duration-fast) var(--et-ease);
+
+    /* A flex box, so an inline <svg> sits on the centre line, not on a baseline. */
+    > * {
+      display: flex;
+    }
+    &:empty::before {
+      content: '';
+      inline-size: 0.4375rem;
+      block-size: 0.4375rem;
+      border-block-start: 1.5px solid currentColor;
+      border-inline-end: 1.5px solid currentColor;
+      rotate: 45deg;
+      translate: -20% 0;
+    }
+    /* It is the pointer's only way to open a branch: its hit area is the height of the row,
+       and reaches the row's edge. */
+    &::after {
+      content: '';
+      position: absolute;
+      inset-block: calc((var(--_et-twisty) - var(--et-item-height)) / 2);
+      inset-inline: calc(var(--et-item-padding) * -1) calc(var(--et-item-gap) / -2);
+    }
+    &[data-state='open'] {
+      rotate: 90deg;
+    }
+    &:dir(rtl):empty::before {
+      rotate: -45deg;
+      translate: 20% 0;
+    }
+    &:dir(rtl)[data-state='open'] {
+      rotate: -90deg;
+    }
+    /* A veil of the row's own text colour, so it shows on a hovered and on a selected row. */
+    &:hover {
+      background: color-mix(in srgb, currentColor 14%, transparent);
+      color: inherit;
+    }
+  }
+  /* On a filled row it is quiet in the colour a theme with strong fills gives it
+     (`--et-item-filled-subtle-fg`). `:where`: the veil above and a disabled row still win. */
+  > [data-part='item']:where(:hover, :focus-visible, [aria-selected='true'])
+    > [data-part='indicator'] {
+    color: var(--et-item-filled-subtle-fg, var(--et-fg-subtle));
+  }
+  > [data-part='item'][aria-disabled='true'] > [data-part='indicator'] {
+    color: inherit;
+    cursor: not-allowed;
+
+    &:hover {
+      background: transparent;
+    }
+  }
+
+  /* The box of a checkable tree: a <span> drawn as checkbox.css draws its input. The mark is
+     ours while nothing is slotted; a slotted glyph shows whenever the box is not empty. */
+  > [data-part='item'] > [data-part='checkbox'] {
+    position: relative;
+    display: grid;
+    flex: none;
+    place-content: center;
+    inline-size: var(--et-check-size);
+    block-size: var(--et-check-size);
+    border: var(--et-check-border-width) var(--et-border-style) var(--et-check-border-color);
+    border-radius: var(--et-check-radius);
+    background: var(--et-check-bg);
+    box-shadow: var(--et-check-shadow);
+    color: var(--et-check-checked-fg);
+    transition:
+      background-color var(--et-duration-fast) var(--et-ease),
+      border-color var(--et-duration-fast) var(--et-ease);
+
+    &:empty::before {
+      content: '';
+      inline-size: calc(var(--et-check-size) * var(--et-check-mark-scale, 0.62));
+      block-size: calc(var(--et-check-size) * var(--et-check-mark-scale, 0.62));
+      background: currentColor;
+      clip-path: var(--et-check-mark);
+      scale: 0;
+      transition: scale var(--et-duration-fast) var(--et-ease-spring);
+    }
+    /* The box keeps its size; its hit area is the height of the row. */
+    &::after {
+      content: '';
+      position: absolute;
+      inset: calc((var(--et-check-size) - var(--et-item-height)) / 2);
+    }
+    &:hover {
+      border-color: var(--et-check-hover-border-color);
+    }
+    &[data-state='checked'],
+    &[data-state='indeterminate'] {
+      border-color: var(--et-check-checked-border-color);
+      background: var(--et-check-checked-bg);
+    }
+    &[data-state='checked']::before,
+    &[data-state='indeterminate']::before {
+      scale: 1;
+    }
+    /* Mixed (some of the branch is checked): a bar instead of the mark. */
+    &[data-state='indeterminate']::before {
+      block-size: max(2px, calc(var(--et-check-size) * 0.12));
+      border-radius: 1px;
+      clip-path: none;
+    }
+    > * {
+      display: flex;
+    }
+    &[data-state='unchecked'] > * {
+      visibility: hidden;
+    }
+  }
+  /* On a filled row its edge takes the colour a theme with strong fills gives it
+     (`--et-item-check-border-color`), or a box of the accent would vanish into a row of it. */
+  > [data-part='item']:where(:hover, :focus-visible, [aria-selected='true'])
+    > [data-part='checkbox'] {
+    border-color: var(--et-item-check-border-color, var(--et-check-border-color));
+
+    &:hover {
+      border-color: var(--et-item-check-border-color, var(--et-check-hover-border-color));
+    }
+    &:is([data-state='checked'], [data-state='indeterminate']) {
+      border-color: var(--et-item-check-border-color, var(--et-check-checked-border-color));
+    }
+  }
+  > [data-part='item'][aria-disabled='true'] > [data-part='checkbox'] {
+    border-color: var(--et-check-border-color);
+    opacity: var(--et-disabled-opacity);
+    cursor: not-allowed;
+
+    &[data-state='checked'],
+    &[data-state='indeterminate'] {
+      border-color: var(--et-check-checked-border-color);
+    }
+  }
+
+  /* The icon slot, then the text. It takes the room that is left, so anything slotted after
+     the text (a count, an action) can be pushed to the end of the row. */
+  > [data-part='item'] > [data-part='label'] {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: var(--et-item-gap);
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+
+    > [slot='icon'] {
+      display: flex;
+      flex: none;
+    }
+  }
+
+  /* Forced colours drop fills: the tick is painted in the text's system colour, and a checked
+     box in the system's selection colours, asked for by name. */
+  @media (forced-colors: active) {
+    > [data-part='item']::after {
+      background: CanvasText;
+    }
+    > [data-part='item']
+      > [data-part='checkbox']:is([data-state='checked'], [data-state='indeterminate']) {
+      border-color: Highlight;
+      background: Highlight;
+      color: HighlightText;
+      forced-color-adjust: none;
+    }
+    > [data-part='item'] > [data-part='checkbox']:empty::before {
+      background: HighlightText;
+    }
+  }
+
+  /* The nested items: stepped in, with the guide line under the middle of the twisty. */
+  > [data-part='children'] {
+    display: flex;
+    flex-direction: column;
+    gap: var(--et-item-spacing);
+    margin-block-start: var(--et-item-spacing);
+    margin-inline-start: calc(
+      var(--et-item-padding) + var(--_et-twisty) / 2 - var(--et-border-width) / 2
+    );
+    padding-inline-start: max(
+      0px,
+      calc(
+        var(--_et-indent) - var(--et-item-padding) - var(--_et-twisty) / 2 -
+          var(--et-border-width) / 2
+      )
+    );
+    border-inline-start: var(--et-border-width) var(--et-border-style)
+      var(--et-tree-guide-color, var(--et-line));
+
+    &[hidden] {
+      display: none;
+    }
+  }
+}

@@ -1,0 +1,12 @@
+/* The forty-pixel circle stands at the top of its label with the label's first line level with
+   its middle: the shared rule does that for any circle taller than its line. */
+[data-empty-tortilla-component-name='radio'] {
+  /* Reached by the keyboard, the circle's frame doubles to four pixels and a yellow band goes
+     round it. The outline is kept, transparent, for forced colours. */
+  [data-part='input']:focus-visible {
+    border-width: 4px;
+    outline: 3px solid transparent;
+    outline-offset: 1px;
+    box-shadow: 0 0 0 3px var(--et-theme-focus);
+  }
+}

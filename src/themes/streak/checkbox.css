@@ -1,0 +1,26 @@
+/* The box stands on its own small ledge (the bottom border is the ledge's colour). Checked,
+   it is a chosen answer: tint, sky edge, a blue ledge, and the words beside it blue as well,
+   so the choice is told by the mark and the words, not by a fill alone. */
+[data-empty-tortilla-component-name='checkbox'] {
+  [data-part='input'] {
+    border-block-end-color: var(--et-theme-ledge);
+
+    &:hover:not(:disabled) {
+      border-block-end-color: var(--et-theme-ledge);
+    }
+    &:checked,
+    &:indeterminate {
+      border-block-end-color: var(--et-theme-sky-ledge);
+      box-shadow: 0 var(--et-theme-lip) 0 var(--et-theme-sky-ledge);
+    }
+    &[data-state='invalid'] {
+      border-block-end-color: var(--et-theme-red-ledge);
+      box-shadow: 0 var(--et-theme-lip) 0 var(--et-theme-red-ledge);
+    }
+  }
+  [data-part='field']:has(> [data-part='input']:is(:checked, :indeterminate):not(:disabled))
+    [data-empty-tortilla-component-name='label'] {
+    color: var(--et-accent-fg);
+    font-weight: var(--et-weight-bold);
+  }
+}

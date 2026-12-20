@@ -1,0 +1,17 @@
+/* Affix: a wrapper that keeps its content in view once the page has scrolled past it. It is
+   layout, not a look: the component pins `[data-part='content']` itself (inline
+   `position: fixed`, `top` and `width`) and holds the wrapper's height open meanwhile, and
+   what is pinned is the page's own, drawn by whatever the page puts there.
+
+   So there is next to nothing here: the tag is a block, and content that is pinned goes on
+   the layer the contract keeps for what sticks, over the page that scrolls under it. */
+empty-tortilla-affix {
+  display: block;
+  min-inline-size: 0;
+}
+
+[data-empty-tortilla-component-name='affix'] {
+  > [data-part='content'][data-state='pinned'] {
+    z-index: var(--et-z-sticky);
+  }
+}

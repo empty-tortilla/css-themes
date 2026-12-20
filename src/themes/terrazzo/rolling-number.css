@@ -1,0 +1,5 @@
+/* The display face of the big figures has no tabular figures: a column is as wide as its
+   widest figure, and a narrow one (a 1) stands in the middle of it, not against its left. */
+[data-empty-tortilla-component-name='rolling-number'] > [data-part='digit'] > [data-part='strip'] {
+  align-items: center;
+}

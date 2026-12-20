@@ -1,0 +1,4 @@
+/* Rows run from edge to edge of a list, so its padding is above and below only. */
+[data-empty-tortilla-component-name='listbox'] {
+  padding-block: var(--et-space-2);
+}

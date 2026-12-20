@@ -1,0 +1,75 @@
+/* Every badge has an edge, in its tone's colour, whatever the variant. And a tone is told
+   by a sign as well as a colour, shaped as road signs are: a tick for success, a triangle
+   for a warning, a cross for danger, a disc for information, a diamond for the accent.
+   It stands before the label (not where the page slotted an icon of its own), and a badge
+   with nothing in it is that sign alone, at the size of a dot; a neutral dot is a ring. */
+empty-tortilla-badge {
+  &[data-tone='accent'] > [data-empty-tortilla-component-name='badge'] {
+    --_et-sign: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  }
+  &[data-tone='success'] > [data-empty-tortilla-component-name='badge'] {
+    --_et-sign: var(--et-check-mark);
+  }
+  &[data-tone='warning'] > [data-empty-tortilla-component-name='badge'] {
+    --_et-sign: polygon(50% 4%, 100% 96%, 0 96%);
+  }
+  &[data-tone='danger'] > [data-empty-tortilla-component-name='badge'] {
+    --_et-sign: polygon(
+      0 18%,
+      18% 0,
+      50% 32%,
+      82% 0,
+      100% 18%,
+      68% 50%,
+      100% 82%,
+      82% 100%,
+      50% 68%,
+      18% 100%,
+      0 82%,
+      32% 50%
+    );
+  }
+  &[data-tone='info'] > [data-empty-tortilla-component-name='badge'] {
+    --_et-sign: circle(50%);
+  }
+  &[data-tone]
+    > [data-empty-tortilla-component-name='badge']:not(
+      :empty,
+      :has(> empty-tortilla-icon)
+    )::before {
+    content: '';
+    flex: none;
+    inline-size: 0.7em;
+    block-size: 0.7em;
+    background: currentColor;
+    clip-path: var(--_et-sign);
+
+    @media (forced-colors: active) {
+      background: CanvasText;
+      forced-color-adjust: none;
+    }
+  }
+}
+
+[data-empty-tortilla-component-name='badge'] {
+  --_et-border: var(--et-theme-rule) solid var(--_et-edge);
+
+  &:empty {
+    inline-size: 0.875rem;
+    block-size: 0.875rem;
+    border: var(--et-theme-rule) solid var(--et-theme-ink);
+    border-radius: var(--et-radius-full);
+    background: transparent;
+  }
+}
+empty-tortilla-badge[data-tone] > [data-empty-tortilla-component-name='badge']:empty {
+  border: 0;
+  border-radius: 0;
+  background: var(--_et-edge);
+  clip-path: var(--_et-sign);
+
+  @media (forced-colors: active) {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
+}

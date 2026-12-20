@@ -1,0 +1,8 @@
+/* A radio is a diamond (the cut corners meet in the middle) with a diamond in it. Its label
+   is a sentence beside it, not the spaced capitals a field's label is. */
+[data-empty-tortilla-component-name='radio'] {
+  --et-label-fg: var(--et-fg);
+  --et-label-font-size: var(--et-text-sm);
+  --et-label-transform: none;
+  --et-label-tracking: var(--et-tracking);
+}

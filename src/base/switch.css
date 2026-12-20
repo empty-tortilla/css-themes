@@ -1,0 +1,200 @@
+/* Switch: a setting that is on or off, at once. A label, then the `track` part (a toggle's
+   tag) whose <button role="switch"> is the track the eye sees, with the `thumb` inside it.
+
+   The whole look is the `--et-switch-*` family: a theme makes a fat pill, a square toggle or
+   a thin track under a wide thumb by setting properties, with no rule of its own.
+     width, height, radius, bg, border, shadow     the track
+     checked-bg, checked-border-color              the track while on
+     padding                                       between the track's edge and the thumb;
+                                                   negative, the thumb is larger than the track
+     thumb-overhang (own, 0px)                     the room kept round the track for a thumb
+                                                   larger than it: the padding's opposite
+                                                   (`0.25rem` for `-0.25rem`), so the thumb
+                                                   never reaches the label
+     thumb-bg, thumb-checked-bg, thumb-radius, thumb-shadow
+     focus-shadow                                  the track's, with the keyboard on it
+     target-size (own, 1.5rem)                     the least height a press lands in: a thin
+                                                   track takes presses this far round it
+
+   The thumb is as tall as the track less the padding on both sides, and square; it travels
+   the track's width less its height, whatever the padding and the border are.
+
+   On or off is read from `aria-checked` on the button: `data-state` says `disabled` or
+   `readonly` instead of `checked` when the switch is one of those.
+
+   The text of the label is a checkbox's: `--et-choice-label-*` (checkbox.css).
+
+   The label comes first in the markup and is drawn after the track, as a checkbox's is. A
+   theme (or a settings list) that wants the label first and the track at the far end sets
+   `--et-switch-direction: row` and `--et-switch-justify: space-between`. */
+empty-tortilla-switch {
+  display: block;
+  min-inline-size: 0;
+}
+
+[data-empty-tortilla-component-name='switch'] {
+  /* The label's values where the switch stands, handed to its text below. */
+  --_et-label-fg: var(--et-label-fg);
+  --_et-label-font: var(--et-label-font);
+  --_et-label-font-size: var(--et-label-font-size);
+  --_et-label-transform: var(--et-label-transform);
+  --_et-label-tracking: var(--et-label-tracking);
+  /* One line of the label. */
+  --_et-line: calc(
+    var(--et-choice-label-font-size, var(--et-label-font-size)) * var(--et-leading-tight)
+  );
+  /* How far a thumb larger than the track stands out past it, on every side. Said by the
+     theme, not worked out from the padding: a sum with the padding would throw away a
+     theme's bare `0`. */
+  --_et-overhang: var(--et-switch-thumb-overhang, 0px);
+
+  display: flex;
+  flex-direction: var(--et-switch-direction, row-reverse);
+  align-items: flex-start;
+  justify-content: var(--et-switch-justify, flex-end);
+  gap: var(--et-switch-gap, var(--et-space-2));
+  min-inline-size: 0;
+
+  /* The label and the track share a centre line, whichever of the two is taller; a label
+     that wraps keeps the track beside its first line. */
+  > empty-tortilla-label {
+    --et-label-fg: var(--et-choice-label-fg, var(--_et-label-fg));
+    --et-label-font: var(--et-choice-label-font, var(--_et-label-font));
+    --et-label-font-size: var(--et-choice-label-font-size, var(--_et-label-font-size));
+    --et-label-transform: var(--et-choice-label-transform, var(--_et-label-transform));
+    --et-label-tracking: var(--et-choice-label-tracking, var(--_et-label-tracking));
+  }
+  > empty-tortilla-label > [data-empty-tortilla-component-name='label'] {
+    min-inline-size: 0;
+    padding-block: max(
+      0px,
+      calc((var(--et-switch-height) + var(--_et-overhang) * 2 - var(--_et-line)) / 2)
+    );
+    font-weight: var(--et-choice-label-font-weight, var(--et-weight-normal));
+    cursor: pointer;
+  }
+  &[data-state='disabled'] > empty-tortilla-label > [data-empty-tortilla-component-name='label'] {
+    cursor: not-allowed;
+  }
+  &[data-state='readonly'] > empty-tortilla-label > [data-empty-tortilla-component-name='label'] {
+    cursor: default;
+  }
+
+  /* The toggle's tag: a flex box, so it is exactly as tall as the track inside it. */
+  > [data-part='track'] {
+    display: flex;
+    flex: none;
+    margin-block: max(var(--_et-overhang), calc((var(--_et-line) - var(--et-switch-height)) / 2));
+    margin-inline: var(--_et-overhang);
+  }
+
+  /* The track. It is a toggle's <button>, and toggle.css leaves a switch alone: everything
+     it looks like is said here. */
+  > [data-part='track'] > [data-empty-tortilla-component-name='toggle'] {
+    --_et-bg: var(--et-switch-bg);
+    --_et-thumb-bg: var(--et-switch-thumb-bg);
+    /* From off to on: the track's width less its height. */
+    --_et-travel: calc(var(--et-switch-width) - var(--et-switch-height));
+
+    position: relative;
+    display: block;
+    flex: none;
+    inline-size: var(--et-switch-width);
+    min-inline-size: 0;
+    block-size: var(--et-switch-height);
+    min-block-size: 0;
+    margin: 0;
+    padding: 0;
+    border: var(--et-switch-border);
+    border-radius: var(--et-switch-radius);
+    background: var(--_et-bg);
+    box-shadow: var(--et-switch-shadow);
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      background-color var(--et-duration) var(--et-ease),
+      border-color var(--et-duration) var(--et-ease),
+      box-shadow var(--et-duration) var(--et-ease);
+
+    &[aria-checked='true'] {
+      --_et-bg: var(--et-switch-checked-bg);
+      --_et-thumb-bg: var(--et-switch-thumb-checked-bg);
+
+      border-color: var(--et-switch-checked-border-color);
+    }
+    &[aria-readonly='true'] {
+      cursor: default;
+    }
+    &:disabled {
+      opacity: var(--et-disabled-opacity);
+      cursor: not-allowed;
+    }
+    /* `:where`: a theme's own rule for the track's shadow still wins. */
+    &:where(:focus-visible) {
+      box-shadow: var(--et-switch-focus-shadow);
+    }
+    /* Forced colours drop the fills that tell on from off: the track gets an edge, and the
+       thumb is drawn in the system's text colour. */
+    @media (forced-colors: active) {
+      border: 1px solid ButtonText;
+
+      &[aria-checked='true'] {
+        background: Highlight;
+      }
+    }
+  }
+
+  /* The thumb: held between the track's padding above and below, as wide as it is tall. */
+  [data-part='thumb'] {
+    position: absolute;
+    inset-block: var(--et-switch-padding);
+    inset-inline-start: var(--et-switch-padding);
+    aspect-ratio: 1;
+    border-radius: var(--et-switch-thumb-radius);
+    background: var(--_et-thumb-bg);
+    box-shadow: var(--et-switch-thumb-shadow);
+    pointer-events: none;
+    transition:
+      translate var(--et-duration-slow) var(--et-ease),
+      background-color var(--et-duration) var(--et-ease);
+
+    @media (forced-colors: active) {
+      background: ButtonText;
+      forced-color-adjust: none;
+    }
+
+    /* A thin track is a thin target. The thumb carries a strip, unseen, as long as the track
+       and at least `--et-switch-target-size` tall, centred on it, that takes a press for the
+       track (it is inside the button). The thumb's centre is half the track's height from
+       its start, whatever the padding: the strip starts that far back from it, and is moved
+       back as far as the thumb travels, so it stays on the track. Nothing else here or in a
+       theme draws on the thumb's ::after. */
+    &::after {
+      content: '';
+      position: absolute;
+      inset-block-start: 50%;
+      inset-inline-start: 50%;
+      margin-inline-start: calc(var(--et-switch-height) / -2);
+      inline-size: var(--et-switch-width);
+      block-size: max(100%, var(--et-switch-target-size, 1.5rem));
+      translate: 0 -50%;
+      pointer-events: auto;
+    }
+  }
+  [aria-checked='true'] > [data-part='thumb'] {
+    translate: var(--_et-travel) 0;
+
+    &::after {
+      translate: calc(var(--_et-travel) * -1) -50%;
+    }
+    /* `translate` has no logical form: the thumb travels the other way. */
+    &:dir(rtl) {
+      translate: calc(var(--_et-travel) * -1) 0;
+    }
+    &:dir(rtl)::after {
+      translate: var(--_et-travel) -50%;
+    }
+  }
+}

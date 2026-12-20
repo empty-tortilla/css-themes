@@ -1,0 +1,6 @@
+/* While it refreshes, the indicator's ring stays round: a ring is a shape here, not a corner
+   to cut. */
+[data-empty-tortilla-component-name='pull-to-refresh']
+  > [data-part='indicator'][data-state='refreshing']::before {
+  corner-shape: round;
+}

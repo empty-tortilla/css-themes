@@ -1,0 +1,79 @@
+<section class="demo-section">
+  <h2 class="demo-title">
+    Shown while something is selected: the count, the actions, a button that clears the selection
+  </h2>
+  <div class="demo-row">
+    <empty-tortilla-action-bar count="3" label="Actions for the selected orders">
+      <empty-tortilla-button slot="actions" data-variant="ghost" label="Print">
+        <empty-tortilla-icon
+          slot="start-icon"
+          icon="lucide:printer"
+          size="16"
+        ></empty-tortilla-icon>
+      </empty-tortilla-button>
+      <empty-tortilla-button
+        slot="actions"
+        data-variant="danger"
+        label="Void"
+      ></empty-tortilla-button>
+    </empty-tortilla-action-bar>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">
+    A label of the page's own, one Tab stop (a toolbar), nothing to clear with
+  </h2>
+  <div class="demo-row">
+    <empty-tortilla-action-bar count="12" toolbar label="Actions for the selected dishes">
+      <span slot="label">12 of 48 dishes</span>
+      <empty-tortilla-button
+        slot="actions"
+        data-variant="ghost"
+        label="Reprice"
+      ></empty-tortilla-button>
+      <empty-tortilla-button
+        slot="actions"
+        data-variant="ghost"
+        label="Move"
+      ></empty-tortilla-button>
+    </empty-tortilla-action-bar>
+    <empty-tortilla-action-bar count="1" count-label="{count} table selected" dismissible="false">
+      <empty-tortilla-button
+        slot="actions"
+        data-variant="primary"
+        label="Seat the party"
+      ></empty-tortilla-button>
+    </empty-tortilla-action-bar>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Sizes</h2>
+  <div class="demo-row">
+    <empty-tortilla-action-bar data-size="sm" count="2">
+      <empty-tortilla-button
+        slot="actions"
+        data-variant="ghost"
+        label="Archive"
+      ></empty-tortilla-button>
+      <empty-tortilla-button
+        slot="actions"
+        data-variant="ghost"
+        label="Export"
+      ></empty-tortilla-button>
+    </empty-tortilla-action-bar>
+    <empty-tortilla-action-bar data-size="lg" count="2">
+      <empty-tortilla-button
+        slot="actions"
+        data-variant="ghost"
+        label="Archive"
+      ></empty-tortilla-button>
+      <empty-tortilla-button
+        slot="actions"
+        data-variant="ghost"
+        label="Export"
+      ></empty-tortilla-button>
+    </empty-tortilla-action-bar>
+  </div>
+</section>

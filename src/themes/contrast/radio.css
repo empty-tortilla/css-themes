@@ -1,0 +1,12 @@
+/* A disabled radio is a dashed circle in the disabled colour, its dot in that colour too,
+   and not faded. */
+[data-empty-tortilla-component-name='radio'] [data-part='input'] {
+  &:disabled,
+  &:disabled:checked {
+    border-style: dashed;
+    border-color: var(--et-fg-disabled);
+    background: var(--et-theme-paper);
+    color: var(--et-fg-disabled);
+    opacity: 1;
+  }
+}

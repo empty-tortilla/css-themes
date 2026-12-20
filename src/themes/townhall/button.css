@@ -1,0 +1,34 @@
+/* The ledge under a danger button is a dark red, not the primary's green. A ghost button is a
+   link: blue, underlined, the underline heavier under the pointer. */
+empty-tortilla-button[data-variant='danger'] > [data-empty-tortilla-component-name='button'] {
+  --_et-shadow: 0 var(--et-theme-ledge) 0 light-dark(#551417, #7b1d22);
+  --_et-hover-shadow: 0 var(--et-theme-ledge) 0 light-dark(#551417, #7b1d22);
+}
+empty-tortilla-button[data-variant='soft'] > [data-empty-tortilla-component-name='button'] {
+  --_et-shadow: 0 var(--et-theme-ledge) 0 light-dark(#4697c4, #17618c);
+  --_et-hover-shadow: 0 var(--et-theme-ledge) 0 light-dark(#4697c4, #17618c);
+}
+empty-tortilla-button[data-variant='ghost'] > [data-empty-tortilla-component-name='button'] {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.1578em;
+
+  &[data-state='default']:hover {
+    text-decoration-thickness: max(3px, 0.1875rem, 0.12em);
+  }
+}
+
+/* The keyboard: the button turns yellow, its text near-black, and stands on a black line
+   instead of its ledge. The outline is kept, transparent, for forced colours. The selector
+   weighs as much as the shared hover and press rules and comes after them, so a focused
+   button stays yellow under the pointer. */
+[data-empty-tortilla-component-name='button']:focus-visible:is([data-state]) {
+  border-color: var(--et-theme-focus);
+  outline: 3px solid transparent;
+  outline-offset: 0;
+  background: var(--et-theme-focus);
+  box-shadow: 0 4px 0 var(--et-theme-focus-line);
+  color: var(--et-theme-focus-fg);
+  text-decoration-line: none;
+  translate: none;
+}

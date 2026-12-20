@@ -1,0 +1,201 @@
+<section class="demo-section demo-room tall" style="min-block-size: 31rem">
+  <h2 class="demo-title">Open</h2>
+  <div class="demo-row start">
+    <empty-tortilla-combobox
+      id="demo-combobox-filling"
+      class="demo-narrow"
+      label="Filling"
+      placeholder="Search fillings"
+      clearable
+    ></empty-tortilla-combobox>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Multiple, and values of your own</h2>
+  <div class="demo-grid">
+    <empty-tortilla-combobox
+      id="demo-combobox-toppings"
+      label="Toppings"
+      placeholder="Add a topping"
+      multiple
+      clearable
+      helper-text="Enter adds a topping, Backspace takes the last one off."
+    ></empty-tortilla-combobox>
+    <empty-tortilla-combobox
+      id="demo-combobox-allergies"
+      label="Allergies"
+      placeholder="Add one"
+      multiple
+      allow-custom-value
+      helper-text="One that is not on the list gets a dashed chip."
+    ></empty-tortilla-combobox>
+    <empty-tortilla-combobox
+      id="demo-combobox-table"
+      label="Table"
+      placeholder="Any free text"
+      allow-custom-value
+      hide-trigger-button
+    ></empty-tortilla-combobox>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">States</h2>
+  <div class="demo-grid">
+    <empty-tortilla-combobox
+      id="demo-combobox-invalid"
+      label="Invalid"
+      invalid
+      error-text="Nopales are sold out today."
+    ></empty-tortilla-combobox>
+    <empty-tortilla-combobox
+      id="demo-combobox-readonly"
+      label="Read-only"
+      multiple
+      readonly
+    ></empty-tortilla-combobox>
+    <empty-tortilla-combobox
+      id="demo-combobox-disabled"
+      label="Disabled"
+      disabled
+    ></empty-tortilla-combobox>
+    <empty-tortilla-combobox
+      id="demo-combobox-disabled-chips"
+      label="Disabled, with values"
+      multiple
+      disabled
+    ></empty-tortilla-combobox>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Sizes</h2>
+  <div class="demo-grid">
+    <empty-tortilla-combobox
+      id="demo-combobox-sm"
+      data-size="sm"
+      label="Small"
+      multiple
+    ></empty-tortilla-combobox>
+    <empty-tortilla-combobox
+      id="demo-combobox-md"
+      label="Medium"
+      multiple
+    ></empty-tortilla-combobox>
+    <empty-tortilla-combobox
+      id="demo-combobox-lg"
+      data-size="lg"
+      label="Large"
+      multiple
+    ></empty-tortilla-combobox>
+  </div>
+</section>
+
+<section class="demo-section demo-room tall">
+  <h2 class="demo-title">What was typed, marked in each row</h2>
+  <div class="demo-row start">
+    <empty-tortilla-combobox
+      id="demo-combobox-matches"
+      class="demo-narrow"
+      label="Salsa"
+      highlight-matches
+      input-value="sa"
+      default-open
+    ></empty-tortilla-combobox>
+  </div>
+</section>
+
+<section class="demo-section demo-room">
+  <h2 class="demo-title">Loading</h2>
+  <div class="demo-row start">
+    <empty-tortilla-combobox
+      class="demo-narrow"
+      label="Supplier"
+      filter-mode="none"
+      loading
+      loading-text="Looking for suppliers…"
+      default-open
+    ></empty-tortilla-combobox>
+  </div>
+</section>
+
+<section class="demo-section demo-room">
+  <h2 class="demo-title">Nothing found</h2>
+  <div class="demo-row start">
+    <empty-tortilla-combobox
+      id="demo-combobox-empty"
+      class="demo-narrow"
+      label="Dessert"
+      input-value="sushi"
+      empty-text="Nothing on the menu matches."
+      default-open
+    ></empty-tortilla-combobox>
+  </div>
+</section>
+
+<section class="demo-section demo-room">
+  <h2 class="demo-title">A prompt before anything is typed</h2>
+  <div class="demo-row start">
+    <empty-tortilla-combobox
+      class="demo-narrow"
+      label="Customer"
+      filter-mode="none"
+      prompt-text="Type a name or a phone number"
+      default-open
+    ></empty-tortilla-combobox>
+  </div>
+</section>
+<script type="module">
+  const fillings = [
+    { value: 'carnitas', label: 'Carnitas', group: 'Pork' },
+    { value: 'pastor', label: 'Al pastor', group: 'Pork' },
+    { value: 'chorizo', label: 'Chorizo', group: 'Pork', disabled: true },
+    { value: 'barbacoa', label: 'Barbacoa', group: 'Beef' },
+    { value: 'nopales', label: 'Nopales', group: 'Vegetables' },
+    { value: 'rajas', label: 'Rajas con crema', group: 'Vegetables' },
+  ];
+  const toppings = [
+    { value: 'onion', label: 'Onion' },
+    { value: 'cilantro', label: 'Cilantro' },
+    { value: 'radish', label: 'Radish' },
+    { value: 'pineapple', label: 'Pineapple' },
+    { value: 'lime', label: 'Lime' },
+  ];
+  const salsas = [
+    { value: 'verde', label: 'Salsa verde' },
+    { value: 'roja', label: 'Salsa roja' },
+    { value: 'macha', label: 'Salsa macha' },
+    { value: 'pico', label: 'Pico de gallo' },
+    { value: 'habanero', label: 'Habanero with mango salsa' },
+  ];
+  const set = (id, options, value) => {
+    const combobox = document.getElementById(`demo-combobox-${id}`);
+    combobox.options = options;
+    if (value !== undefined) combobox.value = value;
+    return combobox;
+  };
+  set('toppings', toppings, ['onion', 'cilantro', 'lime']);
+  set('allergies', toppings, ['cilantro', 'Peanuts']);
+  set(
+    'table',
+    [
+      { value: 'Patio', label: 'Patio' },
+      { value: 'Bar', label: 'Bar' },
+    ],
+    'Window, table 4',
+  );
+  set('invalid', fillings, 'nopales');
+  set('readonly', toppings, ['onion', 'cilantro']);
+  set('disabled', fillings, 'carnitas');
+  set('disabled-chips', toppings, ['onion', 'radish']);
+  for (const size of ['sm', 'md', 'lg']) set(size, toppings, ['onion', 'lime']);
+  set('matches', salsas);
+  set('empty', salsas);
+
+  // Opened once it knows its options, so the picked one is marked in the list.
+  const filling = set('filling', fillings, 'pastor');
+  await customElements.whenDefined('empty-tortilla-combobox');
+  await filling.componentOnReady?.();
+  filling.open = true;
+</script>

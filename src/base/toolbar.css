@@ -1,0 +1,58 @@
+/* Toolbar: controls that are one Tab stop, in a row or a column. A <div role="toolbar">
+   with `data-orientation="horizontal | vertical"` around whatever the page puts in it:
+   buttons, toggles, a field, separators, groups of its own making.
+
+   It is the bar and nothing else: a control in it keeps the look its own stylesheet and its
+   own `data-variant` give it (a toolbar's buttons are usually `ghost`). The tag is as wide as
+   the bar; give the tag a width and the bar fills it.
+
+   The bar reads `--et-toolbar-border`, `-radius`, `-bg`, `-shadow` (the card's unless a theme
+   says otherwise), `--et-toolbar-gap` and `--et-toolbar-padding` (`--et-space-1`). */
+empty-tortilla-toolbar {
+  display: block;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+}
+
+[data-empty-tortilla-component-name='toolbar'] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--et-toolbar-gap, var(--et-space-1));
+  padding: var(--et-toolbar-padding, var(--et-space-1));
+  border: var(--et-toolbar-border, var(--et-card-border));
+  border-radius: var(--et-toolbar-radius, var(--et-card-radius));
+  background: var(--et-toolbar-bg, var(--et-card-bg));
+  box-shadow: var(--et-toolbar-shadow, var(--et-card-shadow));
+  color: var(--et-card-fg);
+  font-size: var(--et-font-size);
+
+  &[data-orientation='vertical'] {
+    flex-flow: column nowrap;
+    align-items: stretch;
+  }
+
+  /* A separator between two sets of controls crosses the bar, whatever its own orientation
+     says: upright in a row, lying in a column. It keeps a little clear of the bar's edges. */
+  &[data-orientation] > empty-tortilla-separator {
+    display: flex;
+    align-self: stretch;
+    min-block-size: 0;
+
+    > [data-empty-tortilla-component-name='separator'] {
+      margin: var(--et-space-1);
+      border: 0;
+      border-inline-start: var(--et-separator-size) var(--et-separator-style)
+        var(--et-separator-color);
+    }
+  }
+  &[data-orientation='vertical'] > empty-tortilla-separator {
+    display: block;
+
+    > [data-empty-tortilla-component-name='separator'] {
+      border: 0;
+      border-block-start: var(--et-separator-size) var(--et-separator-style)
+        var(--et-separator-color);
+    }
+  }
+}

@@ -1,0 +1,13 @@
+/* The selected tab is a white card on the grey track: drawn by a fill and a shadow, which
+   forced colours both drop. There it keeps an edge, and the track one round it. */
+@media (forced-colors: active) {
+  [data-empty-tortilla-component-name='tabs'] > [data-part='list'] {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+
+    [data-part='tab'][data-state='selected'] {
+      outline: 1px solid Highlight;
+      outline-offset: -1px;
+    }
+  }
+}

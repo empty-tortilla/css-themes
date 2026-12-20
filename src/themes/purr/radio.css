@@ -1,0 +1,17 @@
+/* A radio gives under the finger as a checkbox does, and its dot springs in. */
+[data-empty-tortilla-component-name='radio'] [data-part='input'] {
+  transition:
+    background-color var(--et-duration-fast) var(--et-ease),
+    border-color var(--et-duration-fast) var(--et-ease),
+    scale var(--et-duration-slow) var(--et-ease-spring);
+
+  &:active:not(:disabled) {
+    scale: 0.88;
+    transition-duration: var(--et-duration-fast);
+    transition-timing-function: var(--et-ease);
+  }
+  /* The dot springs in, and takes its time to settle. */
+  &::before {
+    transition-duration: var(--et-duration-slow);
+  }
+}

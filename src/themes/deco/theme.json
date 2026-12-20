@@ -1,0 +1,12 @@
+{
+  "name": "Deco",
+  "summary": "Gold on midnight lacquer: cut and stepped corners, double gold frames, diamonds for thumbs and radios, titles in spaced capitals under a rising sun.",
+  "inspiredBy": "Art Deco",
+  "group": "Movements",
+  "tags": ["gold", "geometric", "ornamental", "formal"],
+  "fonts": [
+    "https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300..700&family=Poiret+One&display=swap"
+  ],
+  "fontNote": "Poiret One for titles and Josefin Sans for text, both under the SIL Open Font License.",
+  "order": 407
+}

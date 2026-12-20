@@ -1,0 +1,5 @@
+/* An alert is tinted all over in its colour (`--et-alert-tint`), and its border is that colour
+   a few shades lighter than the icon, never the full tone. */
+[data-empty-tortilla-component-name='alert'] {
+  --et-alert-border-color: color-mix(in srgb, var(--_et-tone) 40%, var(--_et-soft));
+}

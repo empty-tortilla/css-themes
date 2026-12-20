@@ -1,0 +1,333 @@
+/* Groove: warm retro hardware, in the Gruvbox palette. Things you press are keycaps: a face
+   ringed by a two-pixel rim, standing on a thick ledge of a darker shade, that sinks into it
+   when pressed. Things you type into are recessed into the panel. Switches rock, badges are
+   strips of embossed label tape, tabs stand up like index-card dividers, and the title of a
+   window sits over a stripe of three warm colours. Titles are a slab serif.
+
+   The dark scheme is home (the palette's dark background, its bright colours); the light one
+   is Gruvbox light (its cream background, the faded colours). */
+:where(:root, [data-et-scope]) {
+  /* ── The hardware ───────────────────────────────────────────────────────────────────────
+     A key is a face, a rim and a ledge. The ledge is a solid shadow straight down, so it
+     takes no room; pressed, the key moves down into it and only a pixel is left. */
+  --et-theme-key: light-dark(#f2e5bc, #504945);
+  --et-theme-key-hover: light-dark(#f9f5d7, #5c544f);
+  --et-theme-key-rim: light-dark(#7c6f64, #a89984);
+  --et-theme-key-edge: light-dark(#665c54, #7c6f64);
+  --et-theme-accent-rim: light-dark(#8a2e02, #d65d0e);
+  --et-theme-accent-edge: light-dark(#5e1f01, #af3a03);
+  --et-theme-danger-rim: light-dark(#7a0005, #cc241d);
+  --et-theme-danger-edge: light-dark(#520003, #9d0006);
+  /* The light that catches the top of a key's face. */
+  --et-theme-sheen: inset 0 1px 0 light-dark(rgb(255 255 255 / 0.55), rgb(255 255 255 / 0.08));
+  --et-theme-ledge: 0 4px 0 var(--et-theme-key-edge), var(--et-theme-sheen);
+  --et-theme-ledge-pressed: 0 1px 0 var(--et-theme-key-edge), var(--et-theme-sheen);
+  /* A recess: the panel's shade falling over its top edge. */
+  --et-theme-well: light-dark(#f2e5bc, #1d2021);
+  --et-theme-recess: inset 0 2px 0 light-dark(rgb(60 56 54 / 0.14), rgb(0 0 0 / 0.4));
+  /* The three warm stripes under a window's title. */
+  --et-theme-stripes: linear-gradient(
+    to bottom,
+    light-dark(#b57614, #fabd2f) 0 33.4%,
+    light-dark(#af3a03, #fe8019) 33.4% 66.7%,
+    light-dark(#9d0006, #fb4934) 66.7%
+  );
+  /* Label tape: the embossed letters, and the sheen of the plastic. */
+  --et-theme-tape: inset 0 1px 0 rgb(255 255 255 / 0.22), inset 0 -1px 0 rgb(0 0 0 / 0.22);
+
+  /* ── Colour ─────────────────────────────────────────────────────────────────────────── */
+  --et-bg: light-dark(#fbf1c7, #282828);
+  --et-surface: light-dark(#f9f5d7, #32302f);
+  --et-subtle: light-dark(#f2e5bc, #1d2021);
+  --et-muted: light-dark(#ebdbb2, #3c3836);
+  --et-emphasis: light-dark(#d5c4a1, #504945);
+
+  --et-fg: light-dark(#3c3836, #ebdbb2);
+  --et-fg-muted: light-dark(#504945, #d5c4a1);
+  --et-fg-subtle: light-dark(#665c54, #bdae93);
+  --et-fg-disabled: light-dark(#a89984, #7c6f64);
+  --et-fg-hover: light-dark(#504945, #d5c4a1);
+
+  --et-line: light-dark(#d5c4a1, #504945);
+  --et-line-strong: light-dark(#7c6f64, #a89984);
+
+  --et-accent: light-dark(#af3a03, #fe8019);
+  --et-accent-hover: light-dark(#8f2f02, #ff9a4d);
+  --et-on-accent: light-dark(#fbf1c7, #282828);
+  --et-accent-fg: light-dark(#af3a03, #fe8019);
+  --et-accent-soft: light-dark(#f8e0c0, #4a3424);
+  --et-ring: var(--et-accent);
+
+  /* Red and yellow in the light scheme, and red in the dark one, are a step darker or
+     lighter than Gruvbox's own where text has to read on them. */
+  --et-danger: light-dark(#9d0006, #fb4934);
+  --et-danger-hover: light-dark(#7a0005, #fc6a56);
+  --et-on-danger: light-dark(#fbf1c7, #1d2021);
+  --et-danger-fg: light-dark(#9d0006, #fd7f6b);
+  --et-danger-soft: light-dark(#f6d6c8, #4a2522);
+
+  --et-success: light-dark(#79740e, #b8bb26);
+  --et-success-hover: light-dark(#5f5b0b, #cbce3a);
+  --et-on-success: light-dark(#ffffff, #282828);
+  --et-success-fg: light-dark(#66620c, #b8bb26);
+  --et-success-soft: light-dark(#ebe7b6, #3a3a1e);
+
+  --et-warning: light-dark(#925f0f, #fabd2f);
+  --et-warning-hover: light-dark(#764c0b, #fbcb57);
+  --et-on-warning: light-dark(#f9f5d7, #282828);
+  --et-warning-fg: light-dark(#845508, #fabd2f);
+  --et-warning-soft: light-dark(#f6e4b4, #4a3b1c);
+
+  --et-info: light-dark(#076678, #83a598);
+  --et-info-hover: light-dark(#054e5c, #9fbcb0);
+  --et-on-info: light-dark(#fbf1c7, #282828);
+  --et-info-fg: light-dark(#076678, #83a598);
+  --et-info-soft: light-dark(#d8e6dc, #283431);
+
+  --et-highlight: light-dark(#fabd2f, #665f0d);
+
+  --et-cat-1: light-dark(#af3a03, #fe8019);
+  --et-cat-2: light-dark(#076678, #83a598);
+  --et-cat-3: light-dark(#79740e, #b8bb26);
+  --et-cat-4: light-dark(#8f3f71, #d3869b);
+  --et-cat-5: light-dark(#427b58, #8ec07c);
+  --et-cat-6: light-dark(#9d0006, #fb4934);
+  --et-cat-7: light-dark(#b57614, #fabd2f);
+  --et-cat-8: light-dark(#7c6f64, #a89984);
+
+  --et-overlay: light-dark(rgb(60 56 54 / 0.5), rgb(29 32 33 / 0.72));
+
+  /* ── Elevation: a ledge straight down, and a little warm shade around it. ───────────── */
+  --et-shadow-color: light-dark(rgb(60 56 54 / 0.18), rgb(0 0 0 / 0.45));
+  --et-shadow-sm: 0 2px 0 var(--et-shadow-color);
+  --et-shadow: 0 4px 0 var(--et-shadow-color), 0 8px 20px var(--et-shadow-color);
+  --et-shadow-up: 0 -4px 0 var(--et-shadow-color), 0 -10px 28px var(--et-shadow-color);
+  --et-shadow-lg: 0 6px 0 var(--et-shadow-color), 0 18px 44px var(--et-shadow-color);
+
+  /* ── Shape ──────────────────────────────────────────────────────────────────────────── */
+  --et-radius-sm: 3px;
+  --et-radius: 4px;
+  --et-radius-lg: 5px;
+  --et-radius-xl: 6px;
+  --et-border-width: 2px;
+
+  /* ── Type ───────────────────────────────────────────────────────────────────────────── */
+  --et-font: 'IBM Plex Sans', system-ui, sans-serif;
+  --et-font-heading: 'Zilla Slab', serif;
+  --et-font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --et-leading: 1.5;
+  --et-weight-medium: 500;
+  --et-weight-bold: 600;
+  --et-heading-weight: 700;
+  --et-heading-tracking: 0;
+
+  /* ── Motion: mechanical. Short, and a key comes back up with a little bounce. ───────── */
+  --et-duration-fast: 80ms;
+  --et-duration: 140ms;
+  --et-duration-slow: 220ms;
+  --et-ease: cubic-bezier(0.3, 0, 0.2, 1);
+  --et-ease-out: cubic-bezier(0.1, 0.6, 0.3, 1);
+  --et-ease-spring: cubic-bezier(0.3, 1.6, 0.6, 1);
+
+  --et-ring-width: 2px;
+  --et-ring-offset: 2px;
+
+  /* ── Controls ───────────────────────────────────────────────────────────────────────── */
+  --et-control-height-sm: 1.875rem;
+  --et-control-height: 2.375rem;
+  --et-control-height-lg: 2.875rem;
+  --et-control-padding: 0.875rem;
+  --et-control-padding-lg: 1.125rem;
+  --et-control-font-weight: 600;
+
+  /* Keycaps. */
+  --et-button-bg: var(--et-theme-key);
+  --et-button-border-color: var(--et-theme-key-rim);
+  --et-button-shadow: var(--et-theme-ledge);
+  --et-button-hover-bg: var(--et-theme-key-hover);
+  --et-button-active-bg: var(--et-theme-key);
+  --et-button-active-shadow: var(--et-theme-ledge-pressed);
+  --et-button-active-translate: 0 3px;
+  --et-button-primary-border-color: var(--et-theme-accent-rim);
+  --et-button-primary-shadow: 0 4px 0 var(--et-theme-accent-edge), var(--et-theme-sheen);
+  --et-button-primary-active-bg: var(--et-accent);
+  --et-button-primary-active-shadow: 0 1px 0 var(--et-theme-accent-edge), var(--et-theme-sheen);
+  --et-button-danger-border-color: var(--et-theme-danger-rim);
+  --et-button-soft-border-color: var(--et-theme-accent-rim);
+  --et-button-soft-hover-bg: light-dark(#f4d2a8, #573c28);
+
+  --et-icon-button-hover-bg: var(--et-muted);
+  --et-icon-button-active-bg: var(--et-emphasis);
+
+  /* A toggle that is on is a key latched down. */
+  --et-toggle-on-bg: var(--et-accent-soft);
+  --et-toggle-on-fg: var(--et-accent-fg);
+  --et-toggle-on-border-color: var(--et-theme-accent-rim);
+  --et-toggle-on-shadow: 0 1px 0 var(--et-theme-accent-edge);
+  --et-toggle-on-translate: 0 3px;
+
+  /* A field is sunk into the panel. */
+  --et-field-bg: var(--et-theme-well);
+  --et-field-shadow: var(--et-theme-recess);
+  --et-field-hover-border-color: var(--et-fg-muted);
+  --et-field-readonly-bg: var(--et-surface);
+  --et-field-adornment-fg: var(--et-fg-subtle);
+
+  --et-label-font-weight: 600;
+
+  --et-check-size: 1.125rem;
+  --et-check-bg: var(--et-theme-well);
+  --et-check-border-width: 2px;
+  --et-check-shadow: var(--et-theme-recess);
+  --et-check-hover-border-color: var(--et-fg-muted);
+  --et-check-checked-border-color: var(--et-theme-accent-rim);
+  --et-check-mark: polygon(12% 46%, 0 62%, 38% 96%, 100% 22%, 86% 8%, 38% 66%);
+  --et-check-mark-scale: 0.66;
+  --et-radio-dot-size: 46%;
+
+  /* A rocker: a square slot with a raised block in it (switch.css draws the block and the
+     marks printed on the slot). */
+  --et-switch-width: 3rem;
+  --et-switch-height: 1.625rem;
+  --et-switch-padding: 0.125rem;
+  --et-switch-radius: var(--et-radius);
+  --et-switch-bg: var(--et-theme-well);
+  --et-switch-border: 2px solid var(--et-line-strong);
+  --et-switch-shadow: var(--et-theme-recess);
+  --et-switch-checked-border-color: var(--et-theme-accent-rim);
+  --et-switch-thumb-bg: light-dark(#fbf1c7, #d5c4a1);
+  --et-switch-thumb-checked-bg: light-dark(#fbf1c7, #ebdbb2);
+  --et-switch-thumb-radius: 2px;
+  --et-switch-thumb-shadow:
+    inset 0 -3px 0 light-dark(rgb(60 56 54 / 0.3), rgb(40 40 40 / 0.45)),
+    inset 0 0 0 1px light-dark(rgb(60 56 54 / 0.45), rgb(40 40 40 / 0.5));
+
+  /* A slot to slide in, and a fader's cap (slider.css makes it tall). */
+  --et-track-size: 0.5rem;
+  --et-track-bg: var(--et-theme-well);
+  --et-track-border: 0 solid transparent;
+  --et-track-radius: 2px;
+  --et-thumb-size: 1.5rem;
+  --et-thumb-bg: var(--et-theme-key);
+  --et-thumb-border: 2px solid var(--et-theme-key-rim);
+  --et-thumb-radius: 3px;
+  --et-thumb-shadow: 0 3px 0 var(--et-theme-key-edge);
+
+  --et-card-border: 2px solid var(--et-line);
+  --et-card-shadow: none;
+  --et-card-padding: var(--et-space-5);
+
+  --et-popup-border: 2px solid var(--et-line-strong);
+  --et-popup-padding: 0.25rem;
+  --et-item-radius: 2px;
+  --et-item-hover-bg: var(--et-emphasis);
+  --et-item-hover-fg: light-dark(#282828, #fbf1c7);
+  --et-item-active-bg: var(--et-emphasis);
+  --et-item-active-fg: light-dark(#282828, #fbf1c7);
+  --et-item-selected-font-weight: 600;
+  --et-item-selected-active-fg: var(--et-item-hover-fg);
+  /* On a filled row the quiet text is a step stronger, or it fades into the fill. */
+  --et-item-filled-subtle-fg: var(--et-fg-muted);
+  --et-group-label-font-size: var(--et-text-xs);
+  --et-group-label-transform: uppercase;
+  --et-group-label-tracking: 0.08em;
+
+  --et-modal-border: 2px solid var(--et-line-strong);
+  --et-modal-padding: var(--et-space-6);
+
+  --et-title-font-size: var(--et-text-xl);
+
+  --et-tooltip-radius: var(--et-radius-sm);
+  --et-tooltip-shadow: 0 2px 0 var(--et-shadow-color);
+  --et-tooltip-padding: 0.3125rem 0.625rem;
+
+  /* Label tape (badge.css makes every badge a strip of it). */
+  --et-badge-bg: var(--et-fg);
+  --et-badge-fg: var(--et-bg);
+  --et-badge-radius: 2px;
+  --et-badge-padding: 0.0625rem 0.4375rem;
+  --et-badge-font-size: 0.6875rem;
+  --et-badge-font-weight: 600;
+  --et-badge-transform: uppercase;
+  --et-badge-tracking: 0.08em;
+  --et-chip-bg: var(--et-muted);
+  --et-chip-border: 2px solid var(--et-line);
+  --et-chip-radius: var(--et-radius-sm);
+
+  /* Index-card dividers (tabs.css cuts them). */
+  --et-tabs-gap: 0.125rem;
+  --et-tabs-list-border-width: 0;
+  --et-tabs-list-border-color: var(--et-line-strong);
+  --et-tab-padding: 1.125rem;
+  --et-tab-radius: 0;
+  --et-tab-fg: var(--et-fg-muted);
+  --et-tab-font-weight: 600;
+  --et-tab-hover-fg: var(--et-fg);
+  --et-tab-selected-fg: var(--et-fg);
+  --et-tab-indicator-size: 0;
+
+  /* A table: a double rule under the header (data-table-primitive.css). */
+  --et-table-border-color: var(--et-line);
+  --et-table-radius: var(--et-radius);
+  --et-table-header-bg: var(--et-muted);
+  --et-table-header-fg: var(--et-fg);
+  --et-table-header-font-size: var(--et-text-xs);
+  --et-table-header-font-weight: 600;
+  --et-table-header-transform: uppercase;
+  --et-table-header-tracking: 0.08em;
+  --et-table-row-hover-bg: var(--et-muted);
+
+  --et-day-radius: var(--et-radius-sm);
+
+  --et-link-fg: var(--et-info-fg);
+  --et-link-hover-fg: var(--et-accent-fg);
+  --et-link-underline-thickness: 2px;
+
+  --et-separator-color: var(--et-line);
+
+  --et-avatar-radius: var(--et-radius);
+  --et-avatar-bg: var(--et-emphasis);
+  --et-avatar-fg: var(--et-fg);
+
+  /* A key on the keyboard is a key. */
+  --et-kbd-bg: var(--et-theme-key);
+  --et-kbd-fg: var(--et-fg);
+  --et-kbd-border: 2px solid var(--et-theme-key-rim);
+  --et-kbd-shadow: 0 2px 0 var(--et-theme-key-edge);
+
+  --et-code-bg: var(--et-subtle);
+  --et-code-border: 2px solid var(--et-line);
+  --et-code-radius: var(--et-radius);
+  --et-code-keyword-fg: var(--et-danger-fg);
+  --et-code-string-fg: var(--et-success-fg);
+  --et-code-function-fg: light-dark(#427b58, #8ec07c);
+  --et-code-number-fg: light-dark(#8f3f71, #d3869b);
+  --et-code-comment-fg: light-dark(#665c54, #a89984);
+
+  --et-spinner-thickness: 3px;
+
+  --et-alert-radius: var(--et-radius);
+  --et-alert-border-color: var(--et-line);
+  --et-alert-stripe: 0.375rem;
+  --et-alert-tint: 0.55;
+
+  --et-scrollbar-radius: 2px;
+  --et-scrollbar-thumb: light-dark(#bdae93, #665c54);
+}
+
+@media (forced-colors: active) {
+  :root,
+  [data-et-scope] {
+    --et-switch-border: 2px solid ButtonText;
+  }
+}
+
+:where(
+  [data-et-page],
+  [data-et-page] *,
+  [data-empty-tortilla-component-name],
+  [data-empty-tortilla-component-name] *
+)::selection {
+  background: light-dark(#d5c4a1, #665c54);
+  color: light-dark(#282828, #fbf1c7);
+}

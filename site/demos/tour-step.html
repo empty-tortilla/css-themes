@@ -1,0 +1,39 @@
+<section class="demo-section">
+  <h2 class="demo-title">A step: a title, a description, and anything else it needs</h2>
+  <div class="demo-room tall" style="min-block-size: 28rem">
+    <div class="demo-row">
+      <empty-tortilla-button
+        id="demo-tour-step-menu"
+        label="Tonight's menu"
+      ></empty-tortilla-button>
+    </div>
+    <empty-tortilla-tour default-open hide-skip label="What is new on the menu">
+      <empty-tortilla-tour-step
+        target="#demo-tour-step-menu"
+        placement="bottom-start"
+        heading="A new special every night"
+        description="Tonight it is cochinita pibil, slow-cooked since this morning."
+      >
+        <div class="demo-box">A picture of the dish</div>
+      </empty-tortilla-tour-step>
+      <empty-tortilla-tour-step target="#demo-tour-step-menu" placement="bottom-start">
+        <span slot="title">Sold out is one press away</span>
+        <span slot="description">
+          Hold a dish to take it off the menu for the night.
+          <empty-tortilla-link href="#">How it works</empty-tortilla-link>
+        </span>
+      </empty-tortilla-tour-step>
+    </empty-tortilla-tour>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Outside a tour a step is only its text</h2>
+  <div class="demo-narrow">
+    <empty-tortilla-tour-step
+      active
+      heading="Start an order"
+      description="Pick a table, then add dishes. Nothing reaches the kitchen until you send it."
+    ></empty-tortilla-tour-step>
+  </div>
+</section>

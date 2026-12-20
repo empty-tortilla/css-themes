@@ -1,0 +1,17 @@
+/* A step of a tour wears the yellow band a dialog's title does (dialog.css): its title runs
+   across the top of the card, out to the ink border, ruled off under it. The card holds one
+   step at a time, the step first. */
+[data-empty-tortilla-component-name='tour-step'] {
+  > [data-part='title']:first-child {
+    margin: calc(var(--et-tour-padding, var(--et-space-4)) * -1)
+      calc(var(--et-tour-padding, var(--et-space-4)) * -1) var(--et-space-3);
+    padding: var(--et-space-2) var(--et-tour-padding, var(--et-space-4));
+    border-block-end: 3px solid var(--et-theme-ink);
+    background: var(--et-accent);
+    color: var(--et-on-accent);
+    text-transform: uppercase;
+  }
+  > [data-part='title']:first-child + [data-part='description'] {
+    margin-block-start: 0;
+  }
+}

@@ -1,0 +1,20 @@
+/* The floating action button is not the primary button: it is the primary container with its
+   own text colour, a 16px squircle at level 3, and the wash over it. */
+[data-empty-tortilla-component-name='fab'] [data-empty-tortilla-component-name='button'] {
+  --_et-bg: var(--et-theme-primary-container);
+  --_et-fg: var(--et-theme-on-primary-container);
+  --_et-border-color: transparent;
+  --_et-hover-bg: color-mix(
+    in srgb,
+    var(--et-theme-primary-container),
+    var(--et-theme-on-primary-container) 8%
+  );
+  --_et-hover-fg: var(--et-theme-on-primary-container);
+  --_et-hover-border-color: transparent;
+  --_et-active-bg: color-mix(
+    in srgb,
+    var(--et-theme-primary-container),
+    var(--et-theme-on-primary-container) 12%
+  );
+  --_et-hover-shadow: 0 2px 3px rgb(0 0 0 / 0.3), 0 6px 10px 4px rgb(0 0 0 / 0.15);
+}

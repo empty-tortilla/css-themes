@@ -1,0 +1,13 @@
+/* A floating panel's footer bar is the ledge a dialog's actions stand on (dialog.css). */
+[data-empty-tortilla-component-name='floating-panel']
+  > empty-tortilla-dialog
+  > [data-empty-tortilla-component-name='dialog']
+  > [data-part='overlay']
+  > [data-part='panel']
+  > empty-tortilla-focus-trap
+  > [data-empty-tortilla-component-name='focus-trap'] {
+  > [data-part='footer'] {
+    padding: var(--et-space-3) var(--et-space-4);
+    background: var(--et-theme-ledge);
+  }
+}

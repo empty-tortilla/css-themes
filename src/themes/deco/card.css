@@ -1,0 +1,27 @@
+/* A card is a stepped panel: its corners are notched, and its double frame (the gold edge,
+   and the thin line inside it, from --et-card-shadow) steps with them. Everything in it is
+   set on the centre line: the title in spaced capitals, the actions under the body, and a
+   diamond strung on the rule between the header and the body. */
+[data-empty-tortilla-component-name='card'] {
+  corner-shape: notch;
+
+  > [data-part='header'] {
+    position: relative;
+    text-align: center;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset-block-end: -0.3125rem;
+      inset-inline-start: calc(50% - 0.3125rem);
+      inline-size: 0.625rem;
+      block-size: 0.625rem;
+      background: var(--et-theme-gold);
+      clip-path: var(--et-theme-diamond);
+      pointer-events: none;
+    }
+  }
+  > [data-part='footer'] {
+    justify-content: center;
+  }
+}

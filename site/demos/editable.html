@@ -1,0 +1,96 @@
+<section class="demo-section">
+  <h2 class="demo-title">Reading: text you can click</h2>
+  <div class="demo-grid">
+    <empty-tortilla-editable label="Table name" value="Mesa 7, terraza"></empty-tortilla-editable>
+    <empty-tortilla-editable
+      label="Note for the kitchen"
+      placeholder="Add a note"
+      helper-text="Printed at the top of the ticket."
+    ></empty-tortilla-editable>
+    <empty-tortilla-editable
+      aria-label="Name of the special"
+      value="Taco de birria con consomé"
+    ></empty-tortilla-editable>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">In a heading: the type is the heading's</h2>
+  <h3>
+    <empty-tortilla-editable
+      aria-label="Menu title"
+      value="Menú de temporada"
+    ></empty-tortilla-editable>
+  </h3>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Editing</h2>
+  <div class="demo-grid">
+    <empty-tortilla-editable
+      label="Table name"
+      value="Mesa 7, terraza"
+      default-editing
+      keep-open-on-blur
+    ></empty-tortilla-editable>
+    <empty-tortilla-editable
+      label="With Save and Cancel"
+      value="Barra, banco 3"
+      default-editing
+      keep-open-on-blur
+      show-actions
+    ></empty-tortilla-editable>
+    <empty-tortilla-editable
+      label="Several lines"
+      value="Sin cebolla en seis.
+Salsa macha aparte."
+      multiline
+      rows="3"
+      default-editing
+      keep-open-on-blur
+      show-actions
+      confirm-label="Save the note"
+    ></empty-tortilla-editable>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">States</h2>
+  <div class="demo-grid">
+    <empty-tortilla-editable
+      label="Invalid"
+      value=""
+      placeholder="Name the table"
+      required
+      invalid
+      error-text="A table needs a name."
+    ></empty-tortilla-editable>
+    <empty-tortilla-editable
+      label="Read-only"
+      value="Ticket TQ-2048"
+      readonly
+    ></empty-tortilla-editable>
+    <empty-tortilla-editable
+      label="Disabled"
+      value="Mesa cerrada"
+      disabled
+    ></empty-tortilla-editable>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Sizes</h2>
+  <div class="demo-row">
+    <empty-tortilla-editable
+      data-size="sm"
+      aria-label="Small"
+      value="Small"
+    ></empty-tortilla-editable>
+    <empty-tortilla-editable aria-label="Medium" value="Medium"></empty-tortilla-editable>
+    <empty-tortilla-editable
+      data-size="lg"
+      aria-label="Large"
+      value="Large"
+    ></empty-tortilla-editable>
+  </div>
+</section>

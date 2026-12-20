@@ -1,0 +1,53 @@
+/* The box's edge is one grey pixel; it darkens under the pointer, and doubles in black (or in
+   red, when the value is wrong) for the focus, inside the blue halo. */
+[data-empty-tortilla-component-name='text-field'] [data-part='input-wrapper'] {
+  &[data-state='invalid'],
+  &[data-state='invalid']:hover {
+    box-shadow: inset 0 0 0 1px var(--et-field-invalid-border-color);
+  }
+  &[data-state='invalid']:focus-within {
+    border-color: var(--et-field-invalid-border-color);
+  }
+}
+
+/* The label inside the box, small, over the value: for a one-line field of the usual size or
+   larger that has a label and nothing at its start (an icon or a unit there would stand
+   under the label's first words). The label and the box share one cell of a grid; the box
+   grows to hold both, and the helper and error text keep their rows under it. Clicks on the
+   label go through to the input underneath. */
+empty-tortilla-text-field:not([data-size='sm'], [data-size='sm'] *)
+  > [data-empty-tortilla-component-name='text-field']
+  > empty-tortilla-field
+  > [data-empty-tortilla-component-name='field']:has(
+    > empty-tortilla-label:not([hidden]) > [data-empty-tortilla-component-name='label']
+  ):has(> [data-part='control'] > [data-part='input-wrapper'] > input[data-part='input']):not(
+    :has([data-part='prefix']:not(:empty))
+  ) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+
+  > empty-tortilla-label > [data-empty-tortilla-component-name='label'] {
+    z-index: 1;
+    grid-area: 1 / 1;
+    align-self: start;
+    padding: 0.5rem calc(var(--et-field-padding) + var(--et-field-border-width)) 0;
+    color: var(--et-fg-muted);
+    font-size: var(--et-text-xs);
+    pointer-events: none;
+
+    &[data-state='disabled'] {
+      color: var(--et-fg-disabled);
+    }
+  }
+  > [data-part='control'] {
+    grid-area: 1 / 1;
+
+    > [data-part='input-wrapper'] {
+      min-block-size: max(var(--et-field-height), 3.5rem);
+
+      > [data-part='input'] {
+        padding-block: 1.375rem 0.375rem;
+      }
+    }
+  }
+}

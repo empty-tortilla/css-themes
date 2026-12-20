@@ -1,0 +1,49 @@
+/* A list you can only choose from is drawn as a button, as it was: the two-tone gloss in a
+   grey line, sky blue under the pointer, held down while its list is open, with the arrow
+   at its end. The edge still turns blue with the focus and red when it is wrong; read-only,
+   it is flat. A list box (`size` above one) stays a white field. */
+[data-empty-tortilla-component-name='select'] {
+  [data-part='select-wrapper']:not(:has(> [data-part='select'][size]:not([size='0'], [size='1']))),
+  [data-part='trigger-button'] {
+    border-color: var(--et-theme-edge);
+    border-radius: 3px;
+    background: var(--et-theme-gloss);
+    box-shadow: var(--et-theme-shine);
+
+    &[data-state='default']:hover,
+    &[data-state='focused']:hover {
+      border-color: var(--et-theme-edge-hot);
+      background: var(--et-theme-gloss-hot);
+    }
+    &:focus-within,
+    &:focus {
+      border-color: var(--et-field-focus-border-color);
+      box-shadow: var(--et-theme-shine), var(--et-field-focus-shadow);
+    }
+    &[data-state='invalid'],
+    &[data-state='invalid']:hover {
+      border-color: var(--et-field-invalid-border-color);
+    }
+    &[data-state='readonly'] {
+      border-color: var(--et-line-strong);
+      background: var(--et-field-readonly-bg);
+      box-shadow: none;
+    }
+    &[data-state='disabled'] {
+      border-color: light-dark(#a9b3b6, #45505a);
+      background: light-dark(#f2f4f9, #2c313a);
+      box-shadow: none;
+      color: var(--et-fg-disabled);
+      opacity: 1;
+    }
+  }
+  [data-part='trigger-button'][aria-expanded='true'],
+  [data-part='trigger-button'][aria-expanded='true']:hover {
+    border-color: var(--et-theme-edge-pressed);
+    background: var(--et-theme-gloss-pressed);
+    box-shadow: var(--et-theme-sunk);
+  }
+  [data-part='trigger-button'] > [data-part='chevron'][data-open='true'] {
+    rotate: none;
+  }
+}

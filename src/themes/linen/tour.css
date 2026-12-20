@@ -1,0 +1,34 @@
+/* A step's title is a navigation bar across the top of its card, as a dialog's is
+   (dialog.css): glossy blue-grey, the words centred and embossed. */
+[data-empty-tortilla-component-name='tour']
+  > empty-tortilla-popover
+  > [data-empty-tortilla-component-name='popover']
+  > [data-part='panel']
+  > div
+  > [data-part='step-panel']:has(
+    > [data-part='body']
+      [data-empty-tortilla-component-name='tour-step'][data-state='active']
+      > [data-part='title']:first-child
+  ) {
+  padding-block-start: 0;
+  overflow: hidden;
+
+  > [data-part='body']
+    [data-empty-tortilla-component-name='tour-step'][data-state='active']
+    > [data-part='title']:first-child {
+    margin-inline: calc(var(--et-tour-padding, var(--et-space-4)) * -1);
+    margin-block-end: var(--et-space-3);
+    padding: 0.625rem var(--et-space-4);
+    border-block-end: 1px solid var(--et-theme-bar-edge);
+    background: var(--et-theme-bar);
+    box-shadow: inset 0 1px 0 light-dark(rgb(255 255 255 / 0.75), rgb(255 255 255 / 0.25));
+    color: var(--et-theme-bar-fg);
+    font-size: var(--et-text-md);
+    text-align: center;
+    text-shadow: var(--et-theme-bar-emboss);
+
+    @media (forced-colors: active) {
+      border-block-end-color: CanvasText;
+    }
+  }
+}

@@ -1,0 +1,18 @@
+/* A pill that gives under the finger: held down, it squashes a little; let go, it springs
+   back a touch past its size and settles. The squash is quick and plain, the return is the
+   spring. (Under reduced motion every duration is next to nothing, and so is this.) */
+[data-empty-tortilla-component-name='button'] {
+  transition:
+    background-color var(--et-duration-fast) var(--et-ease),
+    border-color var(--et-duration-fast) var(--et-ease),
+    color var(--et-duration-fast) var(--et-ease),
+    box-shadow var(--et-duration-fast) var(--et-ease),
+    translate var(--et-duration-fast) var(--et-ease),
+    scale var(--et-duration-slow) var(--et-ease-spring);
+
+  &[data-state='default']:active {
+    scale: var(--et-theme-squash);
+    transition-duration: var(--et-duration-fast);
+    transition-timing-function: var(--et-ease);
+  }
+}

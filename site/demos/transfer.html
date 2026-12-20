@@ -1,0 +1,114 @@
+<section class="demo-section">
+  <h2 class="demo-title">Default</h2>
+  <div class="demo-medium">
+    <empty-tortilla-transfer
+      id="demo-transfer"
+      source-label="Menu"
+      target-label="Tonight's board"
+      value="pastor,carnitas,nopales"
+      aria-label="Tonight's tacos"
+    >
+      <empty-tortilla-listbox-option value="pastor">Al pastor</empty-tortilla-listbox-option>
+      <empty-tortilla-listbox-option value="carnitas">Carnitas</empty-tortilla-listbox-option>
+      <empty-tortilla-listbox-option value="barbacoa">Barbacoa</empty-tortilla-listbox-option>
+      <empty-tortilla-listbox-option value="suadero">Suadero</empty-tortilla-listbox-option>
+      <empty-tortilla-listbox-option value="lengua" disabled
+        >Lengua (sold out)</empty-tortilla-listbox-option
+      >
+      <empty-tortilla-listbox-option value="nopales">Nopales</empty-tortilla-listbox-option>
+      <empty-tortilla-listbox-option value="hongos"
+        >Hongos con epazote</empty-tortilla-listbox-option
+      >
+      <empty-tortilla-listbox-option value="pescado"
+        >Pescado, Baja style</empty-tortilla-listbox-option
+      >
+      <empty-tortilla-listbox-option value="rajas">Rajas con crema</empty-tortilla-listbox-option>
+    </empty-tortilla-transfer>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Select all, move all, and a target kept in order (mild to hot)</h2>
+  <div class="demo-medium">
+    <empty-tortilla-transfer
+      id="demo-transfer-order"
+      source-label="Salsas"
+      target-label="On the bar"
+      value="pico,verde,roja"
+      select-all
+      move-all
+      orderable-target
+      drag-to-move
+      aria-label="Salsa bar"
+    >
+      <empty-tortilla-listbox-option value="pico">Pico de gallo</empty-tortilla-listbox-option>
+      <empty-tortilla-listbox-option value="verde">Salsa verde</empty-tortilla-listbox-option>
+      <empty-tortilla-listbox-option value="roja">Salsa roja</empty-tortilla-listbox-option>
+      <empty-tortilla-listbox-option value="borracha">Salsa borracha</empty-tortilla-listbox-option>
+      <empty-tortilla-listbox-option value="macha">Salsa macha</empty-tortilla-listbox-option>
+      <empty-tortilla-listbox-option value="habanero"
+        >Habanero and mango</empty-tortilla-listbox-option
+      >
+    </empty-tortilla-transfer>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">In a narrow column, the panes stack</h2>
+  <div class="demo-narrow">
+    <empty-tortilla-transfer
+      source-label="Sides"
+      target-label="With the order"
+      value="rice"
+      move-all
+      aria-label="Sides"
+    >
+      <empty-tortilla-listbox-option value="rice">Red rice</empty-tortilla-listbox-option>
+      <empty-tortilla-listbox-option value="beans">Frijoles charros</empty-tortilla-listbox-option>
+      <empty-tortilla-listbox-option value="elote">Elote</empty-tortilla-listbox-option>
+      <empty-tortilla-listbox-option value="chips"
+        >Chips and guacamole</empty-tortilla-listbox-option
+      >
+    </empty-tortilla-transfer>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Disabled</h2>
+  <div class="demo-medium">
+    <empty-tortilla-transfer
+      source-label="Drinks"
+      target-label="Poured today"
+      value="horchata,jamaica"
+      disabled
+      select-all
+      aria-label="Drinks"
+    >
+      <empty-tortilla-listbox-option value="horchata">Horchata</empty-tortilla-listbox-option>
+      <empty-tortilla-listbox-option value="jamaica">Agua de jamaica</empty-tortilla-listbox-option>
+      <empty-tortilla-listbox-option value="tamarindo">Tamarindo</empty-tortilla-listbox-option>
+      <empty-tortilla-listbox-option value="michelada">Michelada</empty-tortilla-listbox-option>
+    </empty-tortilla-transfer>
+  </div>
+</section>
+
+<script type="module">
+  // Checked rows are what the buttons move, and only a click checks one.
+  const check = async (id, pane, labels) => {
+    const transfer = document.getElementById(id);
+    await customElements.whenDefined('empty-tortilla-transfer');
+    const rows = () => [...transfer.querySelectorAll(`[data-part='${pane}-pane'] [role='option']`)];
+    const ready = () =>
+      rows().length
+        ? Promise.resolve()
+        : new Promise((done) => requestAnimationFrame(() => ready().then(done)));
+    await ready();
+    for (const label of labels) {
+      rows()
+        .find((row) => row.textContent.trim() === label)
+        ?.click();
+    }
+  };
+  check('demo-transfer', 'source', ['Barbacoa', 'Suadero']);
+  check('demo-transfer-order', 'target', ['Salsa verde']);
+</script>

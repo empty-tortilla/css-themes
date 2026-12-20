@@ -1,0 +1,144 @@
+/* Infinite scroll: a list that asks for more as the reader nears its end, and always has a
+   button that asks for it too.
+
+     [infinite-scroll]               data-state="idle | loading | done"
+       [data-part="status"]          what happened, for a screen reader; hides itself (inline)
+       [data-part="content"]         the page's list
+       [data-part="footer"]
+         [data-part="sentinel"]      what the observer watches: 1px, sized inline
+         [data-part="loading"]       `hidden` unless loading: the page's `loading` slot, or a
+                                     spinner (spinner.css)
+         button[data-part="load-more"]   `aria-disabled` while loading (it keeps its focus),
+                                         `hidden` when done
+         [data-part="end"]           `hidden` until done: the `end` slot, or `end-label`
+
+   The list is the page's, untouched. The footer is one cell: the button, with the spinner
+   over it in its label's place while a page loads, then the line that says the list ended.
+   Loading content of the page's own stands above the button instead.
+
+   On the tag:
+     data-size="sm | lg"   the foundation's: a smaller or a larger button */
+empty-tortilla-infinite-scroll {
+  display: block;
+  min-inline-size: 0;
+}
+
+[data-empty-tortilla-component-name='infinite-scroll'] {
+  > [data-part='footer'] {
+    display: grid;
+    place-items: center;
+    padding-block: var(--et-infinite-scroll-footer-padding, var(--et-space-4));
+    color: var(--et-infinite-scroll-fg, var(--et-fg-subtle));
+    font-size: var(--et-font-size);
+    line-height: var(--et-leading-tight);
+
+    /* The sentinel keeps the first row and the whole width, so the observer has an edge to
+       meet; everything else shares the cell under it. */
+    > [data-part='sentinel'] {
+      grid-area: 1 / 1;
+      inline-size: 100%;
+    }
+    > :not([data-part='sentinel']) {
+      grid-area: 2 / 1;
+    }
+
+    /* Over the button, and never in the pointer's way. */
+    > [data-part='loading'] {
+      z-index: 1;
+      display: flex;
+      pointer-events: none;
+    }
+
+    > [data-part='load-more'] {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--et-control-gap);
+      min-block-size: var(--et-control-height);
+      margin: 0;
+      padding: 0 var(--et-control-padding);
+      border-width: var(--et-button-border-width);
+      border-style: var(--et-button-border-style);
+      border-color: var(--et-button-border-color);
+      border-radius: var(--et-button-radius);
+      background: var(--et-button-bg);
+      box-shadow: var(--et-button-shadow);
+      color: var(--et-button-fg);
+      font: inherit;
+      font-family: var(--et-button-font, inherit);
+      font-size: var(--et-control-font-size);
+      font-weight: var(--et-button-font-weight);
+      line-height: var(--et-leading-tight);
+      letter-spacing: var(--et-button-tracking);
+      text-transform: var(--et-button-transform);
+      white-space: nowrap;
+      cursor: pointer;
+      transition:
+        background-color var(--et-duration-fast) var(--et-ease),
+        border-color var(--et-duration-fast) var(--et-ease),
+        color var(--et-duration-fast) var(--et-ease),
+        box-shadow var(--et-duration-fast) var(--et-ease);
+
+      &:hover:not([aria-disabled='true']) {
+        border-color: var(--et-button-hover-border-color);
+        background: var(--et-button-hover-bg);
+        box-shadow: var(--et-button-hover-shadow);
+        color: var(--et-button-hover-fg);
+      }
+      &:active:not([aria-disabled='true']) {
+        background: var(--et-button-active-bg);
+        box-shadow: var(--et-button-active-shadow);
+        color: var(--et-button-active-fg, var(--et-button-hover-fg));
+      }
+      /* A page is on its way: the button keeps its place and its size, its label makes
+         room for the spinner, and a press does nothing. */
+      &[aria-disabled='true'] {
+        color: transparent;
+        cursor: progress;
+      }
+    }
+
+    /* The page slotted its own loading content (the spinner's wrapper is then `hidden`): it
+       may be a line of text, so it stands above the button, which only dims. */
+    &:has(> [data-part='loading'] > slot-fb[hidden]) {
+      > [data-part='loading'] {
+        margin-block-end: var(--et-space-3);
+        text-align: center;
+      }
+      > [data-part='load-more'] {
+        grid-area: 3 / 1;
+      }
+      > [data-part='load-more'][aria-disabled='true'] {
+        color: var(--et-button-disabled-fg, var(--et-button-fg));
+        opacity: var(--et-button-disabled-opacity, var(--et-disabled-opacity));
+      }
+    }
+    /* …a disabled button, as button.css draws one; with no more weight than the button's
+       own rules, so a theme's for this one win. */
+    &:where(:has(> [data-part='loading'] > slot-fb[hidden]))
+      > [data-part='load-more']:where([aria-disabled='true']) {
+      border-color: var(--et-button-disabled-border-color, var(--et-button-border-color));
+      background: var(--et-button-disabled-bg, var(--et-button-bg));
+      box-shadow: var(--et-button-disabled-shadow, var(--et-button-shadow));
+    }
+
+    /* The list ended: a quiet line of text between two rules. */
+    > [data-part='end'] {
+      display: flex;
+      align-items: center;
+      gap: var(--et-space-3);
+      inline-size: 100%;
+      font-size: var(--et-text-sm);
+      text-align: center;
+
+      &::before,
+      &::after {
+        content: '';
+        flex: 1;
+        min-inline-size: var(--et-space-4);
+        border-block-start: var(--et-separator-size) var(--et-separator-style)
+          var(--et-separator-color);
+      }
+    }
+  }
+}

@@ -1,0 +1,95 @@
+/* Image: an <img> that knows whether it loaded. The rendered element is a box holding one of
+     [data-part='image']     the <img>, while it loads and once it has
+     [data-part='fallback']  what stands in for it with no `src` or after an error: whatever
+                             is slotted, or the `alt` text
+   and, with `showSkeleton`, an `empty-tortilla-skeleton` over it while it loads
+   ([data-part='skeleton']).
+
+   The tag is the box the page lays out. Left alone it is as wide as its container and as
+   tall as the picture; given a height too (by the page, or by an aspect ratio around it) the
+   picture covers it.
+
+   Avatar and figure draw their picture through this component. What holds an image flush
+   inside a shape of its own sets `--et-image-radius: 0` around it. */
+empty-tortilla-image {
+  display: block;
+  min-inline-size: 0;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+[data-empty-tortilla-component-name='image'] {
+  position: relative;
+  /* A grid of one cell: whatever is in it fills the box, whether the box got its height
+     from the page, from the ratio below or from the picture itself. */
+  display: grid;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: hidden;
+  border-radius: var(--et-image-radius, var(--et-radius-lg));
+
+  /* Until the picture says how tall it is, a box nobody gave a height keeps a shape, so a
+     skeleton or a fallback has room. A box with a height of its own ignores the ratio. */
+  &[data-state='loading'],
+  &[data-state='error'] {
+    aspect-ratio: var(--et-image-fallback-ratio, 3 / 2);
+  }
+
+  > [data-part='image'] {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+
+    /* Under a skeleton (the component marks it `aria-hidden` for as long): not painted, so
+       no edge of a half-loaded picture shows around the skeleton's corners. */
+    &[aria-hidden='true'] {
+      visibility: hidden;
+    }
+  }
+
+  > [data-part='fallback'] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--et-space-2);
+    min-inline-size: 0;
+    padding: var(--et-space-2);
+    background: var(--et-image-fallback-bg, var(--et-muted));
+    color: var(--et-image-fallback-fg, var(--et-fg-subtle));
+    font-size: var(--et-text-sm);
+    line-height: var(--et-leading-tight);
+    overflow-wrap: anywhere;
+    text-align: center;
+
+    /* A slotted icon is a flex box, so its <svg> is not set on a line of text. */
+    > empty-tortilla-icon {
+      display: flex;
+      flex: none;
+    }
+    /* Nothing slotted: the `alt` text stands in, as it does for a broken <img>. */
+    &:empty::before {
+      content: attr(aria-label);
+    }
+  }
+
+  /* The skeleton covers the box, in the box's own shape: the corners are this element's. */
+  > [data-part='skeleton'] {
+    position: absolute;
+    inset: 0;
+    display: grid;
+
+    > empty-tortilla-skeleton {
+      display: grid;
+    }
+    [data-empty-tortilla-component-name='skeleton'] {
+      inline-size: 100%;
+      block-size: 100%;
+      aspect-ratio: auto;
+      border-radius: 0;
+    }
+  }
+}

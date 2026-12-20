@@ -1,0 +1,8 @@
+/* A search field is a pill, as the one at the top of a library is: the same grey fill, the
+   same hairline and the same white edge with the focus, with its ends rounded and a little
+   more room at them. */
+[data-empty-tortilla-component-name='text-field']
+  [data-part='input-wrapper']:has(> [data-part='input'][type='search']) {
+  border-radius: var(--et-radius-full);
+  padding-inline: calc(var(--et-field-padding) / 2);
+}

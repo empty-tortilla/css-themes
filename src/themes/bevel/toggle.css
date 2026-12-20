@@ -1,0 +1,9 @@
+/* A toolbar's toggle (the ghost one) is flat until the pointer is over it, when it rises by a
+   pixel, as a ghost button does (button.css); pressed, it stays down, one pixel deep, on the
+   dither of a held-down button. */
+empty-tortilla-toggle:not(:has(> [role='switch']))[data-variant='ghost']
+  > [data-empty-tortilla-component-name='toggle'] {
+  --_et-hover-shadow: var(--et-theme-thin-raised);
+  --_et-active-shadow: var(--et-theme-thin-sunken);
+  --_et-on-shadow: var(--et-theme-thin-sunken);
+}

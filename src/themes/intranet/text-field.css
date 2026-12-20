@@ -1,0 +1,6 @@
+/* A field in error keeps its red border while typed in, and its halo is red too. */
+[data-empty-tortilla-component-name='text-field']
+  [data-part='input-wrapper'][data-state='invalid']:focus-within {
+  border-color: var(--et-field-invalid-border-color);
+  box-shadow: var(--et-theme-halo-danger);
+}

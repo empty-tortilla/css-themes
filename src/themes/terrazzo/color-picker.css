@@ -1,0 +1,10 @@
+/* The strips paint their own ramps: the slider in them keeps none of the polka dots its
+   track has elsewhere (slider.css). */
+[data-empty-tortilla-component-name='color-picker']
+  :is([data-part='hue-slider'], [data-part='alpha-slider'])
+  > empty-tortilla-slider
+  > [data-empty-tortilla-component-name='slider']
+  > [data-part='control']
+  > [data-part='track']::before {
+  background: transparent;
+}

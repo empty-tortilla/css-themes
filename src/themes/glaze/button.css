@@ -1,0 +1,24 @@
+/* What the properties cannot say about a button: the default one breathes, its blue glow
+   swelling and fading while nothing else is happening to it (it holds still at the full
+   glow under reduced motion), and a disabled one goes flat and grey rather than fading.
+   A quiet one (ghost) keeps no edge when disabled. */
+[data-empty-tortilla-component-name='button'] {
+  &[data-state='disabled'] {
+    box-shadow: none;
+    color: var(--et-fg-disabled);
+    opacity: 1;
+  }
+  &[data-state='disabled']:not(empty-tortilla-button[data-variant='ghost'] > *) {
+    border-color: light-dark(#a9b3b6, #45505a);
+    background: light-dark(#f2f4f9, #2c313a);
+  }
+}
+
+empty-tortilla-button[data-variant='primary']
+  > [data-empty-tortilla-component-name='button'][data-state='default']:not(:hover, :active) {
+  animation: et-theme-glaze-breathe 1.6s ease-in-out infinite alternate;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}

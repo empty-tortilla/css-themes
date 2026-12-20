@@ -1,0 +1,11 @@
+/* A selected row elsewhere is a block of cobalt; the current event is not a row to pick
+   from but a step on the way: its marker's halo and its words in its tone say it, on the
+   page's own colour. */
+[data-empty-tortilla-component-name='timeline-item'] {
+  --et-item-selected-bg: transparent;
+  --et-item-selected-active-bg: var(--et-item-hover-bg);
+  /* With no cobalt under them, the words are the accent's text colour, not the white that
+     stands on the block. */
+  --et-item-selected-fg: var(--et-accent-fg);
+  --et-item-selected-active-fg: var(--et-accent-fg);
+}

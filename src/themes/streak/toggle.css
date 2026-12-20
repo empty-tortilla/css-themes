@@ -1,0 +1,28 @@
+/* A toggle stands on a ledge as a button does (button.css): grey under it while up, and
+   pressed in, it is a chosen answer: tint, sky edge, blue ledge, blue words (theme.css). A
+   ghost toggle (a toolbar's) has no ledge until it is chosen. */
+[data-empty-tortilla-component-name='toggle']:not([role='switch']) {
+  border-block-end-color: var(--et-theme-ledge);
+
+  &:hover:not(:disabled, [aria-disabled='true']) {
+    border-block-end-color: var(--et-theme-ledge);
+  }
+  &:is([aria-pressed='true'], [aria-checked='true']),
+  &:is([aria-pressed='true'], [aria-checked='true']):hover:not(:disabled, [aria-disabled='true']),
+  &:is([aria-pressed='true'], [aria-checked='true']):active:not(:disabled, [aria-disabled='true']) {
+    border-block-end-color: var(--et-theme-sky-ledge);
+  }
+}
+empty-tortilla-toggle:not(:has(> [role='switch']))[data-variant='ghost']
+  > [data-empty-tortilla-component-name='toggle'] {
+  --_et-on-border-color: var(--et-theme-sky);
+  --_et-on-shadow: 0 var(--et-theme-lip) 0 var(--et-theme-sky-ledge);
+
+  &:not([aria-pressed='true'], [aria-checked='true']),
+  &:not([aria-pressed='true'], [aria-checked='true']):hover:not(:disabled, [aria-disabled='true']) {
+    border-block-end-color: transparent;
+  }
+  &:active:not(:disabled, [aria-disabled='true']) {
+    translate: 0 0;
+  }
+}

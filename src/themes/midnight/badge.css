@@ -1,0 +1,11 @@
+/* A badge is a small sign: mono capitals with a hairline round them in the tone's colour
+   (the tint behind stays for the tones; a neutral badge is the outline alone). The primary
+   badge is the lit one, filled; a dot stays a dot. */
+[data-empty-tortilla-component-name='badge'] {
+  font-family: var(--et-font-mono);
+}
+
+empty-tortilla-badge:not([data-variant='primary'], [data-variant='ghost'])
+  > [data-empty-tortilla-component-name='badge'] {
+  --_et-border: 1px solid var(--_et-edge);
+}

@@ -1,0 +1,9 @@
+/* A chosen radio is a bead of blue gel with a dark dot (theme.css). Forced colours drop the
+   fill the dot is drawn with (the shared radio loses it too): there the dot asks for the text
+   colour by name. */
+[data-empty-tortilla-component-name='radio'] [data-part='input']:checked::before {
+  @media (forced-colors: active) {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
+}

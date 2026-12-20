@@ -1,0 +1,4 @@
+/* A chip is a small key: raised from the face, its close button a smaller one inside it. */
+[data-empty-tortilla-component-name='chip'] {
+  box-shadow: var(--et-theme-thin-raised);
+}

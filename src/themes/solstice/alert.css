@@ -1,0 +1,18 @@
+/* An alert is a diagnostic. The mark is a square, as an editor's problem icons are, and the
+   title carries the lint's underline in the tone: a squiggle for an error or a warning,
+   dots for a note or something that went well. */
+[data-empty-tortilla-component-name='alert'] {
+  > [data-part='icon']:empty {
+    border-radius: var(--et-radius-sm);
+  }
+  > [data-part='title'] {
+    text-decoration: underline dotted var(--_et-tone);
+    text-decoration-skip-ink: none;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.3em;
+  }
+  &[data-variant='error'] > [data-part='title'],
+  &[data-variant='warning'] > [data-part='title'] {
+    text-decoration-style: wavy;
+  }
+}

@@ -1,0 +1,70 @@
+<section class="demo-section">
+  <h2 class="demo-title">Default</h2>
+  <div class="demo-grid">
+    <empty-tortilla-checkbox-group
+      label="Toppings"
+      value="onion,cilantro"
+      helper-text="The first three are on the house."
+    >
+      <empty-tortilla-checkbox value="onion" label="Onion"></empty-tortilla-checkbox>
+      <empty-tortilla-checkbox value="cilantro" label="Cilantro"></empty-tortilla-checkbox>
+      <empty-tortilla-checkbox value="radish" label="Radish"></empty-tortilla-checkbox>
+      <empty-tortilla-checkbox
+        value="pineapple"
+        label="Grilled pineapple"
+      ></empty-tortilla-checkbox>
+      <empty-tortilla-checkbox
+        value="avocado"
+        label="Avocado (sold out)"
+        disabled
+      ></empty-tortilla-checkbox>
+    </empty-tortilla-checkbox-group>
+    <empty-tortilla-checkbox-group
+      label="Salsas"
+      required
+      invalid
+      error-text="Pick at least one salsa."
+    >
+      <empty-tortilla-checkbox value="verde" label="Salsa verde"></empty-tortilla-checkbox>
+      <empty-tortilla-checkbox value="roja" label="Salsa roja"></empty-tortilla-checkbox>
+      <empty-tortilla-checkbox
+        value="macha"
+        label="Salsa macha"
+        helper-text="Peanuts and dried chiles, in oil."
+      ></empty-tortilla-checkbox>
+    </empty-tortilla-checkbox-group>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">In a row (--et-checkbox-group-direction: row)</h2>
+  <div style="--et-checkbox-group-direction: row">
+    <empty-tortilla-checkbox-group label="Open on" value="fri,sat,sun">
+      <empty-tortilla-checkbox value="thu" label="Thursday"></empty-tortilla-checkbox>
+      <empty-tortilla-checkbox value="fri" label="Friday"></empty-tortilla-checkbox>
+      <empty-tortilla-checkbox value="sat" label="Saturday"></empty-tortilla-checkbox>
+      <empty-tortilla-checkbox value="sun" label="Sunday"></empty-tortilla-checkbox>
+    </empty-tortilla-checkbox-group>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Read-only and disabled</h2>
+  <div class="demo-grid">
+    <empty-tortilla-checkbox-group
+      label="Allergens in this order"
+      value="peanut"
+      readonly
+      helper-text="Told to the kitchen when the order was placed."
+    >
+      <empty-tortilla-checkbox value="peanut" label="Peanuts"></empty-tortilla-checkbox>
+      <empty-tortilla-checkbox value="dairy" label="Dairy"></empty-tortilla-checkbox>
+      <empty-tortilla-checkbox value="gluten" label="Gluten"></empty-tortilla-checkbox>
+    </empty-tortilla-checkbox-group>
+    <empty-tortilla-checkbox-group label="Extras" value="guac" disabled>
+      <empty-tortilla-checkbox value="guac" label="Guacamole"></empty-tortilla-checkbox>
+      <empty-tortilla-checkbox value="crema" label="Crema"></empty-tortilla-checkbox>
+      <empty-tortilla-checkbox value="queso" label="Queso fresco"></empty-tortilla-checkbox>
+    </empty-tortilla-checkbox-group>
+  </div>
+</section>

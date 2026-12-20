@@ -1,0 +1,46 @@
+<section class="demo-section">
+  <h2 class="demo-title">States</h2>
+  <div class="demo-stack">
+    <empty-tortilla-switch label="Accept online orders" checked></empty-tortilla-switch>
+    <empty-tortilla-switch label="Text me when the kitchen is backed up"></empty-tortilla-switch>
+    <empty-tortilla-switch label="Open on Sundays" required></empty-tortilla-switch>
+    <empty-tortilla-switch
+      label="Card payments (set by the owner)"
+      checked
+      readonly
+    ></empty-tortilla-switch>
+    <empty-tortilla-switch label="Delivery, on" checked disabled></empty-tortilla-switch>
+    <empty-tortilla-switch label="Delivery, off" disabled></empty-tortilla-switch>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Without a visible label</h2>
+  <div class="demo-row">
+    <empty-tortilla-switch aria-label="Salsa bar open" checked></empty-tortilla-switch>
+    <empty-tortilla-switch aria-label="Patio open"></empty-tortilla-switch>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">A long label wraps beside the switch</h2>
+  <div class="demo-narrow">
+    <empty-tortilla-switch
+      label="Hold new orders when the line is out the door and the trompo is down to its last third"
+      checked
+    ></empty-tortilla-switch>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Label first, switch at the end (set on a wrapper)</h2>
+  <div
+    class="demo-narrow demo-stack"
+    style="--et-switch-direction: row; --et-switch-justify: space-between"
+  >
+    <empty-tortilla-switch label="Accept online orders" checked></empty-tortilla-switch>
+    <empty-tortilla-switch label="Print tickets at the grill" checked></empty-tortilla-switch>
+    <empty-tortilla-switch label="Play the cumbia playlist"></empty-tortilla-switch>
+    <empty-tortilla-switch label="Late-night menu" disabled></empty-tortilla-switch>
+  </div>
+</section>

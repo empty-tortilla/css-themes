@@ -1,0 +1,22 @@
+/* With a tone, the alert's mark stands over its title, as an app's icon stands over an
+   alert's: the header is a centred column, the disc first. */
+[data-empty-tortilla-component-name='alert-dialog'][data-tone]
+  > empty-tortilla-dialog
+  > [data-empty-tortilla-component-name='dialog']
+  > [data-part='overlay']
+  > [data-part='panel']
+  > empty-tortilla-focus-trap
+  > [data-empty-tortilla-component-name='focus-trap']
+  > [data-part='header'] {
+  --_et-size: 2.75rem;
+
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--et-space-3);
+
+  &::before,
+  &::after {
+    margin-block: 0;
+  }
+}

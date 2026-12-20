@@ -1,0 +1,28 @@
+/* Steps as the console numbers them: a grey disc for a step still ahead, a solid blue one for
+   the current step, and a pale blue disc with a blue tick for a step done. No ring, no halo:
+   the edge is kept transparent, for forced colours. */
+[data-empty-tortilla-component-name='stepper-item'] > [data-part='item'] {
+  > [data-part='indicator'] {
+    border-color: transparent;
+    background: var(--et-emphasis);
+    color: var(--et-fg-muted);
+    font-weight: var(--et-weight-normal);
+  }
+  &[data-state='upcoming']:hover:not(:disabled) > [data-part='indicator'] {
+    border-color: var(--et-accent);
+  }
+  &[data-state='active'] > [data-part='indicator'] {
+    border-color: transparent;
+    background: var(--et-accent);
+    box-shadow: none;
+    color: var(--et-on-accent);
+  }
+  &[data-state='completed'] > [data-part='indicator'] {
+    border-color: transparent;
+    background: light-dark(var(--et-accent-soft), #1f305d);
+    color: light-dark(var(--et-accent-fg), #80adff);
+  }
+  &[data-state='active'] > [data-part='content'] > [data-part='label'] {
+    font-weight: var(--et-weight-bold);
+  }
+}

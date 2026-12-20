@@ -1,0 +1,8 @@
+/* A card's faint violet edge brightens under the pointer. */
+[data-empty-tortilla-component-name='card'] {
+  transition: border-color var(--et-duration) var(--et-ease);
+
+  &:hover {
+    border-color: var(--et-theme-edge-bright);
+  }
+}

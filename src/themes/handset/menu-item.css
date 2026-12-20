@@ -1,0 +1,26 @@
+/* A row of a menu: its picture at the far end, after the words, as on a phone; a mark that
+   says the row is chosen stays at the start. Two rows next to each other are parted by a
+   hairline that starts where the words do. */
+[data-empty-tortilla-component-name='menu-item'] {
+  position: relative;
+
+  &:not([aria-checked]) > [data-part='icon'] {
+    order: 3;
+  }
+  > [data-part='shortcut'] {
+    order: 2;
+  }
+  > [data-part='label'] {
+    flex: 1;
+  }
+}
+empty-tortilla-menu-item
+  + empty-tortilla-menu-item
+  > [data-empty-tortilla-component-name='menu-item']::after {
+  content: '';
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: var(--et-item-padding) 0;
+  border-block-start: var(--et-border-width) solid var(--et-line);
+  pointer-events: none;
+}

@@ -1,0 +1,8 @@
+/* A badge is a segment of the status line: square, upper case, and where it is a tint, a
+   block of the tone's full colour down its start, as the mode is at the start of the line.
+   (A border, not a shadow: it is logical, and forced colours keep it.) */
+empty-tortilla-badge:not([data-variant='primary'], [data-variant='ghost'])
+  > [data-empty-tortilla-component-name='badge']:not(:empty) {
+  padding-inline-start: 0.3125rem;
+  border-inline-start: 0.25rem solid var(--_et-edge);
+}

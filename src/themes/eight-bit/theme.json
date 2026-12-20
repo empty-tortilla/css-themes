@@ -1,0 +1,12 @@
+{
+  "name": "Eight-Bit",
+  "summary": "A cartridge console's screen: white pixel frames with their corner pixels missing, buttons that drop onto a ledge, pixel hearts, stepped motion.",
+  "inspiredBy": "8-bit home console games",
+  "group": "Movements",
+  "tags": ["pixel", "retro", "game", "square"],
+  "fonts": [
+    "https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&family=Press+Start+2P&display=swap"
+  ],
+  "fontNote": "Press Start 2P for titles, buttons, tabs and labels, and Pixelify Sans for running text, both under the SIL Open Font License.",
+  "order": 414
+}

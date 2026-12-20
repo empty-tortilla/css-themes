@@ -1,0 +1,22 @@
+/* A container's header is its bold title and the line that says what it holds, with no
+   rule under it: the content follows a short step below. */
+[data-empty-tortilla-component-name='card'] {
+  > [data-part='header'] {
+    padding-block: var(--et-card-padding) 0;
+  }
+  > [data-part='header']:last-child {
+    padding-block-end: var(--et-card-padding);
+  }
+  > [data-part='header'] + [data-part='body'] {
+    padding-block-start: var(--et-space-3);
+  }
+  > [data-part='body']:has(+ [data-part='footer']) {
+    padding-block-end: var(--et-space-3);
+  }
+  > [data-part='footer'] {
+    padding-block: 0 var(--et-card-padding);
+  }
+  > [data-part='footer']:first-child {
+    padding-block-start: var(--et-card-padding);
+  }
+}

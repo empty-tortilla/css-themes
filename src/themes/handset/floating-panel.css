@@ -1,0 +1,27 @@
+/* A floating panel is a desktop window: it casts a shadow, since nothing dims the page
+   under it, and its title is centred in its bar as a window's is, with the grip at the
+   start and the close button at the end, in their places. */
+[data-empty-tortilla-component-name='floating-panel'] {
+  --et-modal-shadow: var(--et-shadow-lg), 0 0 0 0.5px var(--et-line);
+  --et-floating-panel-header-bg: transparent;
+}
+[data-empty-tortilla-component-name='floating-panel']
+  > empty-tortilla-dialog
+  > [data-empty-tortilla-component-name='dialog']
+  > [data-part='overlay']
+  > [data-part='panel']
+  > empty-tortilla-focus-trap
+  > [data-empty-tortilla-component-name='focus-trap']
+  > [data-part='header'] {
+  justify-content: flex-start;
+  margin-block-end: 0;
+  padding-inline: var(--et-space-2);
+
+  > [data-part='title'] {
+    flex: 1;
+  }
+  > [data-part='close-button'] {
+    position: static;
+    margin-inline: 0;
+  }
+}

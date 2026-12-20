@@ -1,0 +1,17 @@
+/* A card's header and footer are caps: a breath of grey, ruled off by the card's own edge
+   colour, with the body's type rather than a title's. */
+[data-empty-tortilla-component-name='card'] {
+  > [data-part='header'],
+  > [data-part='footer'] {
+    background: var(--et-theme-cap);
+  }
+  > [data-part='header'] {
+    border-start-start-radius: calc(var(--et-card-radius) - var(--et-border-width));
+    border-start-end-radius: calc(var(--et-card-radius) - var(--et-border-width));
+    font-size: var(--et-text-md);
+  }
+  > [data-part='footer'] {
+    border-end-start-radius: calc(var(--et-card-radius) - var(--et-border-width));
+    border-end-end-radius: calc(var(--et-card-radius) - var(--et-border-width));
+  }
+}

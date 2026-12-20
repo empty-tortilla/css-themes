@@ -1,0 +1,49 @@
+/* The switch's thumb is a white bead. Turned on it wakes up: two plum eyes, a smile and pink
+   cheeks, drawn with gradients over its white, and it gives a little boing as it lands. */
+[data-empty-tortilla-component-name='switch']
+  > [data-part='track']
+  > [data-empty-tortilla-component-name='toggle'][aria-checked='true']
+  > [data-part='thumb'] {
+  background-image:
+    radial-gradient(circle at 33% 42%, #2b0e29 0 1.3px, transparent 1.7px),
+    radial-gradient(circle at 67% 42%, #2b0e29 0 1.3px, transparent 1.7px),
+    radial-gradient(circle at 50% 0%, transparent 0 1.6px, #2b0e29 1.8px 2.8px, transparent 3px),
+    radial-gradient(2.6px 1.7px at 20% 62%, #ff8fbc 0 90%, transparent),
+    radial-gradient(2.6px 1.7px at 80% 62%, #ff8fbc 0 90%, transparent);
+  background-repeat: no-repeat;
+  background-size:
+    100% 100%,
+    100% 100%,
+    6px 3px,
+    100% 100%,
+    100% 100%;
+  background-position:
+    0 0,
+    0 0,
+    50% 70%,
+    0 0,
+    0 0;
+  animation: et-switch-boing var(--et-duration-slow) var(--et-ease-out);
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+  @media (forced-colors: active) {
+    background-image: none;
+  }
+}
+
+@keyframes et-switch-boing {
+  0% {
+    scale: 1;
+  }
+  40% {
+    scale: 1.18 0.86;
+  }
+  70% {
+    scale: 0.94 1.06;
+  }
+  100% {
+    scale: 1;
+  }
+}

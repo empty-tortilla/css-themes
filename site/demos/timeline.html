@@ -1,0 +1,99 @@
+<section class="demo-section">
+  <h2 class="demo-title">An order, so far (click an event to make it the current one)</h2>
+  <empty-tortilla-timeline class="demo-narrow" data-demo-select aria-label="Order 1042">
+    <empty-tortilla-timeline-item value="placed" label="Order placed">
+      <span slot="time">7:02 pm</span>
+    </empty-tortilla-timeline-item>
+    <empty-tortilla-timeline-item value="kitchen" label="Sent to the kitchen">
+      <span slot="time">7:03 pm</span>
+    </empty-tortilla-timeline-item>
+    <empty-tortilla-timeline-item value="grill" label="On the grill" selected>
+      <span slot="time">7:11 pm</span>
+    </empty-tortilla-timeline-item>
+    <empty-tortilla-timeline-item value="ready" label="Ready at the counter">
+      <span slot="time">About 7:20 pm</span>
+    </empty-tortilla-timeline-item>
+    <empty-tortilla-timeline-item value="delivered" label="Delivered" disabled>
+      <span slot="time">Not yet</span>
+    </empty-tortilla-timeline-item>
+  </empty-tortilla-timeline>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Icons and tones</h2>
+  <empty-tortilla-timeline class="demo-narrow" data-demo-select aria-label="Delivery">
+    <empty-tortilla-timeline-item value="paid" data-tone="success" label="Paid by card">
+      <empty-tortilla-icon slot="marker" icon="lucide:check" size="14"></empty-tortilla-icon>
+      <span slot="time">Tuesday, 7:02 pm</span>
+    </empty-tortilla-timeline-item>
+    <empty-tortilla-timeline-item value="rider" data-tone="info" label="Memo picked it up">
+      <empty-tortilla-icon slot="marker" icon="lucide:bike" size="14"></empty-tortilla-icon>
+      <span slot="time">Tuesday, 7:24 pm</span>
+    </empty-tortilla-timeline-item>
+    <empty-tortilla-timeline-item
+      value="late"
+      data-tone="warning"
+      label="Running ten minutes late"
+      selected
+    >
+      <empty-tortilla-icon slot="marker" icon="lucide:clock" size="14"></empty-tortilla-icon>
+      <span slot="time">Tuesday, 7:41 pm</span>
+    </empty-tortilla-timeline-item>
+    <empty-tortilla-timeline-item value="failed" data-tone="danger" label="Nobody at the door">
+      <empty-tortilla-icon slot="marker" icon="lucide:x" size="14"></empty-tortilla-icon>
+      <span slot="time">Tuesday, 7:58 pm</span>
+    </empty-tortilla-timeline-item>
+    <empty-tortilla-timeline-item value="again" label="Second attempt booked">
+      <empty-tortilla-icon slot="marker" icon="lucide:rotate-cw" size="14"></empty-tortilla-icon>
+      <span slot="time">Wednesday, noon</span>
+    </empty-tortilla-timeline-item>
+  </empty-tortilla-timeline>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Horizontal</h2>
+  <empty-tortilla-timeline
+    class="demo-medium"
+    data-demo-select
+    orientation="horizontal"
+    aria-label="Tonight's service"
+  >
+    <empty-tortilla-timeline-item value="prep" label="Prep">
+      <span slot="time">3 pm</span>
+    </empty-tortilla-timeline-item>
+    <empty-tortilla-timeline-item value="doors" label="Doors open">
+      <span slot="time">6 pm</span>
+    </empty-tortilla-timeline-item>
+    <empty-tortilla-timeline-item value="rush" label="Dinner rush" selected>
+      <span slot="time">8 pm</span>
+    </empty-tortilla-timeline-item>
+    <empty-tortilla-timeline-item value="last" label="Last orders">
+      <span slot="time">10:30 pm</span>
+    </empty-tortilla-timeline-item>
+    <empty-tortilla-timeline-item value="close" label="Close">
+      <span slot="time">11 pm</span>
+    </empty-tortilla-timeline-item>
+  </empty-tortilla-timeline>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Disabled</h2>
+  <empty-tortilla-timeline class="demo-narrow" disabled aria-label="Archived order">
+    <empty-tortilla-timeline-item value="placed" label="Order placed">
+      <span slot="time">March 3</span>
+    </empty-tortilla-timeline-item>
+    <empty-tortilla-timeline-item value="refunded" label="Refunded" selected>
+      <span slot="time">March 4</span>
+    </empty-tortilla-timeline-item>
+  </empty-tortilla-timeline>
+</section>
+<script type="module">
+  // The timeline only says what was clicked: which event is current is the page's to decide.
+  for (const timeline of document.querySelectorAll('empty-tortilla-timeline[data-demo-select]')) {
+    timeline.addEventListener('emptyTortillaTimelineItemClick', (event) => {
+      for (const item of timeline.querySelectorAll('empty-tortilla-timeline-item')) {
+        item.selected = item === event.target;
+      }
+    });
+  }
+</script>

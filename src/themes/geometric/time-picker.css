@@ -1,0 +1,43 @@
+/* A cell of a time column is wider than it is tall, so the contract's round day would be a
+   lozenge here. The fill is a circle instead, as a picked day's is: a disc as tall as the
+   cell, drawn in its middle (a hard-edged radial fill, not a shading). The open button's
+   chevron is a triangle (select.css says how). */
+[data-empty-tortilla-component-name='time-picker'] {
+  [data-part='column-list'] [data-part='option'] {
+    --_et-disc: circle closest-side at 50% 50%;
+
+    border-radius: 0;
+
+    &:hover,
+    &[data-state~='active'] {
+      background: radial-gradient(
+        var(--_et-disc),
+        var(--et-day-hover-bg) calc(100% - 1px),
+        transparent 100%
+      );
+    }
+    &[aria-selected='true'],
+    &[aria-selected='true']:hover,
+    &[aria-selected='true'][data-state~='active'] {
+      background: radial-gradient(
+        var(--_et-disc),
+        var(--et-day-selected-bg) calc(100% - 1px),
+        transparent 100%
+      );
+    }
+  }
+
+  [data-part='open-button'] > [data-part='icon'] > svg[data-state] {
+    background: currentColor;
+    clip-path: var(--et-theme-triangle);
+
+    > path {
+      visibility: hidden;
+    }
+    /* Forced colours would paint the block in the page's colour, and the triangle with it. */
+    @media (forced-colors: active) {
+      forced-color-adjust: none;
+      background: ButtonText;
+    }
+  }
+}

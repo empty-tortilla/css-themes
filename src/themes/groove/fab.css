@@ -1,0 +1,19 @@
+/* A floating button is an arcade button: round, standing on a deeper ledge of its own colour
+   than a key does, and with a little shade around it, since it floats over the page. */
+[data-empty-tortilla-component-name='fab'] [data-empty-tortilla-component-name='button'] {
+  --_et-edge: var(--et-theme-accent-edge);
+  --_et-shadow: 0 5px 0 var(--_et-edge), 0 10px 18px var(--et-shadow-color), var(--et-theme-sheen);
+  --_et-hover-shadow:
+    0 5px 0 var(--_et-edge), 0 10px 18px var(--et-shadow-color), var(--et-theme-sheen);
+  --_et-active-shadow:
+    0 2px 0 var(--_et-edge), 0 4px 10px var(--et-shadow-color), var(--et-theme-sheen);
+}
+
+empty-tortilla-fab {
+  &[data-variant='danger'] [data-empty-tortilla-component-name='button'] {
+    --_et-edge: var(--et-theme-danger-edge);
+  }
+  &[data-variant='ghost'] [data-empty-tortilla-component-name='button'] {
+    --_et-edge: var(--et-theme-key-edge);
+  }
+}

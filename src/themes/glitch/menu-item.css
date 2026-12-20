@@ -1,0 +1,19 @@
+/* The row under the pointer or the keyboard is lit, with a bar of the ink colour at its start:
+   the cursor of a machine's menu. */
+[data-empty-tortilla-component-name='menu-item'] {
+  &:hover,
+  &:focus-visible {
+    box-shadow: inset 3px 0 0 var(--et-theme-ink);
+  }
+  &[aria-disabled='true'],
+  &[aria-disabled='true']:hover {
+    box-shadow: none;
+  }
+}
+
+empty-tortilla-menu-item[data-variant='danger'] > [data-empty-tortilla-component-name='menu-item'] {
+  &:hover,
+  &:focus-visible {
+    box-shadow: inset 3px 0 0 var(--et-danger);
+  }
+}

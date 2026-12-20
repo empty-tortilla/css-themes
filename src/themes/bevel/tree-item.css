@@ -1,0 +1,4 @@
+/* The guide under each open branch is a dotted line, as a tree view's were. */
+[data-empty-tortilla-component-name='tree-item'] > [data-part='children'] {
+  border-inline-start-style: dotted;
+}

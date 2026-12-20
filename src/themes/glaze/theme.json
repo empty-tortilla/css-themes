@@ -1,0 +1,12 @@
+{
+  "name": "Glaze",
+  "summary": "White panes in frames of blue see-through glass, two-tone glossy buttons that turn sky blue, pale rounded selections, a green bar with a glint.",
+  "inspiredBy": "A glass desktop of the late 2000s",
+  "group": "Desktops",
+  "tags": ["glass", "glossy", "retro", "airy"],
+  "fonts": [
+    "https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+  ],
+  "fontNote": "Noto Sans, an open stand-in for the original's own typeface, under the SIL Open Font License.",
+  "order": 202
+}

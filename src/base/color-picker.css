@@ -1,0 +1,323 @@
+/* Color picker: an area to pick saturation and brightness in, a strip for the hue, with
+   `showAlpha` one for the opacity, a row with a preview and the hex, and a row of swatches.
+   It is always on the page (no trigger, no panel) and has no frame of its own, so it sits as
+   well in a popover or a card of the page's as in a form.
+
+     [color-picker]                    data-state="default | invalid | disabled"
+       [data-part="controls"]          everything under the label, in a column
+         [data-part="gradient"]        the area, a `role="slider"`; holds `gradient-white`,
+                                       `gradient-black` and the `gradient-thumb`
+         [data-part="hue-slider"]      a wrapper that paints the ramp around a slider
+         [data-part="alpha-slider"]    the same for the opacity
+         [data-part="input-row"]       the `preview` and the `hex-input`
+         [data-part="swatches"]        around a toggle group, one toggle per colour
+
+   The label, the helper and the error text are drawn by the field the component renders
+   itself through; the strips are sliders and the swatches toggles. What is here is the area,
+   the row with the hex (a field box, on the <input> itself), and what a slider and a toggle
+   do differently when they pick a colour.
+
+   The component paints every colour itself, inline: the area, both ramps, the preview, the
+   swatches, the area's thumb. It also places the area's thumb and the strips' thumbs so that
+   their centre is the value, from one edge to the other: at either end half a thumb stands
+   outside, and nothing here clips it.
+
+   A thumb sits on a colour, not on a surface of the theme: it is a ring in the colour the
+   contract keeps for what lies over media, light in both schemes, between two dark hairlines,
+   so it shows on any colour. */
+empty-tortilla-color-picker {
+  display: block;
+  inline-size: var(--et-color-picker-width, 15rem);
+  max-inline-size: 100%;
+}
+
+[data-empty-tortilla-component-name='color-picker'] {
+  /* The strips and the rings are the picker's own: what a theme does to its sliders (a
+     thick or thin track, a large thumb, a cap) does not reach them. */
+  --_et-thumb-size: var(--et-color-picker-thumb-size, 1.25rem);
+  --_et-thumb-border: var(--et-color-picker-thumb-border, 2px solid var(--et-on-media));
+  --_et-thumb-shadow: 0 0 0 1px var(--et-scrim), inset 0 0 0 1px var(--et-scrim);
+  --_et-strip: var(--et-color-picker-strip-size, 0.75rem);
+  /* The hairline around anything that shows a colour: a white swatch then has an edge on a
+     light page, and a black one on a dark page. */
+  --_et-edge: inset 0 0 0 var(--et-border-width)
+    var(--et-color-picker-edge, color-mix(in srgb, var(--et-fg) 22%, transparent));
+  /* Under a colour that is not opaque. The same in both schemes, as the colours are. */
+  --_et-checker: var(
+    --et-color-picker-checker,
+    repeating-conic-gradient(
+        color-mix(in srgb, var(--et-scrim) 35%, transparent) 0 25%,
+        transparent 0 50%
+      )
+      0 0 / 0.5rem 0.5rem,
+    var(--et-on-media)
+  );
+
+  min-inline-size: 0;
+
+  [data-part='controls'] {
+    display: flex;
+    flex-direction: column;
+    gap: var(--et-space-3);
+    min-inline-size: 0;
+    /* The checker under the opacity ramp stays inside the picker. */
+    isolation: isolate;
+  }
+  /* Disabled: the controls fade once, not once more for each slider and toggle in them. */
+  &[data-state='disabled'] [data-part='controls'] {
+    opacity: var(--et-disabled-opacity);
+    cursor: not-allowed;
+
+    > * {
+      --et-disabled-opacity: 1;
+    }
+  }
+
+  /* ── The area ───────────────────────────────────────────────────────────────────────── */
+  [data-part='gradient'] {
+    block-size: var(--et-color-picker-area-height, 10rem);
+    border-radius: var(--et-color-picker-radius, var(--et-radius));
+    cursor: crosshair;
+    /* The colours are the content: forced-colors mode would blank them. */
+    forced-color-adjust: none;
+
+    /* The overlays take the corners (the area itself clips nothing: the thumb stays whole
+       on an edge), and the hairline lies over them, under the thumb. */
+    > [data-part='gradient-white'],
+    > [data-part='gradient-black'] {
+      border-radius: inherit;
+    }
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      box-shadow: var(--_et-edge);
+      pointer-events: none;
+    }
+    > [data-part='gradient-thumb'] {
+      z-index: 1;
+      inline-size: calc(var(--_et-thumb-size) * 0.8);
+      block-size: calc(var(--_et-thumb-size) * 0.8);
+      border: var(--_et-thumb-border);
+      border-radius: var(--et-thumb-radius);
+      box-shadow: var(--_et-thumb-shadow);
+    }
+    &[aria-readonly='true'] {
+      cursor: default;
+    }
+    &[aria-disabled='true'] {
+      cursor: not-allowed;
+    }
+  }
+
+  /* ── The strips ─────────────────────────────────────────────────────────────────────────
+     The wrapper is the track: it paints the ramp. The slider in it paints no track and no
+     fill, and its thumb is the ring: the properties it reads are set again for its subtree,
+     its sizes and its press included. (A theme's own rules for the slider's parts still
+     reach it: such a file leaves the picker's slider out, as groove's slider.css does.) */
+  [data-part='hue-slider'],
+  [data-part='alpha-slider'] {
+    --et-track-size: var(--_et-strip);
+    --et-slider-track-size: var(--_et-strip);
+    --et-slider-thumb-active-scale: 1.1;
+    --et-thumb-size: var(--_et-thumb-size);
+    --et-thumb-bg: transparent;
+    --et-thumb-border: var(--_et-thumb-border);
+    --et-thumb-shadow: var(--_et-thumb-shadow);
+    --et-slider-thumb-hover-shadow:
+      var(--_et-thumb-shadow), 0 0 0 0.25rem color-mix(in srgb, var(--et-on-media) 45%, transparent);
+    --et-track-bg: transparent;
+    --et-track-border: 0 solid transparent;
+    --et-fill-bg: transparent;
+
+    block-size: var(--_et-strip);
+    border-radius: var(--et-track-radius);
+    box-shadow: var(--_et-edge);
+    forced-color-adjust: none;
+
+    /* The slider fills the strip, and has no line for a label over it. */
+    > empty-tortilla-slider,
+    > empty-tortilla-slider > [data-empty-tortilla-component-name='slider'],
+    > empty-tortilla-slider
+      > [data-empty-tortilla-component-name='slider']
+      > [data-part='control'] {
+      block-size: 100%;
+    }
+    > empty-tortilla-slider > [data-empty-tortilla-component-name='slider'] > [data-part='header'] {
+      display: none;
+    }
+    /* The component lays the track over the whole strip and centres the thumb on the value
+       (inline): the slider's own offsets for a thumb that stays inside its track are taken
+       back. */
+    > empty-tortilla-slider
+      > [data-empty-tortilla-component-name='slider']
+      > [data-part='control']
+      > [data-part='track'] {
+      block-size: auto;
+
+      > [data-part='range'] {
+        display: none;
+      }
+      > [data-part='thumb'] {
+        margin-inline-start: 0;
+      }
+    }
+    /* The native input, unseen, takes the pointer: as tall as the thumb, and its own thumb
+       no wider than a point, so a press anywhere on the strip is the value under it. */
+    > empty-tortilla-slider
+      > [data-empty-tortilla-component-name='slider']
+      > [data-part='control']
+      > [data-part='input'] {
+      inset-block: calc((var(--_et-strip) - var(--_et-thumb-size)) / 2);
+      block-size: auto;
+
+      &::-webkit-slider-thumb {
+        inline-size: 1px;
+      }
+      &::-moz-range-thumb {
+        inline-size: 1px;
+      }
+    }
+  }
+  /* The opacity ramp fades to nothing: the checker shows through it. It lies under the
+     wrapper's own paint. */
+  [data-part='alpha-slider']::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--_et-checker);
+  }
+
+  /* ── The hex ────────────────────────────────────────────────────────────────────────── */
+  [data-part='input-row'] {
+    display: flex;
+    align-items: center;
+    gap: var(--et-space-2);
+  }
+  [data-part='input-row'] > [data-part='preview'] {
+    flex: none;
+    inline-size: var(--et-field-height);
+    block-size: var(--et-field-height);
+    border-radius: var(--et-field-radius);
+    box-shadow: var(--_et-edge);
+    forced-color-adjust: none;
+  }
+  /* A field box, on the <input> itself: it wears its own ring. */
+  [data-part='input-row'] > [data-part='hex-input'] {
+    flex: 1;
+    min-block-size: var(--et-field-height);
+    margin: 0;
+    padding: 0 var(--et-field-padding);
+    border-width: var(--et-field-border-width);
+    border-style: var(--et-field-border-style);
+    border-color: var(--et-field-border-color);
+    border-radius: var(--et-field-radius);
+    background: var(--et-field-bg);
+    box-shadow: var(--et-field-shadow);
+    color: var(--et-field-fg);
+    font: inherit;
+    font-family: var(--et-font-mono);
+    font-size: var(--et-control-font-size);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--et-leading-tight);
+    transition:
+      background-color var(--et-duration-fast) var(--et-ease),
+      border-color var(--et-duration-fast) var(--et-ease),
+      box-shadow var(--et-duration-fast) var(--et-ease);
+
+    &:hover:not(:disabled, :focus) {
+      border-color: var(--et-field-hover-border-color);
+      background: var(--et-field-hover-bg);
+    }
+    &:focus {
+      border-color: var(--et-field-focus-border-color);
+      background: var(--et-field-focus-bg);
+      box-shadow: var(--et-field-focus-shadow);
+      outline: var(--et-field-focus-outline);
+      outline-offset: var(--et-field-focus-outline-offset);
+    }
+    &[aria-invalid='true'],
+    &[aria-invalid='true']:hover {
+      border-color: var(--et-field-invalid-border-color);
+    }
+    /* Invalid and focused: both at once (`--et-field-invalid-focus-*`, text-field.css). */
+    &[aria-invalid='true']:where(:focus),
+    &[aria-invalid='true']:hover:where(:focus) {
+      border-color: var(--et-field-invalid-focus-border-color);
+      box-shadow: var(--et-field-invalid-focus-shadow);
+    }
+    &[readonly] {
+      background: var(--et-field-readonly-bg);
+    }
+    &:disabled {
+      cursor: not-allowed;
+    }
+  }
+
+  /* ── The swatches ───────────────────────────────────────────────────────────────────────
+     A toggle group of one toggle per colour. Here the group is a row that wraps, not one
+     joined control, and a toggle is a small square of its colour and nothing else: no edge,
+     no padding, no fill of its own for any state (the colour is the component's, inline).
+     The hairline and the frame of the picked one are drawn on pseudo-elements, which
+     neither the toggle nor the group uses. */
+  [data-part='swatches'] > empty-tortilla-toggle-group {
+    display: block;
+  }
+  [data-part='swatches']
+    > empty-tortilla-toggle-group
+    > [data-empty-tortilla-component-name='toggle-group'] {
+    flex-wrap: wrap;
+    gap: var(--et-color-picker-swatch-gap, calc(var(--et-space-1) * 1.5));
+    border-radius: 0;
+    box-shadow: none;
+
+    > empty-tortilla-toggle-group-item {
+      flex: none;
+      margin: 0;
+    }
+    > empty-tortilla-toggle-group-item [data-empty-tortilla-component-name='toggle'] {
+      --_et-size: var(--et-color-picker-swatch-size, 1.5rem);
+      --_et-radius: var(--et-color-picker-swatch-radius, var(--et-radius-sm));
+
+      display: block;
+      inline-size: var(--_et-size);
+      min-inline-size: 0;
+      block-size: var(--_et-size);
+      min-block-size: 0;
+      padding: 0;
+      border: 0;
+      border-radius: var(--_et-radius);
+      forced-color-adjust: none;
+      transition: scale var(--et-duration-fast) var(--et-ease);
+
+      &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        box-shadow: var(--_et-edge);
+      }
+      &:hover:not(:disabled, [aria-disabled='true']) {
+        scale: var(--et-color-picker-swatch-hover-scale, 1.12);
+      }
+      /* The picked one: a frame around it, a gap between them. A change of shape, whatever
+         colour the swatch is; whatever is behind the picker shows in the gap. */
+      &[aria-checked='true']::after {
+        content: '';
+        position: absolute;
+        inset: calc(var(--et-space-1) * -1);
+        border: calc(var(--et-space-1) / 2) solid
+          var(--et-color-picker-swatch-selected-color, var(--et-fg));
+        /* The swatch's corner, widened by the gap: a square swatch keeps a square frame. */
+        border-radius: calc(var(--_et-radius) + min(var(--_et-radius) * 1000, var(--et-space-1)));
+      }
+      /* The keyboard's ring stands outside that frame. */
+      &[aria-checked='true']:focus-visible {
+        outline-offset: calc(var(--et-space-1) + var(--et-ring-offset));
+      }
+    }
+  }
+}

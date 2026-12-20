@@ -1,0 +1,9 @@
+/* The box being typed in says its state with its frame, as a text field's does: doubled when
+   invalid. */
+[data-empty-tortilla-component-name='editable'] [data-part='input'] {
+  &[data-state='invalid'],
+  &[data-state='invalid']:hover,
+  &[data-state='invalid']:focus {
+    box-shadow: var(--et-theme-double);
+  }
+}

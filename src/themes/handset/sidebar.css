@@ -1,0 +1,11 @@
+/* A sidebar as on a tablet: its rows are a row's height with round corners, and the one
+   the reader is on is filled with the blue, its words white and heavier. */
+[data-empty-tortilla-component-name='sidebar'] {
+  --et-item-height: 2.75rem;
+  --et-item-radius: var(--et-radius-lg);
+  --et-item-selected-bg: var(--et-accent);
+  --et-item-selected-fg: var(--et-on-accent);
+  --et-item-selected-font-weight: var(--et-weight-bold);
+  --et-item-selected-active-bg: var(--et-accent-hover);
+  --et-item-selected-active-fg: var(--et-on-accent);
+}

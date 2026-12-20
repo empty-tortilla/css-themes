@@ -1,0 +1,13 @@
+/* The track is a groove pressed into the clay, and the fill a puffed roll of colour lying in
+   it, with a line of light along its top and a shade along its bottom. */
+[data-empty-tortilla-component-name='progress'] {
+  > [data-part='track'] {
+    box-shadow: var(--et-theme-well-sm);
+  }
+  > [data-part='track'] > [data-part='bar'][data-state='determinate'],
+  > [data-part='track'] > [data-part='bar'][data-state='indeterminate']::before {
+    box-shadow:
+      inset 0 2px 1px var(--et-theme-gloss),
+      inset 0 -2px 2px var(--et-theme-dent-deep);
+  }
+}

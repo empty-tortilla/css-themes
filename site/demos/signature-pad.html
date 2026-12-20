@@ -1,0 +1,71 @@
+<section class="demo-section">
+  <h2 class="demo-title">Default (sign with the pointer)</h2>
+  <div class="demo-stack">
+    <empty-tortilla-signature-pad
+      id="demo-signature"
+      label="Signature of whoever takes the delivery"
+      pen-color="currentColor"
+      helper-text="Sign with a mouse, a finger or a pen."
+    >
+      <empty-tortilla-button
+        slot="actions"
+        data-variant="primary"
+        label="Accept the delivery"
+      ></empty-tortilla-button>
+    </empty-tortilla-signature-pad>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">States</h2>
+  <div class="demo-row start">
+    <empty-tortilla-signature-pad
+      label="Supplier"
+      pen-color="currentColor"
+      width="260"
+      height="110"
+      required
+      invalid
+      error-text="The invoice needs a signature."
+    ></empty-tortilla-signature-pad>
+    <empty-tortilla-signature-pad
+      id="demo-signature-readonly"
+      label="Read-only"
+      pen-color="currentColor"
+      width="260"
+      height="110"
+      readonly
+    ></empty-tortilla-signature-pad>
+    <empty-tortilla-signature-pad
+      label="Disabled"
+      pen-color="currentColor"
+      width="260"
+      height="110"
+      disabled
+    ></empty-tortilla-signature-pad>
+  </div>
+</section>
+<script type="module">
+  // Two pads arrive signed: a stored signature is an image, here one drawn as SVG in the
+  // ink colour the theme gives the canvas.
+  const strokes = [
+    'M38 112 C52 40 84 34 76 96 S104 132 126 84 S150 58 162 100 S188 124 206 92 S232 66 246 100 S292 118 352 82',
+    'M226 60 L262 52',
+  ];
+  await customElements.whenDefined('empty-tortilla-signature-pad');
+  const rendered = (pad) =>
+    new Promise((resolve) => {
+      const look = () => (pad.querySelector('canvas') ? resolve() : requestAnimationFrame(look));
+      look();
+    });
+  for (const id of ['demo-signature', 'demo-signature-readonly']) {
+    const pad = document.getElementById(id);
+    await rendered(pad);
+    const ink = getComputedStyle(pad.querySelector('canvas')).color;
+    const paths = strokes.map((d) => `<path d="${d}"/>`).join('');
+    const svg =
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 160" width="400" height="160" fill="none" ` +
+      `stroke="${ink}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">${paths}</svg>`;
+    pad.value = `data:image/svg+xml,${encodeURIComponent(svg)}`;
+  }
+</script>

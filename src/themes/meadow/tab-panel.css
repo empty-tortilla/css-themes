@@ -1,0 +1,22 @@
+/* The page under a row of tabs: white, edged on three sides, joined to its tabs along the
+   fourth (the list draws that line, and the tab in front stands on it). Beside a column of
+   tabs it has no frame. */
+empty-tortilla-tab-panel {
+  padding: var(--et-space-2) var(--et-space-3);
+  border: 1px solid var(--et-theme-tab-line);
+  border-block-start: 0;
+  border-radius: 0;
+  background: linear-gradient(180deg, var(--et-tab-selected-bg) 75%, light-dark(#f5f3eb, #323336));
+
+  &[hidden] {
+    padding: 0;
+    border: 0;
+  }
+}
+
+[data-empty-tortilla-component-name='tabs']:has(> [data-part='list'][aria-orientation='vertical'])
+  > empty-tortilla-tab-panel {
+  padding-block: 0;
+  border: 0;
+  background: none;
+}

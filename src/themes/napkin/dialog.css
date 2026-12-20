@@ -1,0 +1,42 @@
+/* A dialog is a sheet of paper taped down: a strip of tape across the middle of its top edge
+   (a ::before, half-clear, a little crooked, never in the way of a click). Its title is
+   written in the quicker hand and swiped with the highlighter, line by line (the band is one
+   line tall and repeats down a title that wraps): the title is only as wide as its words, so
+   the swipe is too, and the close button keeps to the far end.
+   Alert dialogs, sheets, floating panels and the command palette are this dialog, so they
+   take the same title; a drawer, which runs off the window's edge, is not taped. */
+[data-empty-tortilla-component-name='dialog'] > [data-part='overlay'] > [data-part='panel'] {
+  &:not([data-side])::before {
+    content: '';
+    position: absolute;
+    inset-block-start: -0.375rem;
+    inset-inline-start: calc(50% - 3rem);
+    inline-size: 6rem;
+    block-size: 1.375rem;
+    background: light-dark(rgb(255 246 196 / 0.75), rgb(238 240 230 / 0.2));
+    box-shadow: 0 0 0 1px light-dark(rgb(150 140 100 / 0.25), rgb(238 240 230 / 0.12));
+    rotate: -2.5deg;
+    pointer-events: none;
+  }
+
+  > empty-tortilla-focus-trap > [data-empty-tortilla-component-name='focus-trap'] {
+    > [data-part='header'] > [data-part='title'] {
+      flex: 0 1 auto;
+      padding-inline: 0.25rem;
+      background: linear-gradient(
+          178deg,
+          transparent 50%,
+          var(--et-theme-swipe) 50% 88%,
+          transparent 88%
+        )
+        0 0 / 100% 1lh repeat-y;
+    }
+  }
+
+  /* Forced colours would paint the tape as a patch of the page over the panel's edge. */
+  @media (forced-colors: active) {
+    &::before {
+      content: none;
+    }
+  }
+}

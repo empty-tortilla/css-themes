@@ -1,0 +1,24 @@
+/* The tour card's progress and buttons stand on the ledge a dialog's actions do (dialog.css).
+   They are two items of a row that may wrap, so the card itself is the ledge, and the step
+   above them is laid over it in the card's own colour, out to its edges, ruled off by the
+   hairline. */
+[data-empty-tortilla-component-name='tour']
+  > empty-tortilla-popover
+  > [data-empty-tortilla-component-name='popover']
+  > [data-part='panel']
+  > div
+  > [data-part='step-panel'] {
+  --_et-pad: var(--et-tour-padding, var(--et-space-4));
+
+  background: var(--et-theme-ledge);
+
+  > [data-part='body'] {
+    flex-basis: calc(100% + var(--_et-pad) * 2);
+    margin: calc(var(--_et-pad) * -1) calc(var(--_et-pad) * -1) 0;
+    padding: var(--_et-pad) var(--_et-pad) var(--et-space-4);
+    border-block-end: var(--et-border-width) var(--et-border-style) var(--et-line);
+    border-start-start-radius: calc(var(--et-popup-radius) - var(--et-border-width));
+    border-start-end-radius: calc(var(--et-popup-radius) - var(--et-border-width));
+    background: var(--et-popup-bg);
+  }
+}

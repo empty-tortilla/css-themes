@@ -1,0 +1,44 @@
+/* A toast is a dark rounded snackbar on the large soft shadow, whatever its variant: white
+   words, the tone kept to its disc and to the countdown along the bottom. Its action is a
+   light blue word, its close button a quiet circle that the pointer lights. */
+[data-empty-tortilla-component-name='toast']
+  > empty-tortilla-alert
+  > [data-empty-tortilla-component-name='alert'] {
+  background: var(--et-theme-snack-bg);
+  color: var(--et-theme-snack-fg);
+
+  > [data-part='description'] {
+    color: var(--et-theme-snack-muted);
+  }
+  > [data-part='icon']:not(:empty) {
+    color: var(--et-theme-snack-fg);
+  }
+  > [data-part='close-button'] {
+    background: transparent;
+    color: var(--et-theme-snack-fg);
+
+    &:hover,
+    &:active {
+      background: rgb(255 255 255 / 0.14);
+      color: var(--et-theme-snack-fg);
+    }
+    &:focus-visible {
+      outline-color: var(--et-theme-snack-fg);
+    }
+  }
+  > [data-part='actions'] > [data-part='action-button'] {
+    padding-inline: var(--et-space-2);
+    background: transparent;
+    color: var(--et-theme-snack-action);
+    font-size: var(--et-text-sm);
+
+    &:hover,
+    &:active {
+      background: rgb(255 255 255 / 0.12);
+      color: var(--et-theme-snack-action);
+    }
+    &:focus-visible {
+      outline-color: var(--et-theme-snack-fg);
+    }
+  }
+}

@@ -1,0 +1,17 @@
+/* A button gives under the finger: pressed, it shrinks a little toward its centre, and
+   springs back when let go. Only for a reader who has not asked for less motion. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-empty-tortilla-component-name='button'] {
+    transition:
+      background-color var(--et-duration-fast) var(--et-ease),
+      border-color var(--et-duration-fast) var(--et-ease),
+      color var(--et-duration-fast) var(--et-ease),
+      box-shadow var(--et-duration-fast) var(--et-ease),
+      translate var(--et-duration-fast) var(--et-ease),
+      scale var(--et-duration-fast) var(--et-ease);
+
+    &[data-state='default']:active {
+      scale: 0.96;
+    }
+  }
+}

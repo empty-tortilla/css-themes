@@ -1,0 +1,28 @@
+/* A dialog (and the alert dialog and the sheet, which are dialogs) is a white board with
+   thirty-two-pixel corners and a lot of room: a large title with nothing under it but space,
+   and the actions, pills, at the end. */
+[data-empty-tortilla-component-name='dialog']
+  > [data-part='overlay']
+  > [data-part='panel']
+  > empty-tortilla-focus-trap
+  > [data-empty-tortilla-component-name='focus-trap'] {
+  > [data-part='header'] {
+    margin-block-end: var(--et-space-5);
+
+    > [data-part='title'] {
+      font-size: var(--et-text-2xl);
+    }
+    > [data-part='close-button'] {
+      margin-block: calc(
+        (var(--et-text-2xl) * var(--et-leading-tight) - var(--et-icon-button-size)) / 2
+      );
+    }
+  }
+  > [data-part='header'] + [data-part='description'] {
+    margin-block-start: calc(var(--et-space-4) * -1);
+    font-size: var(--et-text-md);
+  }
+  > [data-part='footer'] {
+    margin-block-start: var(--et-space-8);
+  }
+}

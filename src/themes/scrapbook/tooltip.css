@@ -1,0 +1,8 @@
+/* A tooltip is a black pill floating a little off its trigger, with no point. */
+empty-tortilla-tooltip
+  > empty-tortilla-popover
+  > [data-empty-tortilla-component-name='popover']
+  > [data-part='panel']
+  > [data-part='arrow'] {
+  display: none;
+}

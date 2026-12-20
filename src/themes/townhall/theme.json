@@ -1,0 +1,13 @@
+{
+  "name": "Townhall",
+  "summary": "Square black on white: forty-pixel inputs in two-pixel black frames, green buttons on a dark ledge, blue underlined links, and yellow wherever the keyboard is.",
+  "inspiredBy": "A government's design system for public services",
+  "group": "Design systems",
+  "tags": ["government", "square", "accessible", "flat"],
+  "fonts": [],
+  "fontNote": "No font is loaded: the browser's own plain sans stands in for the original's own typeface.",
+  "order": 111,
+  "contrastNotes": {
+    "check-checked-bg on bg": "A ticked box stays white, as the original's does: its two-pixel black frame draws the box, and the heavy black tick inside says it is on."
+  }
+}

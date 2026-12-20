@@ -1,0 +1,9 @@
+/* Pointed at, the label is shown in inverse video, its words turned dark with the fill (the
+   shared rule fills it and leaves the text the fill's colour). */
+[data-empty-tortilla-component-name='spoiler'] {
+  > [data-part='trigger'][data-state='concealed']:hover > :not([hidden]),
+  > [data-part='trigger'][data-state='revealed']:hover {
+    color: var(--et-button-hover-fg);
+    text-shadow: none;
+  }
+}

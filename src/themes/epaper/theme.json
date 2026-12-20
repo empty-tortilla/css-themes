@@ -1,0 +1,12 @@
+{
+  "name": "E-Paper",
+  "summary": "An e-paper reader: greys on off-white paper, crisp black lines, a large leaded serif, finger-sized controls, nothing that moves; selection is inversion.",
+  "inspiredBy": "Electronic-paper readers",
+  "group": "Movements",
+  "tags": ["monochrome", "e-paper", "serif", "reading"],
+  "fonts": [
+    "https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,200..900;1,7..72,200..900&display=swap"
+  ],
+  "fontNote": "Literata, under the SIL Open Font License; the system's serif stands in where it is not loaded.",
+  "order": 416
+}

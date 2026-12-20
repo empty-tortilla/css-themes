@@ -1,0 +1,17 @@
+/* The current node of a tree view: bold on grey, with a blue bar at the start of its row. */
+[data-empty-tortilla-component-name='tree-item'] > [data-part='item'] {
+  position: relative;
+
+  &[aria-selected='true']::before {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    inline-size: 4px;
+    block-size: min(1.5rem, 100%);
+    margin-block: auto;
+    border-radius: 6px;
+    background: var(--et-accent);
+    pointer-events: none;
+  }
+}

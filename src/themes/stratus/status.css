@@ -1,0 +1,57 @@
+/* Status is a mark and a word in the tone's colour, never a fill behind the word: the word
+   takes the tone's text colour, and the mark's shape says the tone too (a triangle for a
+   warning, a diamond for trouble, a disc for the rest), so it is not told by hue alone. */
+[data-empty-tortilla-component-name='status'] {
+  --_et-ink: var(--et-fg);
+
+  &:where([data-state='online'], [data-state='active'], [data-state='success'], [data-state='ok']) {
+    --_et-ink: var(--et-success-fg);
+  }
+  &:where(
+    [data-state='away'],
+    [data-state='idle'],
+    [data-state='pending'],
+    [data-state='warning']
+  ) {
+    --_et-ink: var(--et-warning-fg);
+    --_et-shape: polygon(50% 0, 100% 100%, 0 100%);
+  }
+  &:where([data-state='busy'], [data-state='error'], [data-state='danger'], [data-state='unread']) {
+    --_et-ink: var(--et-danger-fg);
+    --_et-shape: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  }
+  &:where([data-state='info']) {
+    --_et-ink: var(--et-info-fg);
+  }
+
+  > [data-part='label'] {
+    color: var(--_et-ink);
+  }
+  &:not([data-placement]) > [data-part='dot']:empty {
+    --_et-size: var(--et-status-size, 0.625rem);
+
+    clip-path: var(--_et-shape, none);
+  }
+}
+
+empty-tortilla-status {
+  &[data-tone='accent'] > [data-empty-tortilla-component-name='status'] {
+    --_et-ink: var(--et-accent-fg);
+  }
+  &[data-tone='success'] > [data-empty-tortilla-component-name='status'] {
+    --_et-ink: var(--et-success-fg);
+    --_et-shape: none;
+  }
+  &[data-tone='warning'] > [data-empty-tortilla-component-name='status'] {
+    --_et-ink: var(--et-warning-fg);
+    --_et-shape: polygon(50% 0, 100% 100%, 0 100%);
+  }
+  &[data-tone='danger'] > [data-empty-tortilla-component-name='status'] {
+    --_et-ink: var(--et-danger-fg);
+    --_et-shape: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  }
+  &[data-tone='info'] > [data-empty-tortilla-component-name='status'] {
+    --_et-ink: var(--et-info-fg);
+    --_et-shape: none;
+  }
+}

@@ -1,0 +1,8 @@
+/* A button here is wide: spaced capitals, generously padded, and a row of four so padded does
+   not fit a phone. In a group the toggles are one control, not four buttons: each is padded
+   less. */
+[data-empty-tortilla-component-name='toggle-group']
+  > empty-tortilla-toggle-group-item
+  [data-empty-tortilla-component-name='toggle'] {
+  padding-inline: min(var(--et-control-padding), 1rem);
+}

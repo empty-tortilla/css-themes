@@ -1,0 +1,10 @@
+/* The current event: its marker is ringed, a pixel of paper then a pixel of ink, in place of
+   a tinted halo. */
+[data-empty-tortilla-component-name='timeline-item'] {
+  > [data-part='item'][data-state='selected'] > [data-part='marker']:not(:empty),
+  > [data-part='item'][data-state='selected'] > [data-part='marker']:empty::before {
+    box-shadow:
+      0 0 0 2px var(--et-theme-paper),
+      0 0 0 3px var(--et-theme-ink);
+  }
+}

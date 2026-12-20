@@ -1,0 +1,8 @@
+/* A switch is a lozenge with a diamond travelling in it. Its label is a sentence beside it,
+   not the spaced capitals a field's label is. */
+[data-empty-tortilla-component-name='switch'] {
+  --et-label-fg: var(--et-fg);
+  --et-label-font-size: var(--et-text-sm);
+  --et-label-transform: none;
+  --et-label-tracking: var(--et-tracking);
+}

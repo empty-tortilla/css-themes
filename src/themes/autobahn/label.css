@@ -1,0 +1,10 @@
+/* A label is a small capital in the wide cut, tracked out (the label properties). What the
+   page puts beside it (an icon, "optional") stays running text. */
+[data-empty-tortilla-component-name='label'] {
+  > [data-part='start'],
+  > [data-part='end'] {
+    font-family: var(--et-font);
+    letter-spacing: normal;
+    text-transform: none;
+  }
+}

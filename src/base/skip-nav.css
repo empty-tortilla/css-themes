@@ -1,0 +1,63 @@
+/* Skip nav: the "skip to content" link a keyboard user meets first on a page. A <div> around
+   a link (the composed `empty-tortilla-link`, which is its `link` part and keeps link.css).
+
+     [skip-nav]                       data-state="hidden | visible"
+       empty-tortilla-link[data-part="link"] > a
+
+   Hidden, the component clips it out of sight itself (inline styles) and it stays in the Tab
+   order. With the keyboard's focus on it, it comes into view: here, a primary button that
+   floats over the top corner of the page, above anything that sticks there.
+
+   `hide-until-focus="false"` keeps the link on the page at all times, and there it is what
+   link.css makes of it, in its place in the flow. The state is "visible" either way, so the
+   two are told apart by the attribute on the tag (write it as an attribute) and by where
+   the focus is. */
+empty-tortilla-skip-nav {
+  display: block;
+}
+
+[data-empty-tortilla-component-name='skip-nav'] {
+  font-size: var(--et-font-size);
+  line-height: var(--et-leading);
+}
+
+empty-tortilla-skip-nav:not([hide-until-focus='false'])
+  > [data-empty-tortilla-component-name='skip-nav'][data-state='visible']:focus-within {
+  position: fixed;
+  inset-block-start: var(--et-skip-nav-offset, var(--et-space-3));
+  inset-inline-start: var(--et-skip-nav-offset, var(--et-space-3));
+  z-index: var(--et-z-popup);
+  animation: et-skip-nav-in var(--et-duration) var(--et-ease-out);
+
+  /* The link, as the button that confirms: it has to be seen at once, on any page. */
+  > [data-part='link'] > [data-empty-tortilla-component-name='link'] {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--et-control-height);
+    padding: 0 var(--et-control-padding-lg);
+    border: var(--et-button-border-width) var(--et-button-border-style)
+      var(--et-button-primary-border-color);
+    border-radius: var(--et-button-radius);
+    background: var(--et-button-primary-bg);
+    box-shadow: var(--et-skip-nav-shadow, var(--et-shadow-lg));
+    color: var(--et-button-primary-fg);
+    font-size: var(--et-control-font-size);
+    font-weight: var(--et-button-font-weight);
+    line-height: var(--et-leading-tight);
+    letter-spacing: var(--et-button-tracking);
+    text-decoration-line: none;
+    text-transform: var(--et-button-transform);
+    white-space: nowrap;
+
+    &:hover {
+      background: var(--et-button-primary-hover-bg);
+    }
+  }
+}
+
+@keyframes et-skip-nav-in {
+  from {
+    opacity: 0;
+    translate: 0 calc(var(--et-space-2) * -1);
+  }
+}

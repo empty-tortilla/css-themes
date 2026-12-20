@@ -1,0 +1,104 @@
+/* Empty state: what a list, a page or a panel shows when it has nothing to show and, with
+   `status`, a result page (a payment that failed, an import that finished). One centred
+   column; only the title is always there:
+     [data-part='icon']         when the `icon` slot is filled
+     [data-part='title']
+     [data-part='description']  when there is one
+     [data-part='actions']      when the `actions` slot is filled
+
+   `status` is written on the rendered element as `data-status` (`empty`, `success`, `error`,
+   `warning`, `info`): it is the colour of the disc the icon sits in. */
+empty-tortilla-empty-state {
+  display: block;
+  min-inline-size: 0;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+[data-empty-tortilla-component-name='empty-state'] {
+  /* What `status` changes. */
+  --_et-bg: var(--et-muted);
+  --_et-fg: var(--et-fg-muted);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--et-space-2);
+  padding: var(--et-empty-state-padding, var(--et-space-10) var(--et-space-6));
+  text-align: center;
+
+  &[data-status='success'] {
+    --_et-bg: var(--et-success-soft);
+    --_et-fg: var(--et-success-fg);
+  }
+  &[data-status='error'] {
+    --_et-bg: var(--et-danger-soft);
+    --_et-fg: var(--et-danger-fg);
+  }
+  &[data-status='warning'] {
+    --_et-bg: var(--et-warning-soft);
+    --_et-fg: var(--et-warning-fg);
+  }
+  &[data-status='info'] {
+    --_et-bg: var(--et-info-soft);
+    --_et-fg: var(--et-info-fg);
+  }
+
+  > [data-part='icon'] {
+    display: grid;
+    place-items: center;
+    margin-block-end: var(--et-space-2);
+    color: var(--_et-fg);
+    /* The size of an icon that names none of its own. */
+    font-size: var(--et-text-2xl);
+    line-height: 1;
+
+    /* An icon sits in a disc of the status colour. Anything else slotted here (a picture, an
+       illustration) is left as it is. */
+    &:has(> empty-tortilla-icon, > svg) {
+      inline-size: var(--et-empty-state-icon-size, 3rem);
+      block-size: var(--et-empty-state-icon-size, 3rem);
+      border-radius: var(--et-radius-full);
+      background: var(--_et-bg);
+    }
+    > empty-tortilla-icon {
+      display: flex;
+    }
+    > :where(img, svg) {
+      display: block;
+      max-inline-size: 100%;
+    }
+  }
+
+  > [data-part='title'] {
+    margin: 0;
+    color: inherit;
+    font-family: var(--et-title-font);
+    font-size: var(--et-title-font-size);
+    font-weight: var(--et-title-font-weight);
+    line-height: var(--et-leading-tight);
+    letter-spacing: var(--et-title-tracking);
+    text-transform: var(--et-title-transform);
+    text-wrap: balance;
+  }
+
+  > [data-part='description'] {
+    max-inline-size: var(--et-empty-state-measure, 26rem);
+    margin: 0;
+    color: var(--et-description-fg);
+    font-size: var(--et-description-font-size);
+    line-height: var(--et-leading);
+    text-wrap: pretty;
+  }
+
+  > [data-part='actions'] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--et-space-2);
+    margin-block-start: var(--et-space-3);
+  }
+}

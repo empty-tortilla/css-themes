@@ -1,0 +1,130 @@
+/* A dialog is an alert: frosted glass, its title and message centred, and its actions a row
+   of words across the bottom edge, parted from the message and from each other by
+   hairlines. The action that is meant (primary) is set heavier; one that destroys is red.
+   Three actions or more are stacked, one to a line. A drawer (a sheet) keeps the glass and
+   the centred title, and its buttons stay buttons. */
+[data-empty-tortilla-component-name='dialog'] > [data-part='overlay'] > [data-part='panel'] {
+  -webkit-backdrop-filter: var(--et-theme-blur);
+  backdrop-filter: var(--et-theme-blur);
+
+  > empty-tortilla-focus-trap > [data-empty-tortilla-component-name='focus-trap'] {
+    > [data-part='header'] {
+      position: relative;
+      justify-content: center;
+      margin-block-end: var(--et-space-2);
+      text-align: center;
+
+      > [data-part='title'] {
+        flex: none;
+        max-inline-size: 100%;
+      }
+      /* The close button keeps to the corner, out of the title's way. */
+      > [data-part='close-button'] {
+        position: absolute;
+        inset-block-start: calc(var(--et-space-2) * -1);
+        inset-inline-end: calc(var(--et-space-2) * -1);
+        margin: 0;
+      }
+      &:has(> [data-part='close-button']) {
+        padding-inline: var(--et-icon-button-size);
+      }
+    }
+    > [data-part='description'] {
+      text-align: center;
+    }
+    > [data-part='header'] + [data-part='description'] {
+      margin-block-start: 0;
+    }
+  }
+}
+
+/* The alert proper: what is not a drawer, nor a floating panel (a window, with its own bar
+   and footer). */
+[data-empty-tortilla-component-name='dialog']:not(
+    [data-empty-tortilla-component-name='floating-panel'] > empty-tortilla-dialog > *
+  )
+  > [data-part='overlay']
+  > [data-part='panel']:not([data-side]) {
+  --et-dialog-gutter: var(--et-space-4);
+
+  padding: var(--et-space-5) var(--et-space-4);
+
+  > empty-tortilla-focus-trap > [data-empty-tortilla-component-name='focus-trap'] {
+    > [data-part='description'] {
+      font-size: var(--et-text-xs);
+    }
+
+    > [data-part='footer']:not(:empty) {
+      flex-wrap: nowrap;
+      justify-content: stretch;
+      gap: 0;
+      margin: var(--et-space-5) calc(var(--et-space-4) * -1) calc(var(--et-space-5) * -1);
+      border-block-start: var(--et-border-width) solid var(--et-line);
+
+      > empty-tortilla-button {
+        flex: 1 1 0;
+        min-inline-size: 0;
+      }
+      > empty-tortilla-button + empty-tortilla-button {
+        border-inline-start: var(--et-border-width) solid var(--et-line);
+      }
+      > empty-tortilla-button > [data-empty-tortilla-component-name='button'] {
+        --_et-bg: transparent;
+        --_et-fg: var(--et-accent-fg);
+        --_et-border-color: transparent;
+        --_et-shadow: none;
+        --_et-hover-bg: var(--et-theme-press);
+        --_et-hover-fg: var(--et-accent-fg);
+        --_et-hover-border-color: transparent;
+        --_et-hover-shadow: none;
+        --_et-active-bg: var(--et-theme-press);
+        --_et-active-shadow: none;
+
+        inline-size: 100%;
+        /* A label too long for its half of the row goes onto a second line, centred, and
+           the row grows with it: the alert keeps its width and does not scroll sideways. */
+        block-size: 100%;
+        min-block-size: 2.75rem;
+        padding: var(--et-space-2) var(--et-space-1);
+        border-radius: 0;
+        font-size: var(--et-text-md);
+        font-weight: 400;
+        text-align: center;
+        text-wrap: balance;
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+      > empty-tortilla-button[data-variant='primary']
+        > [data-empty-tortilla-component-name='button'] {
+        font-weight: var(--et-weight-bold);
+      }
+      > empty-tortilla-button[data-variant='danger']
+        > [data-empty-tortilla-component-name='button'] {
+        --_et-fg: var(--et-danger-fg);
+        --_et-hover-fg: var(--et-danger-fg);
+      }
+      /* The last corners are the panel's. */
+      > empty-tortilla-button:first-child > [data-empty-tortilla-component-name='button'] {
+        border-end-start-radius: var(--et-modal-radius);
+      }
+      > empty-tortilla-button:last-child > [data-empty-tortilla-component-name='button'] {
+        border-end-end-radius: var(--et-modal-radius);
+      }
+    }
+    > [data-part='footer']:has(> empty-tortilla-button:nth-child(3)) {
+      flex-direction: column;
+
+      > empty-tortilla-button + empty-tortilla-button {
+        border-inline-start: 0;
+        border-block-start: var(--et-border-width) solid var(--et-line);
+      }
+      > empty-tortilla-button > [data-empty-tortilla-component-name='button'] {
+        border-radius: 0;
+      }
+      > empty-tortilla-button:last-child > [data-empty-tortilla-component-name='button'] {
+        border-end-start-radius: var(--et-modal-radius);
+        border-end-end-radius: var(--et-modal-radius);
+      }
+    }
+  }
+}

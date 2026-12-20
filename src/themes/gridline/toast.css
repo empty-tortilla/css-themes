@@ -1,0 +1,10 @@
+/* A toast floats over the page, so it keeps its alert's rule on top and takes a hairline box
+   and some room inside it back. */
+[data-empty-tortilla-component-name='toast'] {
+  > empty-tortilla-alert > [data-empty-tortilla-component-name='alert'] {
+    padding-inline: var(--et-space-5);
+    border-width: 4px 1px 1px;
+    border-inline-color: var(--et-line-strong);
+    border-block-end-color: var(--et-line-strong);
+  }
+}

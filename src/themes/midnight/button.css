@@ -1,0 +1,14 @@
+/* Under the pointer a button lights and glows in the accent (the theme's button tokens). A
+   danger button glows in its own red, not in the accent. */
+empty-tortilla-button[data-variant='danger'] > [data-empty-tortilla-component-name='button'] {
+  --_et-hover-shadow: 0 0 10px color-mix(in srgb, var(--et-danger) 55%, var(--et-theme-haze));
+}
+
+/* Focus on a button is the crisp ring a step away, and a faint glow of the accent round the
+   button itself, which stays while it is pointed at or pressed. The ring is the real one:
+   forced colours drop the glow and keep it. */
+[data-empty-tortilla-component-name='button'][data-state]:focus-visible {
+  --_et-shadow: 0 0 10px var(--et-theme-glow);
+  --_et-hover-shadow: 0 0 10px var(--et-theme-glow);
+  --_et-active-shadow: 0 0 10px var(--et-theme-glow);
+}

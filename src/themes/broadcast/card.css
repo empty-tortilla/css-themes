@@ -1,0 +1,38 @@
+/* A card is a block with no edge. Its title stands under a four-pixel rule in the ink
+   colour, and the line under the title (the meta line: a time, a place, a count) starts with
+   a short upright bar of the pink. With no line between the header and the body, the header
+   keeps no padding of its own under the title. */
+[data-empty-tortilla-component-name='card'] {
+  > [data-part='header'] {
+    padding-block: var(--et-card-padding) 0;
+    font-size: var(--et-text-xl);
+
+    &::before {
+      content: '';
+      display: block;
+      block-size: var(--et-theme-bar-size);
+      margin-block-end: var(--et-space-3);
+      background: var(--et-fg);
+      pointer-events: none;
+
+      @media (forced-colors: active) {
+        background: CanvasText;
+        forced-color-adjust: none;
+      }
+    }
+    p::before {
+      content: '';
+      display: inline-block;
+      inline-size: var(--et-theme-bar-size);
+      block-size: 0.95em;
+      margin-inline-end: 0.5em;
+      background: var(--et-accent);
+      vertical-align: -0.1em;
+      pointer-events: none;
+    }
+  }
+  /* A header with no body under it, or a footer: the band keeps its own room below. */
+  > [data-part='header']:last-child {
+    padding-block-end: var(--et-card-padding);
+  }
+}

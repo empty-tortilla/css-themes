@@ -1,0 +1,31 @@
+/* A table is a schedule on a drawing: drawn in ink round the outside, every cell ruled, the
+   column heads lettered over a double rule. */
+[data-empty-tortilla-component-name='data-table-primitive'] {
+  > [data-part='wrapper'] {
+    border-color: var(--et-theme-ink);
+  }
+  > [data-part='wrapper'] > [data-part='table'] {
+    > thead > tr > th,
+    > thead > tr > td {
+      border-block-end: 3px double var(--et-theme-ink);
+      font-family: var(--et-theme-hand);
+    }
+    > thead > tr > :not(:first-child),
+    > tbody > tr > :not(:first-child),
+    > tfoot > tr > :not(:first-child) {
+      border-inline-start: var(--et-border-width) var(--et-border-style)
+        var(--et-table-border-color);
+    }
+    > tfoot > tr > td,
+    > tfoot > tr > th {
+      border-block-start: 3px double var(--et-theme-ink);
+    }
+    > [data-part='caption'] {
+      border-block-end-color: var(--et-theme-ink);
+      font-family: var(--et-theme-hand);
+      font-weight: var(--et-weight-normal);
+      letter-spacing: var(--et-heading-tracking);
+      text-transform: uppercase;
+    }
+  }
+}

@@ -1,0 +1,19 @@
+/* The question wears a window's nameplate (dialog.css): the stripes run on from it. */
+[data-empty-tortilla-component-name='popconfirm']
+  > empty-tortilla-popover
+  > [data-empty-tortilla-component-name='popover']
+  > [data-part='panel']
+  > [data-part='prompt']
+  > [data-part='heading'] {
+  display: flex;
+  align-items: center;
+  gap: var(--et-space-3);
+
+  &::after {
+    content: '';
+    flex: 1 0 1.5rem;
+    block-size: 0.5625rem;
+    background: var(--et-theme-stripes);
+    pointer-events: none;
+  }
+}

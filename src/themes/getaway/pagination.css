@@ -1,0 +1,19 @@
+/* Pages are circles, and the current one is filled in ink, as the chosen calendar day is.
+   The arrows are circles too; words slotted in them make a pill. The ellipsis takes less
+   room than a page, so a row fits more of them. */
+[data-empty-tortilla-component-name='pagination'] {
+  [data-part='page-button'],
+  [data-part='previous-button'],
+  [data-part='next-button'] {
+    border-radius: var(--et-radius-full);
+  }
+  [data-part='ellipsis'] {
+    min-inline-size: calc(var(--et-control-height) / 2);
+  }
+  [data-part='page-button'][aria-current='page'] {
+    border-color: var(--et-theme-ink);
+    background: var(--et-theme-ink);
+    box-shadow: none;
+    color: var(--et-theme-on-ink);
+  }
+}

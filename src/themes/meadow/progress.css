@@ -1,0 +1,38 @@
+/* A progress bar: a rounded white slot with a dark line round it, and inside it a row of
+   glossy green blocks with a gap between each. The value moves a block at a time because
+   the fill is cut into them. With no value yet, a short run of blocks keeps crossing. */
+empty-tortilla-progress {
+  &[data-size='sm'] > [data-empty-tortilla-component-name='progress'] {
+    --_et-size: 0.625rem;
+  }
+  &[data-size='lg'] > [data-empty-tortilla-component-name='progress'] {
+    --_et-size: 1.125rem;
+  }
+}
+
+[data-empty-tortilla-component-name='progress'] {
+  --_et-size: 0.875rem;
+
+  > [data-part='track'] {
+    padding: 1px;
+    border: 1px solid light-dark(#67686b, #8b8c8f);
+    border-radius: 3px;
+    background: var(--et-surface);
+    box-shadow: inset 0 1px 1px light-dark(rgb(0 0 0 / 0.12), rgb(0 0 0 / 0.5));
+  }
+  > [data-part='track'] > [data-part='bar'],
+  > [data-part='track'] > [data-part='bar'][data-state='indeterminate']::before {
+    border-radius: 1px;
+    background: var(--et-theme-gloss), var(--_et-fill);
+  }
+  > [data-part='track'] > [data-part='bar'] {
+    mask: repeating-linear-gradient(90deg, #000000 0 0.5rem, transparent 0.5rem 0.625rem);
+  }
+  > [data-part='track'] > [data-part='bar'][data-state='indeterminate'] {
+    background: none;
+  }
+  /* No value yet: a run of blocks, stepping across rather than gliding. */
+  > [data-part='track'] > [data-part='bar'][data-state='indeterminate']::before {
+    animation-timing-function: steps(20, end);
+  }
+}

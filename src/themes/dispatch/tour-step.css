@@ -1,0 +1,8 @@
+/* A tour step leads with a heading, like a modal: heavy, tight, a size above the body. */
+[data-empty-tortilla-component-name='tour-step'] {
+  --et-title-font-size: var(--et-text-2xl);
+
+  > [data-part='title'] {
+    letter-spacing: -0.025em;
+  }
+}

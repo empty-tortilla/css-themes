@@ -1,0 +1,49 @@
+<section class="demo-section demo-room tall">
+  <h2 class="demo-title">
+    Options nested as tags: a branch, an open one, a leaf, the picked one, disabled ones
+  </h2>
+  <div class="demo-row start">
+    <empty-tortilla-cascader
+      class="demo-narrow"
+      label="Salsa"
+      placeholder="Pick a salsa"
+      value="red,macha"
+      default-open
+    >
+      <empty-tortilla-cascader-option value="green" label="Green (branch)">
+        <empty-tortilla-cascader-option
+          value="verde"
+          label="Salsa verde"
+        ></empty-tortilla-cascader-option>
+        <empty-tortilla-cascader-option
+          value="aguacate"
+          label="Avocado"
+        ></empty-tortilla-cascader-option>
+      </empty-tortilla-cascader-option>
+      <empty-tortilla-cascader-option value="red" label="Red (open)">
+        <empty-tortilla-cascader-option
+          value="roja"
+          label="Salsa roja"
+        ></empty-tortilla-cascader-option>
+        <empty-tortilla-cascader-option
+          value="macha"
+          label="Macha (picked)"
+        ></empty-tortilla-cascader-option>
+        <empty-tortilla-cascader-option
+          value="habanero"
+          label="Habanero (off)"
+          disabled
+        ></empty-tortilla-cascader-option>
+      </empty-tortilla-cascader-option>
+      <empty-tortilla-cascader-option value="pico"
+        >Pico de gallo (leaf)</empty-tortilla-cascader-option
+      >
+      <empty-tortilla-cascader-option value="mole" label="Mole (disabled)" disabled>
+        <empty-tortilla-cascader-option
+          value="negro"
+          label="Mole negro"
+        ></empty-tortilla-cascader-option>
+      </empty-tortilla-cascader-option>
+    </empty-tortilla-cascader>
+  </div>
+</section>

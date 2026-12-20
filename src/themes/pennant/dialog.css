@@ -1,0 +1,108 @@
+/* A dialog is a window: a grey frame (the modal properties) with a yellow tab standing on its
+   top edge, at its left, only as wide as the title in it, and a small square close box at the
+   tab's start.
+
+   The tab stands outside the panel's box, so the panel cuts nothing off: what scrolls is the
+   window's content, inside the frame, and the room the tab takes above the window comes off
+   the height the window may have. A drawer touches the edge of the screen and has no room
+   above it: its tab is tucked into the frame's corner instead. The command palette is no
+   window and keeps the shared panel. */
+[data-empty-tortilla-component-name='dialog'] > [data-part='overlay'] {
+  > [data-part='panel']:not(
+      [data-side],
+      :where([data-empty-tortilla-component-name='command-palette'] *)
+    ) {
+    max-block-size: calc(100% - 1.5rem);
+    margin-block-start: 1.5rem;
+    overflow: visible;
+
+    > empty-tortilla-focus-trap > [data-empty-tortilla-component-name='focus-trap'] {
+      > [data-part='header'] {
+        position: absolute;
+        inset-block-end: calc(100% + 1px);
+        inset-inline-start: -1px;
+        max-inline-size: calc(100% + 2px);
+        margin: 0;
+        border-block-end: 0;
+      }
+      /* The title is in the tab: what was its second line starts the window. */
+      > [data-part='header'] + [data-part='description'] {
+        margin-block-start: 0;
+      }
+    }
+  }
+
+  /* A drawer's tab, in the corner of its frame. */
+  > [data-part='panel'][data-side]
+    > empty-tortilla-focus-trap
+    > [data-empty-tortilla-component-name='focus-trap']
+    > [data-part='header'] {
+    margin: calc(5px - var(--et-modal-padding)) 0 var(--et-space-4)
+      calc(5px - var(--et-modal-padding));
+    max-inline-size: calc(100% + var(--et-modal-padding) * 2 - 10px);
+  }
+
+  /* The tab, wherever it stands. */
+  > [data-part='panel']
+    > empty-tortilla-focus-trap
+    > [data-empty-tortilla-component-name='focus-trap']
+    > [data-part='header'] {
+    align-items: center;
+    gap: 0.375rem;
+    inline-size: max-content;
+    box-sizing: border-box;
+    padding: 0.1875rem 0.75rem 0.1875rem 0.3125rem;
+    border: 1px solid var(--et-theme-frame-edge);
+    background: var(--et-theme-tab);
+    box-shadow:
+      inset 1px 1px 0 var(--et-theme-tab-hi),
+      inset -1px 0 0 var(--et-theme-tab-lo);
+    color: var(--et-theme-on-tab);
+
+    > [data-part='title'] {
+      flex: 0 1 auto;
+      overflow: hidden;
+      font-size: var(--et-text-sm);
+      font-weight: var(--et-weight-bold);
+      line-height: var(--et-leading-tight);
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      overflow-wrap: normal;
+    }
+    /* No close box: the title keeps the tab's padding at its start too. */
+    &:not(:has(> [data-part='close-button'])) {
+      padding-inline-start: 0.75rem;
+    }
+
+    /* The close box: a small square, lit from its upper left, at the tab's start. */
+    > [data-part='close-button'] {
+      order: -1;
+      inline-size: 0.875rem;
+      block-size: 0.875rem;
+      margin: 0;
+      border: 1px solid var(--et-theme-tab-lo);
+      border-radius: 0;
+      background: linear-gradient(135deg, #ffffff, #fede98 55%, #feb22b);
+      box-shadow: inset -1px -1px 0 rgb(0 0 0 / 0.12);
+      color: var(--et-theme-on-tab);
+
+      &:hover {
+        background: linear-gradient(135deg, #ffffff, #ffeecb 60%, #fed686);
+        color: var(--et-theme-on-tab);
+      }
+      &:active {
+        background: linear-gradient(135deg, #eda21a, #fed686 55%, #fef2d3);
+        box-shadow: inset 1px 1px 0 rgb(0 0 0 / 0.2);
+      }
+      /* On the yellow the ring is the system's pure blue in either scheme. */
+      &:focus-visible {
+        outline-color: #014383;
+        outline-offset: 1px;
+      }
+      > slot-fb:not([hidden]) {
+        inline-size: 0.375rem;
+        block-size: 0.375rem;
+      }
+    }
+  }
+}

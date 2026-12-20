@@ -1,0 +1,10 @@
+{
+  "name": "Gridline",
+  "summary": "White, black and one red. A grotesque set big, bold and tight; rules instead of boxes, a thick one over each card, and buttons that invert under the pointer.",
+  "inspiredBy": "The International Typographic Style (Swiss Style)",
+  "group": "Movements",
+  "tags": ["typographic", "monochrome", "flat", "sharp"],
+  "fonts": ["https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700&display=swap"],
+  "fontNote": "Inter Tight, under the SIL Open Font License: an open stand-in for the style's own typeface.",
+  "order": 404
+}

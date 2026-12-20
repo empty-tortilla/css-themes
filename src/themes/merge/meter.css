@@ -1,0 +1,28 @@
+/* A meter is a strip of an activity grid: square cells with rounded corners and a gap between
+   them, grey where the level has not reached and green (or the band's colour) where it has.
+   The cells are a mask over the track, spaced so that whole cells fill it end to end. */
+[data-empty-tortilla-component-name='meter'] {
+  --_et-size: 0.6875rem;
+
+  > [data-part='meter'] > [data-part='track'] {
+    border-radius: 0;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 11' preserveAspectRatio='xMinYMid meet'%3E%3Crect width='11' height='11' rx='2'/%3E%3C/svg%3E")
+      0 50% / calc(var(--_et-size) + 3px) var(--_et-size) space no-repeat;
+
+    @media (forced-colors: active) {
+      mask: none;
+    }
+  }
+  > [data-part='meter'] > [data-part='track'] > [data-part='fill'] {
+    border-radius: 0;
+  }
+}
+
+empty-tortilla-meter {
+  &[data-size='sm'] > [data-empty-tortilla-component-name='meter'] {
+    --_et-size: 0.5rem;
+  }
+  &[data-size='lg'] > [data-empty-tortilla-component-name='meter'] {
+    --_et-size: 0.875rem;
+  }
+}

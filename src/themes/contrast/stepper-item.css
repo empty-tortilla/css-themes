@@ -1,0 +1,21 @@
+/* Where the reader is, told by more than the accent: the current step's mark is solid ink
+   with its number in the paper's colour (a step behind is the accent with a tick, a step
+   ahead an empty ring), and its label is bold. */
+[data-empty-tortilla-component-name='stepper-item'] > [data-part='item'] {
+  &[data-state='active'] > [data-part='indicator'] {
+    border-color: var(--et-theme-ink);
+    background: var(--et-theme-ink);
+    box-shadow: none;
+    color: var(--et-theme-paper);
+
+    @media (forced-colors: active) {
+      border-color: CanvasText;
+      background: CanvasText;
+      color: Canvas;
+      forced-color-adjust: none;
+    }
+  }
+  &[data-state='active'] > [data-part='content'] > [data-part='label'] {
+    font-weight: var(--et-weight-bold);
+  }
+}

@@ -1,0 +1,18 @@
+/* The separator the breadcrumb copies in front of its "..." is the crumbs' gold diamond too
+   (breadcrumb-item's sheet draws the others). */
+[data-empty-tortilla-component-name='breadcrumb']
+  > [data-part='list']
+  > [data-part='overflow-item']
+  > [data-part='separator']:has(> slot-fb:not([hidden]))::before {
+  content: '';
+  inline-size: 0.4375rem;
+  block-size: 0.4375rem;
+  background: var(--et-theme-gold);
+  clip-path: var(--et-theme-diamond);
+
+  /* Forced colours would paint the diamond in the page's own colour: it keeps the text's. */
+  @media (forced-colors: active) {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+}

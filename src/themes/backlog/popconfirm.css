@@ -1,0 +1,11 @@
+/* The question is set as a modal's title is (dialog.css): large and medium-weight. */
+[data-empty-tortilla-component-name='popconfirm']
+  > empty-tortilla-popover
+  > [data-empty-tortilla-component-name='popover']
+  > [data-part='panel']
+  > [data-part='prompt']
+  > [data-part='heading'] {
+  font-size: var(--et-text-xl);
+  font-weight: var(--et-weight-medium);
+  line-height: 1.2;
+}

@@ -1,0 +1,17 @@
+/* A toast is a small window that comes and goes. The window's edge is inset shadows, which
+   the alert inside would cover with its face: the alert keeps the edge it has everywhere
+   (alert-shadow), and the toast casts nothing (there are no shadows). The countdown runs
+   along the bottom inside that edge, cut into blocks as a progress bar is. */
+[data-empty-tortilla-component-name='toast'] {
+  > empty-tortilla-alert > [data-empty-tortilla-component-name='alert'] {
+    box-shadow: var(--et-alert-shadow);
+  }
+
+  > [data-part='progress-bar'] {
+    inset-block-end: 3px;
+    inset-inline-start: 3px;
+    inline-size: calc(100% - 6px);
+    block-size: 0.25rem;
+    mask: repeating-linear-gradient(90deg, #000000 0 0.5rem, transparent 0.5rem 0.625rem);
+  }
+}

@@ -1,0 +1,34 @@
+/* Disabled, both halves take the flat grey in a faint stroke that every disabled button has
+   here, whatever the variant, and neither fades; the ghost pair keeps no fill. */
+empty-tortilla-split-button
+  > [data-empty-tortilla-component-name='split-button']
+  :is(
+    [data-empty-tortilla-component-name='button'][data-state='disabled'],
+    [data-empty-tortilla-component-name='dropdown-menu']
+      > empty-tortilla-popover
+      > [data-empty-tortilla-component-name='popover']
+      > [data-part='trigger']
+      > [data-part='trigger-button']:disabled
+  ) {
+  --_et-bg: var(--et-theme-disabled-bg);
+  --_et-fg: var(--et-fg-disabled);
+  --_et-border-color: var(--et-theme-disabled-stroke);
+
+  border-color: var(--_et-border-color);
+  background: var(--_et-bg);
+  color: var(--_et-fg);
+  opacity: 1;
+}
+empty-tortilla-split-button[data-variant='ghost']
+  > [data-empty-tortilla-component-name='split-button']
+  :is(
+    [data-empty-tortilla-component-name='button'][data-state='disabled'],
+    [data-empty-tortilla-component-name='dropdown-menu']
+      > empty-tortilla-popover
+      > [data-empty-tortilla-component-name='popover']
+      > [data-part='trigger']
+      > [data-part='trigger-button']:disabled
+  ) {
+  --_et-bg: transparent;
+  --_et-border-color: transparent;
+}

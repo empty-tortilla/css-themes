@@ -1,0 +1,481 @@
+/* Chat composer: the message box of a chat. One field box that holds, from the top, the files
+   attached, the text, and a foot with the tools at the start and the send button at the end.
+   The label stands over the box and the helper and the error under it, as for any field.
+
+     [chat-composer]                 role="group"; data-state="default | focused | busy |
+                                     invalid | readonly | disabled", data-mode="plain | rich",
+                                     data-empty="true" while nothing can be sent,
+                                     data-drag-over="true" while files are dragged over it
+       [data-part="attachments"]     around a file upload with no dropzone: its list of files
+       [data-part="field"]           a textarea, or with `richText` a rich text (their tags)
+       [data-part="count"]           rich mode: the count (plain mode: the textarea's own)
+       [data-part="link-panel"]      rich mode, while a link is edited: a text field
+                                     (`link-input`) and buttons (`link-action`, data-action)
+       [data-part="footer"]
+         [data-part="toolbar"]       a toolbar's tag: `attach-button`, the `format-button`s
+                                     (aria-pressed), then whatever the page slots
+         [data-part="send"]          a button's tag
+
+   Everything in it is another component, and draws itself: the textarea and the rich text
+   (and through them the field: label, helper, error), the file upload and its chips, the
+   toolbar, the buttons, the link panel's text field. What is here:
+
+     - the box. The component has no element around just the files, the text and the foot,
+       so the outer element is a grid, the wrappers between it and those parts step aside
+       (`display: contents`, as a textarea's own stylesheet does for its count), and the box
+       is a pseudo-element laid under the rows it holds. It is a field box (`--et-field-*`)
+       and wears the ring while the text has focus; a button in it wears its own;
+     - the text gives up its own box (the field's properties are set again for its subtree)
+       and its minimum height: the component sizes it, from `minRows` to `maxRows`;
+     - the files are small cards side by side, not rows;
+     - the tools are quiet icon buttons, the toolbar loses its card, and send is the primary
+       button (the button's properties are set again for its subtree: a composed button has
+       no attribute to say it with). */
+empty-tortilla-chat-composer {
+  display: block;
+  min-inline-size: 0;
+}
+
+[data-empty-tortilla-component-name='chat-composer'] {
+  /* Between the box's edge and the buttons in it. */
+  --_et-pad: var(--et-chat-composer-padding, var(--et-space-2));
+  /* What the layout without tools changes: the room under the text, the room after and
+     under send, and where the count stands (with tools: in the foot, on send's centre
+     line). */
+  --_et-text-end: 0px;
+  --_et-send-edge: var(--_et-pad);
+  --_et-count-align: end;
+  --_et-count-block: 0 calc(var(--_et-pad) + (var(--et-icon-button-size) - 1lh) / 2);
+  --_et-count-inline: var(--et-space-2);
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-areas:
+    'label label label'
+    'files files files'
+    'field field field'
+    'link link link'
+    'tools count send'
+    'note note note'
+    'error error error';
+  /* The foot's things stand on its last line when the tools wrap to a second one. */
+  align-items: end;
+  min-inline-size: 0;
+
+  /* ── The box ────────────────────────────────────────────────────────────────────────── */
+  &::before {
+    content: '';
+    grid-area: 2 / 1 / 6 / -1;
+    align-self: stretch;
+    border-width: var(--et-field-border-width);
+    border-style: var(--et-field-border-style);
+    border-color: var(--et-field-border-color);
+    border-radius: var(--et-chat-composer-radius, var(--et-field-radius));
+    background: var(--et-field-bg);
+    box-shadow: var(--et-field-shadow);
+    transition:
+      background-color var(--et-duration-fast) var(--et-ease),
+      border-color var(--et-duration-fast) var(--et-ease),
+      box-shadow var(--et-duration-fast) var(--et-ease);
+  }
+  /* Under the pointer: the box, not the words over and under it. */
+  &:is([data-state='default'], [data-state='invalid'], [data-state='busy']):hover:not(
+      :has(
+        [data-empty-tortilla-component-name='label']:hover,
+        [data-part='helper']:hover,
+        [data-part='error']:hover
+      )
+    )::before {
+    border-color: var(--et-field-hover-border-color);
+    background: var(--et-field-hover-bg);
+  }
+  &:has(
+      > [data-part='field'] textarea[data-part='input']:focus-visible,
+      > [data-part='field'] [data-part='editor']:focus-visible
+    )::before {
+    border-color: var(--et-field-focus-border-color);
+    background: var(--et-field-focus-bg);
+    box-shadow: var(--et-field-focus-shadow);
+    outline: var(--et-field-focus-outline);
+    outline-offset: var(--et-field-focus-outline-offset);
+  }
+  /* Invalid, or (the text's own state) over its `maxlength`. */
+  &[data-state='invalid']::before,
+  &:has(> [data-part='field'] [data-part='control'][data-state='invalid'])::before {
+    border-color: var(--et-field-invalid-border-color);
+  }
+  &[data-state='readonly']::before {
+    background: var(--et-field-readonly-bg);
+  }
+  /* Files held over it: it says it will take them. */
+  &[data-drag-over='true']::before {
+    border-style: dashed;
+    border-color: var(--et-chat-composer-drop-border-color, var(--et-accent));
+    background: var(--et-chat-composer-drop-bg, var(--et-accent-soft));
+  }
+  /* Disabled: the box fades as what is in it does (the text, the tools and send each fade
+     themselves; the label says it in its own way). */
+  &[data-state='disabled'] {
+    cursor: not-allowed;
+
+    &::before {
+      opacity: var(--et-disabled-opacity);
+    }
+  }
+
+  /* No tools (no files to attach, no formats, nothing slotted): the foot has only send in
+     it, so there is no foot. The text and send share a row, send at its end, on the last
+     line; the count goes under the box, on the helper's line, as a textarea's does. */
+  &:not(:has(> [data-part='footer'] > [data-part='toolbar'])) {
+    --_et-text-end: var(--et-space-1);
+    --_et-send-edge: calc(var(--et-space-1) * 1.5);
+    --_et-count-align: start;
+    --_et-count-block: var(--et-label-gap) 0;
+    --_et-count-inline: var(--et-space-3) 0;
+
+    grid-template-areas:
+      'label label label'
+      'files files files'
+      'field field send'
+      'link link link'
+      'note note count'
+      'error error error';
+
+    &::before {
+      grid-area: 2 / 1 / 5 / -1;
+    }
+  }
+
+  /* ── The text ───────────────────────────────────────────────────────────────────────────
+     Its box is the composer's: no edge, no fill, no ring of its own. */
+  > [data-part='field'] {
+    --et-field-border-width: 0px;
+    --et-field-bg: transparent;
+    --et-field-hover-bg: transparent;
+    --et-field-focus-bg: transparent;
+    --et-field-readonly-bg: transparent;
+    --et-field-shadow: none;
+    --et-field-focus-shadow: none;
+    --et-field-invalid-focus-shadow: none;
+    --et-field-focus-outline: 0 solid transparent;
+
+    display: contents;
+  }
+
+  /* Plain: a textarea is a text field is a field. Each steps aside, and the field's parts
+     are placed on the composer's grid. */
+  &[data-mode='plain'] > [data-part='field'] {
+    > [data-empty-tortilla-component-name='textarea'],
+    empty-tortilla-text-field,
+    [data-empty-tortilla-component-name='text-field'],
+    empty-tortilla-field {
+      display: contents;
+    }
+    [data-empty-tortilla-component-name='text-field'] [data-empty-tortilla-component-name='field'] {
+      display: contents;
+
+      > empty-tortilla-label > [data-empty-tortilla-component-name='label'] {
+        grid-area: label;
+        justify-self: start;
+        margin-block-end: var(--et-label-gap);
+      }
+      > [data-part='control'] {
+        display: contents;
+      }
+      > [data-part='control'] > [data-part='input-wrapper'] {
+        grid-area: field;
+        margin: var(--et-space-1) var(--et-space-1) var(--_et-text-end);
+      }
+      /* One line is a line: the component gives the rows. */
+      > [data-part='control'] > [data-part='input-wrapper'] > textarea[data-part='input'] {
+        min-block-size: 0;
+      }
+      > [data-part='control'] > [data-part='count'] {
+        grid-area: count;
+        align-self: var(--_et-count-align);
+        justify-self: end;
+        margin-block: var(--_et-count-block);
+        margin-inline: var(--_et-count-inline);
+      }
+      > [data-part='helper'] {
+        grid-area: note;
+        margin-block-start: var(--et-label-gap);
+      }
+      > [data-part='error'] {
+        grid-area: error;
+        margin-block-start: var(--et-label-gap);
+      }
+    }
+  }
+
+  /* Rich: the rich text's `control` part is its box, and stays one (the editor and the
+     placeholder are laid out in it). */
+  &[data-mode='rich'] > [data-part='field'] {
+    > [data-empty-tortilla-component-name='rich-text'],
+    > [data-empty-tortilla-component-name='rich-text'] > empty-tortilla-field,
+    > [data-empty-tortilla-component-name='rich-text']
+      > empty-tortilla-field
+      > [data-empty-tortilla-component-name='field'] {
+      display: contents;
+    }
+    [data-empty-tortilla-component-name='rich-text'] [data-empty-tortilla-component-name='field'] {
+      > empty-tortilla-label > [data-empty-tortilla-component-name='label'] {
+        grid-area: label;
+        justify-self: start;
+        margin-block-end: var(--et-label-gap);
+      }
+      > [data-part='control'] {
+        grid-area: field;
+        margin: var(--et-space-1) var(--et-space-1) var(--_et-text-end);
+      }
+      > [data-part='helper'] {
+        grid-area: note;
+        margin-block-start: var(--et-label-gap);
+      }
+      > [data-part='error'] {
+        grid-area: error;
+        margin-block-start: var(--et-label-gap);
+      }
+    }
+  }
+  /* Rich mode's count is the composer's own part. */
+  > [data-part='count'] {
+    grid-area: count;
+    align-self: var(--_et-count-align);
+    justify-self: end;
+    margin-block: var(--_et-count-block);
+    margin-inline: var(--_et-count-inline);
+    color: var(--et-helper-fg);
+    font-size: var(--et-helper-font-size);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--et-leading);
+    white-space: nowrap;
+
+    &[data-state='over'] {
+      color: var(--et-error-fg);
+    }
+  }
+
+  /* ── The files ──────────────────────────────────────────────────────────────────────────
+     The file upload draws each as a card with its name, size and state. Here the cards are
+     of one width, side by side, and wrap. With no file the list is not there, and the row
+     takes no room. */
+  > [data-part='attachments'] {
+    grid-area: files;
+    min-inline-size: 0;
+
+    [data-empty-tortilla-component-name='file-upload'] > [data-part='file-list'] {
+      flex-flow: row wrap;
+      padding: var(--_et-pad) var(--_et-pad) 0;
+
+      > [data-part='file-item'] {
+        inline-size: var(--et-chat-composer-attachment-width, 13rem);
+        max-inline-size: 100%;
+      }
+    }
+  }
+
+  /* ── The link panel ─────────────────────────────────────────────────────────────────────
+     A strip across the box, between the text and the foot: the address takes the room, the
+     buttons stand on its box's line. */
+  > [data-part='link-panel'] {
+    grid-area: link;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: var(--et-space-2);
+    margin-block: var(--et-space-1) var(--_et-pad);
+    padding: var(--et-space-3) var(--_et-pad) 0;
+    border-block-start: var(--et-border-width) var(--et-border-style) var(--et-line);
+
+    > [data-part='link-input'] {
+      flex: 1 1 12rem;
+    }
+    /* An error under the address: the buttons stay level with the box. */
+    &:has(> [data-part='link-input'] [data-part='error']) {
+      align-items: flex-start;
+
+      > [data-part='link-action'] {
+        margin-block-start: calc(
+          var(--et-label-font-size) * var(--et-leading) + var(--et-label-gap)
+        );
+      }
+    }
+    > [data-part='link-action'][data-action='apply'] {
+      --et-button-bg: var(--et-button-primary-bg);
+      --et-button-fg: var(--et-button-primary-fg);
+      --et-button-border-color: var(--et-button-primary-border-color);
+      --et-button-shadow: var(--et-button-primary-shadow);
+      --et-button-hover-bg: var(--et-button-primary-hover-bg);
+      --et-button-hover-fg: var(--et-button-primary-hover-fg, var(--et-button-primary-fg));
+      --et-button-hover-border-color: var(--et-button-primary-border-color);
+      --et-button-hover-shadow: var(--et-button-primary-hover-shadow);
+      --et-button-active-bg: var(--et-button-primary-active-bg);
+      --et-button-active-fg: var(
+        --et-button-primary-active-fg,
+        var(--et-button-primary-hover-fg, var(--et-button-primary-fg))
+      );
+      --et-button-active-shadow: var(--et-button-primary-active-shadow);
+    }
+  }
+
+  /* ── The foot ───────────────────────────────────────────────────────────────────────── */
+  > [data-part='footer'] {
+    display: contents;
+  }
+  /* The tools: a bare row. The toolbar's card is taken off through its own properties. */
+  > [data-part='footer'] > [data-part='toolbar'] {
+    --et-toolbar-padding: 0px;
+    --et-toolbar-border: 0 solid transparent;
+    --et-toolbar-radius: 0px;
+    --et-toolbar-bg: transparent;
+    --et-toolbar-shadow: none;
+
+    grid-area: tools;
+    inline-size: auto;
+    min-inline-size: 0;
+    margin-block-end: var(--_et-pad);
+    margin-inline-start: var(--_et-pad);
+
+    /* The component's own buttons: quiet icon buttons, wide enough for a word (the attach
+       button holds its label until the page slots an icon). What the page slots is the
+       page's. */
+    [data-part='attach-button'],
+    [data-part='format-button'] {
+      display: inline-flex;
+      flex: none;
+      align-items: center;
+      justify-content: center;
+      gap: var(--et-space-1);
+      min-inline-size: var(--et-icon-button-size);
+      block-size: var(--et-icon-button-size);
+      margin: 0;
+      padding: 0 var(--et-space-2);
+      border: var(--et-icon-button-border);
+      border-radius: var(--et-icon-button-radius);
+      background: var(--et-icon-button-bg);
+      box-shadow: var(--et-icon-button-shadow);
+      color: var(--et-icon-button-fg);
+      font: inherit;
+      font-family: var(--et-button-font, inherit);
+      font-size: var(--et-control-font-size);
+      font-weight: var(--et-control-font-weight);
+      line-height: 1;
+      cursor: pointer;
+      transition:
+        background-color var(--et-duration-fast) var(--et-ease),
+        color var(--et-duration-fast) var(--et-ease);
+
+      /* A flex box, so an icon sits on the centre line, not on a baseline. */
+      > empty-tortilla-icon {
+        display: flex;
+        flex: none;
+      }
+      &:hover:not(:disabled) {
+        background: var(--et-icon-button-hover-bg);
+        color: var(--et-icon-button-hover-fg);
+      }
+      &:active:not(:disabled) {
+        background: var(--et-icon-button-active-bg);
+        box-shadow: var(--et-icon-button-active-shadow);
+      }
+      /* The buttons sit close: the ring goes inside. */
+      &:focus-visible {
+        outline-offset: calc(var(--et-ring-width) * -1);
+      }
+      &:disabled {
+        opacity: var(--et-disabled-opacity);
+        cursor: not-allowed;
+      }
+    }
+    /* The format is on at the caret. */
+    [data-part='format-button'][aria-pressed='true'],
+    [data-part='format-button'][aria-pressed='true']:hover:not(:disabled) {
+      border-color: var(--et-toggle-on-border-color);
+      background: var(--et-toggle-on-bg);
+      box-shadow: var(--et-toggle-on-shadow);
+      color: var(--et-toggle-on-fg);
+    }
+    /* Forced colours keep no fill: on is the system's selection, as a pressed toggle's
+       (toggle.css), pointed at and pressed too. The ring is inside it. */
+    @media (forced-colors: active) {
+      [data-part='format-button'][aria-pressed='true'],
+      [data-part='format-button'][aria-pressed='true']:is(:hover, :active):not(:disabled) {
+        forced-color-adjust: none;
+        background: Highlight;
+        color: HighlightText;
+        outline-color: HighlightText;
+      }
+    }
+  }
+  /* Send: the primary button, as tall as the tools beside it. */
+  > [data-part='footer'] > [data-part='send'] {
+    --et-control-height: var(--et-icon-button-size);
+    --et-button-bg: var(--et-button-primary-bg);
+    --et-button-fg: var(--et-button-primary-fg);
+    --et-button-border-color: var(--et-button-primary-border-color);
+    --et-button-shadow: var(--et-button-primary-shadow);
+    --et-button-hover-bg: var(--et-button-primary-hover-bg);
+    --et-button-hover-fg: var(--et-button-primary-hover-fg, var(--et-button-primary-fg));
+    --et-button-hover-border-color: var(--et-button-primary-border-color);
+    --et-button-hover-shadow: var(--et-button-primary-hover-shadow);
+    --et-button-active-bg: var(--et-button-primary-active-bg);
+    --et-button-active-fg: var(
+      --et-button-primary-active-fg,
+      var(--et-button-primary-hover-fg, var(--et-button-primary-fg))
+    );
+    --et-button-active-shadow: var(--et-button-primary-active-shadow);
+
+    grid-area: send;
+    margin-block-end: var(--_et-send-edge);
+    margin-inline-end: var(--_et-send-edge);
+
+    /* The component always puts its `send-icon` holder in the button's icon seat: with no
+       icon slotted the seat is not empty, and would push the label off centre. */
+    [data-part='start-icon']:has(> [data-part='send-icon']:empty) {
+      display: none;
+    }
+  }
+  /* Busy: send is not switched off, it is waiting for the reply. A ring turns in it, in its
+     own text colour. Standing still it would say nothing, so it is not timed by the
+     contract's durations (reduced motion would stop it): it keeps its own time, and turns
+     three times slower when motion is to be reduced. */
+  &[data-state='busy'] > [data-part='footer'] > [data-part='send'] {
+    --et-disabled-opacity: 1;
+    --et-button-disabled-opacity: 1;
+    /* Nor does it take a theme's disabled colours (button.css): unset, they fall back to the
+       button's own. */
+    --et-button-disabled-bg: initial;
+    --et-button-disabled-fg: initial;
+    --et-button-disabled-border-color: initial;
+    --et-button-disabled-shadow: initial;
+
+    > [data-empty-tortilla-component-name='button'] {
+      cursor: progress;
+
+      &::before {
+        content: '';
+        flex: none;
+        inline-size: 0.875rem;
+        block-size: 0.875rem;
+        border: var(--et-spinner-thickness) solid color-mix(in srgb, currentColor 35%, transparent);
+        border-block-start-color: currentColor;
+        border-radius: var(--et-radius-full);
+        animation: et-chat-composer-turn var(--et-spinner-duration, 0.8s) linear infinite;
+
+        @media (prefers-reduced-motion: reduce) {
+          animation-duration: calc(var(--et-spinner-duration, 0.8s) * 3);
+        }
+        @media (forced-colors: active) {
+          border-block-start-style: none;
+        }
+      }
+    }
+  }
+}
+
+@keyframes et-chat-composer-turn {
+  to {
+    rotate: 1turn;
+  }
+}

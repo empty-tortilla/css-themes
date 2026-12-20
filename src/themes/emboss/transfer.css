@@ -1,0 +1,9 @@
+/* The two panes are lists to pick from, so they are wells pressed into the grey, as fields
+   are, and not boxes drawn with a line. */
+[data-empty-tortilla-component-name='transfer'] {
+  > [data-part='source-pane'],
+  > [data-part='target-pane'] {
+    border-color: transparent;
+    box-shadow: var(--et-theme-well);
+  }
+}

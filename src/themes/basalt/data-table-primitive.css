@@ -1,0 +1,14 @@
+/* The footer (a pager, totals) is a grey bar with a lit top edge, as a window's bottom bar
+   is, in the muted text colour: the shared sheet paints it as the header, the black title
+   bar with its white words, which on this grey would not read. */
+[data-empty-tortilla-component-name='data-table-primitive']
+  > [data-part='wrapper']
+  > [data-part='table'] {
+  > tfoot > tr > td,
+  > tfoot > tr > th {
+    border-block-start-color: var(--et-theme-black);
+    background: var(--et-theme-face);
+    color: var(--et-fg-muted);
+    box-shadow: inset 0 1px 0 var(--et-theme-hilight);
+  }
+}

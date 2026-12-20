@@ -1,0 +1,5 @@
+/* An alert is set like a card, with its tone for the rule: 4px of it above, a hairline under,
+   no box, no tint, and the words flush left. */
+[data-empty-tortilla-component-name='alert'] {
+  border-width: 4px 0 1px;
+}

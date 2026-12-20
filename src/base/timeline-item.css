@@ -1,0 +1,218 @@
+/* Timeline item: one event of a timeline. A <button> (`item`) holding the `marker` and the
+   `content` (the `time` slot and the `label`), and after the button the `connector` that runs
+   to the next item (the last item has none).
+
+   The marker is a dot; with something in the `marker` slot (an icon) it is a round badge
+   around it. The label comes first and the time under it, whatever their order in the markup:
+   the dot belongs beside the name of the event. The connector stops short of the markers, so
+   nothing has to be painted over to break the line.
+
+   States (`data-state` on the button): `selected` is the current event, in the accent with a
+   halo round its marker; `disabled` fades. Any item can say what kind of event it is:
+
+     data-tone="accent | success | warning | danger | info"   on the tag: the marker's colour
+
+   The current event's marker is the accent with its text colour, or
+   `--et-timeline-marker-selected-color` and `--et-timeline-marker-selected-fg`: the marker
+   stands on the selected row's fill, and a theme that fills that row with the accent says
+   what reads on it.
+
+   In a horizontal timeline the same parts are laid out across: see timeline.css. */
+empty-tortilla-timeline-item {
+  /* No display: the library makes the tag `display: contents`, and the rendered element is
+     the timeline's own child. */
+  &[data-tone='accent'] > [data-empty-tortilla-component-name='timeline-item'] {
+    --_et-mark: var(--et-accent);
+    --_et-on-mark: var(--et-on-accent);
+    --_et-ink: var(--et-accent-fg);
+    --_et-ink-active: var(--et-accent-fg);
+  }
+  &[data-tone='success'] > [data-empty-tortilla-component-name='timeline-item'] {
+    --_et-mark: var(--et-success);
+    --_et-on-mark: var(--et-on-success);
+    --_et-ink: var(--et-success-fg);
+    --_et-ink-active: var(--et-success-fg);
+  }
+  &[data-tone='warning'] > [data-empty-tortilla-component-name='timeline-item'] {
+    --_et-mark: var(--et-warning);
+    --_et-on-mark: var(--et-on-warning);
+    --_et-ink: var(--et-warning-fg);
+    --_et-ink-active: var(--et-warning-fg);
+  }
+  &[data-tone='danger'] > [data-empty-tortilla-component-name='timeline-item'] {
+    --_et-mark: var(--et-danger);
+    --_et-on-mark: var(--et-on-danger);
+    --_et-ink: var(--et-danger-fg);
+    --_et-ink-active: var(--et-danger-fg);
+  }
+  &[data-tone='info'] > [data-empty-tortilla-component-name='timeline-item'] {
+    --_et-mark: var(--et-info);
+    --_et-on-mark: var(--et-on-info);
+    --_et-ink: var(--et-info-fg);
+    --_et-ink-active: var(--et-info-fg);
+  }
+}
+
+[data-empty-tortilla-component-name='timeline-item'] {
+  /* The marker's colour, what is drawn on it, and the selected label's: the tones above and
+     the selected state change them. */
+  --_et-mark: var(--et-timeline-marker-color, var(--et-line-strong));
+  --_et-on-mark: var(--et-surface);
+  --_et-ink: var(--et-item-selected-fg);
+  --_et-ink-active: var(--et-item-selected-active-fg);
+  /* The marker's box (a badge fills it, a dot sits in the middle of it) and the dot. */
+  --_et-box: var(--et-timeline-marker-size, 1.5rem);
+  --_et-dot: var(--et-timeline-dot-size, 0.625rem);
+  /* The connector: its thickness, and how far from a marker it stops. `--_et-slack` is the room
+     round a dot inside its box; a badge has none. */
+  --_et-rail: var(--et-timeline-connector-width, max(2px, var(--et-border-width)));
+  --_et-break: var(--et-timeline-connector-gap, var(--et-space-1));
+  --_et-slack: 0px;
+  --_et-pad-y: var(--et-space-1);
+  --_et-pad-x: var(--et-space-2);
+  --_et-gap: var(--et-timeline-gap, var(--et-space-2));
+
+  position: relative;
+  padding-block-end: var(--_et-gap);
+
+  &[data-last] {
+    padding-block-end: 0;
+  }
+  &:has(> [data-part='item'] > [data-part='marker']:empty) {
+    --_et-slack: calc((var(--_et-box) - var(--_et-dot)) / 2);
+  }
+  /* `:where`: a tone on the tag has to win over the accent. */
+  &:where(:has(> [data-part='item'][data-state='selected'])) {
+    --_et-mark: var(--et-timeline-marker-selected-color, var(--et-accent));
+    --_et-on-mark: var(--et-timeline-marker-selected-fg, var(--et-on-accent));
+  }
+
+  > [data-part='item'] {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--et-space-3);
+    inline-size: 100%;
+    margin: 0;
+    padding: var(--_et-pad-y) var(--_et-pad-x);
+    border: 0;
+    border-radius: var(--et-item-radius);
+    background: transparent;
+    color: var(--et-item-fg);
+    font: inherit;
+    font-size: var(--et-item-font-size);
+    line-height: var(--et-leading);
+    letter-spacing: inherit;
+    text-align: start;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color var(--et-duration-fast) var(--et-ease);
+
+    &[data-state='default']:hover {
+      background: var(--et-item-hover-bg);
+      color: var(--et-item-hover-fg);
+    }
+    &[data-state='selected'] {
+      background: var(--et-item-selected-bg);
+    }
+    &[data-state='selected']:hover {
+      background: var(--et-item-selected-active-bg);
+    }
+    &[data-state='disabled'] {
+      opacity: var(--et-disabled-opacity);
+      cursor: not-allowed;
+    }
+  }
+
+  /* Above the connector, which may reach under a badge that follows a dot. */
+  > [data-part='item'] > [data-part='marker'] {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    flex: none;
+    place-items: center;
+    inline-size: var(--_et-box);
+    block-size: var(--_et-box);
+    border-radius: var(--et-radius-full);
+    color: var(--_et-on-mark);
+    transition:
+      background-color var(--et-duration) var(--et-ease),
+      box-shadow var(--et-duration) var(--et-ease);
+
+    /* Something slotted: the badge. */
+    &:not(:empty) {
+      background: var(--_et-mark);
+    }
+    /* Nothing slotted: the dot. */
+    &:empty::before {
+      content: '';
+      inline-size: var(--_et-dot);
+      block-size: var(--_et-dot);
+      border-radius: inherit;
+      background: var(--_et-mark);
+      transition: inherit;
+    }
+  }
+  /* The current event: a halo in a tint of the marker's own colour. */
+  > [data-part='item'][data-state='selected'] > [data-part='marker']:not(:empty),
+  > [data-part='item'][data-state='selected'] > [data-part='marker']:empty::before {
+    box-shadow: 0 0 0 var(--et-timeline-halo-size, 0.1875rem)
+      color-mix(in srgb, var(--_et-mark) 28%, transparent);
+  }
+
+  > [data-part='item'] > [data-part='content'] {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-inline-size: 0;
+    /* The first line is centred on the marker. */
+    padding-block-start: calc((var(--_et-box) - 1lh) / 2);
+  }
+  > [data-part='item'] > [data-part='content'] > [slot='time'] {
+    order: 1;
+    color: var(--et-fg-subtle);
+    font-size: var(--et-text-xs);
+    font-variant-numeric: tabular-nums;
+  }
+  /* On a filled row (under the pointer, the current one) the time is quiet in the colour a
+     theme with strong fills gives it (`--et-item-filled-subtle-fg`). */
+  > [data-part='item']:where([data-state='default']:hover, [data-state='selected'])
+    > [data-part='content']
+    > [slot='time'] {
+    color: var(--et-item-filled-subtle-fg, var(--et-fg-subtle));
+  }
+  /* The current event's name: the selected row's text colour on its fill, and the fill's own
+     under the pointer (a tone keeps its colour). */
+  > [data-part='item'][data-state='selected'] > [data-part='content'] > [data-part='label'] {
+    color: var(--_et-ink);
+    font-weight: var(--et-item-selected-font-weight);
+  }
+  > [data-part='item'][data-state='selected']:hover > [data-part='content'] > [data-part='label'] {
+    color: var(--_et-ink-active);
+  }
+
+  /* Forced colours drop fills: the dot is painted in the text's system colour, the current
+     one in the selection's, and the current badge is ringed in it. */
+  @media (forced-colors: active) {
+    > [data-part='item'] > [data-part='marker']:empty::before {
+      background: CanvasText;
+    }
+    > [data-part='item'][data-state='selected'] > [data-part='marker']:empty::before {
+      background: Highlight;
+    }
+    > [data-part='item'][data-state='selected'] > [data-part='marker']:not(:empty) {
+      outline: var(--et-ring-width) solid Highlight;
+      outline-offset: 1px;
+    }
+  }
+
+  /* From under this marker to above the next one. A border, so forced colours draw it. */
+  > [data-part='connector'] {
+    position: absolute;
+    inset-block: calc(var(--_et-pad-y) + var(--_et-box) - var(--_et-slack) + var(--_et-break))
+      calc(var(--_et-break) - var(--_et-pad-y) - var(--_et-slack));
+    inset-inline-start: calc(var(--_et-pad-x) + (var(--_et-box) - var(--_et-rail)) / 2);
+    border-inline-start: var(--_et-rail) var(--et-border-style)
+      var(--et-timeline-connector-color, var(--et-line));
+    pointer-events: none;
+  }
+}

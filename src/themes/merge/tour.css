@@ -1,0 +1,31 @@
+/* A step's card is laid out as the dialog is (dialog.css): its title in a grey band ruled off
+   under it, out to the card's edges, and the progress and buttons ruled off from the step. */
+[data-empty-tortilla-component-name='tour']
+  > empty-tortilla-popover
+  > [data-empty-tortilla-component-name='popover']
+  > [data-part='panel']
+  > div
+  > [data-part='step-panel'] {
+  --_et-pad: var(--et-tour-padding, var(--et-space-4));
+
+  > [data-part='body'] {
+    flex-basis: calc(100% + var(--_et-pad) * 2);
+    margin: calc(var(--_et-pad) * -1) calc(var(--_et-pad) * -1) 0;
+    padding: var(--_et-pad) var(--_et-pad) var(--_et-pad);
+    border-block-end: 1px solid var(--et-line);
+
+    [data-empty-tortilla-component-name='tour-step'] > [data-part='title'] {
+      margin: calc(var(--_et-pad) * -1) calc(var(--_et-pad) * -1) var(--_et-pad);
+      padding: var(--et-space-3) var(--_et-pad);
+      border-block-end: 1px solid var(--et-line);
+      border-start-start-radius: calc(var(--et-popup-radius) - 1px);
+      border-start-end-radius: calc(var(--et-popup-radius) - 1px);
+      background: var(--et-theme-band);
+    }
+    [data-empty-tortilla-component-name='tour-step']
+      > [data-part='title']
+      + [data-part='description'] {
+      margin-block-start: 0;
+    }
+  }
+}

@@ -1,0 +1,54 @@
+/* Radio group: one choice among a few, all on the page. The tag is the outer element here
+   (it carries the component's name itself); inside it a fieldset draws the legend, then the
+   `items` part holding the radios the page slots in, then the group's helper and error text.
+
+   A group is one control, as a select is: its legend is that control's label (the size and
+   weight of a field's, not a form section's heading), and it never takes the frame a theme
+   may give its fieldsets. The radios are their own (`radio.css`); what is here is how they
+   are laid out.
+
+   One under the other by default. `--et-radio-group-direction: row` on the tag, or on
+   anything around it, sets them side by side, wrapping. */
+empty-tortilla-radio-group {
+  display: block;
+  min-inline-size: 0;
+}
+
+[data-empty-tortilla-component-name='radio-group'] {
+  /* Between the legend, the radios and the helper, and between one radio and the next. */
+  --_et-gap: var(--et-radio-group-gap, var(--et-space-2));
+
+  /* The fieldset's frame taken away. `:where`: no more specific than a fieldset's own rule
+     plus its tag, so a theme's rule for an invalid fieldset (`[…='fieldset'][data-state=
+     'invalid']`) reaches the group without being said twice. */
+  > empty-tortilla-fieldset > :where([data-empty-tortilla-component-name='fieldset']) {
+    gap: var(--_et-gap);
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+  > empty-tortilla-fieldset
+    > [data-empty-tortilla-component-name='fieldset']
+    > empty-tortilla-label
+    > [data-empty-tortilla-component-name='label'] {
+    font-size: var(--et-label-font-size);
+    font-weight: var(--et-label-font-weight);
+  }
+
+  [data-part='items'] {
+    display: flex;
+    flex-flow: var(--et-radio-group-direction, column) wrap;
+    gap: var(--_et-gap) var(--et-space-5);
+    min-inline-size: 0;
+  }
+
+  /* An invalid group: nothing is picked yet, so every circle wears the edge of an invalid
+     field. The error text under the group says why. */
+  [data-empty-tortilla-component-name='fieldset'][data-state='invalid']
+    > [data-part='items']
+    [data-empty-tortilla-component-name='radio']
+    [data-part='input']:not(:checked, :disabled) {
+    border-color: var(--et-field-invalid-border-color);
+  }
+}

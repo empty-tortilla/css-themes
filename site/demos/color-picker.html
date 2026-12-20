@@ -1,0 +1,45 @@
+<section class="demo-section">
+  <h2 class="demo-title">With opacity and swatches, and without</h2>
+  <div class="demo-row start">
+    <empty-tortilla-color-picker
+      label="Colour of the menu board"
+      value="#c2410c80"
+      show-alpha
+      swatches="#b3261e,#c2410c,#e9b824,#2f6a4c,#1d5f8a,#7a4a9e,#1e241f,#ffffff"
+      helper-text="Shown behind the name of each dish."
+    ></empty-tortilla-color-picker>
+    <empty-tortilla-color-picker label="Salsa verde" value="#2f6a4c"></empty-tortilla-color-picker>
+    <empty-tortilla-color-picker
+      aria-label="Napkin colour"
+      value="#e9b824"
+      show-input="false"
+      swatches="#e9b824,#c2410c,#b3261e,#2f6a4c"
+    ></empty-tortilla-color-picker>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">States</h2>
+  <div class="demo-row start">
+    <empty-tortilla-color-picker
+      label="Invalid"
+      value="#f8f7f2"
+      swatches="#f8f7f2,#1e241f,#2f6a4c"
+      invalid
+      error-text="Too pale to read on the white menu."
+    ></empty-tortilla-color-picker>
+    <empty-tortilla-color-picker
+      label="Read-only"
+      value="#1d5f8a"
+      swatches="#1d5f8a,#7a4a9e,#2f6a4c"
+      readonly
+    ></empty-tortilla-color-picker>
+    <empty-tortilla-color-picker
+      label="Disabled"
+      value="#7a4a9e"
+      show-alpha
+      swatches="#1d5f8a,#7a4a9e,#2f6a4c"
+      disabled
+    ></empty-tortilla-color-picker>
+  </div>
+</section>

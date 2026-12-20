@@ -1,0 +1,8 @@
+/* A selected row of a tree is yellow, ink on yellow, as a selected row of a list is: bold
+   and a tick alone did not say it loud enough. */
+[data-empty-tortilla-component-name='tree'] {
+  --et-item-selected-bg: var(--et-accent);
+  --et-item-selected-fg: var(--et-on-accent);
+  --et-item-selected-active-bg: var(--et-accent-hover);
+  --et-item-selected-active-fg: var(--et-on-accent);
+}

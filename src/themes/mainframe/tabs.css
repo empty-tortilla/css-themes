@@ -1,0 +1,40 @@
+/* Line tabs: each label starts at the tab's start edge, in a tab wider than it, and each tab
+   draws its own stretch of the line under the row, so the line is as long as the tabs. The
+   pointer darkens a tab's stretch; the selected tab's is the blue indicator, and its label
+   turns semibold. */
+[data-empty-tortilla-component-name='tabs'] {
+  > [data-part='list']:not([aria-orientation='vertical']) [data-part='tab'] {
+    justify-content: flex-start;
+    min-inline-size: 7.5rem;
+    border-block-end: calc(var(--et-border-width) * 2) solid var(--et-tabs-list-border-color);
+    text-align: start;
+
+    &[data-state='default']:hover {
+      border-block-end-color: var(--et-line-strong);
+    }
+  }
+  > [data-part='list'] [data-part='tab'][data-state='selected'] {
+    font-weight: var(--et-weight-bold);
+  }
+  /* Beside the panels, the column's rows are at least ten rems wide: the selected one's bar
+     runs down its start edge's opposite, against the panel. */
+  > [data-part='list'][aria-orientation='vertical'] [data-part='tab'] {
+    min-inline-size: 10rem;
+  }
+  /* Folded into a menu, the "more" button is one more tab: its own stretch of the line,
+     drawn as a shadow so the selected tab's indicator still lies over it. */
+  > [data-part='list']
+    [data-empty-tortilla-component-name='overflow-list']
+    [data-part='more']
+    > empty-tortilla-popover
+    > [data-empty-tortilla-component-name='popover']
+    > [data-part='trigger']
+    > [data-part='trigger-button'] {
+    --_et-shadow: inset 0 calc(var(--et-border-width) * -2) 0 var(--et-tabs-list-border-color);
+    --_et-hover-shadow: inset 0 calc(var(--et-border-width) * -2) 0 var(--et-line-strong);
+    --_et-active-shadow: var(--_et-hover-shadow);
+
+    justify-content: flex-start;
+    min-inline-size: 7.5rem;
+  }
+}

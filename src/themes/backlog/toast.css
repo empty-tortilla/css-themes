@@ -1,0 +1,12 @@
+/* A toast is white, floating on the overlay shadow, its icon in the tone's colour. The tint
+   is for a message set in the page. */
+[data-empty-tortilla-component-name='toast']
+  > empty-tortilla-alert
+  > [data-empty-tortilla-component-name='alert'] {
+  background: var(--et-popup-bg);
+  box-shadow: var(--et-theme-overlay);
+
+  > [data-part='icon'] {
+    color: var(--_et-tone);
+  }
+}

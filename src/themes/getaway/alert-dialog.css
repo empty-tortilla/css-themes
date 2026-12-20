@@ -1,0 +1,14 @@
+/* A toned question wears its mark at the start of the band, where a dialog's cross stands
+   (dialog.css), and its title stays in the middle of the panel: as much room after the title
+   as the mark takes before it. */
+[data-empty-tortilla-component-name='alert-dialog'][data-tone]
+  > empty-tortilla-dialog
+  > [data-empty-tortilla-component-name='dialog']
+  > [data-part='overlay']
+  > [data-part='panel']
+  > empty-tortilla-focus-trap
+  > [data-empty-tortilla-component-name='focus-trap']
+  > [data-part='header']:not(:has(> [data-part='close-button']))
+  > [data-part='title'] {
+  margin-inline-end: calc(var(--_et-size) + var(--et-space-3));
+}

@@ -1,0 +1,78 @@
+<section class="demo-section">
+  <h2 class="demo-title">What does not fit goes into "More"</h2>
+  <div class="demo-stack">
+    <empty-tortilla-overflow-list class="demo-medium" gap="8">
+      <empty-tortilla-button data-variant="ghost" label="Tacos"></empty-tortilla-button>
+      <empty-tortilla-button data-variant="ghost" label="Quesadillas"></empty-tortilla-button>
+      <empty-tortilla-button data-variant="ghost" label="Tostadas"></empty-tortilla-button>
+      <empty-tortilla-button data-variant="ghost" label="Tortas"></empty-tortilla-button>
+      <empty-tortilla-button data-variant="ghost" label="Aguas frescas"></empty-tortilla-button>
+      <empty-tortilla-button data-variant="ghost" label="Desserts"></empty-tortilla-button>
+      <empty-tortilla-button data-variant="ghost" label="Sides" disabled></empty-tortilla-button>
+      <empty-tortilla-button data-variant="ghost" label="Specials"></empty-tortilla-button>
+    </empty-tortilla-overflow-list>
+    <empty-tortilla-overflow-list class="demo-narrow" gap="8">
+      <empty-tortilla-button label="Print"></empty-tortilla-button>
+      <empty-tortilla-button label="Split the bill"></empty-tortilla-button>
+      <empty-tortilla-button label="Move table"></empty-tortilla-button>
+      <empty-tortilla-button label="Refund"></empty-tortilla-button>
+      <empty-tortilla-button label="Void"></empty-tortilla-button>
+    </empty-tortilla-overflow-list>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">A trigger of your own</h2>
+  <empty-tortilla-overflow-list class="demo-narrow" more-label="More sections">
+    <empty-tortilla-button slot="trigger" data-variant="ghost" aria-label="More sections">
+      <empty-tortilla-icon slot="start-icon" icon="lucide:ellipsis" size="16"></empty-tortilla-icon>
+    </empty-tortilla-button>
+    <empty-tortilla-button data-variant="ghost" label="Orders"></empty-tortilla-button>
+    <empty-tortilla-button data-variant="ghost" label="Tables"></empty-tortilla-button>
+    <empty-tortilla-button data-variant="ghost" label="Kitchen"></empty-tortilla-button>
+    <empty-tortilla-button data-variant="ghost" label="Riders"></empty-tortilla-button>
+    <empty-tortilla-button data-variant="ghost" label="Suppliers"></empty-tortilla-button>
+    <empty-tortilla-button data-variant="ghost" label="Staff"></empty-tortilla-button>
+  </empty-tortilla-overflow-list>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Everything fits: no menu</h2>
+  <empty-tortilla-overflow-list class="demo-medium" gap="8">
+    <empty-tortilla-button label="Print"></empty-tortilla-button>
+    <empty-tortilla-button label="Split the bill"></empty-tortilla-button>
+    <empty-tortilla-button label="Move table"></empty-tortilla-button>
+  </empty-tortilla-overflow-list>
+</section>
+
+<section class="demo-section demo-room tall">
+  <h2 class="demo-title">Folding from the start, the menu open</h2>
+  <empty-tortilla-overflow-list
+    id="demo-overflow-open"
+    class="demo-narrow"
+    collapse-from="start"
+    more-label="Earlier"
+    gap="4"
+  >
+    <empty-tortilla-chip label="Menu"></empty-tortilla-chip>
+    <empty-tortilla-chip label="Tacos"></empty-tortilla-chip>
+    <empty-tortilla-chip label="Al pastor"></empty-tortilla-chip>
+    <empty-tortilla-chip label="Extras"></empty-tortilla-chip>
+    <empty-tortilla-chip label="Pineapple"></empty-tortilla-chip>
+    <empty-tortilla-chip label="Double tortilla"></empty-tortilla-chip>
+  </empty-tortilla-overflow-list>
+</section>
+<script type="module">
+  // The menu exists once something has been folded: it is opened then.
+  const list = document.getElementById('demo-overflow-open');
+  const more = await new Promise((resolve) => {
+    const look = () => {
+      const menu = list.querySelector('[data-part="more"]');
+      if (menu) resolve(menu);
+      else requestAnimationFrame(look);
+    };
+    look();
+  });
+  await customElements.whenDefined('empty-tortilla-dropdown-menu');
+  await more.show();
+</script>

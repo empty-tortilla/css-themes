@@ -1,0 +1,67 @@
+<section class="demo-section">
+  <h2 class="demo-title">Open: a card beside what each step is about</h2>
+  <div class="demo-room tall">
+    <div class="demo-row">
+      <empty-tortilla-button
+        id="demo-tour-new"
+        data-variant="primary"
+        label="New order"
+      ></empty-tortilla-button>
+      <empty-tortilla-button id="demo-tour-tables" label="Tables"></empty-tortilla-button>
+      <empty-tortilla-button id="demo-tour-print" label="Print the ticket"></empty-tortilla-button>
+    </div>
+    <empty-tortilla-tour id="demo-tour-main" default-open label="A tour of the till">
+      <empty-tortilla-tour-step
+        target="#demo-tour-new"
+        placement="bottom-start"
+        heading="Start an order"
+        description="Pick a table, then add dishes. Nothing reaches the kitchen until you send it."
+      ></empty-tortilla-tour-step>
+      <empty-tortilla-tour-step
+        target="#demo-tour-tables"
+        heading="See every table"
+        description="Free tables are green. A table that has waited ten minutes turns amber."
+      ></empty-tortilla-tour-step>
+      <empty-tortilla-tour-step
+        target="#demo-tour-print"
+        heading="Print it again"
+        description="The last ticket comes out of the printer in the kitchen."
+      ></empty-tortilla-tour-step>
+    </empty-tortilla-tour>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">
+    With a backdrop, and a welcome that points at nothing: press the button
+  </h2>
+  <div class="demo-row">
+    <empty-tortilla-button id="demo-tour-start" label="Start the tour"></empty-tortilla-button>
+    <empty-tortilla-button id="demo-tour-bill" label="Bring the bill"></empty-tortilla-button>
+    <empty-tortilla-button id="demo-tour-split" label="Split the bill"></empty-tortilla-button>
+    <empty-tortilla-tour id="demo-tour-backdrop" backdrop label="Paying, step by step">
+      <empty-tortilla-tour-step
+        heading="Welcome to the till"
+        description="Three steps, half a minute. Skip it whenever you like."
+      ></empty-tortilla-tour-step>
+      <empty-tortilla-tour-step
+        target="#demo-tour-bill"
+        heading="Bring the bill"
+        description="It prints at the bar, with the table number on it."
+      ></empty-tortilla-tour-step>
+      <empty-tortilla-tour-step
+        target="#demo-tour-split"
+        heading="Split it"
+        description="One bill for each guest, or by dish."
+      ></empty-tortilla-tour-step>
+    </empty-tortilla-tour>
+  </div>
+</section>
+
+<script type="module">
+  const tour = document.getElementById('demo-tour-backdrop');
+  document.getElementById('demo-tour-start').addEventListener('click', () => {
+    tour.step = 0;
+    tour.open = true;
+  });
+</script>

@@ -1,0 +1,12 @@
+{
+  "name": "Flatpack",
+  "summary": "A white page and near-black type, tall bold pill buttons in a strong blue, square yellow tags, pale grey cards without borders and 48px fields.",
+  "inspiredBy": "A furniture retailer's design system",
+  "group": "Design systems",
+  "tags": ["friendly", "bold", "pills", "yellow"],
+  "fonts": [
+    "https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap"
+  ],
+  "fontNote": "Lato, under the SIL Open Font License.",
+  "order": 122
+}

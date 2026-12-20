@@ -1,0 +1,23 @@
+/* A card is a box drawn round twice: its border, and a second, fainter stroke that did not
+   quite follow the first (a ::before, its corners wobbling the other way, a hair off true).
+   It lies over the edge only, and never takes a click. */
+[data-empty-tortilla-component-name='card'] {
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border: 1.5px solid var(--et-theme-pencil-faint);
+    border-radius: var(--et-theme-wobble-alt);
+    rotate: 0.35deg;
+    pointer-events: none;
+  }
+
+  /* Forced colours keep the card's one straight border. */
+  @media (forced-colors: active) {
+    &::before {
+      display: none;
+    }
+  }
+}

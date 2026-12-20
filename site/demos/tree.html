@@ -1,0 +1,150 @@
+<section class="demo-section">
+  <h2 class="demo-title">Single selection</h2>
+  <empty-tortilla-tree
+    class="demo-narrow"
+    aria-label="Menu"
+    default-expanded="menu,tacos,salsas"
+    default-selected="pastor"
+  >
+    <empty-tortilla-tree-item value="menu" label="Menu">
+      <empty-tortilla-tree-item value="tacos" label="Tacos">
+        <empty-tortilla-tree-item value="pastor" label="Al pastor"></empty-tortilla-tree-item>
+        <empty-tortilla-tree-item value="carnitas" label="Carnitas"></empty-tortilla-tree-item>
+        <empty-tortilla-tree-item value="barbacoa" label="Barbacoa"></empty-tortilla-tree-item>
+      </empty-tortilla-tree-item>
+      <empty-tortilla-tree-item value="salsas" label="Salsas">
+        <empty-tortilla-tree-item value="verde" label="Salsa verde"></empty-tortilla-tree-item>
+        <empty-tortilla-tree-item value="macha" label="Salsa macha"></empty-tortilla-tree-item>
+      </empty-tortilla-tree-item>
+      <empty-tortilla-tree-item value="drinks" label="Drinks">
+        <empty-tortilla-tree-item value="horchata" label="Horchata"></empty-tortilla-tree-item>
+        <empty-tortilla-tree-item
+          value="jamaica"
+          label="Agua de jamaica"
+        ></empty-tortilla-tree-item>
+      </empty-tortilla-tree-item>
+    </empty-tortilla-tree-item>
+    <empty-tortilla-tree-item value="suppliers" label="Suppliers">
+      <empty-tortilla-tree-item value="molino" label="Molino San Pedro"></empty-tortilla-tree-item>
+    </empty-tortilla-tree-item>
+    <empty-tortilla-tree-item value="hours" label="Opening hours"></empty-tortilla-tree-item>
+  </empty-tortilla-tree>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Multiple, with icons</h2>
+  <empty-tortilla-tree
+    class="demo-narrow"
+    aria-label="Kitchen files"
+    multiple
+    default-expanded="recipes,invoices"
+    default-selected="masa,march"
+  >
+    <empty-tortilla-tree-item value="recipes" label="Recipes">
+      <empty-tortilla-icon slot="icon" icon="lucide:folder-open" size="16"></empty-tortilla-icon>
+      <empty-tortilla-tree-item value="masa" label="Masa, nixtamal.pdf">
+        <empty-tortilla-icon slot="icon" icon="lucide:file-text" size="16"></empty-tortilla-icon>
+      </empty-tortilla-tree-item>
+      <empty-tortilla-tree-item value="adobo" label="Adobo for pastor.pdf">
+        <empty-tortilla-icon slot="icon" icon="lucide:file-text" size="16"></empty-tortilla-icon>
+      </empty-tortilla-tree-item>
+    </empty-tortilla-tree-item>
+    <empty-tortilla-tree-item value="invoices" label="Invoices">
+      <empty-tortilla-icon slot="icon" icon="lucide:folder-open" size="16"></empty-tortilla-icon>
+      <empty-tortilla-tree-item value="february" label="February.xlsx">
+        <empty-tortilla-icon
+          slot="icon"
+          icon="lucide:file-spreadsheet"
+          size="16"
+        ></empty-tortilla-icon>
+      </empty-tortilla-tree-item>
+      <empty-tortilla-tree-item value="march" label="March.xlsx">
+        <empty-tortilla-icon
+          slot="icon"
+          icon="lucide:file-spreadsheet"
+          size="16"
+        ></empty-tortilla-icon>
+      </empty-tortilla-tree-item>
+    </empty-tortilla-tree-item>
+    <empty-tortilla-tree-item value="rota" label="Rota.xlsx">
+      <empty-tortilla-icon
+        slot="icon"
+        icon="lucide:file-spreadsheet"
+        size="16"
+      ></empty-tortilla-icon>
+    </empty-tortilla-tree-item>
+  </empty-tortilla-tree>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Checkable</h2>
+  <empty-tortilla-tree
+    class="demo-narrow"
+    aria-label="What a cashier may do"
+    checkable
+    default-expanded="orders,till"
+    default-checked="take,edit,open-till,close-till"
+  >
+    <empty-tortilla-tree-item value="orders" label="Orders">
+      <empty-tortilla-tree-item value="take" label="Take an order"></empty-tortilla-tree-item>
+      <empty-tortilla-tree-item value="edit" label="Change an order"></empty-tortilla-tree-item>
+      <empty-tortilla-tree-item value="refund" label="Refund an order"></empty-tortilla-tree-item>
+    </empty-tortilla-tree-item>
+    <empty-tortilla-tree-item value="till" label="Till">
+      <empty-tortilla-tree-item value="open-till" label="Open the till"></empty-tortilla-tree-item>
+      <empty-tortilla-tree-item
+        value="close-till"
+        label="Close and count"
+      ></empty-tortilla-tree-item>
+    </empty-tortilla-tree-item>
+    <empty-tortilla-tree-item value="staff" label="Staff">
+      <empty-tortilla-tree-item value="rota" label="Edit the rota"></empty-tortilla-tree-item>
+    </empty-tortilla-tree-item>
+    <empty-tortilla-tree-item
+      value="prices"
+      label="Change prices"
+      disabled
+    ></empty-tortilla-tree-item>
+  </empty-tortilla-tree>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Disabled</h2>
+  <empty-tortilla-tree
+    class="demo-narrow"
+    aria-label="Archived menu"
+    disabled
+    default-expanded="winter"
+    default-selected="pozole"
+  >
+    <empty-tortilla-tree-item value="winter" label="Winter menu">
+      <empty-tortilla-tree-item value="pozole" label="Pozole rojo"></empty-tortilla-tree-item>
+      <empty-tortilla-tree-item value="champurrado" label="Champurrado"></empty-tortilla-tree-item>
+    </empty-tortilla-tree-item>
+    <empty-tortilla-tree-item value="summer" label="Summer menu">
+      <empty-tortilla-tree-item value="aguachile" label="Aguachile"></empty-tortilla-tree-item>
+    </empty-tortilla-tree-item>
+  </empty-tortilla-tree>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Horizontal: a chart</h2>
+  <empty-tortilla-tree
+    aria-label="Staff"
+    orientation="horizontal"
+    default-expanded="owner,kitchen,floor"
+    default-selected="kitchen"
+  >
+    <empty-tortilla-tree-item value="owner" label="Lupe Ortiz">
+      <empty-tortilla-tree-item value="kitchen" label="Kitchen lead">
+        <empty-tortilla-tree-item value="line" label="Line cook"></empty-tortilla-tree-item>
+        <empty-tortilla-tree-item value="prep" label="Prep cook"></empty-tortilla-tree-item>
+      </empty-tortilla-tree-item>
+      <empty-tortilla-tree-item value="floor" label="Floor lead">
+        <empty-tortilla-tree-item value="cashier" label="Cashier"></empty-tortilla-tree-item>
+        <empty-tortilla-tree-item value="rider" label="Rider" disabled></empty-tortilla-tree-item>
+      </empty-tortilla-tree-item>
+      <empty-tortilla-tree-item value="books" label="Bookkeeper"></empty-tortilla-tree-item>
+    </empty-tortilla-tree-item>
+  </empty-tortilla-tree>
+</section>

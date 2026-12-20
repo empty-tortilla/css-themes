@@ -1,0 +1,185 @@
+/* Code block: code to read and to copy. A box around a <pre> that scrolls:
+
+     [data-part='actions']        what the page slots as `actions` (a file name, a copy
+                                  button), before the code; empty when nothing is slotted
+     pre[data-part='pre']         the scroll container; the component makes it a tab stop
+                                  while it overflows, and writes `max-height`, `overflow` and
+                                  the wrapping inline. Always `dir="ltr"`
+       [data-part='line-numbers'] the gutter (`show-line-numbers`), one
+                                  [data-part='line-number'] per line
+       code[data-part='code']     the text of `code`, as one [data-part='line'] per line when
+                                  it is numbered, or the highlighted markup the page slots in
+
+   The actions are a bar above the code, not a button over it: they never cover a line,
+   however narrow the block.
+
+   The component does not highlight. Markup that arrives highlighted keeps the colours it
+   brings (Shiki writes them inline); the class names of Prism and highlight.js, which bring
+   none, are given the theme's at the end of this file.
+
+   Besides the contract's `--et-code-*`, the code reads `--et-code-font-size` (0.8125rem),
+   `--et-code-leading` (1.6) and `--et-code-tab-size` (2). */
+empty-tortilla-code-block {
+  display: block;
+  min-inline-size: 0;
+}
+
+[data-empty-tortilla-component-name='code-block'] {
+  --_et-pad-inline: var(--et-code-padding-inline, var(--et-space-4));
+  --_et-pad-block: var(--et-code-padding-block, var(--et-space-3));
+
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  overflow: hidden;
+  border: var(--et-code-border);
+  border-radius: var(--et-code-radius);
+  background: var(--et-code-bg);
+  color: var(--et-code-fg);
+
+  > [data-part='actions'] {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--et-space-2);
+    min-inline-size: 0;
+    padding: var(--et-space-1);
+    padding-inline-start: var(--_et-pad-inline);
+    border-block-end: var(--et-border-width) var(--et-border-style) var(--et-line);
+    color: var(--et-fg-muted);
+    font-size: var(--et-text-xs);
+    line-height: var(--et-leading-tight);
+
+    &:empty {
+      display: none;
+    }
+    /* The first of several is the label (a file name): at the start of the bar, and cut
+       short before it pushes the buttons out. */
+    > :first-child:not(:last-child) {
+      min-inline-size: 0;
+      margin-inline-end: auto;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+
+  > [data-part='pre'] {
+    --et-scrollbar-round: var(--et-code-radius);
+
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    padding: var(--_et-pad-block) var(--_et-pad-inline);
+    color: inherit;
+    font-family: var(--et-font-mono);
+    font-size: var(--et-code-font-size, 0.8125rem);
+    line-height: var(--et-code-leading, 1.6);
+    tab-size: var(--et-code-tab-size, 2);
+
+    /* The block wears the ring for it (below). Forced-colors mode still shows this one. */
+    &:focus-visible {
+      outline: var(--et-ring-width) solid transparent;
+      outline-offset: calc(var(--et-ring-width) * -1);
+    }
+
+    /* The browser gives <code> a monospace face of its own; two faces on one line would put
+       the numbers out of step with the lines. */
+    > [data-part='code'] {
+      font: inherit;
+    }
+
+    /* The gutter. It takes the start padding from the <pre> and the block padding back from
+       it, so the rule beside the numbers runs the whole height of the block. */
+    &:has(> [data-part='line-numbers']) {
+      padding-inline-start: 0;
+    }
+    > [data-part='line-numbers'] {
+      margin-block: calc(var(--_et-pad-block) * -1);
+      margin-inline-end: var(--_et-pad-inline);
+      padding: var(--_et-pad-block) var(--et-space-3);
+      padding-inline-start: var(--_et-pad-inline);
+      border-inline-end: var(--et-border-width) var(--et-border-style) var(--et-line);
+      background: var(--et-code-bg);
+      color: var(--et-code-line-number-fg, var(--et-fg-subtle));
+      font-variant-numeric: tabular-nums;
+    }
+    /* Numbered from `code`, the <pre> is a grid: the numbers stay where they are while a
+       long line scrolls sideways under them. */
+    &:has(> [data-part='code'] > [data-part='line']) > [data-part='line-numbers'] {
+      position: sticky;
+      inset-inline-start: 0;
+      z-index: 1;
+    }
+  }
+  /* The <pre> takes the focus while it scrolls. Its own ring would be cut by this box and
+     covered by the numbers, so the box wears it. */
+  &:has(> [data-part='pre']:focus-visible) {
+    outline: var(--et-ring-width) var(--et-ring-style) var(--et-ring);
+    outline-offset: var(--et-ring-offset);
+  }
+}
+
+/* Token classes, for markup highlighted by Prism (`.token.*`) or highlight.js (`.hljs-*`).
+   Without specificity (`:where`): a highlighter's own stylesheet, where a page loads one,
+   wins over every rule here. Each colour reads on the block's fill in both schemes. */
+:where([data-empty-tortilla-component-name='code-block'] [data-part='code']) {
+  :where(.token.comment, .token.prolog, .token.doctype, .token.cdata, .hljs-comment, .hljs-quote) {
+    color: var(--et-code-comment-fg, var(--et-fg-subtle));
+    font-style: italic;
+  }
+  :where(.token.punctuation, .token.operator, .hljs-punctuation, .hljs-operator) {
+    color: var(--et-code-punctuation-fg, var(--et-fg-muted));
+  }
+  :where(
+    .token.keyword,
+    .token.atrule,
+    .token.tag,
+    .token.selector,
+    .token.important,
+    .hljs-keyword,
+    .hljs-selector-tag,
+    .hljs-name,
+    .hljs-meta
+  ) {
+    color: var(--et-code-keyword-fg, var(--et-accent-fg));
+  }
+  :where(
+    .token.string,
+    .token.char,
+    .token.attr-value,
+    .token.regex,
+    .token.inserted,
+    .hljs-string,
+    .hljs-regexp,
+    .hljs-addition
+  ) {
+    color: var(--et-code-string-fg, var(--et-success-fg));
+  }
+  :where(
+    .token.number,
+    .token.boolean,
+    .token.constant,
+    .token.symbol,
+    .hljs-number,
+    .hljs-literal,
+    .hljs-symbol
+  ) {
+    color: var(--et-code-number-fg, var(--et-warning-fg));
+  }
+  :where(
+    .token.function,
+    .token.class-name,
+    .token.attr-name,
+    .token.property,
+    .hljs-title,
+    .hljs-attr,
+    .hljs-built_in,
+    .hljs-type
+  ) {
+    color: var(--et-code-function-fg, var(--et-info-fg));
+  }
+  :where(.token.deleted, .hljs-deletion) {
+    color: var(--et-code-deleted-fg, var(--et-danger-fg));
+  }
+}

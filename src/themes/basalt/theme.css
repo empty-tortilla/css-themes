@@ -1,0 +1,471 @@
+/* Basalt: the workstation in the black magnesium box. Four greys and nothing else: white,
+   a light grey face, a dark grey, and black. Every edge is a heavy two-tone bevel (white on
+   the top and the left, black on the bottom and the right, a dark grey line inside the
+   black), every window wears a solid black title bar with its name in a white bold grotesque,
+   and what is selected or pressed is lit *white*, never coloured. Knobs are dimpled. Colour
+   comes only with a tone, and then muted.
+
+   The dark scheme is the home: the same machine with its faces turned to charcoal and its
+   workspace nearly black. The black title bars, the white selection and the bevels stay. */
+:where(:root, [data-et-scope]) {
+  /* ── The four greys, and the edges made of them ─────────────────────────────────────────
+     An edge is inset shadows: it takes no room, so a box keeps three pixels clear for it. */
+  --et-theme-face: light-dark(#a9aaad, #46474a);
+  --et-theme-face-hover: light-dark(#b5b6b9, #505154);
+  --et-theme-hilight: light-dark(#ffffff, #8d8e91);
+  --et-theme-shade: light-dark(#545558, #252629);
+  --et-theme-black: #000000;
+  /* A slot, a trough, a groove: what is cut into the face. */
+  --et-theme-well: light-dark(#545558, #151619);
+  /* What is typed into, and what a list of rows is written on. */
+  --et-theme-paper: light-dark(#ffffff, #1a1b1e);
+  /* The title bar of every window, the same in both schemes. */
+  --et-theme-title: #000000;
+  --et-theme-on-title: #ffffff;
+  /* Selection: lit white, with black on it. A pressed face lights up too (white in the
+     light scheme, a lighter charcoal in the dark, where its label stays white). */
+  --et-theme-select: light-dark(#ffffff, #eff0f3);
+  --et-theme-on-select: #000000;
+  --et-theme-lit: light-dark(#ffffff, #696a6d);
+
+  /* Raised: white over the top and the left, black under the bottom and the right with a
+     line of dark grey inside it. Pressed is the same edge turned over. */
+  --et-theme-raised:
+    inset -2px -2px 0 var(--et-theme-black), inset 2px 2px 0 var(--et-theme-hilight),
+    inset -3px -3px 0 var(--et-theme-shade);
+  --et-theme-pressed:
+    inset 2px 2px 0 var(--et-theme-black), inset -2px -2px 0 var(--et-theme-hilight),
+    inset 3px 3px 0 var(--et-theme-shade);
+  /* A slot cut into the face: black along the top and the left, light along the other two. */
+  --et-theme-sunken:
+    inset 2px 2px 0 var(--et-theme-black), inset -2px -2px 0 var(--et-theme-hilight);
+  /* One pixel of each, for small things (a key cap, a menu row). */
+  --et-theme-thin-raised:
+    inset -1px -1px 0 var(--et-theme-black), inset 1px 1px 0 var(--et-theme-hilight);
+  /* The dimple on every knob: a small cup, dark on its upper left, light on its lower
+     right, the face in the middle. Laid over the face as background layers. */
+  --et-theme-dimple:
+    radial-gradient(
+      circle at 50% 50%,
+      var(--et-theme-face) 0 0.125rem,
+      transparent calc(0.125rem + 0.5px)
+    ),
+    radial-gradient(
+      circle at calc(50% - 1px) calc(50% - 1px),
+      var(--et-theme-black) 0 0.1875rem,
+      transparent calc(0.1875rem + 0.5px)
+    ),
+    radial-gradient(
+      circle at calc(50% + 1px) calc(50% + 1px),
+      var(--et-theme-hilight) 0 0.1875rem,
+      transparent calc(0.1875rem + 0.5px)
+    );
+  /* The return key's arrow: down the right, along the bottom, its head pointing back. */
+  --et-theme-return: polygon(
+    100% 0,
+    100% 75%,
+    30% 75%,
+    30% 100%,
+    0 62.5%,
+    30% 25%,
+    30% 50%,
+    80% 50%,
+    80% 0
+  );
+
+  /* ── Colour ─────────────────────────────────────────────────────────────────────────── */
+  --et-bg: light-dark(#a9aaad, #252629);
+  --et-surface: light-dark(#a9aaad, #46474a);
+  --et-subtle: light-dark(#b7b8bb, #3a3b3e);
+  --et-muted: light-dark(#9b9c9f, #515255);
+  --et-emphasis: light-dark(#8b8c8f, #5d5e61);
+
+  --et-fg: light-dark(#000000, #f3f4f7);
+  --et-fg-muted: light-dark(#111215, #dcdde0);
+  --et-fg-subtle: light-dark(#232427, #c7c8cb);
+  --et-fg-disabled: light-dark(#5b5c5f, #7d7e81);
+  --et-fg-hover: light-dark(#252629, #dcdde0);
+
+  --et-line: light-dark(#545558, #101114);
+  --et-line-strong: light-dark(#000000, #999a9d);
+
+  /* No colour: the accent is black on the light grey and white on the charcoal. */
+  --et-accent: light-dark(#000000, #ffffff);
+  --et-accent-hover: light-dark(#323336, #d3d4d7);
+  --et-on-accent: light-dark(#ffffff, #000000);
+  --et-accent-fg: light-dark(#000000, #ffffff);
+  --et-accent-soft: light-dark(#ffffff, #5d5e61);
+  --et-ring: light-dark(#000000, #ffffff);
+
+  /* Tones, muted: oxblood, bottle green, ochre, slate. */
+  --et-danger: light-dark(#7a1825, #d48585);
+  --et-danger-hover: light-dark(#5e101c, #e09c9d);
+  --et-on-danger: light-dark(#ffffff, #000000);
+  --et-danger-fg: light-dark(#6a0f1d, #eaa5a6);
+  --et-danger-soft: light-dark(#ceb1b1, #4b292b);
+
+  --et-success: light-dark(#2a491a, #9ec28f);
+  --et-success-hover: light-dark(#1e3514, #b3d3a8);
+  --et-on-success: light-dark(#ffffff, #000000);
+  --et-success-fg: light-dark(#203a15, #b3d4a5);
+  --et-success-soft: light-dark(#b7c3ae, #30412d);
+
+  --et-warning: light-dark(#614202, #e0b16c);
+  --et-warning-hover: light-dark(#473100, #eac58a);
+  --et-on-warning: light-dark(#ffffff, #000000);
+  --et-warning-fg: light-dark(#4f3601, #eac285);
+  --et-warning-soft: light-dark(#d6c29e, #493a20);
+
+  --et-info: light-dark(#0f3e60, #89b1d2);
+  --et-info-hover: light-dark(#0a2b46, #a3c5df);
+  --et-on-info: light-dark(#ffffff, #000000);
+  --et-info-fg: light-dark(#0a3450, #a2c6e1);
+  --et-info-soft: light-dark(#aabbc9, #23374a);
+
+  --et-highlight: light-dark(#ffffff, #eff0f3);
+
+  /* Series: the greys first, then the muted tones. */
+  --et-cat-1: light-dark(#000000, #ffffff);
+  --et-cat-2: light-dark(#7a1825, #dc8a8b);
+  --et-cat-3: light-dark(#0f3e60, #89b1d2);
+  --et-cat-4: light-dark(#2a491a, #9ec28f);
+  --et-cat-5: light-dark(#614202, #e0b16c);
+  --et-cat-6: light-dark(#432e60, #b4a2d5);
+  --et-cat-7: light-dark(#1a4844, #88c0ba);
+  --et-cat-8: light-dark(#545558, #a7a8ab);
+
+  --et-overlay: light-dark(rgb(0 0 0 / 0.3), rgb(0 0 0 / 0.55));
+
+  /* ── Elevation: only what floats casts anything, and it is a plain dark smudge. ─────── */
+  --et-shadow-color: light-dark(rgb(0 0 0 / 0.38), rgb(0 0 0 / 0.65));
+  --et-shadow-sm: none;
+  --et-shadow: 0 4px 12px var(--et-shadow-color);
+  --et-shadow-up: 0 -6px 18px var(--et-shadow-color);
+  --et-shadow-lg: 0 14px 36px var(--et-shadow-color);
+
+  /* ── Shape: square. Only a radio is round. ──────────────────────────────────────────── */
+  --et-radius-sm: 0px;
+  --et-radius: 0px;
+  --et-radius-lg: 0px;
+  --et-radius-xl: 0px;
+
+  /* ── Type: one grotesque, plain for everything, bold for what names a window. ───────── */
+  --et-font: Arimo, sans-serif;
+  --et-font-mono: monospace;
+  --et-page-font-size: var(--et-text-sm);
+  --et-leading: 1.4;
+  --et-weight-normal: 400;
+  --et-weight-medium: 400;
+  --et-weight-bold: 700;
+  --et-heading-weight: 700;
+  --et-heading-tracking: 0px;
+
+  /* ── Motion: mechanical, short, no overshoot. ───────────────────────────────────────── */
+  --et-duration-fast: 60ms;
+  --et-duration: 120ms;
+  --et-duration-slow: 200ms;
+  --et-ease: cubic-bezier(0.4, 0, 0.6, 1);
+  --et-ease-out: cubic-bezier(0.2, 0, 0.4, 1);
+  --et-ease-spring: cubic-bezier(0.4, 0, 0.6, 1);
+
+  --et-ring-width: 2px;
+  --et-ring-offset: 2px;
+
+  /* ── Controls: large and square. ────────────────────────────────────────────────────── */
+  --et-control-height-sm: 1.875rem;
+  --et-control-height: 2.375rem;
+  --et-control-height-lg: 2.875rem;
+  --et-control-padding-sm: 0.75rem;
+  --et-control-padding: 1.125rem;
+  --et-control-padding-lg: 1.5rem;
+  --et-control-font-weight: 400;
+
+  /* Every button is the face, raised. Pressed, it is pushed in and lit. The default
+     (primary) button looks like the others and carries the return key's arrow (button.css);
+     soft is the dark grey button, danger the one muted red. */
+  --et-button-bg: var(--et-theme-face);
+  --et-button-border-width: 0px;
+  --et-button-border-color: transparent;
+  --et-button-shadow: var(--et-theme-raised);
+  --et-button-hover-bg: var(--et-theme-face-hover);
+  --et-button-active-bg: var(--et-theme-lit);
+  --et-button-active-shadow: var(--et-theme-pressed);
+  --et-button-primary-bg: var(--et-theme-face);
+  --et-button-primary-fg: var(--et-fg);
+  --et-button-primary-border-color: transparent;
+  --et-button-primary-hover-bg: var(--et-theme-face-hover);
+  --et-button-primary-active-bg: var(--et-theme-lit);
+  --et-button-danger-bg: var(--et-danger);
+  --et-button-danger-fg: var(--et-on-danger);
+  --et-button-danger-hover-bg: var(--et-danger-hover);
+  --et-button-soft-bg: light-dark(#545558, #2b2c2f);
+  --et-button-soft-fg: #ffffff;
+  --et-button-soft-hover-bg: light-dark(#616265, #353639);
+  --et-button-ghost-hover-bg: var(--et-theme-face);
+
+  --et-icon-button-size: 1.75rem;
+  --et-icon-button-bg: var(--et-theme-face);
+  --et-icon-button-fg: var(--et-fg);
+  --et-icon-button-shadow: var(--et-theme-raised);
+  --et-icon-button-hover-bg: var(--et-theme-face-hover);
+  --et-icon-button-active-bg: var(--et-theme-lit);
+  --et-icon-button-active-shadow: var(--et-theme-pressed);
+
+  /* A pressed toggle stays in, lit white. */
+  --et-toggle-on-bg: var(--et-theme-select);
+  --et-toggle-on-fg: var(--et-theme-on-select);
+  --et-toggle-on-border-color: transparent;
+  --et-toggle-on-shadow: var(--et-theme-pressed);
+  --et-toggle-on-hover-bg: light-dark(#ebecef, #dbdcdf);
+
+  /* A field is paper in a black frame, set into the face: dark grey above and to the left
+     of the frame, light below and to the right. */
+  --et-field-bg: var(--et-theme-paper);
+  --et-field-border-color: var(--et-theme-black);
+  --et-field-shadow: -1px -1px 0 var(--et-theme-shade), 1px 1px 0 var(--et-theme-hilight);
+  --et-field-placeholder: light-dark(#595a5d, #a1a2a5);
+  --et-field-hover-border-color: var(--et-theme-black);
+  --et-field-focus-border-color: var(--et-theme-black);
+  --et-field-readonly-bg: var(--et-theme-face);
+  --et-field-adornment-fg: light-dark(#37383b, #b3b4b7);
+
+  --et-label-font-weight: 400;
+  --et-label-gap: 0.375rem;
+
+  /* A checkbox is a small button: raised when off, pushed in with a bold check when on. */
+  --et-check-size: 1.125rem;
+  --et-check-bg: var(--et-theme-face);
+  --et-check-border-width: 0px;
+  --et-check-border-color: transparent;
+  --et-check-shadow: var(--et-theme-raised);
+  --et-check-hover-border-color: transparent;
+  --et-check-checked-bg: var(--et-theme-face);
+  --et-check-checked-border-color: transparent;
+  --et-check-checked-fg: var(--et-fg);
+  --et-check-mark: polygon(0 54%, 17% 37%, 38% 58%, 83% 8%, 100% 25%, 38% 92%);
+  --et-check-mark-scale: 0.66;
+  --et-radio-dot-size: 38%;
+
+  /* A switch is a slot with a dimpled knob in it. On, the slot is lit white. */
+  --et-switch-width: 3rem;
+  --et-switch-height: 1.5rem;
+  --et-switch-padding: 0.1875rem;
+  --et-switch-radius: 0px;
+  --et-switch-bg: var(--et-theme-well);
+  --et-switch-shadow: var(--et-theme-sunken);
+  --et-switch-checked-bg: var(--et-theme-select);
+  --et-switch-thumb-bg: var(--et-theme-dimple), var(--et-theme-face);
+  --et-switch-thumb-checked-bg: var(--et-theme-dimple), var(--et-theme-face);
+  --et-switch-thumb-radius: 0px;
+  --et-switch-thumb-shadow: var(--et-theme-raised);
+
+  /* A progress bar or a meter is a sunken box: paper filled with black in the light
+     scheme, black filled with white in the dark. A slider's slot is the dark grey well
+     whatever the scheme (slider.css). */
+  --et-track-size: 1.125rem;
+  --et-track-bg: light-dark(#ffffff, #151619);
+  --et-track-radius: 0px;
+  --et-fill-bg: light-dark(#000000, #eff0f3);
+  --et-thumb-size: 1.25rem;
+  --et-thumb-bg: var(--et-theme-dimple), var(--et-theme-face);
+  --et-thumb-border: 0 solid transparent;
+  --et-thumb-radius: 0px;
+  --et-thumb-shadow: var(--et-theme-raised);
+  --et-slider-thumb-hover-shadow: var(--et-theme-raised);
+  --et-slider-thumb-active-scale: 1;
+  --et-slider-mark-bg: light-dark(#a9aaad, #696a6d);
+  --et-slider-mark-on-bg: light-dark(#545558, #46474a);
+  --et-knob-track-size: 0.5rem;
+
+  /* A card is a piece of a window: the face in a black frame, raised inside it. */
+  --et-card-border: 1px solid var(--et-theme-black);
+  --et-card-shadow: var(--et-theme-raised);
+  --et-card-divider: 1px solid var(--et-theme-shade);
+
+  /* A popup is a panel in a black frame. Menus are stacks of bevelled rows (menu-item.css)
+     under a black strip (menu.css); a row under the pointer is lit white. */
+  --et-popup-bg: var(--et-theme-face);
+  --et-popup-border: 1px solid var(--et-theme-black);
+  --et-popup-padding: 0px;
+  --et-item-height: 2rem;
+  --et-item-padding: 0.75rem;
+  --et-item-radius: 0px;
+  --et-item-hover-bg: var(--et-theme-select);
+  --et-item-hover-fg: var(--et-theme-on-select);
+  --et-item-active-bg: var(--et-theme-select);
+  --et-item-active-fg: var(--et-theme-on-select);
+  --et-item-selected-fg: var(--et-fg);
+  --et-item-selected-font-weight: 700;
+  --et-item-selected-active-bg: var(--et-theme-select);
+  --et-item-selected-active-fg: var(--et-theme-on-select);
+  /* A row lit white takes its ring in its own black, in either scheme; in the dark scheme,
+     where the quiet text is pale, that too. */
+  --et-item-ring: currentColor;
+  --et-item-filled-subtle-fg: light-dark(var(--et-fg-subtle), currentColor);
+  --et-item-check-size: 0.75rem;
+  --et-group-label-fg: var(--et-fg-subtle);
+  --et-select-listbox-selected-bg: transparent;
+  --et-select-listbox-selected-fg: var(--et-fg);
+
+  /* A dialog is a window: black title bar (dialog.css), the face, a black frame. */
+  --et-modal-border: 1px solid var(--et-theme-black);
+  --et-modal-padding: var(--et-space-5);
+  --et-floating-panel-header-bg: var(--et-theme-title);
+  --et-floating-panel-header-fg: var(--et-theme-on-title);
+  --et-floating-panel-inset: 0px;
+
+  --et-title-font-size: var(--et-text-md);
+  --et-description-fg: var(--et-fg-muted);
+
+  --et-tooltip-bg: #000000;
+  --et-tooltip-fg: #ffffff;
+  --et-tooltip-border: 1px solid light-dark(#000000, #8d8e91);
+  --et-tooltip-shadow: none;
+  --et-tooltip-padding: 0.3125rem 0.625rem;
+
+  /* A badge is a black tag; a chip a small raised key. */
+  --et-badge-bg: light-dark(#000000, #0b0c0f);
+  --et-badge-fg: #ffffff;
+  --et-badge-border: 1px solid light-dark(#000000, #8d8e91);
+  --et-badge-radius: 0px;
+  --et-badge-padding: 0.0625rem 0.4375rem;
+  --et-badge-font-weight: 700;
+  --et-chip-bg: var(--et-theme-face);
+  --et-chip-border: 0 solid transparent;
+  --et-chip-radius: 0px;
+  --et-chip-height: 1.875rem;
+
+  /* Tabs are a row of buttons that share their edges; the selected one stays pushed in,
+     lit white (tabs.css draws the rest). */
+  --et-tabs-gap: 0px;
+  --et-tabs-list-border-width: 0px;
+  --et-tabs-list-width: fit-content;
+  --et-tab-padding: 1rem;
+  --et-tab-radius: 0px;
+  --et-tab-fg: var(--et-fg);
+  --et-tab-font-weight: 400;
+  --et-tab-hover-bg: var(--et-theme-face-hover);
+  --et-tab-selected-bg: var(--et-theme-select);
+  --et-tab-selected-fg: var(--et-theme-on-select);
+  --et-tab-selected-shadow: var(--et-theme-pressed);
+  --et-tab-indicator-size: 0px;
+
+  /* A table is paper under a black header; on paper, a selected row is the grey face. */
+  --et-table-bg: var(--et-theme-paper);
+  --et-table-border-color: light-dark(#b3b4b7, #393a3d);
+  --et-table-cell-padding: 0.5rem 0.75rem;
+  --et-table-header-bg: var(--et-theme-title);
+  --et-table-header-fg: var(--et-theme-on-title);
+  /* The sorted heading, and one under the pointer, stay white on the black bar: the caret
+     says which column is sorted. */
+  --et-table-header-active-fg: var(--et-table-header-fg);
+  --et-table-header-font-size: var(--et-text-sm);
+  --et-table-header-font-weight: 700;
+  --et-table-row-hover-bg: light-dark(#ebecef, #252629);
+  --et-table-row-selected-bg: light-dark(#a9aaad, #5d5e61);
+  /* A group's band is a grey bar under the black header, not a second header: its words
+     are in the text colour, not the header's white. */
+  --et-data-table-group-bg: var(--et-theme-face);
+  --et-data-table-group-fg: var(--et-fg);
+
+  --et-day-size: 2.25rem;
+  --et-day-hover-bg: light-dark(#c3c4c7, #595a5d);
+  --et-day-today-fg: var(--et-fg);
+  --et-day-today-border-color: var(--et-fg);
+  --et-day-selected-bg: var(--et-theme-select);
+  --et-day-selected-fg: var(--et-theme-on-select);
+  --et-day-range-bg: light-dark(#d3d4d7, #5d5e61);
+
+  --et-link-fg: var(--et-fg);
+  --et-link-hover-fg: var(--et-fg-muted);
+  --et-link-font-weight: 700;
+  --et-link-underline-thickness: 1px;
+
+  --et-separator-color: var(--et-theme-shade);
+
+  /* An avatar is a tile of the dock: a raised grey square. */
+  --et-avatar-radius: 0px;
+  --et-avatar-bg: var(--et-theme-face);
+  --et-avatar-fg: var(--et-fg);
+  --et-avatar-border: 1px solid var(--et-theme-black);
+
+  --et-kbd-bg: var(--et-theme-face);
+  --et-kbd-fg: var(--et-fg);
+  --et-kbd-border: 1px solid var(--et-theme-black);
+  --et-kbd-shadow: var(--et-theme-thin-raised);
+
+  --et-code-bg: var(--et-theme-paper);
+  --et-code-border: 1px solid var(--et-theme-black);
+
+  --et-mark-fg: var(--et-theme-on-select);
+
+  --et-skeleton-bg: var(--et-muted);
+  --et-skeleton-shine: light-dark(rgb(255 255 255 / 0.35), rgb(255 255 255 / 0.08));
+
+  --et-spinner-color: var(--et-fg);
+  --et-spinner-track: var(--et-theme-well);
+  --et-spinner-thickness: 3px;
+
+  --et-alert-bg: var(--et-theme-face);
+  --et-alert-border-color: var(--et-theme-black);
+  --et-alert-shadow: var(--et-theme-raised);
+
+  /* A dark trough cut into the face, a raised grey knob with a dimple in its middle, and a
+     raised arrow button at each end. */
+  /* A dark trough cut into the face, a raised grey knob with a dimple in its middle, and a
+     raised square button for each arrow. */
+  --et-scrollbar-inset: 0px;
+  --et-scrollbar-radius: 0px;
+  --et-scrollbar-thumb: var(--et-theme-face);
+  --et-scrollbar-thumb-hover: var(--et-theme-face-hover);
+  --et-scrollbar-thumb-image: var(--et-theme-dimple);
+  --et-scrollbar-thumb-shadow:
+    inset -1px -1px 0 var(--et-theme-black), inset 1px 1px 0 var(--et-theme-hilight),
+    inset -2px -2px 0 var(--et-theme-shade);
+  --et-scrollbar-track: var(--et-theme-well);
+  --et-scrollbar-track-shadow: inset 2px 2px 0 var(--et-theme-black);
+  --et-scrollbar-button-size: var(--et-scrollbar-size);
+  --et-scrollbar-button-bg: var(--et-theme-face);
+  --et-scrollbar-button-bg-active: var(--et-theme-face-hover);
+  --et-scrollbar-button-shadow:
+    inset -1px -1px 0 var(--et-theme-black), inset 1px 1px 0 var(--et-theme-hilight),
+    inset -2px -2px 0 var(--et-theme-shade);
+  --et-scrollbar-button-shadow-active:
+    inset 1px 1px 0 var(--et-theme-black), inset -1px -1px 0 var(--et-theme-hilight);
+  --et-scrollbar-arrow: var(--et-theme-black);
+  --et-scrollbar-arrow-size: 0.3125rem;
+  --et-scrollbar-corner: var(--et-theme-face);
+
+  --et-fab-radius: 0px;
+  --et-fab-shadow: var(--et-theme-raised), var(--et-shadow);
+  --et-carousel-indicator-radius: 0px;
+  --et-stepper-indicator-radius: 0px;
+}
+
+/* Forced colours drop every shadow, and the edges here are shadows: give the boxes real
+   borders back, in the colours the reader chose. */
+@media (forced-colors: active) {
+  :root,
+  [data-et-scope] {
+    --et-button-border-width: 1px;
+    --et-button-border-color: ButtonText;
+    --et-check-border-width: 1px;
+    --et-check-border-color: ButtonText;
+    --et-check-checked-border-color: ButtonText;
+    --et-switch-border: 1px solid ButtonText;
+    --et-thumb-border: 1px solid ButtonText;
+    --et-track-border: 1px solid CanvasText;
+    --et-icon-button-border: 1px solid ButtonText;
+    --et-chip-border: 1px solid ButtonText;
+  }
+}
+
+:where(
+  [data-et-page],
+  [data-et-page] *,
+  [data-empty-tortilla-component-name],
+  [data-empty-tortilla-component-name] *
+)::selection {
+  background: light-dark(#545558, #eff0f3);
+  color: light-dark(#ffffff, #000000);
+}

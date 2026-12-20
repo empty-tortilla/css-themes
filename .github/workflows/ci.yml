@@ -1,0 +1,43 @@
+name: CI
+
+# What a change has to pass: every stylesheet parses, every component of the library is styled
+# in the base and has a demo, every theme meets the contrast pairs, the package imports through
+# real bundlers without a rule being shipped twice, and the site builds.
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Build, audits and site
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # The contrast audit reads the colours a browser computes.
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm format:check
+      - run: pnpm build
+      # The README's table of themes is written from the themes: it must be what they are.
+      - run: pnpm readme --check
+      - run: pnpm lint
+      - run: pnpm audit:coverage
+      - run: pnpm audit:themes
+      - run: pnpm audit:contrast
+      - run: pnpm test:consumers
+      - run: pnpm pages:build

@@ -1,0 +1,9 @@
+{
+  "name": "Scaffold",
+  "summary": "Solid blue buttons with a wide blue focus ring, grey outline buttons, tabs as folder boxes, striped tables, capped cards and striped progress bars.",
+  "inspiredBy": "A widely used front-end toolkit",
+  "group": "Design systems",
+  "tags": ["classic", "blue", "framework", "striped"],
+  "fonts": [],
+  "order": 108
+}

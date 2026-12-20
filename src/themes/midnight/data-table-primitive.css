@@ -1,0 +1,10 @@
+/* A table's head is a row of signs: the header cells are set in the mono (their size, case
+   and spacing are the table's properties). */
+[data-empty-tortilla-component-name='data-table-primitive']
+  > [data-part='wrapper']
+  > [data-part='table'] {
+  > thead > tr > th,
+  > thead > tr > td {
+    font-family: var(--et-font-mono);
+  }
+}

@@ -1,0 +1,16 @@
+/* A floating panel is a dialog too, but a small one that stays beside the work: its bar keeps
+   the modal's tight heading and grey disc, at the size of a window's title bar. */
+[data-empty-tortilla-component-name='floating-panel']
+  > empty-tortilla-dialog
+  > [data-empty-tortilla-component-name='dialog']
+  > [data-part='overlay']
+  > [data-part='panel']
+  > empty-tortilla-focus-trap
+  > [data-empty-tortilla-component-name='focus-trap']
+  > [data-part='header'] {
+  --et-title-font-size: var(--et-text-lg);
+  --et-icon-button-size: 2rem;
+
+  padding-block: var(--et-space-2);
+  background: var(--et-floating-panel-header-bg, var(--et-modal-bg));
+}

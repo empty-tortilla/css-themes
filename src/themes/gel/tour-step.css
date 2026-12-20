@@ -1,0 +1,21 @@
+/* A step of a tour is told in a little window: its title is a dialog's brushed bar across
+   the top of the card, the three window buttons (decoration: Skip and Next do the work) at its
+   start. */
+[data-empty-tortilla-component-name='tour-step'] > [data-part='title'] {
+  display: flex;
+  justify-content: center;
+  margin: calc(var(--et-tour-padding, var(--et-space-4)) * -1);
+  margin-block-end: var(--et-space-3);
+  padding: 0.25rem 4.25rem;
+  border-block-end: 1px solid light-dark(rgb(0 0 0 / 0.3), rgb(0 0 0 / 0.65));
+  border-radius: calc(var(--et-popup-radius) - 1px) calc(var(--et-popup-radius) - 1px) 0 0;
+  background: var(--et-theme-lights-bg), var(--et-theme-brushed);
+  font-size: var(--et-text-sm);
+  font-weight: var(--et-weight-normal);
+  text-align: center;
+  text-shadow: 0 1px 0 light-dark(rgb(255 255 255 / 0.65), rgb(0 0 0 / 0.45));
+
+  &:dir(rtl) {
+    background: var(--et-theme-lights-bg-rtl), var(--et-theme-brushed);
+  }
+}

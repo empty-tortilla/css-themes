@@ -1,0 +1,12 @@
+{
+  "name": "Storefront",
+  "summary": "Grey page, white cards with a faint bevel, near-black buttons that sit like physical keys, a blue focus ring, banners with a coloured header strip.",
+  "inspiredBy": "A commerce platform's admin design system",
+  "group": "Design systems",
+  "tags": ["admin", "dense", "tactile", "neutral"],
+  "fonts": [
+    "https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap"
+  ],
+  "fontNote": "Inter (variable, so the in-between weights 450 and 550 are real), under the SIL Open Font License.",
+  "order": 104
+}

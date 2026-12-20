@@ -1,0 +1,60 @@
+/* Popover: a trigger and a panel that floats beside it. The component places the panel
+   itself (inline `position`, `left` and `top`) and keeps it `hidden` while closed, so these
+   rules are only what the panel looks like.
+
+   Menus, selects, comboboxes, pickers and tooltips all open through this panel. Each of them
+   says, in its own stylesheet, what its panel does differently (a list wants no padding, a
+   tooltip wants another colour): `[…component-name='select'] [data-part='panel']`. */
+empty-tortilla-popover {
+  display: inline-block;
+}
+
+[data-empty-tortilla-component-name='popover'] {
+  > [data-part='trigger'] {
+    display: inline-block;
+  }
+
+  > [data-part='panel'] {
+    z-index: var(--et-z-popup);
+    inline-size: max-content;
+    max-inline-size: min(24rem, calc(100vw - 1rem));
+    padding: var(--et-space-3) var(--et-space-4);
+    border: var(--et-popup-border);
+    border-radius: var(--et-popup-radius);
+    background: var(--et-popup-bg);
+    box-shadow: var(--et-popup-shadow);
+    backdrop-filter: var(--et-popup-backdrop);
+    color: var(--et-popup-fg);
+    font-size: var(--et-font-size);
+    line-height: var(--et-leading);
+
+    &[hidden] {
+      display: none;
+    }
+    &[data-state='open'] {
+      animation: et-popup-in var(--et-duration) var(--et-ease-out);
+    }
+    /* The panel takes focus when it opens as a dialog: its ring would frame the whole panel. */
+    &:focus-visible {
+      outline: none;
+    }
+
+    /* A square turned 45 degrees; the component places it on the edge that faces the
+       trigger. It takes the panel's fill, and its border on the two outer sides. */
+    > [data-part='arrow'] {
+      position: absolute;
+      z-index: -1;
+      inline-size: 0.625rem;
+      block-size: 0.625rem;
+      background: inherit;
+      rotate: 45deg;
+    }
+  }
+}
+
+@keyframes et-popup-in {
+  from {
+    opacity: 0;
+    scale: 0.97;
+  }
+}

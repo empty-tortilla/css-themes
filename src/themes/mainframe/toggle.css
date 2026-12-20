@@ -1,0 +1,19 @@
+/* A toggle is a segment of a switcher: an outline in the text colour with muted text in it,
+   filled solid with the text colour when it is pressed. (The plain button is a dark fill; a
+   toggle that looked like one would look pressed before it was.) */
+[data-empty-tortilla-component-name='toggle']:not([role='switch']) {
+  --_et-bg: transparent;
+  --_et-fg: var(--et-fg-muted);
+  --_et-border-color: var(--et-fg);
+  --_et-hover-bg: var(--et-muted);
+  --_et-hover-fg: var(--et-fg);
+  --_et-hover-border-color: var(--et-fg);
+
+  &:active:not(:disabled, [aria-disabled='true']) {
+    background: var(--et-emphasis);
+  }
+  &[data-state]:focus-visible {
+    outline-offset: calc(var(--et-ring-width) * -1);
+    box-shadow: inset 0 0 0 calc(var(--et-ring-width) + 1px) var(--et-theme-focus-inset);
+  }
+}

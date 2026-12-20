@@ -1,0 +1,336 @@
+/* Solstice: a programmer's editor in the sixteen colours of Solarized. The page is the
+   buffer (the palest cream by day, the deepest teal by night), and everything that holds a
+   thing in it is a well a step darker or lighter (the next cream, the next teal): the strip
+   of tabs, a field, a pane's header, the gutter. One monospace face for the whole interface,
+   two-pixel corners, flat, and lines rather than shadows. Tabs are an editor's tabs, badges
+   are the segments of a status line, a table is a listing, and a value that does not pass
+   gets the lint's squiggle under it.
+
+   Solarized's two body greys are for decoration here: they do not reach 4.5:1 on their own
+   backgrounds, so text takes the two tones beyond them, further from the page, by day and
+   by night (by day the nearer one is taken a little darker where it sits on a well). The
+   eight accents are the real ones in the dark scheme wherever they read on the deepest teal,
+   and the same hues taken darker by day, where the real ones are lighter than text on cream
+   allows. */
+:where(:root, [data-et-scope]) {
+  /* ── Helpers ──────────────────────────────────────────────────────────────────────────── */
+  /* The lint's wavy line, as a mask: painted in whatever colour the element underneath is. */
+  --et-theme-squiggle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='3'%3E%3Cpath d='M0 1.5Q1.5 0 3 1.5T6 1.5' fill='none' stroke='%23000' stroke-width='1'/%3E%3C/svg%3E");
+  /* What a pane's header and a status line are set in: small capitals of the mono. */
+  --et-theme-caps-size: 0.6875rem;
+  --et-theme-caps-tracking: 0.06em;
+
+  /* ── Colour ─────────────────────────────────────────────────────────────────────────── */
+  --et-bg: light-dark(#fdf6e3, #002b36);
+  --et-surface: light-dark(#fdf6e3, #002b36);
+  --et-subtle: light-dark(#eee8d5, #073642);
+  --et-muted: light-dark(#e8e1cb, #0a3a47);
+  --et-emphasis: light-dark(#ddd5bd, #0e4452);
+
+  --et-fg: light-dark(#073642, #eee8d5);
+  --et-fg-muted: light-dark(#405c64, #a1aca9);
+  --et-fg-subtle: light-dark(#4e676f, #93a1a1);
+  --et-fg-disabled: light-dark(#93a1a1, #586e75);
+  --et-fg-hover: light-dark(#0b4452, #dcd6c3);
+
+  --et-line: light-dark(#e1dac4, #0f4250);
+  --et-line-strong: light-dark(#657b83, #657b83);
+
+  --et-accent: light-dark(#2075b0, #3c96d4);
+  --et-accent-hover: light-dark(#1d689e, #5aa6dc);
+  --et-on-accent: light-dark(#fdf6e3, #002b36);
+  --et-accent-fg: light-dark(#1d689e, #6cb0dc);
+  --et-accent-soft: light-dark(#d8e6ee, #0a3d55);
+  --et-ring: var(--et-accent);
+
+  --et-danger: #dc322f;
+  --et-danger-hover: light-dark(#bd2b28, #e5524f);
+  --et-on-danger: #ffffff;
+  --et-danger-fg: light-dark(#bd2b28, #ea847b);
+  --et-danger-soft: light-dark(#f9ded5, #36262f);
+
+  --et-success: light-dark(#667600, #859900);
+  --et-success-hover: light-dark(#5c6a00, #9baa29);
+  --et-on-success: light-dark(#fdf6e3, #002b36);
+  --et-success-fg: light-dark(#5c6a00, #9baa29);
+  --et-success-soft: light-dark(#ebedc6, #18402e);
+
+  --et-warning: light-dark(#8b6900, #b58900);
+  --et-warning-hover: light-dark(#7d5f00, #c29d29);
+  --et-on-warning: light-dark(#fdf6e3, #002b36);
+  --et-warning-fg: light-dark(#7d5f00, #c29d29);
+  --et-warning-soft: light-dark(#f6e8bd, #30381f);
+
+  --et-info: light-dark(#207c75, #2aa198);
+  --et-info-hover: light-dark(#1d6f69, #50b0a6);
+  --et-on-info: light-dark(#fdf6e3, #002b36);
+  --et-info-fg: light-dark(#1d6f69, #5cb8ae);
+  --et-info-soft: light-dark(#d6ece6, #0a4045);
+
+  --et-highlight: light-dark(#f3e2a6, #3d4a1c);
+
+  /* The eight accents, in Solarized's own order round the wheel. */
+  --et-cat-1: light-dark(#268bd2, #268bd2);
+  --et-cat-2: light-dark(#819400, #859900);
+  --et-cat-3: light-dark(#dc322f, #dc322f);
+  --et-cat-4: light-dark(#289b92, #2aa198);
+  --et-cat-5: light-dark(#6c71c4, #6c71c4);
+  --et-cat-6: light-dark(#cb4b16, #cb4b16);
+  --et-cat-7: light-dark(#d33682, #d33682);
+  --et-cat-8: light-dark(#b08500, #b58900);
+
+  --et-overlay: light-dark(rgb(0 43 54 / 0.32), rgb(0 0 0 / 0.55));
+
+  /* ── Elevation: almost none. What floats gets a line and a short, close shadow. ──────── */
+  --et-shadow-color: light-dark(rgb(0 43 54 / 0.14), rgb(0 0 0 / 0.45));
+  --et-shadow-sm: none;
+  --et-shadow: 0 2px 6px var(--et-shadow-color);
+  --et-shadow-up: 0 -4px 12px var(--et-shadow-color);
+  --et-shadow-lg: 0 10px 28px var(--et-shadow-color), 0 1px 3px var(--et-shadow-color);
+
+  /* ── Shape: two pixels, everywhere. ─────────────────────────────────────────────────── */
+  --et-radius-sm: 2px;
+  --et-radius: 2px;
+  --et-radius-lg: 2px;
+  --et-radius-xl: 2px;
+
+  /* ── Type: one monospace for the whole interface. ───────────────────────────────────── */
+  --et-font: 'Source Code Pro', ui-monospace, monospace;
+  --et-font-mono: var(--et-font);
+  --et-text-xs: 0.6875rem;
+  --et-text-sm: 0.8125rem;
+  --et-text-md: 0.875rem;
+  --et-text-lg: 1rem;
+  --et-text-xl: 1.125rem;
+  --et-text-2xl: 1.375rem;
+  --et-text-3xl: 1.625rem;
+  --et-text-4xl: 2rem;
+  --et-page-font-size: var(--et-text-sm);
+  --et-leading: 1.5;
+  --et-leading-tight: 1.25;
+  --et-weight-bold: 600;
+  --et-heading-weight: 600;
+  --et-heading-tracking: 0em;
+
+  /* ── Motion: an editor does not bounce. Short, and level. ───────────────────────────── */
+  --et-duration-fast: 60ms;
+  --et-duration: 100ms;
+  --et-duration-slow: 160ms;
+  --et-ease: cubic-bezier(0.25, 0, 0.25, 1);
+  --et-ease-out: cubic-bezier(0, 0, 0.25, 1);
+  --et-ease-spring: cubic-bezier(0, 0, 0.25, 1);
+
+  --et-ring-offset: 1px;
+
+  /* ── Controls ───────────────────────────────────────────────────────────────────────── */
+  --et-control-height-sm: 1.625rem;
+  --et-control-height: 2rem;
+  --et-control-height-lg: 2.5rem;
+  --et-control-padding: 0.875rem;
+  --et-control-padding-lg: 1.125rem;
+
+  /* Buttons are bordered rectangles; the primary one is filled. Under the pointer a button
+     takes the well's colour, as the line under the cursor does. */
+  --et-button-bg: transparent;
+  --et-button-hover-bg: var(--et-subtle);
+  --et-button-active-bg: var(--et-emphasis);
+  --et-button-primary-border-color: var(--et-accent);
+  --et-button-danger-border-color: var(--et-danger);
+  --et-button-soft-bg: var(--et-subtle);
+  --et-button-soft-fg: var(--et-accent-fg);
+  --et-button-soft-hover-bg: var(--et-emphasis);
+  --et-button-ghost-fg: var(--et-accent-fg);
+  --et-button-ghost-hover-bg: var(--et-subtle);
+
+  --et-icon-button-size: 1.75rem;
+  --et-icon-button-hover-bg: var(--et-subtle);
+
+  --et-toggle-on-bg: var(--et-subtle);
+  --et-toggle-on-fg: var(--et-fg);
+  --et-toggle-on-border-color: var(--et-fg-subtle);
+  --et-toggle-on-shadow: inset 0 -2px 0 var(--et-accent);
+  --et-toggle-on-hover-bg: var(--et-muted);
+
+  /* A field is a well with one line under it, which turns blue and doubles on focus. */
+  --et-field-bg: var(--et-subtle);
+  --et-field-border-width: 0 0 1px;
+  --et-field-border-color: var(--et-line-strong);
+  --et-field-radius: 2px 2px 0 0;
+  --et-field-hover-bg: var(--et-muted);
+  --et-field-hover-border-color: var(--et-fg-muted);
+  --et-field-focus-bg: var(--et-subtle);
+  --et-field-focus-shadow: inset 0 -1px 0 var(--et-accent);
+  --et-field-focus-outline-offset: 1px;
+  --et-field-readonly-bg: transparent;
+
+  --et-label-font-weight: var(--et-weight-bold);
+  --et-label-gap: 0.3125rem;
+
+  --et-check-size: 0.9375rem;
+  --et-check-bg: var(--et-surface);
+  --et-check-border-width: 1px;
+  --et-check-mark-scale: 0.66;
+
+  /* A square switch, a well with a block in it. */
+  --et-switch-width: 2.25rem;
+  --et-switch-height: 1.25rem;
+  --et-switch-padding: 0.1875rem;
+  --et-switch-radius: 2px;
+  --et-switch-bg: var(--et-subtle);
+  --et-switch-border: 1px solid var(--et-line-strong);
+  --et-switch-checked-border-color: var(--et-accent);
+  --et-switch-thumb-bg: var(--et-line-strong);
+  --et-switch-thumb-radius: 1px;
+  --et-switch-thumb-shadow: none;
+
+  /* A track is a line; the slider's thumb is a caret on it (slider.css). */
+  --et-track-size: 0.375rem;
+  --et-track-bg: var(--et-emphasis);
+  --et-track-radius: 0px;
+  --et-thumb-size: 1.125rem;
+  --et-thumb-bg: var(--et-accent);
+  --et-thumb-border: 0 solid transparent;
+  --et-thumb-radius: 1px;
+  --et-thumb-shadow: none;
+
+  /* A card is a pane: a line round it and a header that is a band (card.css). */
+  --et-card-shadow: none;
+  --et-card-padding: var(--et-space-4);
+  --et-card-band-padding: var(--et-space-2);
+
+  /* A popup is the editor's suggestion list: no padding, rows from edge to edge. */
+  --et-popup-border: 1px solid var(--et-line-strong);
+  --et-popup-padding: 0px;
+  --et-item-height: 1.75rem;
+  --et-item-padding: 0.75rem;
+  --et-item-radius: 0px;
+  --et-item-hover-bg: var(--et-subtle);
+  --et-item-active-bg: var(--et-accent-soft);
+  --et-item-active-fg: var(--et-fg);
+  --et-item-selected-fg: var(--et-accent-fg);
+  --et-item-selected-font-weight: var(--et-weight-bold);
+  --et-item-selected-active-bg: var(--et-accent-soft);
+  --et-item-selected-active-fg: var(--et-accent-fg);
+  --et-group-label-transform: uppercase;
+  --et-group-label-tracking: var(--et-theme-caps-tracking);
+
+  --et-modal-border: 1px solid var(--et-line-strong);
+  --et-modal-padding: var(--et-space-5);
+  --et-modal-width: 30rem;
+
+  --et-title-font-size: var(--et-text-md);
+
+  /* The hover widget: the well, framed. */
+  --et-tooltip-bg: var(--et-subtle);
+  --et-tooltip-fg: var(--et-fg);
+  --et-tooltip-border: 1px solid var(--et-line-strong);
+  --et-tooltip-padding: 0.25rem 0.5rem;
+  --et-tooltip-font-weight: var(--et-weight-normal);
+
+  /* Badges are a status line's segments: square, upper case, a block of the tone at the
+     start (badge.css). */
+  --et-badge-bg: var(--et-muted);
+  --et-badge-radius: 0px;
+  --et-badge-padding: 0 0.4375rem;
+  --et-badge-font-size: var(--et-theme-caps-size);
+  --et-badge-font-weight: var(--et-weight-bold);
+  --et-badge-transform: uppercase;
+  --et-badge-tracking: 0.04em;
+  --et-badge-height: 1.25rem;
+  --et-chip-height: 1.5rem;
+  --et-chip-bg: var(--et-subtle);
+  --et-chip-border: 1px solid var(--et-line);
+  --et-chip-radius: 2px;
+  --et-chip-font-size: var(--et-text-xs);
+
+  /* Tabs are an editor's: boxes in a strip the colour of a well, the open one the page's
+     colour with a line along its top (tabs.css). */
+  --et-tabs-gap: 0px;
+  --et-tabs-list-bg: var(--et-subtle);
+  --et-tabs-list-border-width: 0;
+  --et-tab-padding: 1rem;
+  --et-tab-radius: 0px;
+  --et-tab-font-weight: var(--et-weight-normal);
+  --et-tab-hover-bg: var(--et-muted);
+  --et-tab-selected-bg: var(--et-bg);
+  --et-tab-indicator-size: 2px;
+
+  /* A table is a listing: no column lines, every other row on the well. */
+  --et-table-cell-padding: 0.375rem 0.75rem;
+  --et-table-header-bg: var(--et-surface);
+  --et-table-header-fg: var(--et-fg-muted);
+  --et-table-header-font-size: var(--et-theme-caps-size);
+  --et-table-header-transform: uppercase;
+  --et-table-header-tracking: var(--et-theme-caps-tracking);
+  --et-table-row-hover-bg: var(--et-muted);
+  --et-table-stripe-bg: var(--et-subtle);
+
+  --et-day-size: 2rem;
+  --et-day-hover-bg: var(--et-subtle);
+
+  --et-link-underline-offset: 0.2em;
+
+  --et-avatar-size: 2.25rem;
+  --et-avatar-radius: 2px;
+  --et-avatar-bg: var(--et-emphasis);
+  --et-avatar-fg: var(--et-fg);
+
+  --et-kbd-border: 1px solid var(--et-line-strong);
+  --et-kbd-fg: var(--et-fg);
+  --et-kbd-shadow: inset 0 -1px 0 var(--et-line-strong);
+
+  /* Code is the buffer itself, with the palette's own syntax colours. */
+  --et-code-bg: var(--et-bg);
+  --et-code-border: 1px solid var(--et-line-strong);
+  --et-code-font-size: 0.8125rem;
+  --et-code-comment-fg: light-dark(#586e75, #839496);
+  --et-code-punctuation-fg: var(--et-fg-muted);
+  --et-code-keyword-fg: light-dark(#667600, #859900);
+  --et-code-string-fg: light-dark(#207c75, #2aa198);
+  --et-code-number-fg: light-dark(#c6337a, #de669a);
+  --et-code-function-fg: light-dark(#2075b0, #5aa6dc);
+  --et-code-deleted-fg: light-dark(#d1302d, #e56961);
+  --et-code-line-number-fg: var(--et-fg-subtle);
+
+  --et-skeleton-shine: color-mix(in srgb, var(--et-bg) 60%, transparent);
+
+  /* An alert is a diagnostic: a line round it, the tone down its edge and under its title. */
+  --et-alert-border-color: var(--et-line-strong);
+  --et-alert-stripe: 3px;
+  --et-alert-tint: 0.45;
+
+  --et-scrollbar-radius: 0px;
+  --et-scrollbar-thumb: light-dark(#c4bfac, #2c5560);
+
+  --et-stepper-indicator-radius: 2px;
+  --et-fab-radius: 2px;
+  --et-carousel-indicator-radius: 0px;
+  --et-chat-scroller-jump-radius: 2px;
+  --et-descriptions-term-transform: uppercase;
+  --et-descriptions-term-tracking: var(--et-theme-caps-tracking);
+}
+
+/* The page is the buffer. */
+:where([data-et-page]) {
+  caret-color: var(--et-accent);
+}
+
+:where(
+  [data-et-page],
+  [data-et-page] *,
+  [data-empty-tortilla-component-name],
+  [data-empty-tortilla-component-name] *
+)::selection {
+  background: light-dark(#e3dcc6, #0f4a5a);
+  color: inherit;
+}
+
+/* Forced colours drop the fills and the inset lines that draw a field's focus, a tab's top
+   rule and a badge's block: give the shapes real edges. */
+@media (forced-colors: active) {
+  :root,
+  [data-et-scope] {
+    --et-tabs-list-border-width: 0 0 1px;
+    --et-badge-border: 1px solid CanvasText;
+  }
+}

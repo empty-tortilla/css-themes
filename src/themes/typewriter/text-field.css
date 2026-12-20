@@ -1,0 +1,12 @@
+/* A field is a line to type on (the properties say so). A field of several lines is ruled
+   paper: a faint line under every line of text, that scrolls with the text. A field that is
+   out of use has its words struck through. */
+[data-empty-tortilla-component-name='text-field'] {
+  textarea[data-part='input'] {
+    background: linear-gradient(transparent calc(100% - 1px), var(--et-line) 0) 0 0 / 100% 1lh
+      repeat-y content-box local;
+  }
+  [data-part='input']:disabled {
+    text-decoration: line-through;
+  }
+}

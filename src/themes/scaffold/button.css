@@ -1,0 +1,25 @@
+/* The plain button is a grey outline: grey edge and words, filled grey with white words under
+   the pointer. Soft is a blue outline: blue edge and words, filled blue with white words
+   under the pointer. Ghost is a link: blue words, underlined under the pointer. */
+empty-tortilla-button {
+  &:not([data-variant]) > [data-empty-tortilla-component-name='button'] {
+    --_et-hover-bg: var(--et-theme-secondary);
+    --_et-hover-fg: var(--et-theme-on-secondary);
+    --_et-active-bg: var(--et-theme-secondary-hover);
+  }
+  &[data-variant='soft'] > [data-empty-tortilla-component-name='button'] {
+    --_et-hover-bg: var(--et-accent);
+    --_et-hover-fg: var(--et-on-accent);
+    --_et-hover-border-color: var(--et-accent);
+    --_et-active-bg: var(--et-button-primary-active-bg);
+  }
+  &[data-variant='ghost'] > [data-empty-tortilla-component-name='button'] {
+    --_et-hover-fg: var(--et-link-hover-fg);
+    --_et-active-bg: transparent;
+    text-underline-offset: 0.2em;
+
+    &[data-state='default']:hover {
+      text-decoration: underline;
+    }
+  }
+}

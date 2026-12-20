@@ -1,0 +1,18 @@
+/* A floating panel is a window, not a dialog: medium corners, its title in a bar one tone
+   up from the panel, at a title's size rather than a dialog headline's. */
+[data-empty-tortilla-component-name='floating-panel'] {
+  --et-modal-radius: var(--et-radius-lg);
+  --et-floating-panel-header-bg: var(--et-theme-container-highest);
+}
+[data-empty-tortilla-component-name='floating-panel']
+  > empty-tortilla-dialog
+  > [data-empty-tortilla-component-name='dialog']
+  > [data-part='overlay']
+  > [data-part='panel']
+  > empty-tortilla-focus-trap
+  > [data-empty-tortilla-component-name='focus-trap']
+  > [data-part='header']
+  > [data-part='title'] {
+  font-size: var(--et-text-lg);
+  line-height: 1.27;
+}

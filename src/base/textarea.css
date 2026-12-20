@@ -1,0 +1,89 @@
+/* Textarea: a text field in its multiline mode, one level down. The box, its states, the
+   <textarea> and the count are drawn by text-field.css; the label, helper and error by the
+   field. What is here is only what a textarea asks for on top:
+
+     - the count shares a line with the helper text (helper at the start, count at the end)
+       instead of taking one of its own;
+     - a textarea told its width (`cols`), or allowed to be dragged wider (`resize` "both" or
+       "horizontal"), keeps that width: the box wraps it, as a native one would;
+     - `data-state="animating"` on the outer element, while an initial value is being typed
+       in (`animate-initial-value`): the box is tinted until the text has landed.
+
+   The height is the textarea's own: `rows`, then whatever the reader drags it to. */
+empty-tortilla-textarea {
+  display: block;
+  min-inline-size: 0;
+}
+
+[data-empty-tortilla-component-name='textarea'] {
+  min-inline-size: 0;
+
+  [data-empty-tortilla-component-name='text-field'] textarea[data-part='input'] {
+  }
+
+  /* The component writes `resize` on the <textarea> as an inline style: that is the only
+     place the mode can be read from. */
+  [data-empty-tortilla-component-name='text-field']
+    [data-part='input-wrapper']:has(
+      > textarea:is([cols], [style*='resize: both'], [style*='resize: horizontal'])
+    ) {
+    inline-size: fit-content;
+    max-inline-size: 100%;
+
+    > textarea[data-part='input'] {
+      flex: none;
+      max-inline-size: 100%;
+    }
+  }
+
+  /* With a count, the field becomes a grid, and its `control` part steps aside so the box
+     and the count can be placed on it. Margins instead of a row gap: a row with nothing in
+     it (no label, no helper) then takes no room at all. */
+  [data-empty-tortilla-component-name='field']:has(> [data-part='control'] > [data-part='count']) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'label label'
+      'box box'
+      'helper count'
+      'error error';
+    gap: 0 var(--et-space-3);
+
+    /* The label's tag is `display: contents` (the library's own inline style): the <label>
+       is the grid item. */
+    > empty-tortilla-label > [data-empty-tortilla-component-name='label'] {
+      grid-area: label;
+      margin-block-end: var(--et-label-gap);
+    }
+    > [data-part='control'] {
+      display: contents;
+    }
+    > [data-part='control'] > [data-part='input-wrapper'] {
+      grid-area: box;
+    }
+    > [data-part='control'] > [data-part='count'] {
+      grid-area: count;
+      align-self: start;
+      justify-self: end;
+      margin-block-start: var(--et-label-gap);
+      white-space: nowrap;
+    }
+    > [data-part='helper'] {
+      grid-area: helper;
+      margin-block-start: var(--et-label-gap);
+    }
+    > [data-part='error'] {
+      grid-area: error;
+      margin-block-start: var(--et-label-gap);
+    }
+  }
+
+  /* An initial value being typed in. The state outlives the last character by a beat, and
+     the box's own transition (text-field.css) eases the tint away. */
+  &[data-state='animating']
+    [data-empty-tortilla-component-name='text-field']
+    [data-part='input-wrapper'] {
+    border-color: var(--et-textarea-animating-border-color, var(--et-field-focus-border-color));
+    background: var(--et-textarea-animating-bg, var(--et-accent-soft));
+  }
+}

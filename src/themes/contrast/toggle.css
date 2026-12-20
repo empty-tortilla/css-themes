@@ -1,0 +1,55 @@
+/* A pressed toggle is the accent, solid, and it carries a mark as well: a corner folded in
+   at its start, in the fill's text colour, so pressed is told by shape too. The mark is laid
+   over the corner and takes no room, so pressing moves nothing. A disabled toggle is dashed
+   (theme.css) and in the disabled colour, not faded. */
+[data-empty-tortilla-component-name='toggle']:not([role='switch']) {
+  position: relative;
+
+  &:is([aria-pressed='true'], [aria-checked='true'])::after {
+    content: '';
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    inline-size: 0.875rem;
+    block-size: 0.875rem;
+    background: var(--et-toggle-on-fg);
+    clip-path: polygon(0 0, 100% 0, 0 100%);
+    pointer-events: none;
+
+    @media (forced-colors: active) {
+      background: CanvasText;
+      forced-color-adjust: none;
+    }
+  }
+  &:is([aria-pressed='true'], [aria-checked='true']):dir(rtl)::after {
+    clip-path: polygon(0 0, 100% 0, 100% 100%);
+  }
+  &[data-state='disabled'] {
+    border-color: var(--et-fg-disabled);
+    background: var(--et-theme-paper);
+    color: var(--et-fg-disabled);
+    opacity: 1;
+  }
+  &[data-state='disabled']::after {
+    background: var(--et-fg-disabled);
+  }
+}
+
+/* A ghost toggle (a toolbar's) keeps an edge until it is pressed, as a ghost button does: a
+   line of ink under it, the accent's under the pointer. */
+empty-tortilla-toggle[data-variant='ghost']
+  > [data-empty-tortilla-component-name='toggle']:not(
+    [role='switch'],
+    [aria-pressed='true'],
+    [aria-checked='true']
+  ) {
+  border-radius: 0;
+  border-block-end-color: var(--et-theme-ink);
+
+  &:hover:not(:disabled, [aria-disabled='true']) {
+    border-block-end-color: var(--et-accent);
+  }
+  &[data-state='disabled'] {
+    border-block-end-color: var(--et-fg-disabled);
+  }
+}

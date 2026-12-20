@@ -1,0 +1,5 @@
+/* A checked row is a chosen answer: tint, a sky edge and a blue ledge along its bottom, drawn
+   inside the row so nothing moves (theme.css's `chosen`). */
+[data-empty-tortilla-component-name='menu-item'][aria-checked='true'] {
+  box-shadow: var(--et-theme-chosen);
+}

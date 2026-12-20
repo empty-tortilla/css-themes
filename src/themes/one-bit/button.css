@@ -1,0 +1,34 @@
+/* A pressed button is inverted: ink fill, paper label. The danger button, drawn in ink, is
+   turned to paper. (The properties keep paper for the pressed fill: the other button-like
+   parts that read them keep an ink label.) */
+[data-empty-tortilla-component-name='button'] {
+  &[data-state='default']:active {
+    background: var(--et-theme-ink);
+    color: var(--et-theme-paper);
+  }
+}
+
+empty-tortilla-button {
+  /* The default button's outline stands four pixels out: the keyboard's ring goes round it. */
+  &[data-variant='primary'] > [data-empty-tortilla-component-name='button']:focus-visible {
+    outline-offset: 6px;
+  }
+  &[data-variant='danger'] > [data-empty-tortilla-component-name='button'] {
+    --_et-hover-shadow: inset 0 0 0 1px var(--et-theme-paper);
+    --_et-active-shadow: none;
+
+    &[data-state='default']:active {
+      background: var(--et-theme-paper);
+      color: var(--et-theme-ink);
+    }
+  }
+  /* Soft: the same button with a dithered edge, a line of 50% grey. */
+  &[data-variant='soft'] > [data-empty-tortilla-component-name='button'] {
+    --_et-hover-shadow: var(--et-theme-thick);
+    border-style: dotted;
+  }
+  /* Ghost: a label with no edge until the pointer is on it. */
+  &[data-variant='ghost'] > [data-empty-tortilla-component-name='button'] {
+    --_et-hover-shadow: var(--et-theme-thick);
+  }
+}

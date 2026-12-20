@@ -1,0 +1,111 @@
+<section class="demo-section">
+  <h2 class="demo-title">Caption, a sorted column, a selected row and a footer</h2>
+  <empty-tortilla-data-table-primitive
+    id="demo-table-orders"
+    label="Tonight's orders"
+    caption="Tonight's orders"
+  ></empty-tortilla-data-table-primitive>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Taller than its box: the header and the footer stay</h2>
+  <div style="--et-table-max-height: 15rem">
+    <empty-tortilla-data-table-primitive
+      id="demo-table-stock"
+      label="Stock"
+    ></empty-tortilla-data-table-primitive>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Loading and empty</h2>
+  <div class="demo-grid">
+    <empty-tortilla-data-table-primitive
+      id="demo-table-loading"
+      label="Deliveries"
+      loading
+    ></empty-tortilla-data-table-primitive>
+    <empty-tortilla-data-table-primitive id="demo-table-loading-text" label="Suppliers" loading>
+      <span slot="loading">Fetching suppliers…</span>
+    </empty-tortilla-data-table-primitive>
+    <empty-tortilla-data-table-primitive
+      id="demo-table-empty"
+      label="Refunds"
+      empty
+      empty-text="No refunds today."
+    ></empty-tortilla-data-table-primitive>
+  </div>
+</section>
+
+<script type="module">
+  // <thead>, <tr> and <td> only survive the parser inside a table or a <template>: the
+  // sections are parsed here and slotted into each shell.
+  const fill = (id, markup) => {
+    const template = document.createElement('template');
+    template.innerHTML = markup;
+    document.getElementById(id).append(template.content);
+  };
+  const end = 'style="text-align: end"';
+  const head = (...cells) => `<thead slot="header"><tr>${cells.join('')}</tr></thead>`;
+  const th = (text, attrs = '') => `<th scope="col" ${attrs}>${text}</th>`;
+  const body = (rows) => `<tbody>${rows.join('')}</tbody>`;
+
+  const orders = [
+    ['212', 'Patio 4', 'Three carnitas, one horchata', '19:42', '$14.50'],
+    ['213', 'Bar 2', 'Six al pastor, two quesadillas', '19:47', '$31.00'],
+    ['214', 'Counter', 'Two barbacoa, agua de jamaica', '19:51', '$12.75'],
+    ['215', 'Delivery', 'Family box, salsa macha', '19:58', '$42.00'],
+  ];
+  fill(
+    'demo-table-orders',
+    head(
+      th('Order'),
+      th('Table'),
+      th('Items'),
+      th('<button type="button">Placed</button>', 'aria-sort="ascending"'),
+      th('<button type="button">Total</button>', `aria-sort="none" ${end}`),
+    ) +
+      body(
+        orders.map(
+          ([id, table, items, placed, total], index) =>
+            `<tr aria-selected="${index === 1}"><th scope="row">${id}</th><td>${table}</td><td>${items}</td><td>${placed}</td><td ${end}>${total}</td></tr>`,
+        ),
+      ) +
+      `<tfoot slot="footer"><tr><td colspan="4">Four orders</td><td ${end}>$100.25</td></tr></tfoot>`,
+  );
+
+  const stock = [
+    ['Masa, blue corn', 'Molino San Pedro', '18 kg'],
+    ['Pork shoulder', 'Carnes Ruiz', '24 kg'],
+    ['Pineapple', 'Mercado Central', '12'],
+    ['Guajillo chile', 'Mercado Central', '3 kg'],
+    ['White onion', 'Mercado Central', '9 kg'],
+    ['Cilantro', 'Huerta Lola', '14 bunches'],
+    ['Limes', 'Huerta Lola', '6 kg'],
+    ['Queso Oaxaca', 'Lácteos del Valle', '5 kg'],
+    ['Hibiscus flowers', 'Mercado Central', '2 kg'],
+  ];
+  fill(
+    'demo-table-stock',
+    head(th('Ingredient'), th('Supplier'), th('In stock', end)) +
+      body(
+        stock.map(
+          ([name, supplier, amount]) =>
+            `<tr><th scope="row">${name}</th><td>${supplier}</td><td ${end}>${amount}</td></tr>`,
+        ),
+      ) +
+      `<tfoot slot="footer"><tr><td colspan="3">Nine ingredients, counted this morning</td></tr></tfoot>`,
+  );
+
+  fill(
+    'demo-table-loading',
+    head(th('Rider'), th('Order'), th('Left at')) +
+      body([
+        '<tr><td>Chuy</td><td>209</td><td>19:31</td></tr>',
+        '<tr><td>Marisol</td><td>211</td><td>19:40</td></tr>',
+        '<tr><td>Beto</td><td>215</td><td>19:58</td></tr>',
+      ]),
+  );
+  fill('demo-table-loading-text', head(th('Supplier'), th('Next delivery')));
+  fill('demo-table-empty', head(th('Order'), th('Reason'), th('Amount', end)));
+</script>

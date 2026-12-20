@@ -1,0 +1,117 @@
+<section class="demo-section demo-room">
+  <h2 class="demo-title">Open</h2>
+  <div class="demo-row">
+    <empty-tortilla-popconfirm
+      default-open
+      data-variant="danger"
+      placement="bottom-start"
+      heading="Cancel order 2048?"
+      description="The kitchen has already started on it."
+      confirm-label="Cancel the order"
+      cancel-label="Keep it"
+    >
+      <empty-tortilla-button slot="trigger" label="Cancel the order"></empty-tortilla-button>
+    </empty-tortilla-popconfirm>
+  </div>
+</section>
+
+<section class="demo-section demo-room">
+  <h2 class="demo-title">A question with nothing to add</h2>
+  <empty-tortilla-popconfirm
+    default-open
+    placement="bottom-start"
+    heading="Send the order to the kitchen?"
+    confirm-label="Send it"
+    cancel-label="Not yet"
+  >
+    <empty-tortilla-button
+      slot="trigger"
+      data-variant="primary"
+      label="Send the order"
+    ></empty-tortilla-button>
+  </empty-tortilla-popconfirm>
+</section>
+
+<section class="demo-section demo-room">
+  <h2 class="demo-title">Answered, and waiting for the page to say it is done</h2>
+  <empty-tortilla-popconfirm
+    id="demo-popconfirm-pending"
+    data-variant="danger"
+    pending-on-confirm
+    placement="bottom-start"
+    heading="Refund table 7?"
+    description="The card is refunded within three days."
+    confirm-label="Refund"
+  >
+    <empty-tortilla-button slot="trigger" label="Refund"></empty-tortilla-button>
+  </empty-tortilla-popconfirm>
+</section>
+
+<section class="demo-section demo-room tall">
+  <h2 class="demo-title">Actions of your own</h2>
+  <div class="demo-row">
+    <empty-tortilla-popconfirm
+      id="demo-popconfirm-actions"
+      default-open
+      placement="bottom-start"
+      heading="The dish is sold out"
+      description="Take it off the menu for tonight, or only for this order?"
+    >
+      <empty-tortilla-button slot="trigger" label="Mole poblano"></empty-tortilla-button>
+      <empty-tortilla-button
+        slot="actions"
+        data-size="sm"
+        data-variant="ghost"
+        label="Leave it"
+      ></empty-tortilla-button>
+      <empty-tortilla-button
+        slot="actions"
+        data-size="sm"
+        label="This order"
+      ></empty-tortilla-button>
+      <empty-tortilla-button
+        slot="actions"
+        data-size="sm"
+        data-variant="primary"
+        label="Tonight"
+      ></empty-tortilla-button>
+    </empty-tortilla-popconfirm>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Closed: press one</h2>
+  <div class="demo-row">
+    <empty-tortilla-popconfirm
+      data-variant="danger"
+      heading="Delete the dish?"
+      confirm-label="Delete"
+    >
+      <empty-tortilla-button
+        slot="trigger"
+        data-variant="danger"
+        label="Delete"
+      ></empty-tortilla-button>
+    </empty-tortilla-popconfirm>
+    <empty-tortilla-popconfirm
+      placement="right"
+      heading="Close the till?"
+      description="Today's report is printed first."
+    >
+      <empty-tortilla-button slot="trigger" label="Close the till"></empty-tortilla-button>
+    </empty-tortilla-popconfirm>
+  </div>
+</section>
+
+<script type="module">
+  // Opened and confirmed, so the demo shows it while it waits: a page calls `resolve()` once
+  // its work is done. (The click does not bubble: the prompts above would take it for a click
+  // outside them, and close.)
+  const pending = document.getElementById('demo-popconfirm-pending');
+  await customElements.whenDefined('empty-tortilla-popconfirm');
+  await pending.componentOnReady?.();
+  pending.open = true;
+  requestAnimationFrame(() => {
+    pending.querySelector('[data-part="confirm-button"]')?.dispatchEvent(new MouseEvent('click'));
+  });
+</script>

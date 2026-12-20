@@ -1,0 +1,52 @@
+/* A window of a role-playing game: the white frame is drawn into the panel itself, its top
+   line a little way down, and the title sits across that line on a patch of the window's
+   black, cut into the frame. The close box is cut into it the same way, at the far end. The
+   alert dialog, the sheet and the command palette are this panel too. */
+[data-empty-tortilla-component-name='dialog'] > [data-part='overlay'] > [data-part='panel'] {
+  border: 0;
+  background: var(--et-theme-window);
+  box-shadow: none;
+
+  @media (forced-colors: active) {
+    border: 4px solid CanvasText;
+    background: Canvas;
+  }
+
+  > empty-tortilla-focus-trap > [data-empty-tortilla-component-name='focus-trap'] {
+    > [data-part='header'] {
+      align-items: flex-start;
+      gap: 0;
+      margin-block: calc(var(--et-modal-padding) * -1) var(--et-space-3);
+
+      > [data-part='title'] {
+        flex: 0 1 auto;
+        margin-inline-start: -0.5rem;
+        padding-inline: 0.5rem;
+        background: var(--et-modal-bg);
+        line-height: 1.25rem;
+      }
+      > [data-part='close-button'] {
+        inline-size: 1.75rem;
+        block-size: 1.25rem;
+        margin-block: 0;
+        margin-inline: auto -0.5rem;
+        background: var(--et-modal-bg);
+        color: var(--et-fg);
+
+        &:hover {
+          background: var(--et-theme-ink);
+          color: var(--et-modal-bg);
+        }
+        > slot-fb:not([hidden]) {
+          inline-size: 0.875rem;
+          block-size: 0.875rem;
+          clip-path: var(--et-theme-cross);
+        }
+      }
+    }
+    /* Under a title in the frame the description is the window's first line. */
+    > [data-part='header'] + [data-part='description'] {
+      margin-block-start: 0;
+    }
+  }
+}

@@ -1,0 +1,48 @@
+/* A button's corners are lopsided (big, small, big, small), and it hops: pointed at, it jumps
+   up on a spring with a little tilt and its block of colour stays put; pressed, it lands on
+   the block. In a group the group's own corners win (they are set corner by corner). */
+[data-empty-tortilla-component-name='button'] {
+  border-radius: var(--et-theme-corner-button);
+  transition:
+    background-color var(--et-duration-fast) var(--et-ease),
+    border-color var(--et-duration-fast) var(--et-ease),
+    color var(--et-duration-fast) var(--et-ease),
+    box-shadow var(--et-duration-fast) var(--et-ease-spring),
+    translate var(--et-duration-fast) var(--et-ease-spring),
+    rotate var(--et-duration-fast) var(--et-ease-spring);
+
+  &[data-state='default']:hover {
+    rotate: -1.5deg;
+  }
+  &[data-state='default']:active {
+    rotate: 0deg;
+  }
+  /* Disabled: it is flat on the page, its block gone, its outline dashed. */
+  &[data-state='disabled'] {
+    border-style: dashed;
+    box-shadow: none;
+  }
+}
+
+empty-tortilla-button {
+  /* Danger stands on a yellow block: a hazard. */
+  &[data-variant='danger'] > [data-empty-tortilla-component-name='button'] {
+    --_et-shadow: 4px 4px 0 var(--et-theme-yellow);
+    --_et-hover-shadow: 4px 7px 0 var(--et-theme-yellow);
+    --_et-active-shadow: 0 0 0 var(--et-theme-yellow);
+  }
+  /* Soft stands on a violet one. */
+  &[data-variant='soft'] > [data-empty-tortilla-component-name='button'] {
+    --_et-shadow: 4px 4px 0 var(--et-theme-violet);
+    --_et-hover-shadow: 4px 7px 0 var(--et-theme-violet);
+    --_et-active-shadow: 0 0 0 var(--et-theme-violet);
+  }
+  /* Ghost has no outline until pointed at: then a dashed one, and it hops like the rest. */
+  &[data-variant='ghost'] > [data-empty-tortilla-component-name='button'] {
+    --_et-hover-border-color: var(--et-theme-ink);
+
+    &[data-state='default']:hover {
+      border-style: dashed;
+    }
+  }
+}

@@ -1,0 +1,102 @@
+<section class="demo-section">
+  <h2 class="demo-title">Columns written as children: a key, a header, a type</h2>
+  <empty-tortilla-data-table
+    id="demo-data-table-column-staff"
+    label="This week's shifts"
+    row-id="name"
+  >
+    <empty-tortilla-data-table-column
+      col-key="name"
+      header="Name"
+      sortable
+    ></empty-tortilla-data-table-column>
+    <empty-tortilla-data-table-column
+      col-key="station"
+      header="Station"
+    ></empty-tortilla-data-table-column>
+    <empty-tortilla-data-table-column
+      col-key="since"
+      header="With us since"
+      type="date"
+      sortable
+    ></empty-tortilla-data-table-column>
+    <empty-tortilla-data-table-column
+      col-key="hours"
+      header="Hours"
+      type="number"
+      sortable
+    ></empty-tortilla-data-table-column>
+    <empty-tortilla-data-table-column
+      col-key="closing"
+      header="Closes"
+      type="boolean"
+    ></empty-tortilla-data-table-column>
+  </empty-tortilla-data-table>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Widths, one column that does not sort, one that is hidden</h2>
+  <empty-tortilla-data-table
+    id="demo-data-table-column-menu"
+    class="demo-medium"
+    label="Menu"
+    sortable
+    paginate
+    page-size="4"
+  >
+    <empty-tortilla-data-table-column
+      col-key="dish"
+      header="Dish"
+      width="220"
+    ></empty-tortilla-data-table-column>
+    <empty-tortilla-data-table-column
+      col-key="price"
+      header="Price (MXN)"
+      type="number"
+      width="140"
+    ></empty-tortilla-data-table-column>
+    <empty-tortilla-data-table-column
+      col-key="note"
+      header="Note"
+      sortable="false"
+    ></empty-tortilla-data-table-column>
+    <empty-tortilla-data-table-column
+      col-key="cost"
+      header="Cost"
+      type="number"
+      col-hidden
+    ></empty-tortilla-data-table-column>
+  </empty-tortilla-data-table>
+</section>
+
+<script type="module">
+  // The rows are data, set as a property. The columns above are all the markup there is.
+  await customElements.whenDefined('empty-tortilla-data-table');
+
+  const staff = document.getElementById('demo-data-table-column-staff');
+  staff.data = [
+    { name: 'Lupita', station: 'Comal', since: '2019-04-02', hours: 38, closing: false },
+    { name: 'Chuy', station: 'Trompo', since: '2021-09-15', hours: 42, closing: true },
+    { name: 'Marisol', station: 'Plancha', since: '2023-01-09', hours: 30, closing: false },
+    { name: 'Beto', station: 'Bar', since: '2024-06-21', hours: 24, closing: true },
+  ];
+  // Sorted by name: one press of its header, once the table has drawn it.
+  const sorted = () => {
+    const button = staff.querySelector('[data-column="name"] [data-part="sort-button"]');
+    if (!button) return requestAnimationFrame(sorted);
+    if (button.getAttribute('data-state') === 'none') {
+      button.click();
+      setTimeout(sorted, 100);
+    }
+  };
+  sorted();
+
+  document.getElementById('demo-data-table-column-menu').data = [
+    { dish: 'Taco al pastor', price: 28, note: 'With pineapple, unless you say no', cost: 9 },
+    { dish: 'Quesadilla de flor', price: 45, note: 'Blue corn', cost: 14 },
+    { dish: 'Tlayuda', price: 120, note: 'For two', cost: 41 },
+    { dish: 'Pozole rojo', price: 95, note: 'Thursdays and Sundays', cost: 30 },
+    { dish: 'Flan de la casa', price: 40, note: 'Gone by nine', cost: 11 },
+    { dish: 'Agua de jamaica', price: 25, note: 'By the litre, 60', cost: 4 },
+  ];
+</script>

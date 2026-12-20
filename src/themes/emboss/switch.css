@@ -1,0 +1,6 @@
+/* On, the groove runs blue, still pressed in; the knob stands in it either way. */
+[data-empty-tortilla-component-name='switch']
+  > [data-part='track']
+  > [data-empty-tortilla-component-name='toggle'][aria-checked='true'] {
+  box-shadow: var(--et-theme-well-fill);
+}

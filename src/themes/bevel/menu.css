@@ -1,0 +1,10 @@
+/* A menu on the page is a window of its own. Inside a panel that floats, the panel is. */
+[data-empty-tortilla-component-name='menu'] {
+  box-shadow: var(--et-theme-window);
+}
+[data-empty-tortilla-component-name='popover']
+  > [data-part='panel']
+  > empty-tortilla-menu
+  > [data-empty-tortilla-component-name='menu'] {
+  box-shadow: none;
+}

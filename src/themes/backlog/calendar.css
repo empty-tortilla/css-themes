@@ -1,0 +1,7 @@
+/* Today is set in blue with a short underline under its number, not boxed. */
+[data-empty-tortilla-component-name='calendar']
+  [data-part='day-button'][data-today='true']:not([aria-disabled='true']) {
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}

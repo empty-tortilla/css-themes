@@ -1,0 +1,14 @@
+/* A side nav is a list of links: where the reader is, the row is bold on grey and a blue bar
+   stands at its start, not the coral line of the tabs. */
+[data-empty-tortilla-component-name='sidebar'] > [data-part='content'] {
+  & a:not([data-empty-tortilla-component-name], & [data-empty-tortilla-component-name] *) {
+    &[aria-current]:not([aria-current='false'])::after {
+      inset-block: 0;
+      inline-size: 4px;
+      block-size: min(1.5rem, 100%);
+      margin-block: auto;
+      border-radius: 6px;
+      background: var(--et-accent);
+    }
+  }
+}

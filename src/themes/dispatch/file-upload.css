@@ -1,0 +1,13 @@
+/* A dropzone is the one field with an edge at rest: grey dashes round the grey, so it reads as
+   a place to put something rather than a box to type in. Pointed at, the dashes darken. */
+[data-empty-tortilla-component-name='file-upload'] [data-part='dropzone'] {
+  &[data-state='default'] {
+    border-color: var(--et-theme-press);
+  }
+  &[data-state='default']:hover {
+    border-color: var(--et-line-strong);
+  }
+  &:focus-visible {
+    border-color: var(--et-accent);
+  }
+}

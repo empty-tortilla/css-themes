@@ -1,0 +1,12 @@
+{
+  "name": "Afterglow",
+  "summary": "A violet night over a neon grid; cyan tubes for edges, sunset-gradient primary buttons, slanted buttons and italic capital titles that glow.",
+  "inspiredBy": "Synthwave and 1980s retro-futurist art",
+  "group": "Movements",
+  "tags": ["neon", "synthwave", "gradient", "slanted"],
+  "fonts": [
+    "https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400..800;1,400..800&display=swap"
+  ],
+  "fontNote": "Exo 2, under the SIL Open Font License.",
+  "order": 410
+}

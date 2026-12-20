@@ -1,0 +1,13 @@
+/* A focused row is filled with the accent: its ring (in the fill's text colour,
+   `--et-item-ring`) is set in from the row's edge (see menu-item.css). */
+[data-empty-tortilla-component-name='listbox-option']:focus-visible {
+  outline-offset: calc(var(--et-ring-width) * -2);
+}
+
+/* Forced colours drop the fill a selected row's tick is drawn with: it is drawn again in the
+   system's text colour. */
+@media (forced-colors: active) {
+  [data-empty-tortilla-component-name='listbox-option']::after {
+    background: CanvasText;
+  }
+}

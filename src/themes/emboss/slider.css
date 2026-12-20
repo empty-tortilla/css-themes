@@ -1,0 +1,59 @@
+/* The track is a groove pressed into the grey, and the fill runs blue along the bottom of
+   it, darker under the groove's upper lip and lighter at its lower one. The shading is an
+   image over the fill's colour, not a shadow, so the cap at the start (which inherits the
+   background) joins the fill with no seam. The thumb is a round knob with a blue bead set in
+   its middle. */
+[data-empty-tortilla-component-name='slider'] {
+  --_et-groove-fill: linear-gradient(
+    to bottom,
+    rgb(0 0 0 / 0.26),
+    rgb(0 0 0 / 0) 45%,
+    rgb(255 255 255 / 0) 75%,
+    rgb(255 255 255 / 0.22)
+  );
+
+  > [data-part='control'] > [data-part='track']::before {
+    box-shadow: var(--et-theme-well-sm);
+  }
+  > [data-part='control'] > [data-part='track'] > [data-part='range'] {
+    background-image: var(--_et-groove-fill);
+  }
+  &[data-orientation='vertical'] {
+    --_et-groove-fill: linear-gradient(
+      to right,
+      rgb(0 0 0 / 0.26),
+      rgb(0 0 0 / 0) 45%,
+      rgb(255 255 255 / 0) 75%,
+      rgb(255 255 255 / 0.22)
+    );
+  }
+
+  > [data-part='control'] > [data-part='track'] > [data-part='thumb']::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    inline-size: 34%;
+    block-size: 34%;
+    margin: auto;
+    border-radius: var(--et-radius-full);
+    background: var(--et-accent);
+    box-shadow: inset 1px 1px 2px rgb(0 0 0 / 0.3);
+    pointer-events: none;
+  }
+}
+
+/* The colour picker's strips are sliders too, but the strip is the track and the thumb is a
+   ring over the colour: no groove pressed under the strip, no bead in the ring. */
+[data-empty-tortilla-component-name='color-picker']
+  :is([data-part='hue-slider'], [data-part='alpha-slider'])
+  > empty-tortilla-slider
+  > [data-empty-tortilla-component-name='slider']
+  > [data-part='control']
+  > [data-part='track'] {
+  &::before {
+    box-shadow: none;
+  }
+  > [data-part='thumb']::after {
+    content: none;
+  }
+}

@@ -1,0 +1,26 @@
+/* A list view: white paper in a blue-grey line, under column headers that stand on a
+   three-line ledge and are parted by a groove. Under the pointer a sortable header's ledge
+   turns orange. The ledge is inset shadows, so the header keeps three pixels clear under
+   its text. */
+[data-empty-tortilla-component-name='data-table-primitive'] {
+  > [data-part='wrapper'] {
+    border-color: var(--et-line-strong);
+  }
+  > [data-part='wrapper'] > [data-part='table'] > thead > tr > th,
+  > [data-part='wrapper'] > [data-part='table'] > thead > tr > td {
+    padding-block-end: calc(0.1875rem + 3px);
+    border-block-end: 0;
+    background: linear-gradient(180deg, light-dark(#f3f5e8, #434447), var(--et-table-header-bg));
+    box-shadow: var(--et-theme-ledge);
+  }
+  > [data-part='wrapper'] > [data-part='table'] > thead > tr > th[aria-sort]:hover {
+    box-shadow: var(--et-theme-ledge-hot);
+  }
+
+  @media (forced-colors: active) {
+    > [data-part='wrapper'] > [data-part='table'] > thead > tr > th,
+    > [data-part='wrapper'] > [data-part='table'] > thead > tr > td {
+      border-block-end: 1px solid CanvasText;
+    }
+  }
+}

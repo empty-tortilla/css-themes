@@ -1,0 +1,10 @@
+/* A meter is a sunken box like a progress bar, its fill glossed the same way. */
+[data-empty-tortilla-component-name='meter'] {
+  > [data-part='meter'] > [data-part='track'] {
+    padding: 1px;
+    box-shadow: inset 1px 1px 0 var(--et-theme-lo);
+  }
+  > [data-part='meter'] > [data-part='track'] > [data-part='fill'] {
+    background: var(--et-theme-gloss), var(--_et-fill);
+  }
+}

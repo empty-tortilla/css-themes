@@ -1,0 +1,10 @@
+{
+  "name": "Clay",
+  "summary": "Puffy pastel shapes with a white sheen inside and a coloured shadow under them: mint buttons, peach cards, a violet that squashes when pressed.",
+  "inspiredBy": "Claymorphism",
+  "group": "Movements",
+  "tags": ["puffy", "pastel", "rounded", "playful", "bouncy"],
+  "fonts": ["https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&display=swap"],
+  "fontNote": "Fredoka, under the SIL Open Font License.",
+  "order": 403
+}

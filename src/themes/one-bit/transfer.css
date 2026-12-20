@@ -1,0 +1,6 @@
+/* Each row's box is crossed when checked, as a checkbox is. */
+[data-empty-tortilla-component-name='transfer']
+  [data-empty-tortilla-component-name='listbox-option'] {
+  --et-check-mark: var(--et-theme-cross);
+  --et-check-mark-scale: 0.86;
+}

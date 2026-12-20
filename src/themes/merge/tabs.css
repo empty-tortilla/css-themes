@@ -1,0 +1,60 @@
+/* The tabs: a tall bar ruled along its foot; a tab is a rounded patch of grey under the
+   pointer, standing in the middle of the bar; the open one is set in bold, with the coral
+   line on the rule beneath it. A count in a tab is a grey counter, whatever its tone.
+
+   In a column the tabs are a list of links: the open one is a grey row with a blue bar in the
+   gutter before it, and there is no rule beside the panel. */
+[data-empty-tortilla-component-name='tabs'] {
+  > [data-part='list']:not([aria-orientation='vertical']) {
+    /* A line drawn inside the box, not a border: the coral indicator lies over it. */
+    box-shadow: inset 0 -1px 0 var(--et-line);
+
+    [data-part='tab'][data-state='selected'] {
+      font-weight: var(--et-weight-bold);
+    }
+  }
+
+  > [data-part='list']
+    [data-part='tab']
+    empty-tortilla-badge
+    > [data-empty-tortilla-component-name='badge'] {
+    --_et-bg: var(--et-theme-counter);
+    --_et-fg: var(--et-fg);
+    --_et-border: 1px solid transparent;
+
+    padding-inline: 0.375rem;
+    font-weight: var(--et-weight-medium);
+  }
+
+  > [data-part='list'][aria-orientation='vertical'] {
+    gap: 2px;
+    padding-inline-start: var(--et-space-2);
+
+    &::before {
+      content: none;
+    }
+    > [data-part='indicator'] {
+      display: none;
+    }
+    [data-part='tab'] {
+      min-inline-size: 10rem;
+    }
+    [data-part='tab'][data-state='selected'] {
+      background: var(--et-theme-row-current);
+      font-weight: var(--et-weight-bold);
+    }
+    [data-part='tab'][data-state='selected']:hover {
+      background: var(--et-theme-row-hover);
+    }
+    [data-part='tab'][data-state='selected']::after {
+      content: '';
+      inset-block: 0;
+      inset-inline: calc(var(--et-space-2) * -1) auto;
+      inline-size: 4px;
+      block-size: min(1.5rem, 100%);
+      margin-block: auto;
+      border-radius: 6px;
+      background: var(--et-accent);
+    }
+  }
+}

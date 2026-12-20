@@ -1,0 +1,98 @@
+/* Tabs are folders. In a row they stand on a grey rule: the ones not chosen are grey, a
+   little shorter, with their names as links; the chosen one is white, framed on three sides,
+   and covers the rule where it stands, so it opens into its panel (tab-panel.css frames the
+   rest). The rule is an inset shadow, under the tabs: the row scrolls, and would cut a tab
+   that reached over a border.
+
+   The keyboard turns a tab yellow with a black line along its foot. */
+[data-empty-tortilla-component-name='tabs'] {
+  > [data-part='list']:not([aria-orientation='vertical']) {
+    align-items: flex-end;
+    box-shadow: inset 0 -1px 0 var(--et-tabs-list-border-color);
+
+    [data-part='tab'] {
+      margin-block: 0.3125rem 1px;
+      background: var(--et-theme-grey);
+      text-decoration-line: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.1578em;
+
+      &[data-state='default']:hover {
+        background: var(--et-theme-grey-hover);
+        text-decoration-thickness: max(3px, 0.1875rem, 0.12em);
+      }
+      &[data-state='selected'] {
+        min-block-size: calc(var(--et-tab-height) + 0.3125rem + 1px);
+        margin-block: 0;
+        border: 1px solid var(--et-tabs-list-border-color);
+        border-block-end: 0;
+        background: var(--et-tab-selected-bg);
+        text-decoration-line: none;
+      }
+    }
+
+    /* The "more" button of tabs folded into a menu is one more grey folder. */
+    [data-empty-tortilla-component-name='overflow-list']
+      [data-part='more']
+      > empty-tortilla-popover
+      > [data-empty-tortilla-component-name='popover']
+      > [data-part='trigger']
+      > [data-part='trigger-button'] {
+      --_et-bg: var(--et-theme-grey);
+      --_et-hover-bg: var(--et-theme-grey-hover);
+      --_et-active-bg: var(--et-theme-grey-hover);
+
+      margin-block: 0.3125rem 1px;
+      text-decoration-line: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.1578em;
+
+      &[data-selected='true'] {
+        --_et-bg: var(--et-tab-selected-bg);
+        --_et-hover-bg: var(--et-tab-selected-bg);
+        --_et-active-bg: var(--et-tab-selected-bg);
+
+        min-block-size: calc(var(--et-tab-height) + 0.3125rem + 1px);
+        margin-block: 0;
+        border: 1px solid var(--et-tabs-list-border-color);
+        border-block-end: 0;
+        text-decoration-line: none;
+      }
+    }
+  }
+
+  /* In a column: the names as links, the chosen one in the text's colour with a blue bar at
+     its start. */
+  > [data-part='list'][aria-orientation='vertical'] [data-part='tab'] {
+    border-inline-start: 5px solid transparent;
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.1578em;
+
+    &[data-state='default']:hover {
+      background: transparent;
+      text-decoration-thickness: max(3px, 0.1875rem, 0.12em);
+    }
+    &[data-state='selected'] {
+      border-inline-start-color: var(--et-accent);
+      text-decoration-line: none;
+    }
+  }
+
+  /* Raised over the chosen and hovered tabs above with :is() and :not(), so the yellow wins. */
+  > [data-part='list'] [data-part='tab']:focus-visible:is([data-state]):not([hidden]),
+  > [data-part='list']
+    [data-empty-tortilla-component-name='overflow-list']
+    [data-part='more']
+    > empty-tortilla-popover
+    > [data-empty-tortilla-component-name='popover']
+    > [data-part='trigger']
+    > [data-part='trigger-button']:focus-visible {
+    outline: 3px solid transparent;
+    outline-offset: -3px;
+    background: var(--et-theme-focus);
+    box-shadow: inset 0 -4px 0 var(--et-theme-focus-line);
+    color: var(--et-theme-focus-fg);
+    text-decoration-line: none;
+  }
+}

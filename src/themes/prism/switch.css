@@ -1,0 +1,22 @@
+/* The thumb is a ring as tall as the thin track, laid over its end: grey around an off
+   switch, blue around an on one, and a shade darker under the pointer. */
+[data-empty-tortilla-component-name='switch'] {
+  > [data-part='track'] > [data-empty-tortilla-component-name='toggle'] {
+    &:hover:not(:disabled, [aria-readonly='true']) > [data-part='thumb'] {
+      box-shadow: inset 0 0 0 2px var(--et-fg);
+    }
+    &[aria-checked='true'] > [data-part='thumb'] {
+      box-shadow: inset 0 0 0 2px var(--et-switch-checked-bg);
+    }
+    &[aria-checked='true']:hover:not(:disabled, [aria-readonly='true']) {
+      --_et-bg: var(--et-accent-hover);
+
+      > [data-part='thumb'] {
+        box-shadow: inset 0 0 0 2px var(--et-accent-hover);
+      }
+    }
+  }
+  > empty-tortilla-label > [data-empty-tortilla-component-name='label'] {
+    color: var(--et-fg);
+  }
+}

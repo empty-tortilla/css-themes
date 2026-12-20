@@ -1,0 +1,38 @@
+/* A popconfirm is a small panel: its question is the title bar, black across the top inside
+   the frame, and the button that confirms is the default one, with the return key's arrow. */
+[data-empty-tortilla-component-name='popconfirm']
+  > empty-tortilla-popover
+  > [data-empty-tortilla-component-name='popover']
+  > [data-part='panel']
+  > [data-part='prompt'] {
+  > [data-part='heading'] {
+    margin: calc(var(--et-popconfirm-padding, var(--et-space-4)) * -1)
+      calc(var(--et-popconfirm-padding, var(--et-space-4)) * -1) var(--et-space-3);
+    padding: 0.375rem var(--et-space-3);
+    background: var(--et-theme-title);
+    color: var(--et-theme-on-title);
+    font-size: var(--et-text-sm);
+    font-weight: var(--et-weight-bold);
+    text-align: center;
+  }
+  > [data-part='actions'] > [data-part='confirm-button'] {
+    font-weight: var(--et-weight-bold);
+
+    &::after {
+      content: '';
+      flex: none;
+      inline-size: 0.8125em;
+      block-size: 0.625em;
+      background: currentColor;
+      clip-path: var(--et-theme-return);
+
+      @media (forced-colors: active) {
+        background: ButtonText;
+        forced-color-adjust: none;
+      }
+    }
+    &:dir(rtl)::after {
+      scale: -1 1;
+    }
+  }
+}

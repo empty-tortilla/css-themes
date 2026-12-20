@@ -1,0 +1,17 @@
+/* The two buttons stand on the ledge a dialog's actions do (dialog.css), out to the panel's
+   edges. */
+[data-empty-tortilla-component-name='popconfirm']
+  > empty-tortilla-popover
+  > [data-empty-tortilla-component-name='popover']
+  > [data-part='panel']
+  > [data-part='prompt']
+  > [data-part='actions'] {
+  --_et-pad: var(--et-popconfirm-padding, var(--et-space-4));
+
+  margin: var(--et-space-4) calc(var(--_et-pad) * -1) calc(var(--_et-pad) * -1);
+  padding: var(--et-space-3) var(--_et-pad);
+  border-block-start: var(--et-border-width) var(--et-border-style) var(--et-line);
+  border-end-start-radius: calc(var(--et-popup-radius) - var(--et-border-width));
+  border-end-end-radius: calc(var(--et-popup-radius) - var(--et-border-width));
+  background: var(--et-theme-ledge);
+}

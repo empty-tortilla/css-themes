@@ -1,0 +1,8 @@
+/* Chips are cut-out shapes, lopsided and a little crooked, alternately one way and the other. */
+[data-empty-tortilla-component-name='chip'] {
+  border-radius: 0.875rem 0.25rem;
+  rotate: 1deg;
+}
+empty-tortilla-chip:nth-of-type(even) > [data-empty-tortilla-component-name='chip'] {
+  rotate: -1.5deg;
+}

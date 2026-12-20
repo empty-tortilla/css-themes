@@ -1,0 +1,33 @@
+/* A switch is a ruled slot with a block in it and its state written in the room the block
+   leaves: [■  OFF], and on, the slot in inverse video: [ON  ■]. The word is the track's
+   ::after, skipped by a screen reader (the switch says on or off itself). Its label is the
+   setting's name, in the case it was written in. */
+[data-empty-tortilla-component-name='switch'] {
+  > empty-tortilla-label > [data-empty-tortilla-component-name='label'] {
+    text-transform: none;
+    letter-spacing: normal;
+  }
+  > [data-part='track'] > [data-empty-tortilla-component-name='toggle'] {
+    &::after {
+      content: 'OFF' / '';
+      position: absolute;
+      inset-block: 0;
+      inset-inline-end: 0.3125rem;
+      display: grid;
+      place-items: center;
+      color: var(--et-fg-muted);
+      font-family: var(--et-font);
+      font-size: 0.625rem;
+      font-weight: var(--et-weight-bold);
+      letter-spacing: 0.04em;
+      line-height: 1;
+      text-shadow: none;
+      pointer-events: none;
+    }
+    &[aria-checked='true']::after {
+      content: 'ON' / '';
+      inset-inline: 0.375rem auto;
+      color: var(--et-bg);
+    }
+  }
+}

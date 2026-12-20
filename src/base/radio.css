@@ -1,0 +1,120 @@
+/* Radio: the native <input type="radio">, redrawn. The circle is the input itself
+   (`appearance: none`), so the arrow keys, the set's one Tab stop and the screen reader's
+   "checked" stay the browser's; the dot is its ::before.
+
+   It is the checkbox's circle: the `--et-check-*` family gives it its size, edge and fills,
+   and `--et-radio-dot-size` the dot, as a share of the circle. `--et-radio-radius` makes it
+   something other than round.
+
+   Checked is read from `:checked`: `data-state` says `disabled`, `readonly` or `focused`
+   instead of `checked` when the radio is one of those.
+
+   The text beside the circle is a checkbox's: `--et-choice-label-*` (checkbox.css). */
+empty-tortilla-radio {
+  display: block;
+  min-inline-size: 0;
+}
+
+[data-empty-tortilla-component-name='radio'] {
+  /* The label's values where the radio stands, handed to the text beside the circle below. */
+  --_et-label-fg: var(--et-label-fg);
+  --_et-label-font: var(--et-label-font);
+  --_et-label-font-size: var(--et-label-font-size);
+  --_et-label-transform: var(--et-label-transform);
+  --_et-label-tracking: var(--et-label-tracking);
+
+  /* The circle and its label, on one line. */
+  [data-part='field'] {
+    --et-label-fg: var(--et-choice-label-fg, var(--_et-label-fg));
+    --et-label-font: var(--et-choice-label-font, var(--_et-label-font));
+    --et-label-font-size: var(--et-choice-label-font-size, var(--_et-label-font-size));
+    --et-label-transform: var(--et-choice-label-transform, var(--_et-label-transform));
+    --et-label-tracking: var(--et-choice-label-tracking, var(--_et-label-tracking));
+    /* One line of the text, and how far past it the circle stands beyond its one pixel (see
+       checkbox.css): the text moves down by that much, and the row grows with the circle. */
+    --_et-line: calc(var(--et-label-font-size) * var(--et-leading-tight));
+    --_et-past: max(0px, calc((var(--et-check-size) - var(--_et-line)) / 2 - 1px));
+
+    display: flex;
+    align-items: flex-start;
+    gap: var(--et-space-2);
+  }
+
+  [data-part='input'] {
+    appearance: none;
+    position: relative;
+    display: block;
+    flex: none;
+    inline-size: var(--et-check-size);
+    block-size: var(--et-check-size);
+    margin: 0;
+    /* Centred on the first line of the label, whatever the label's size. */
+    margin-block-start: calc((var(--_et-line) - var(--et-check-size)) / 2 + var(--_et-past));
+    border: var(--et-check-border-width) var(--et-border-style) var(--et-check-border-color);
+    border-radius: var(--et-radio-radius, var(--et-radius-full));
+    background: var(--et-check-bg);
+    box-shadow: var(--et-check-shadow);
+    color: var(--et-check-checked-fg);
+    cursor: pointer;
+    transition:
+      background-color var(--et-duration-fast) var(--et-ease),
+      border-color var(--et-duration-fast) var(--et-ease);
+
+    /* The dot: a share of the circle, in its centre. */
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      inline-size: var(--et-radio-dot-size);
+      block-size: var(--et-radio-dot-size);
+      margin: auto;
+      border-radius: inherit;
+      background: currentColor;
+      scale: 0;
+      transition: scale var(--et-duration-fast) var(--et-ease-spring);
+
+      /* Forced colours drop fills: the dot keeps one, in the system's text colour. */
+      @media (forced-colors: active) {
+        background: CanvasText;
+        forced-color-adjust: none;
+      }
+    }
+    &:hover:not(:disabled) {
+      border-color: var(--et-check-hover-border-color);
+    }
+    &:checked,
+    &:checked:hover:not(:disabled) {
+      border-color: var(--et-check-checked-border-color);
+      background: var(--et-check-checked-bg);
+    }
+    &:checked::before {
+      scale: 1;
+    }
+    &:disabled {
+      opacity: var(--et-disabled-opacity);
+      cursor: not-allowed;
+    }
+    /* `:where`: a theme's own rule for the circle's shadow still wins. */
+    &:where(:focus-visible) {
+      box-shadow: var(--et-check-focus-shadow);
+    }
+  }
+  /* Read-only: it can be focused and read, not changed. */
+  [data-part='field'][data-state='readonly'] > [data-part='input'] {
+    cursor: default;
+  }
+
+  [data-part='field'] [data-empty-tortilla-component-name='label'] {
+    font-weight: var(--et-choice-label-font-weight, var(--et-weight-normal));
+    cursor: pointer;
+  }
+  [data-part='field'] :where([data-empty-tortilla-component-name='label']) {
+    margin-block-start: var(--_et-past);
+  }
+  [data-part='field'][data-state='disabled'] [data-empty-tortilla-component-name='label'] {
+    cursor: not-allowed;
+  }
+  [data-part='field'][data-state='readonly'] [data-empty-tortilla-component-name='label'] {
+    cursor: default;
+  }
+}

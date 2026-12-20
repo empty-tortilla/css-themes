@@ -1,0 +1,38 @@
+<section class="demo-section">
+  <h2 class="demo-title">A ticker (it stands still, and scrolls by hand, under reduced motion)</h2>
+  <empty-tortilla-marquee class="demo-medium" speed="50" aria-label="Today at the taquería">
+    <span>Taco Tuesday: two for one on al pastor</span>
+    <span>Fresh horchata every morning</span>
+    <span>The kitchen is open until 11 pm</span>
+    <span>Birria on Fridays, from noon until it runs out</span>
+  </empty-tortilla-marquee>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">With a pause button</h2>
+  <empty-tortilla-marquee class="demo-medium" controls speed="50" aria-label="Orders up">
+    <span>Order 1042 is ready at the counter</span>
+    <span>Order 1043: six carnitas, on the grill</span>
+    <span>Order 1044: rider on the way</span>
+  </empty-tortilla-marquee>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Paused, the other way, with components in it</h2>
+  <empty-tortilla-marquee
+    class="demo-medium"
+    controls
+    paused
+    direction="right"
+    gap="12"
+    aria-label="Salsas"
+  >
+    <empty-tortilla-chip label="Salsa verde"></empty-tortilla-chip>
+    <empty-tortilla-chip label="Salsa roja"></empty-tortilla-chip>
+    <empty-tortilla-chip label="Salsa macha"></empty-tortilla-chip>
+    <empty-tortilla-chip label="Pico de gallo"></empty-tortilla-chip>
+    <empty-tortilla-chip label="Habanero"></empty-tortilla-chip>
+    <empty-tortilla-chip label="Chipotle"></empty-tortilla-chip>
+    <empty-tortilla-chip label="Guacamole"></empty-tortilla-chip>
+  </empty-tortilla-marquee>
+</section>

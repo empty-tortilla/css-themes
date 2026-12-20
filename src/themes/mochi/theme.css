@@ -1,0 +1,453 @@
+/* Mochi: kawaii stationery. Pastel pink, mint, lavender and butter on a milk-white page, and
+   plum where another theme would use black: the text, the lines, the marks. Everything is
+   round (pills, 24px corners) and drawn like a sticker: a flat pastel fill, a fat two-pixel
+   outline a shade darker than the fill, never black, and a soft shadow in the fill's own
+   colour under it. No sheen, no bevel: a shape is a coloured sticker with a line round it.
+
+   The small marks are the theme: the checkbox is ticked with a heart and the rating is in
+   hearts, the switch has a face when it is on, the primary button wears a sparkle, rules are
+   dotted. Things hop when pointed at and squish when pressed (button.css, switch.css), and
+   keep still under reduced motion.
+
+   The dark scheme is a plum night sky with a few stars in it, the pastels the same. */
+:where(:root, [data-et-scope]) {
+  /* ── The pastels ────────────────────────────────────────────────────────────────────────
+     Each fill, and the darker shade of it its outline is drawn in. */
+  --et-theme-pink: light-dark(#ffd3e4, #ffa8cb);
+  --et-theme-pink-line: light-dark(#e8528f, #e2779f);
+  --et-theme-pink-wash: light-dark(#ffeef5, #4d2a55);
+  --et-theme-mint: light-dark(#cff5e3, #8fe3bd);
+  --et-theme-mint-line: light-dark(#2fae7a, #5fbf96);
+  --et-theme-lavender: light-dark(#ece4ff, #46294f);
+  --et-theme-lavender-line: light-dark(#9670ea, #b49cf0);
+  --et-theme-butter: light-dark(#fff1b8, #ffe08a);
+  --et-theme-butter-line: light-dark(#e3b000, #f5c542);
+  /* Softer outlines, for what is a frame and not a control: a card, a menu, a dialog. */
+  --et-theme-frame-line: light-dark(#f3c3d8, #6e4b78);
+  /* The soft shadows, each in the colour of what casts it. */
+  --et-theme-glow-pink: light-dark(rgb(232 82 143 / 0.3), rgb(255 140 190 / 0.18));
+  --et-theme-glow-lavender: light-dark(rgb(150 112 234 / 0.3), rgb(10 0 18 / 0.55));
+  /* The four-pointed sparkle and the heart, as shapes to cut a box to. */
+  --et-theme-sparkle: polygon(
+    50% 0%,
+    58% 31%,
+    69% 42%,
+    100% 50%,
+    69% 58%,
+    58% 69%,
+    50% 100%,
+    42% 69%,
+    31% 58%,
+    0% 50%,
+    31% 42%,
+    42% 31%
+  );
+  --et-theme-heart: polygon(
+    50% 95%,
+    38% 84%,
+    24% 71%,
+    12% 58%,
+    5% 47%,
+    2% 36%,
+    3% 25%,
+    8% 15%,
+    16% 8%,
+    26% 5%,
+    36% 7%,
+    44% 12%,
+    50% 20%,
+    56% 12%,
+    64% 7%,
+    74% 5%,
+    84% 8%,
+    92% 15%,
+    97% 25%,
+    98% 36%,
+    95% 47%,
+    88% 58%,
+    76% 71%,
+    62% 84%
+  );
+  /* The stars on the night page (none by day). */
+  --et-theme-star: light-dark(transparent, #fff4d6);
+  --et-theme-star-pink: light-dark(transparent, #ffc2da);
+
+  /* ── Colour ─────────────────────────────────────────────────────────────────────────── */
+  --et-bg: light-dark(#fffaf6, #2b1633);
+  --et-surface: light-dark(#ffffff, #3a2143);
+  --et-subtle: light-dark(#fff3f7, #331b3b);
+  --et-muted: light-dark(#fbe3ee, #46294f);
+  --et-emphasis: light-dark(#f6d5e4, #573462);
+
+  --et-fg: light-dark(#3a1638, #fff3f9);
+  --et-fg-muted: light-dark(#5e2d58, #f3dcec);
+  --et-fg-subtle: light-dark(#7a4a73, #dcbdd3);
+  --et-fg-disabled: light-dark(#bb9db4, #8f6f8f);
+  --et-fg-hover: light-dark(#5e2d58, #f3dcec);
+
+  --et-line: light-dark(#f3c3d8, #5e3d68);
+  --et-line-strong: light-dark(#a35f9b, #b48cc4);
+
+  /* Bubblegum: the one strong colour. What reads on it is plum, in both schemes. */
+  --et-accent: light-dark(#e8528f, #ffa8cb);
+  --et-accent-hover: light-dark(#dc4483, #ffbdd8);
+  --et-on-accent: #2b0e29;
+  --et-accent-fg: light-dark(#ad2d68, #ffb8d5);
+  --et-accent-soft: light-dark(#ffe6f0, #5a2f58);
+  --et-ring: light-dark(#8a62e6, #c7b3ff);
+
+  --et-danger: light-dark(#ec4c66, #ff9aac);
+  --et-danger-hover: light-dark(#e03a56, #ffb3c0);
+  --et-on-danger: #2b0e29;
+  --et-danger-fg: light-dark(#b8263f, #ffb3c0);
+  --et-danger-soft: light-dark(#ffe0e5, #5a2a40);
+
+  --et-success: light-dark(#1f9c68, #8fe3bd);
+  --et-success-hover: light-dark(#198c5c, #a5ecca);
+  --et-on-success: #2b0e29;
+  --et-success-fg: light-dark(#16754d, #a5ecca);
+  --et-success-soft: light-dark(#ddf7ea, #1f4a42);
+
+  --et-warning: light-dark(#b97c00, #ffd98a);
+  --et-warning-hover: light-dark(#a86f00, #ffe3a6);
+  --et-on-warning: #2b0e29;
+  --et-warning-fg: light-dark(#8a5c00, #ffe09c);
+  --et-warning-soft: light-dark(#fff1c4, #54402e);
+
+  --et-info: light-dark(#9670ea, #c7b3ff);
+  --et-info-hover: light-dark(#8a62e6, #d4c4ff);
+  --et-on-info: #2b0e29;
+  --et-info-fg: light-dark(#6d45c9, #d4c4ff);
+  --et-info-soft: light-dark(#ece4ff, #3f3466);
+
+  --et-highlight: light-dark(#fff0a8, #6d4f1c);
+
+  --et-cat-1: light-dark(#e8528f, #ffa8cb);
+  --et-cat-2: light-dark(#1f9c68, #8fe3bd);
+  --et-cat-3: light-dark(#9670ea, #c7b3ff);
+  --et-cat-4: light-dark(#c99000, #ffe08a);
+  --et-cat-5: light-dark(#3f9fd8, #9fd8ff);
+  --et-cat-6: light-dark(#f0803f, #ffc09a);
+  --et-cat-7: light-dark(#7a4a73, #e6c3dd);
+  --et-cat-8: light-dark(#ec4c66, #ff9aac);
+
+  --et-overlay: light-dark(rgb(58 22 56 / 0.28), rgb(16 4 20 / 0.6));
+  --et-overlay-backdrop: blur(2px);
+
+  /* ── Depth: soft shadows in pink and lavender, never grey ───────────────────────────── */
+  --et-shadow-color: var(--et-theme-glow-pink);
+  --et-shadow-sm: 0 3px 8px -3px var(--et-theme-glow-pink);
+  --et-shadow:
+    0 10px 24px -8px var(--et-theme-glow-pink), 0 3px 8px -3px var(--et-theme-glow-lavender);
+  --et-shadow-up: 0 -10px 30px -8px var(--et-theme-glow-pink);
+  --et-shadow-lg:
+    0 24px 48px -14px var(--et-theme-glow-pink), 0 8px 18px -8px var(--et-theme-glow-lavender);
+
+  /* ── Shape: round. Pills for controls, 24px for what holds them ────────────────────── */
+  --et-radius-sm: 8px;
+  --et-radius: 14px;
+  --et-radius-lg: 24px;
+  --et-radius-xl: 28px;
+  --et-border-width: 2px;
+
+  /* ── Type: a round face, never thin ─────────────────────────────────────────────────── */
+  --et-font: 'M PLUS Rounded 1c', ui-rounded, sans-serif;
+  --et-font-heading: var(--et-font);
+  --et-weight-normal: 500;
+  --et-weight-medium: 700;
+  --et-weight-bold: 800;
+  --et-heading-weight: 800;
+  --et-heading-tracking: 0.01em;
+  --et-leading: 1.6;
+
+  /* ── Motion: springy ───────────────────────────────────────────────────────────────── */
+  --et-duration-fast: 120ms;
+  --et-duration: 200ms;
+  --et-duration-slow: 360ms;
+  --et-ease: cubic-bezier(0.3, 0.7, 0.4, 1);
+  --et-ease-out: cubic-bezier(0.2, 0.9, 0.3, 1);
+  --et-ease-spring: cubic-bezier(0.34, 1.8, 0.5, 1);
+
+  /* ── Focus: a lavender ring, a little away from the thing ───────────────────────────── */
+  --et-ring-width: 3px;
+  --et-ring-offset: 2px;
+
+  --et-disabled-opacity: 0.5;
+
+  /* ── Controls ───────────────────────────────────────────────────────────────────────── */
+  --et-control-height: 2.375rem;
+  --et-control-height-lg: 2.875rem;
+  --et-control-padding: 1.125rem;
+  --et-control-font-weight: 700;
+
+  /* Buttons are pills: a lavender one, a pink primary with a sparkle on it (button.css), a
+     mint soft one, a coral danger. Each outlined a shade darker and casting its colour;
+     pointed at, it hops up; pressed, it squishes. */
+  --et-button-radius: var(--et-radius-full);
+  --et-button-bg: var(--et-theme-lavender);
+  --et-button-fg: var(--et-fg);
+  --et-button-border-color: var(--et-theme-lavender-line);
+  --et-button-font-weight: 700;
+  --et-button-shadow: 0 5px 12px -6px var(--et-theme-glow-lavender);
+  --et-button-hover-bg: light-dark(#e3d8ff, #573462);
+  --et-button-hover-fg: var(--et-fg);
+  --et-button-hover-shadow: 0 9px 16px -7px var(--et-theme-glow-lavender);
+  --et-button-hover-translate: 0 -2px;
+  --et-button-active-bg: light-dark(#dacdfd, #4d2a55);
+  --et-button-active-shadow: 0 2px 6px -3px var(--et-theme-glow-lavender);
+  --et-button-active-translate: 0 1px;
+  --et-button-primary-bg: var(--et-theme-pink);
+  --et-button-primary-fg: #2b0e29;
+  --et-button-primary-border-color: var(--et-theme-pink-line);
+  --et-button-primary-shadow: 0 5px 12px -5px var(--et-theme-glow-pink);
+  --et-button-primary-hover-bg: light-dark(#ffc4da, #ffbdd8);
+  --et-button-primary-hover-shadow: 0 10px 18px -7px var(--et-theme-glow-pink);
+  --et-button-primary-active-bg: light-dark(#ffb8d3, #ff97c1);
+  --et-button-primary-active-shadow: 0 2px 6px -3px var(--et-theme-glow-pink);
+  --et-button-soft-bg: var(--et-theme-mint);
+  --et-button-soft-fg: light-dark(#3a1638, #2b0e29);
+  --et-button-soft-border-color: var(--et-theme-mint-line);
+  --et-button-soft-hover-bg: light-dark(#bdf0d8, #a5ecca);
+  --et-button-danger-bg: light-dark(#ffe0e5, #5a2a40);
+  --et-button-danger-fg: var(--et-danger-fg);
+  --et-button-danger-border-color: var(--et-danger);
+  --et-button-danger-hover-bg: light-dark(#ffd0d8, #6b3049);
+  --et-button-ghost-fg: var(--et-fg);
+  --et-button-ghost-hover-bg: var(--et-theme-pink-wash);
+
+  --et-icon-button-radius: var(--et-radius-full);
+  --et-icon-button-hover-bg: var(--et-theme-pink-wash);
+  --et-icon-button-active-bg: var(--et-muted);
+
+  /* A pressed toggle is a pink sticker. */
+  --et-toggle-on-bg: var(--et-theme-pink);
+  --et-toggle-on-fg: #2b0e29;
+  --et-toggle-on-border-color: var(--et-theme-pink-line);
+  --et-toggle-on-hover-bg: light-dark(#ffc4da, #ffbdd8);
+
+  /* Fields are white pockets with a lavender outline that turns pink when you type. */
+  --et-field-bg: light-dark(#ffffff, #2f1937);
+  --et-field-border-color: var(--et-theme-lavender-line);
+  --et-field-placeholder: var(--et-fg-subtle);
+  --et-field-hover-border-color: var(--et-theme-pink-line);
+  --et-field-hover-bg: light-dark(#fffafc, #351d3e);
+  --et-field-focus-border-color: var(--et-accent);
+  --et-field-focus-shadow: 0 6px 14px -8px var(--et-theme-glow-pink);
+  --et-field-readonly-bg: var(--et-subtle);
+  --et-field-adornment-fg: var(--et-fg-subtle);
+
+  --et-label-font-weight: 700;
+  --et-helper-fg: var(--et-fg-subtle);
+
+  /* A checkbox is a round-cornered box; ticked, it fills with pink and a heart. */
+  --et-check-size: 1.125rem;
+  --et-check-radius: 7px;
+  --et-check-bg: light-dark(#ffffff, #2f1937);
+  --et-check-border-width: 2px;
+  --et-check-border-color: var(--et-theme-lavender-line);
+  --et-check-hover-border-color: var(--et-theme-pink-line);
+  --et-check-checked-bg: var(--et-accent);
+  --et-check-checked-border-color: var(--et-accent);
+  --et-check-checked-fg: light-dark(#ffffff, #2b0e29);
+  --et-check-mark: var(--et-theme-heart);
+  --et-check-mark-scale: 0.72;
+  --et-radio-dot-size: 45%;
+
+  /* A switch: lavender while off, bubblegum while on, its round white thumb smiling when on
+     (switch.css). */
+  --et-switch-width: 2.875rem;
+  --et-switch-height: 1.625rem;
+  --et-switch-padding: 2px;
+  --et-switch-bg: var(--et-theme-lavender);
+  --et-switch-border: 2px solid var(--et-theme-lavender-line);
+  --et-switch-checked-bg: var(--et-accent);
+  --et-switch-checked-border-color: light-dark(#c93d78, #e2779f);
+  --et-switch-thumb-bg: light-dark(#ffffff, #fff3f9);
+  --et-switch-thumb-checked-bg: light-dark(#ffffff, #fff3f9);
+  --et-switch-thumb-shadow: 0 2px 4px light-dark(rgb(150 112 234 / 0.45), rgb(10 0 18 / 0.5));
+
+  /* A track is a white pocket with a pink edge, filled with bubblegum; the thumb is a white
+     bead with a pink outline that swells when held. */
+  --et-track-size: 0.625rem;
+  --et-track-bg: light-dark(#ffffff, #46294f);
+  --et-track-border: 2px solid var(--et-theme-frame-line);
+  --et-thumb-size: 1.375rem;
+  --et-thumb-bg: #ffffff;
+  --et-thumb-border: 2px solid var(--et-theme-pink-line);
+  --et-thumb-shadow: 0 3px 8px -2px var(--et-theme-glow-pink);
+  --et-slider-thumb-active-scale: 1.18;
+  --et-slider-mark-bg: var(--et-theme-frame-line);
+  --et-slider-mark-on-bg: light-dark(#ffffff, #2b0e29);
+
+  /* Cards: white with a soft pink edge, 24px corners, a pink shadow; dotted inside. */
+  --et-card-bg: var(--et-surface);
+  --et-card-border: 2px solid var(--et-theme-frame-line);
+  --et-card-shadow: var(--et-shadow);
+  --et-card-divider: 2px dotted var(--et-theme-frame-line);
+
+  --et-popup-border: 2px solid var(--et-theme-frame-line);
+  --et-popup-radius: 20px;
+  --et-popup-shadow: var(--et-shadow);
+  --et-popup-padding: 0.375rem;
+
+  /* Rows in a menu are pills: pink under the pointer, lavender when chosen. */
+  --et-item-radius: var(--et-radius-full);
+  --et-item-hover-bg: var(--et-theme-pink-wash);
+  --et-item-hover-fg: var(--et-fg);
+  --et-item-active-bg: var(--et-theme-pink-wash);
+  --et-item-active-fg: var(--et-fg);
+  --et-item-selected-bg: var(--et-theme-lavender);
+  --et-item-selected-fg: var(--et-fg);
+  --et-item-selected-font-weight: 800;
+  --et-item-selected-active-bg: light-dark(#ffdcea, #573462);
+  --et-item-selected-active-fg: var(--et-fg);
+  --et-group-label-fg: var(--et-fg-subtle);
+
+  --et-modal-border: 2px solid var(--et-theme-frame-line);
+  --et-modal-shadow: var(--et-shadow-lg);
+  --et-modal-padding: var(--et-space-6);
+
+  --et-title-font-weight: 800;
+
+  /* Tooltips are speech bubbles: lavender, outlined, with their tail. */
+  --et-tooltip-bg: light-dark(#f3edff, #e3d6ff);
+  --et-tooltip-fg: #2b0e29;
+  --et-tooltip-border: 2px solid var(--et-theme-lavender-line);
+  --et-tooltip-radius: 12px;
+  --et-tooltip-shadow: 0 6px 14px -6px var(--et-theme-glow-lavender);
+  --et-tooltip-padding: 0.375rem 0.75rem;
+  --et-tooltip-font-weight: 700;
+
+  /* Badges are tiny pills with a dot (badge.css); chips are outlined pills. */
+  --et-badge-bg: var(--et-muted);
+  --et-badge-fg: var(--et-fg);
+  --et-badge-padding: 0 0.5rem 0 0.4375rem;
+  --et-badge-font-weight: 700;
+  --et-chip-bg: var(--et-surface);
+  --et-chip-border: 2px solid var(--et-theme-frame-line);
+
+  /* Tabs are pills; the chosen one a pink sticker with its outline. */
+  --et-tabs-gap: var(--et-space-1);
+  --et-tabs-list-border-width: 0 0 2px;
+  --et-tabs-list-border-color: var(--et-line);
+  --et-tabs-list-padding: 0 0 0.375rem;
+  --et-tab-radius: var(--et-radius-full);
+  --et-tab-padding: 0.875rem;
+  --et-tab-fg: var(--et-fg-muted);
+  --et-tab-font-weight: 700;
+  --et-tab-hover-bg: var(--et-theme-pink-wash);
+  --et-tab-selected-bg: var(--et-theme-pink);
+  --et-tab-selected-fg: #2b0e29;
+  --et-tab-selected-shadow: inset 0 0 0 2px var(--et-theme-pink-line);
+  --et-tab-indicator-size: 0px;
+
+  --et-table-bg: var(--et-surface);
+  --et-table-border-color: var(--et-line);
+  --et-table-radius: 20px;
+  --et-table-header-bg: var(--et-theme-lavender);
+  --et-table-header-fg: var(--et-fg);
+  --et-table-header-font-weight: 800;
+  --et-table-row-hover-bg: var(--et-theme-pink-wash);
+  --et-table-row-selected-bg: light-dark(#ffe0ec, #573462);
+  --et-table-stripe-bg: var(--et-subtle);
+
+  --et-day-radius: var(--et-radius-full);
+  --et-day-hover-bg: var(--et-theme-pink-wash);
+  --et-day-selected-bg: var(--et-accent);
+  --et-day-selected-fg: #2b0e29;
+  --et-day-today-fg: var(--et-accent-fg);
+  --et-day-today-border-color: var(--et-theme-pink-line);
+  --et-day-range-bg: var(--et-theme-pink-wash);
+
+  --et-link-fg: var(--et-accent-fg);
+  --et-link-hover-fg: var(--et-fg);
+  --et-link-font-weight: 700;
+  --et-link-decoration: underline dotted;
+  --et-link-underline-thickness: 2px;
+  --et-link-underline-offset: 0.25em;
+
+  /* Rules are a row of round dots. */
+  --et-separator-color: light-dark(#eeb0cb, #7a5585);
+  --et-separator-size: 3px;
+  --et-separator-style: dotted;
+  --et-separator-spacing: var(--et-space-1);
+
+  /* People are butter stickers. */
+  --et-avatar-bg: var(--et-theme-butter);
+  --et-avatar-fg: #2b0e29;
+  --et-avatar-border: 2px solid var(--et-theme-butter-line);
+  --et-avatar-font-weight: 800;
+
+  --et-kbd-bg: var(--et-surface);
+  --et-kbd-fg: var(--et-fg);
+  --et-kbd-border: 2px solid var(--et-theme-frame-line);
+  --et-kbd-shadow: 0 2px 0 var(--et-theme-frame-line);
+
+  --et-code-bg: var(--et-subtle);
+  --et-code-border: 0 solid transparent;
+  --et-code-radius: 8px;
+
+  --et-skeleton-bg: var(--et-muted);
+  --et-skeleton-shine: light-dark(rgb(255 255 255 / 0.7), rgb(255 255 255 / 0.08));
+  --et-skeleton-radius: var(--et-radius);
+
+  --et-spinner-color: var(--et-accent);
+  --et-spinner-track: var(--et-theme-pink-wash);
+  --et-spinner-thickness: 3px;
+
+  /* A note is a tinted bubble with its tone's outline. */
+  --et-alert-radius: 20px;
+  --et-alert-border-width: 2px;
+  --et-alert-stripe: 0px;
+
+  --et-scrollbar-radius: var(--et-radius-full);
+  --et-scrollbar-thumb: light-dark(#f0bcd4, #6e4b78);
+
+  /* Ratings are hearts. */
+  --et-rating-mark: var(--et-theme-heart);
+  --et-rating-color: var(--et-accent);
+  --et-rating-empty-color: light-dark(#f6cddf, #6a4775);
+}
+
+/* The page is milk by day. At night it is a plum sky with a few stars in it: small dots, some
+   pink, and a four-pointed twinkle, tiled at sizes that do not line up so no pattern shows. */
+:where([data-et-page]) {
+  background-color: var(--et-bg);
+  background-image:
+    radial-gradient(circle at 18% 22%, var(--et-theme-star) 0 1.2px, transparent 1.8px),
+    radial-gradient(circle at 72% 64%, var(--et-theme-star) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 44% 81%, var(--et-theme-star-pink) 0 1.4px, transparent 2px),
+    radial-gradient(circle at 86% 12%, var(--et-theme-star) 0 1.6px, transparent 2.2px),
+    radial-gradient(1.5px 7px at 61% 37%, var(--et-theme-star) 0 50%, transparent),
+    radial-gradient(7px 1.5px at 61% 37%, var(--et-theme-star) 0 50%, transparent);
+  background-size:
+    31rem 27rem,
+    41rem 29rem,
+    37rem 43rem,
+    53rem 47rem,
+    47rem 39rem,
+    47rem 39rem;
+}
+
+/* Forced colours drop the fills that say a tab or a row is chosen, and the shadows: give
+   them back as the system's highlight. */
+@media (forced-colors: active) {
+  :root,
+  [data-et-scope] {
+    --et-tab-selected-bg: Highlight;
+    --et-tab-selected-fg: HighlightText;
+    --et-table-row-selected-bg: Highlight;
+    --et-item-selected-bg: Highlight;
+    --et-item-selected-fg: HighlightText;
+  }
+}
+
+:where(
+  [data-et-page],
+  [data-et-page] *,
+  [data-empty-tortilla-component-name],
+  [data-empty-tortilla-component-name] *
+)::selection {
+  background: var(--et-theme-pink);
+  color: #2b0e29;
+}

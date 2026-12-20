@@ -1,0 +1,109 @@
+<section class="demo-section">
+  <h2 class="demo-title">Pinned to a corner of the screen (each box stands in for one)</h2>
+  <div class="demo-grid">
+    <div class="demo-box" style="transform: translateZ(0); min-block-size: 12rem">
+      Today's orders
+      <empty-tortilla-fab aria-label="New order" offset="16px">
+        <empty-tortilla-icon icon="lucide:plus" size="24"></empty-tortilla-icon>
+      </empty-tortilla-fab>
+    </div>
+    <div class="demo-box" style="transform: translateZ(0); min-block-size: 12rem">
+      With a few words
+      <empty-tortilla-fab offset="16px">
+        <empty-tortilla-icon icon="lucide:plus" size="20"></empty-tortilla-icon>
+        New order
+      </empty-tortilla-fab>
+    </div>
+    <div class="demo-box" style="transform: translateZ(0); min-block-size: 12rem">
+      Disabled
+      <empty-tortilla-fab aria-label="New order" offset="16px" disabled>
+        <empty-tortilla-icon icon="lucide:plus" size="24"></empty-tortilla-icon>
+      </empty-tortilla-fab>
+    </div>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Variants, one in each corner, and sizes</h2>
+  <div class="demo-grid">
+    <div class="demo-box" style="transform: translateZ(0); min-block-size: 12rem">
+      Soft, ghost, danger and primary
+      <empty-tortilla-fab
+        data-variant="soft"
+        position="top-start"
+        aria-label="Filter the orders"
+        offset="16px"
+      >
+        <empty-tortilla-icon icon="lucide:sliders-horizontal" size="20"></empty-tortilla-icon>
+      </empty-tortilla-fab>
+      <empty-tortilla-fab
+        data-variant="ghost"
+        position="top-end"
+        aria-label="Back to top"
+        offset="16px"
+      >
+        <empty-tortilla-icon icon="lucide:arrow-up" size="20"></empty-tortilla-icon>
+      </empty-tortilla-fab>
+      <empty-tortilla-fab
+        data-variant="danger"
+        position="bottom-start"
+        aria-label="Close the kitchen"
+        offset="16px"
+      >
+        <empty-tortilla-icon icon="lucide:power" size="20"></empty-tortilla-icon>
+      </empty-tortilla-fab>
+      <empty-tortilla-fab data-variant="primary" aria-label="New order" offset="16px">
+        <empty-tortilla-icon icon="lucide:plus" size="24"></empty-tortilla-icon>
+      </empty-tortilla-fab>
+    </div>
+    <div class="demo-box" style="transform: translateZ(0); min-block-size: 12rem">
+      Small and large
+      <empty-tortilla-fab
+        data-size="sm"
+        position="bottom-start"
+        aria-label="New order"
+        offset="16px"
+      >
+        <empty-tortilla-icon icon="lucide:plus" size="18"></empty-tortilla-icon>
+      </empty-tortilla-fab>
+      <empty-tortilla-fab data-size="lg" aria-label="New order" offset="16px">
+        <empty-tortilla-icon icon="lucide:plus" size="28"></empty-tortilla-icon>
+      </empty-tortilla-fab>
+    </div>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Back to top: it shows once the list has scrolled</h2>
+  <div class="demo-narrow" style="transform: translateZ(0)">
+    <div
+      id="demo-fab-feed"
+      class="demo-stack"
+      style="block-size: 14rem; overflow-y: auto"
+      tabindex="0"
+      role="region"
+      aria-label="Orders"
+    >
+      <div class="demo-box">Order 2048 · table 7</div>
+      <div class="demo-box">Order 2047 · terrace</div>
+      <div class="demo-box">Order 2046 · to go</div>
+      <div class="demo-box">Order 2045 · table 2</div>
+      <div class="demo-box">Order 2044 · counter</div>
+    </div>
+    <empty-tortilla-fab
+      data-variant="ghost"
+      aria-label="Back to top"
+      offset="12px"
+      reveal-after="40"
+      scroll-action="top"
+      scroll-target="#demo-fab-feed"
+    >
+      <empty-tortilla-icon icon="lucide:arrow-up" size="20"></empty-tortilla-icon>
+    </empty-tortilla-fab>
+  </div>
+</section>
+<script type="module">
+  // Scrolled a little, so the button is there to see.
+  await customElements.whenDefined('empty-tortilla-fab');
+  document.getElementById('demo-fab-feed').scrollTop = 120;
+</script>

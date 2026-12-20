@@ -1,0 +1,2773 @@
+<!doctype html>
+<!-- A theme reaches nothing that is not the library's unless it is asked to: `data-et-scheme`
+     says the page follows the system's light or dark, `data-et-page` that it takes the
+     theme's ground, text and type. -->
+<html lang="en" data-et-scheme="auto">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Truing Stand · back office</title>
+    <script>
+      // The theme's stylesheet, written by the parser so it blocks the first paint, and the
+      // scheme the page that frames this one is in.
+      (function () {
+        var query = new URLSearchParams(location.search);
+        var theme = (query.get('theme') || '%DEFAULT_THEME%').replace(/[^a-z0-9-]/g, '');
+        var scheme = query.get('scheme');
+        if (scheme === 'light' || scheme === 'dark')
+          document.documentElement.style.colorScheme = scheme;
+        document.write(
+          '<link id="et-theme" rel="stylesheet" href="../themes/' + theme + '.css" />',
+        );
+      })();
+    </script>
+    <link rel="stylesheet" href="../src/prehydrate.css" />
+    <link rel="stylesheet" href="../src/preview/preview.css" />
+    <link rel="stylesheet" href="../src/preview/app.css" />
+  </head>
+  <body data-et-page>
+    <!-- A bike workshop's back office. Every control is a component of the library and carries no
+         class and no style: the theme draws all of it. The classes here (`app-…`) are on plain
+         elements and only lay the page out (src/preview/app.css). -->
+    <empty-tortilla-skip-nav
+      target="#app-content"
+      label="Skip to the page"
+    ></empty-tortilla-skip-nav>
+    <div class="app-shell">
+      <div class="app-side">
+        <empty-tortilla-sidebar id="app-sidebar" aria-label="Truing Stand">
+          <!-- What is slotted has no class: the theme hides it when the sidebar is a rail, and
+               a `display` of the page's own on it would win over that (src/preview/app.css). -->
+          <span slot="header">
+            <span class="app-brand">
+              <empty-tortilla-icon icon="lucide:bike" size="18"></empty-tortilla-icon>
+              <strong>Truing Stand</strong>
+            </span>
+          </span>
+          <nav aria-label="Sections">
+            <a href="#today" data-nav="today">
+              <empty-tortilla-icon icon="lucide:clipboard-list" size="16"></empty-tortilla-icon>
+              <span class="app-grow">Today</span>
+              <empty-tortilla-badge
+                data-count="open"
+                data-tone="accent"
+                label="0"
+              ></empty-tortilla-badge>
+            </a>
+            <a href="#customers" data-nav="customers">
+              <empty-tortilla-icon icon="lucide:users" size="16"></empty-tortilla-icon>
+              <span class="app-grow">Customers</span>
+              <empty-tortilla-badge data-unread data-tone="accent" label="0"></empty-tortilla-badge>
+            </a>
+            <a href="#services" data-nav="services">
+              <empty-tortilla-icon icon="lucide:wrench" size="16"></empty-tortilla-icon>
+              <span class="app-grow">Services</span>
+            </a>
+            <a href="#workshop" data-nav="workshop">
+              <empty-tortilla-icon icon="lucide:warehouse" size="16"></empty-tortilla-icon>
+              <span class="app-grow">Workshop</span>
+            </a>
+            <a href="#parts" data-nav="parts">
+              <empty-tortilla-icon icon="lucide:package" size="16"></empty-tortilla-icon>
+              <span class="app-grow">Parts</span>
+            </a>
+            <a href="#handbook" data-nav="handbook">
+              <empty-tortilla-icon icon="lucide:book-open" size="16"></empty-tortilla-icon>
+              <span class="app-grow">Handbook</span>
+            </a>
+            <a href="#settings" data-nav="settings">
+              <empty-tortilla-icon icon="lucide:settings" size="16"></empty-tortilla-icon>
+              <span class="app-grow">Settings</span>
+            </a>
+          </nav>
+          <div slot="footer" class="app-user">
+            <empty-tortilla-avatar data-size="sm" name="Lupita Reyes" label-placement="end">
+              <span slot="label">Lupita Reyes</span>
+            </empty-tortilla-avatar>
+            <empty-tortilla-dropdown-menu
+              data-account
+              data-variant="ghost"
+              data-size="sm"
+              menu-label="Your account"
+              placement="top-end"
+              strategy="fixed"
+            >
+              <empty-tortilla-button
+                slot="trigger"
+                data-variant="ghost"
+                data-size="sm"
+                aria-label="Your account"
+              >
+                <empty-tortilla-icon
+                  slot="start-icon"
+                  icon="lucide:chevrons-up-down"
+                  size="16"
+                ></empty-tortilla-icon>
+              </empty-tortilla-button>
+              <empty-tortilla-menu-item value="settings">
+                <empty-tortilla-icon
+                  slot="icon"
+                  icon="lucide:settings"
+                  size="16"
+                ></empty-tortilla-icon>
+                Settings
+              </empty-tortilla-menu-item>
+              <empty-tortilla-menu-item value="shift">
+                <empty-tortilla-icon
+                  slot="icon"
+                  icon="lucide:clock"
+                  size="16"
+                ></empty-tortilla-icon>
+                End my shift
+              </empty-tortilla-menu-item>
+              <empty-tortilla-menu-item value="lock">
+                <empty-tortilla-icon slot="icon" icon="lucide:lock" size="16"></empty-tortilla-icon>
+                Lock the screen
+              </empty-tortilla-menu-item>
+              <empty-tortilla-menu-item value="tour">
+                <empty-tortilla-icon
+                  slot="icon"
+                  icon="lucide:compass"
+                  size="16"
+                ></empty-tortilla-icon>
+                Show me around
+              </empty-tortilla-menu-item>
+              <empty-tortilla-separator decorative="false"></empty-tortilla-separator>
+              <empty-tortilla-menu-item value="sign-out" data-variant="danger">
+                <empty-tortilla-icon
+                  slot="icon"
+                  icon="lucide:log-out"
+                  size="16"
+                ></empty-tortilla-icon>
+                Sign out
+              </empty-tortilla-menu-item>
+            </empty-tortilla-dropdown-menu>
+          </div>
+        </empty-tortilla-sidebar>
+      </div>
+
+      <div class="app-main">
+        <header class="app-top">
+          <div class="app-phone">
+            <empty-tortilla-button id="app-open-nav" data-variant="ghost" aria-label="Sections">
+              <empty-tortilla-icon
+                slot="start-icon"
+                icon="lucide:menu"
+                size="16"
+              ></empty-tortilla-icon>
+            </empty-tortilla-button>
+          </div>
+          <div class="app-crumbs">
+            <empty-tortilla-breadcrumb aria-label="Where you are">
+              <empty-tortilla-breadcrumb-item href="#today"
+                >Truing Stand</empty-tortilla-breadcrumb-item
+              >
+              <empty-tortilla-breadcrumb-item
+                id="app-crumb"
+                label="Today"
+                current
+              ></empty-tortilla-breadcrumb-item>
+            </empty-tortilla-breadcrumb>
+          </div>
+          <div class="app-top-end">
+            <div class="app-search">
+              <empty-tortilla-text-field
+                id="app-search"
+                type="search"
+                aria-label="Search jobs, services and stands"
+                placeholder="Search jobs, services, stands"
+              >
+                <empty-tortilla-icon
+                  slot="prefix"
+                  icon="lucide:search"
+                  size="16"
+                ></empty-tortilla-icon>
+              </empty-tortilla-text-field>
+            </div>
+            <empty-tortilla-tooltip placement="bottom">
+              <empty-tortilla-button
+                slot="trigger"
+                id="app-open-palette"
+                data-variant="ghost"
+                aria-label="Commands"
+              >
+                <empty-tortilla-icon
+                  slot="start-icon"
+                  icon="lucide:command"
+                  size="16"
+                ></empty-tortilla-icon>
+              </empty-tortilla-button>
+              Commands
+              <empty-tortilla-kbd id="app-palette-keys" label="Alt+K"></empty-tortilla-kbd>
+            </empty-tortilla-tooltip>
+            <empty-tortilla-popover class="app-bell" placement="bottom-end" strategy="fixed">
+              <empty-tortilla-status
+                slot="trigger"
+                indicator
+                status="unread"
+                placement="bottom-end"
+                status-label="3 new notifications"
+              >
+                <empty-tortilla-button data-variant="ghost" aria-label="Notifications">
+                  <empty-tortilla-icon
+                    slot="start-icon"
+                    icon="lucide:bell"
+                    size="16"
+                  ></empty-tortilla-icon>
+                </empty-tortilla-button>
+                <span slot="dot">3</span>
+              </empty-tortilla-status>
+              <div class="app-notes">
+                <empty-tortilla-text variant="h6" as="h2">Notifications</empty-tortilla-text>
+                <div class="app-note">
+                  <empty-tortilla-status
+                    status="bill"
+                    data-tone="accent"
+                    label="Stand 3 is ready to bill"
+                  ></empty-tortilla-status>
+                  <empty-tortilla-relative-time
+                    data-ago="120"
+                    unit-style="narrow"
+                    numeric="always"
+                  ></empty-tortilla-relative-time>
+                </div>
+                <div class="app-note">
+                  <empty-tortilla-status
+                    status="late"
+                    data-tone="warning"
+                    label="Job 422 is running late"
+                  ></empty-tortilla-status>
+                  <empty-tortilla-relative-time
+                    data-ago="420"
+                    unit-style="narrow"
+                    numeric="always"
+                  ></empty-tortilla-relative-time>
+                </div>
+                <div class="app-note">
+                  <empty-tortilla-status
+                    status="stock"
+                    data-tone="danger"
+                    label="Three inner tubes left"
+                  ></empty-tortilla-status>
+                  <empty-tortilla-relative-time
+                    data-ago="1500"
+                    unit-style="narrow"
+                    numeric="always"
+                  ></empty-tortilla-relative-time>
+                </div>
+                <empty-tortilla-separator></empty-tortilla-separator>
+                <empty-tortilla-link href="#today" label="See today's jobs">
+                  <empty-tortilla-icon
+                    slot="end-icon"
+                    icon="lucide:arrow-right"
+                    size="16"
+                  ></empty-tortilla-icon>
+                </empty-tortilla-link>
+              </div>
+            </empty-tortilla-popover>
+            <div class="app-wide">
+              <empty-tortilla-split-button
+                id="app-new-job"
+                data-variant="primary"
+                label="New job"
+                menu-label="Other kinds of job"
+              >
+                <empty-tortilla-menu-item value="bike">
+                  <empty-tortilla-icon
+                    slot="icon"
+                    icon="lucide:bike"
+                    size="16"
+                  ></empty-tortilla-icon>
+                  For a bike
+                </empty-tortilla-menu-item>
+                <empty-tortilla-menu-item value="wheel">
+                  <empty-tortilla-icon
+                    slot="icon"
+                    icon="lucide:circle-dot"
+                    size="16"
+                  ></empty-tortilla-icon>
+                  For a wheel only
+                </empty-tortilla-menu-item>
+                <empty-tortilla-menu-item value="part">
+                  <empty-tortilla-icon
+                    slot="icon"
+                    icon="lucide:cog"
+                    size="16"
+                  ></empty-tortilla-icon>
+                  For a part only
+                </empty-tortilla-menu-item>
+              </empty-tortilla-split-button>
+            </div>
+          </div>
+        </header>
+
+        <main id="app-content" class="app-content"></main>
+        <!-- On a phone a new job is the button in the corner: the bar has no room for one more. -->
+        <div class="app-phone">
+          <empty-tortilla-fab id="app-new-job-phone" aria-label="New job">
+            <empty-tortilla-icon icon="lucide:plus" size="24"></empty-tortilla-icon>
+          </empty-tortilla-fab>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Today ─────────────────────────────────────────────────────────────────────────── -->
+    <template data-view="today" data-title="Today">
+      <div class="app-page">
+        <div class="app-head">
+          <div class="app-head-text">
+            <empty-tortilla-text variant="h2" as="h1">Today</empty-tortilla-text>
+            <empty-tortilla-text variant="caption"
+              >Friday. Open since 9 am, last drop-off at 5:30.</empty-tortilla-text
+            >
+          </div>
+          <div class="app-head-end">
+            <empty-tortilla-status status="online" label="Workshop open"></empty-tortilla-status>
+            <empty-tortilla-avatar-group
+              data-size="sm"
+              max="4"
+              aria-label="On shift today"
+              overflow-action="popover"
+              overflow-heading="{count} more on shift"
+              strategy="fixed"
+            >
+              <empty-tortilla-avatar name="Rosa Medina"></empty-tortilla-avatar>
+              <empty-tortilla-avatar name="Toño Rivas"></empty-tortilla-avatar>
+              <empty-tortilla-avatar name="Lupita Reyes"></empty-tortilla-avatar>
+              <empty-tortilla-avatar name="Chayo Luna"></empty-tortilla-avatar>
+              <empty-tortilla-avatar name="Beto Salas"></empty-tortilla-avatar>
+              <empty-tortilla-avatar name="Memo Ortiz"></empty-tortilla-avatar>
+              <empty-tortilla-avatar name="Inés Carrillo"></empty-tortilla-avatar>
+            </empty-tortilla-avatar-group>
+          </div>
+        </div>
+
+        <div class="app-stats">
+          <div class="app-stat">
+            <empty-tortilla-statistic
+              label="Bikes in"
+              value="14"
+              trend="up"
+              trend-value="17%"
+              description="Two more than last Friday"
+            ></empty-tortilla-statistic>
+          </div>
+          <div class="app-stat">
+            <empty-tortilla-statistic
+              label="Average job"
+              value="88.90"
+              value-prefix="$"
+              trend="down"
+              trend-value="2.1%"
+              description="More punctures, fewer overhauls"
+            ></empty-tortilla-statistic>
+          </div>
+          <div class="app-stat">
+            <empty-tortilla-statistic
+              label="Turnaround"
+              value="26"
+              value-suffix="h"
+              trend="flat"
+              trend-value="0%"
+              description="The same as last Friday"
+            ></empty-tortilla-statistic>
+          </div>
+          <div class="app-stat">
+            <empty-tortilla-statistic
+              label="Billed today"
+              value-prefix="$"
+              trend="up"
+              trend-value="$60"
+              trend-label="Up by"
+              description="Paid at collection"
+            >
+              <empty-tortilla-rolling-number
+                id="app-billed"
+                slot="value"
+                value="485"
+              ></empty-tortilla-rolling-number>
+            </empty-tortilla-statistic>
+          </div>
+        </div>
+
+        <empty-tortilla-alert
+          live="off"
+          variant="warning"
+          dismissible
+          heading="Three inner tubes left"
+        >
+          <span slot="description"
+            >Enough for today's punctures, if nobody needs both wheels done. The wholesaler delivers
+            on Thursday morning.</span
+          >
+          <empty-tortilla-button
+            slot="actions"
+            data-size="sm"
+            data-order-tubes
+            label="Order tubes"
+          ></empty-tortilla-button>
+          <empty-tortilla-button
+            slot="actions"
+            data-size="sm"
+            data-variant="ghost"
+            data-go="services"
+            label="Pause puncture repairs"
+          ></empty-tortilla-button>
+        </empty-tortilla-alert>
+
+        <div class="app-split">
+          <section class="app-stack" aria-label="Jobs">
+            <div class="app-row app-end">
+              <empty-tortilla-toolbar aria-label="Today's jobs">
+                <empty-tortilla-toggle id="app-only-mine" data-size="sm" value="mine">
+                  <empty-tortilla-icon icon="lucide:user" size="16"></empty-tortilla-icon>
+                  Only mine
+                </empty-tortilla-toggle>
+                <empty-tortilla-separator
+                  decorative="false"
+                  orientation="vertical"
+                ></empty-tortilla-separator>
+                <empty-tortilla-button
+                  data-size="sm"
+                  data-variant="ghost"
+                  data-print-board
+                  label="Print the board"
+                >
+                  <empty-tortilla-icon
+                    slot="start-icon"
+                    icon="lucide:printer"
+                    size="16"
+                  ></empty-tortilla-icon>
+                </empty-tortilla-button>
+              </empty-tortilla-toolbar>
+            </div>
+            <empty-tortilla-tabs id="app-job-tabs" default-value="open" aria-label="Today's jobs">
+              <button slot="tabs" data-tab-id="open">
+                Open jobs
+                <empty-tortilla-badge
+                  data-count="open"
+                  data-tone="accent"
+                  label="0"
+                ></empty-tortilla-badge>
+              </button>
+              <button slot="tabs" data-tab-id="bench">
+                On the bench
+                <empty-tortilla-badge data-count="bench" label="0"></empty-tortilla-badge>
+              </button>
+              <button slot="tabs" data-tab-id="done">
+                Done
+                <empty-tortilla-badge data-count="done" label="0"></empty-tortilla-badge>
+              </button>
+              <empty-tortilla-tab-panel tab-id="open">
+                <div class="app-panel">
+                  <empty-tortilla-data-table
+                    data-jobs="open"
+                    label="Open jobs"
+                    row-id="id"
+                    sortable
+                    selection-mode="multiple"
+                    paginate
+                    page-size="5"
+                  ></empty-tortilla-data-table>
+                  <empty-tortilla-empty-state
+                    data-empty="open"
+                    hidden
+                    heading="Nothing is waiting"
+                    description="New jobs show up here as soon as a bike is checked in."
+                  >
+                    <empty-tortilla-icon
+                      slot="icon"
+                      icon="lucide:clipboard-list"
+                    ></empty-tortilla-icon>
+                  </empty-tortilla-empty-state>
+                </div>
+              </empty-tortilla-tab-panel>
+              <empty-tortilla-tab-panel tab-id="bench">
+                <div class="app-panel">
+                  <empty-tortilla-data-table
+                    data-jobs="bench"
+                    label="Jobs on the bench"
+                    row-id="id"
+                    sortable
+                    selection-mode="multiple"
+                    paginate
+                    page-size="5"
+                  ></empty-tortilla-data-table>
+                  <empty-tortilla-empty-state
+                    data-empty="bench"
+                    hidden
+                    heading="The stands are clear"
+                    description="Every bike has come off the bench."
+                  >
+                    <empty-tortilla-icon slot="icon" icon="lucide:wrench"></empty-tortilla-icon>
+                  </empty-tortilla-empty-state>
+                </div>
+              </empty-tortilla-tab-panel>
+              <empty-tortilla-tab-panel tab-id="done">
+                <div class="app-panel">
+                  <empty-tortilla-data-table
+                    data-jobs="done"
+                    label="Jobs that are done"
+                    row-id="id"
+                    sortable
+                    selection-mode="multiple"
+                    paginate
+                    page-size="5"
+                  ></empty-tortilla-data-table>
+                  <empty-tortilla-empty-state
+                    data-empty="done"
+                    hidden
+                    heading="Nothing finished yet"
+                    description="Jobs land here once the bike is ready."
+                  >
+                    <empty-tortilla-icon slot="icon" icon="lucide:bike"></empty-tortilla-icon>
+                  </empty-tortilla-empty-state>
+                </div>
+              </empty-tortilla-tab-panel>
+            </empty-tortilla-tabs>
+            <div class="app-bulk" id="app-bulk" hidden>
+              <empty-tortilla-action-bar
+                id="app-action-bar"
+                count="0"
+                count-label="{count} selected"
+                label="Actions for the selected jobs"
+              >
+                <span slot="actions" class="app-wide">
+                  <empty-tortilla-button data-variant="ghost" data-bulk="print" label="Print">
+                    <empty-tortilla-icon
+                      slot="start-icon"
+                      icon="lucide:printer"
+                      size="16"
+                    ></empty-tortilla-icon>
+                  </empty-tortilla-button>
+                  <empty-tortilla-button
+                    data-variant="ghost"
+                    data-bulk="ready"
+                    label="Mark as ready"
+                  >
+                    <empty-tortilla-icon
+                      slot="start-icon"
+                      icon="lucide:check"
+                      size="16"
+                    ></empty-tortilla-icon>
+                  </empty-tortilla-button>
+                  <empty-tortilla-button
+                    data-variant="danger"
+                    data-bulk="cancel"
+                    label="Cancel"
+                  ></empty-tortilla-button>
+                </span>
+                <!-- On a phone the same three, as icons: with their words the bar is three rows tall. -->
+                <span slot="actions" class="app-phone">
+                  <empty-tortilla-button
+                    data-variant="ghost"
+                    data-bulk="print"
+                    aria-label="Print the tickets"
+                  >
+                    <empty-tortilla-icon
+                      slot="start-icon"
+                      icon="lucide:printer"
+                      size="16"
+                    ></empty-tortilla-icon>
+                  </empty-tortilla-button>
+                  <empty-tortilla-button
+                    data-variant="ghost"
+                    data-bulk="ready"
+                    aria-label="Mark as ready"
+                  >
+                    <empty-tortilla-icon
+                      slot="start-icon"
+                      icon="lucide:check"
+                      size="16"
+                    ></empty-tortilla-icon>
+                  </empty-tortilla-button>
+                  <empty-tortilla-button
+                    data-variant="danger"
+                    data-bulk="cancel"
+                    aria-label="Cancel the jobs"
+                  >
+                    <empty-tortilla-icon
+                      slot="start-icon"
+                      icon="lucide:trash-2"
+                      size="16"
+                    ></empty-tortilla-icon>
+                  </empty-tortilla-button>
+                </span>
+              </empty-tortilla-action-bar>
+            </div>
+          </section>
+
+          <aside class="app-pair" aria-label="The bench and the stock">
+            <empty-tortilla-card>
+              <div slot="header" class="app-card-head">
+                <h2>The bench</h2>
+                <empty-tortilla-badge data-tone="warning" label="4 jobs"></empty-tortilla-badge>
+              </div>
+              <div class="app-stack">
+                <empty-tortilla-progress
+                  id="app-checklist"
+                  label="Job 422, an overhaul"
+                  value="8"
+                  max="12"
+                  value-text="{value} of {max} on the checklist"
+                ></empty-tortilla-progress>
+                <!-- The time the job has taken, and the time left before it is promised. -->
+                <div class="app-clock">
+                  <div class="app-lines">
+                    <empty-tortilla-text variant="caption">On the stand</empty-tortilla-text>
+                    <empty-tortilla-stopwatch
+                      id="app-stopwatch"
+                      label="Time on job 422"
+                      show-hours
+                    ></empty-tortilla-stopwatch>
+                  </div>
+                  <empty-tortilla-button-group aria-label="The clock on job 422">
+                    <empty-tortilla-button data-size="sm" data-clock="run" label="Start">
+                      <empty-tortilla-icon
+                        slot="start-icon"
+                        icon="lucide:play"
+                        size="16"
+                      ></empty-tortilla-icon>
+                    </empty-tortilla-button>
+                    <empty-tortilla-button data-size="sm" data-clock="step" label="Step done">
+                      <empty-tortilla-icon
+                        slot="start-icon"
+                        icon="lucide:flag"
+                        size="16"
+                      ></empty-tortilla-icon>
+                    </empty-tortilla-button>
+                    <empty-tortilla-button
+                      data-size="sm"
+                      data-clock="reset"
+                      aria-label="Start the clock again from nought"
+                    >
+                      <empty-tortilla-icon
+                        slot="start-icon"
+                        icon="lucide:rotate-ccw"
+                        size="16"
+                      ></empty-tortilla-icon>
+                    </empty-tortilla-button>
+                  </empty-tortilla-button-group>
+                </div>
+                <div class="app-clock">
+                  <div class="app-lines">
+                    <empty-tortilla-text
+                      id="app-promised-at"
+                      variant="caption"
+                    ></empty-tortilla-text>
+                    <empty-tortilla-timer
+                      id="app-promised"
+                      label="Until job 422 is promised"
+                      mode="relative"
+                    ></empty-tortilla-timer>
+                  </div>
+                </div>
+                <empty-tortilla-timeline
+                  id="app-bench-log"
+                  aria-label="The last few hours on the bench"
+                >
+                  <empty-tortilla-timeline-item
+                    value="421"
+                    data-tone="accent"
+                    label="Job 421 is on a test ride"
+                    selected
+                  >
+                    <empty-tortilla-icon
+                      slot="marker"
+                      icon="lucide:bike"
+                      size="14"
+                    ></empty-tortilla-icon>
+                    <span slot="time">2:41 pm, Inés</span>
+                  </empty-tortilla-timeline-item>
+                  <empty-tortilla-timeline-item
+                    value="420"
+                    data-tone="success"
+                    label="Job 420 is ready to collect"
+                  >
+                    <empty-tortilla-icon
+                      slot="marker"
+                      icon="lucide:check"
+                      size="14"
+                    ></empty-tortilla-icon>
+                    <span slot="time">2:36 pm, the touring bike</span>
+                  </empty-tortilla-timeline-item>
+                  <empty-tortilla-timeline-item
+                    value="422"
+                    data-tone="warning"
+                    label="Job 422 is running late"
+                  >
+                    <empty-tortilla-icon
+                      slot="marker"
+                      icon="lucide:clock"
+                      size="14"
+                    ></empty-tortilla-icon>
+                    <span slot="time">2:33 pm, the overhaul on Stand 6</span>
+                  </empty-tortilla-timeline-item>
+                  <empty-tortilla-timeline-item
+                    value="build"
+                    label="Second wheel of the build laced"
+                  >
+                    <empty-tortilla-icon
+                      slot="marker"
+                      icon="lucide:circle-dot"
+                      size="14"
+                    ></empty-tortilla-icon>
+                    <span slot="time">2:20 pm, 32 spokes, for Sofía</span>
+                  </empty-tortilla-timeline-item>
+                  <empty-tortilla-timeline-item
+                    value="414"
+                    data-tone="danger"
+                    label="Job 414 cancelled"
+                  >
+                    <empty-tortilla-icon
+                      slot="marker"
+                      icon="lucide:x"
+                      size="14"
+                    ></empty-tortilla-icon>
+                    <span slot="time">11:38 am, the rim was cracked</span>
+                  </empty-tortilla-timeline-item>
+                </empty-tortilla-timeline>
+              </div>
+            </empty-tortilla-card>
+
+            <empty-tortilla-card>
+              <div slot="header" class="app-card-head">
+                <h2>Stock</h2>
+                <empty-tortilla-text variant="caption"
+                  >Counted
+                  <empty-tortilla-relative-time data-ago="2700"></empty-tortilla-relative-time
+                ></empty-tortilla-text>
+              </div>
+              <div class="app-stack">
+                <empty-tortilla-meter
+                  label="Brake pads, disc"
+                  value="11"
+                  max="18"
+                  low="4"
+                  high="9"
+                  optimum="18"
+                  value-text="{value} of {max} pairs"
+                ></empty-tortilla-meter>
+                <empty-tortilla-meter
+                  label="Chains, 11-speed"
+                  value="6"
+                  max="14"
+                  low="3"
+                  high="7"
+                  optimum="14"
+                  value-text="{value} of {max}"
+                ></empty-tortilla-meter>
+                <empty-tortilla-meter
+                  label="Tubeless sealant"
+                  value="2"
+                  max="6"
+                  low="1"
+                  high="3"
+                  optimum="6"
+                  value-text="{value} of {max} litres"
+                ></empty-tortilla-meter>
+                <empty-tortilla-meter
+                  label="Inner tubes"
+                  value="3"
+                  max="40"
+                  low="8"
+                  high="20"
+                  optimum="40"
+                  value-text="{value} of {max}"
+                ></empty-tortilla-meter>
+              </div>
+              <empty-tortilla-button
+                slot="footer"
+                data-size="sm"
+                data-variant="ghost"
+                data-count-again
+                label="Count again"
+              >
+                <empty-tortilla-icon
+                  slot="start-icon"
+                  icon="lucide:rotate-cw"
+                  size="16"
+                ></empty-tortilla-icon>
+              </empty-tortilla-button>
+              <empty-tortilla-button
+                slot="footer"
+                data-size="sm"
+                data-order-tubes
+                label="Order from the wholesaler"
+              ></empty-tortilla-button>
+            </empty-tortilla-card>
+          </aside>
+        </div>
+      </div>
+    </template>
+
+    <!-- ── Services ────────────────────────────────────────────────────────────────────── -->
+    <template data-view="services" data-title="Services">
+      <div class="app-page">
+        <div class="app-head">
+          <div class="app-head-text">
+            <empty-tortilla-text variant="h2" as="h1">Services</empty-tortilla-text>
+            <empty-tortilla-text variant="caption">
+              What customers can book today. Last edited
+              <empty-tortilla-relative-time
+                data-ago="5400"
+                variant="body"
+              ></empty-tortilla-relative-time>
+              by Rosa.
+            </empty-tortilla-text>
+          </div>
+          <div class="app-head-end">
+            <!-- The groups: toggles side by side where there is room, a select on a phone. -->
+            <span class="app-wide">
+              <empty-tortilla-toggle-group id="app-service-filter" aria-label="Group" value="all">
+                <empty-tortilla-toggle-group-item
+                  value="all"
+                  label="All"
+                ></empty-tortilla-toggle-group-item>
+                <empty-tortilla-toggle-group-item
+                  value="tuneups"
+                  label="Tune-ups"
+                ></empty-tortilla-toggle-group-item>
+                <empty-tortilla-toggle-group-item
+                  value="wheels"
+                  label="Wheels"
+                ></empty-tortilla-toggle-group-item>
+                <empty-tortilla-toggle-group-item
+                  value="brakes"
+                  label="Brakes"
+                ></empty-tortilla-toggle-group-item>
+              </empty-tortilla-toggle-group>
+            </span>
+            <span class="app-phone">
+              <empty-tortilla-select id="app-service-group" aria-label="Group" value="all">
+                <option value="all">All services</option>
+                <option value="tuneups">Tune-ups</option>
+                <option value="wheels">Wheels</option>
+                <option value="brakes">Brakes</option>
+              </empty-tortilla-select>
+            </span>
+            <empty-tortilla-button
+              id="app-add-service"
+              data-variant="primary"
+              label="Add a service"
+            >
+              <empty-tortilla-icon
+                slot="start-icon"
+                icon="lucide:plus"
+                size="16"
+              ></empty-tortilla-icon>
+            </empty-tortilla-button>
+          </div>
+        </div>
+
+        <div id="app-services" class="app-services"></div>
+
+        <div class="app-foot">
+          <empty-tortilla-text id="app-service-count" variant="caption"></empty-tortilla-text>
+          <empty-tortilla-pagination
+            id="app-service-pages"
+            aria-label="Services, page"
+            default-page="1"
+            total-pages="2"
+          ></empty-tortilla-pagination>
+        </div>
+      </div>
+    </template>
+
+    <!-- ── Workshop ────────────────────────────────────────────────────────────────────── -->
+    <template data-view="workshop" data-title="Workshop">
+      <div class="app-page">
+        <div class="app-head">
+          <div class="app-head-text">
+            <empty-tortilla-text variant="h2" as="h1">Workshop</empty-tortilla-text>
+            <empty-tortilla-text variant="caption"
+              >Ten stands in three bays, seven people on shift, two bookings still to
+              come.</empty-tortilla-text
+            >
+          </div>
+          <div class="app-head-end">
+            <empty-tortilla-avatar-group
+              max="5"
+              aria-label="On shift today"
+              overflow-action="popover"
+              overflow-heading="{count} more on shift"
+              strategy="fixed"
+              id="app-shift-faces"
+            ></empty-tortilla-avatar-group>
+          </div>
+        </div>
+
+        <section class="app-stack" aria-labelledby="app-bookings-title">
+          <div class="app-card-head">
+            <empty-tortilla-text id="app-bookings-title" variant="h5" as="h2"
+              >Today's bookings</empty-tortilla-text
+            >
+            <empty-tortilla-badge
+              id="app-bookings-count"
+              data-tone="info"
+              label="11 bikes booked"
+            ></empty-tortilla-badge>
+          </div>
+          <!-- The day's bookings, and the month to pick another day from. -->
+          <div class="app-bookings">
+            <empty-tortilla-scheduler
+              id="app-bookings"
+              view="day"
+              start-hour="9"
+              end-hour="18"
+              movable
+              label="Today's bookings"
+            ></empty-tortilla-scheduler>
+            <empty-tortilla-card>
+              <div slot="header" class="app-card-head">
+                <h2>Another day</h2>
+                <empty-tortilla-button
+                  id="app-back-to-today"
+                  data-size="sm"
+                  data-variant="ghost"
+                  label="Today"
+                  disabled
+                ></empty-tortilla-button>
+              </div>
+              <empty-tortilla-calendar
+                id="app-days"
+                aria-label="The day the bookings are for"
+              ></empty-tortilla-calendar>
+              <empty-tortilla-text slot="footer" variant="caption"
+                >Closed on 25 and 26 December, and on 1 January.</empty-tortilla-text
+              >
+            </empty-tortilla-card>
+          </div>
+        </section>
+
+        <div class="app-workshop">
+          <div class="app-stack">
+            <empty-tortilla-card>
+              <div slot="header" class="app-card-head">
+                <h2>Stands</h2>
+                <empty-tortilla-status
+                  status="online"
+                  label="7 of 10 taken"
+                ></empty-tortilla-status>
+              </div>
+              <div class="app-stands">
+                <empty-tortilla-tree
+                  id="app-stands"
+                  aria-label="Stands, by bay"
+                ></empty-tortilla-tree>
+                <div class="app-stack">
+                  <div class="app-card-head">
+                    <empty-tortilla-text
+                      id="app-stand-name"
+                      variant="h5"
+                      as="h3"
+                    ></empty-tortilla-text>
+                    <empty-tortilla-badge id="app-stand-state" label=""></empty-tortilla-badge>
+                  </div>
+                  <empty-tortilla-descriptions
+                    id="app-stand-facts"
+                    orientation="horizontal"
+                  ></empty-tortilla-descriptions>
+                  <div class="app-row">
+                    <empty-tortilla-button
+                      data-size="sm"
+                      data-stand-action="bill"
+                      label="Send the bill"
+                    >
+                      <empty-tortilla-icon
+                        slot="start-icon"
+                        icon="lucide:receipt"
+                        size="16"
+                      ></empty-tortilla-icon>
+                    </empty-tortilla-button>
+                    <empty-tortilla-button
+                      data-size="sm"
+                      data-variant="ghost"
+                      data-stand-action="move"
+                      label="Move the bike"
+                    ></empty-tortilla-button>
+                    <empty-tortilla-button
+                      data-size="sm"
+                      data-variant="ghost"
+                      data-torque
+                      label="Torque chart"
+                    >
+                      <empty-tortilla-icon
+                        slot="start-icon"
+                        icon="lucide:gauge"
+                        size="16"
+                      ></empty-tortilla-icon>
+                    </empty-tortilla-button>
+                  </div>
+                </div>
+              </div>
+            </empty-tortilla-card>
+
+            <empty-tortilla-card>
+              <div slot="header" class="app-card-head">
+                <h2>Next on the bench</h2>
+                <empty-tortilla-text variant="caption"
+                  >Top of the list goes up first</empty-tortilla-text
+                >
+              </div>
+              <empty-tortilla-reorder
+                id="app-queue"
+                aria-label="The order the bench takes jobs in"
+                move-buttons
+              ></empty-tortilla-reorder>
+            </empty-tortilla-card>
+          </div>
+
+          <div class="app-stack">
+            <section class="app-stack" aria-labelledby="app-shifts-title">
+              <div class="app-card-head">
+                <empty-tortilla-text id="app-shifts-title" variant="h5" as="h2"
+                  >On shift</empty-tortilla-text
+                >
+                <empty-tortilla-link href="#settings" label="Edit the rota"></empty-tortilla-link>
+              </div>
+              <empty-tortilla-accordion
+                id="app-shifts"
+                multiple
+                default-value="Bench"
+              ></empty-tortilla-accordion>
+            </section>
+
+            <empty-tortilla-card>
+              <div slot="header" class="app-card-head">
+                <h2>Closing the till</h2>
+                <empty-tortilla-badge
+                  id="app-till-badge"
+                  label="Step 2 of 4"
+                ></empty-tortilla-badge>
+              </div>
+              <div class="app-stack">
+                <empty-tortilla-stepper
+                  id="app-till"
+                  orientation="vertical"
+                  aria-label="Closing the till"
+                  default-step="1"
+                  linear
+                >
+                  <empty-tortilla-stepper-item
+                    value="cash"
+                    label="Count the cash"
+                    description="$412.50 in the drawer"
+                  ></empty-tortilla-stepper-item>
+                  <empty-tortilla-stepper-item
+                    value="cards"
+                    label="Card totals"
+                    description="One terminal, $1,986.00"
+                  ></empty-tortilla-stepper-item>
+                  <empty-tortilla-stepper-item
+                    value="deposits"
+                    label="Match the deposits"
+                    description="Six taken online, $120.00"
+                  ></empty-tortilla-stepper-item>
+                  <empty-tortilla-stepper-item
+                    value="report"
+                    label="Print the report"
+                    description="At the counter"
+                  ></empty-tortilla-stepper-item>
+                </empty-tortilla-stepper>
+                <empty-tortilla-progress
+                  id="app-till-progress"
+                  data-tone="success"
+                  label="Reconciled"
+                  value="1"
+                  max="4"
+                  value-text="{value} of {max} steps"
+                ></empty-tortilla-progress>
+              </div>
+              <empty-tortilla-button
+                slot="footer"
+                id="app-till-back"
+                label="Back"
+              ></empty-tortilla-button>
+              <empty-tortilla-button
+                slot="footer"
+                id="app-till-next"
+                data-variant="primary"
+                label="Next step"
+              >
+                <empty-tortilla-icon
+                  slot="end-icon"
+                  icon="lucide:arrow-right"
+                  size="16"
+                ></empty-tortilla-icon>
+              </empty-tortilla-button>
+            </empty-tortilla-card>
+          </div>
+        </div>
+      </div>
+    </template>
+
+    <!-- ── Settings ──────────────────────────────────────────────────────────────────────── -->
+    <template data-view="settings" data-title="Settings">
+      <div class="app-page">
+        <div class="app-head">
+          <div class="app-head-text">
+            <empty-tortilla-text variant="h2" as="h1">Settings</empty-tortilla-text>
+            <empty-tortilla-text variant="caption"
+              >How Truing Stand takes bookings, prints tickets and shows up to
+              customers.</empty-tortilla-text
+            >
+          </div>
+        </div>
+
+        <empty-tortilla-tabs id="app-settings-tabs" default-value="workshop" aria-label="Settings">
+          <button slot="tabs" data-tab-id="workshop">The workshop</button>
+          <button slot="tabs" data-tab-id="booking">Booking page</button>
+          <empty-tortilla-tab-panel tab-id="workshop">
+            <div class="app-panel app-settings">
+              <!-- While the settings are saved the form is locked, so nothing changes under it. -->
+              <empty-tortilla-block-ui id="app-settings-block" label="Saving the settings">
+                <empty-tortilla-card>
+                  <div slot="header" class="app-card-head">
+                    <h2>The workshop</h2>
+                    <empty-tortilla-badge
+                      id="app-settings-state"
+                      data-tone="success"
+                      label="Saved"
+                    ></empty-tortilla-badge>
+                  </div>
+                  <empty-tortilla-form id="app-settings-form">
+                    <div class="app-form">
+                      <empty-tortilla-fieldset label="Details">
+                        <div class="app-fields">
+                          <empty-tortilla-text-field
+                            name="name"
+                            label="Name"
+                            value="Truing Stand"
+                            required
+                          ></empty-tortilla-text-field>
+                          <empty-tortilla-combobox
+                            id="app-neighbourhood"
+                            name="neighbourhood"
+                            label="Neighbourhood"
+                            placeholder="Search neighbourhoods"
+                            clearable
+                          ></empty-tortilla-combobox>
+                        </div>
+                        <empty-tortilla-text-field
+                          name="address"
+                          label="Address"
+                          value="42 Mill Lane, Old Town"
+                          helper-text="Printed at the top of every receipt."
+                        >
+                          <empty-tortilla-icon
+                            slot="prefix"
+                            icon="lucide:map-pin"
+                            size="16"
+                          ></empty-tortilla-icon>
+                        </empty-tortilla-text-field>
+                        <empty-tortilla-tag-input
+                          name="bikes"
+                          label="Bikes we work on"
+                          value="road,gravel,mountain,cargo,kids"
+                          placeholder="Add a kind of bike"
+                          helper-text="Enter or a comma adds one."
+                        ></empty-tortilla-tag-input>
+                      </empty-tortilla-fieldset>
+
+                      <empty-tortilla-fieldset label="Bookings">
+                        <empty-tortilla-field
+                          label="Deposit on booking"
+                          helper-text="Of the quote, taken when a customer books online."
+                        >
+                          <empty-tortilla-toggle-group
+                            name="deposit"
+                            aria-label="Deposit on booking"
+                            value="20"
+                          >
+                            <empty-tortilla-toggle-group-item
+                              value="10"
+                              label="10%"
+                            ></empty-tortilla-toggle-group-item>
+                            <empty-tortilla-toggle-group-item
+                              value="20"
+                              label="20%"
+                            ></empty-tortilla-toggle-group-item>
+                            <empty-tortilla-toggle-group-item
+                              value="25"
+                              label="25%"
+                            ></empty-tortilla-toggle-group-item>
+                            <empty-tortilla-toggle-group-item
+                              value="50"
+                              label="50%"
+                            ></empty-tortilla-toggle-group-item>
+                          </empty-tortilla-toggle-group>
+                        </empty-tortilla-field>
+                        <div class="app-switches">
+                          <empty-tortilla-switch
+                            name="online"
+                            value="yes"
+                            label="Take bookings online"
+                            checked
+                          ></empty-tortilla-switch>
+                          <empty-tortilla-switch
+                            name="tags"
+                            value="yes"
+                            label="Print a tag for every bike"
+                            checked
+                          ></empty-tortilla-switch>
+                          <empty-tortilla-switch
+                            name="full"
+                            value="yes"
+                            label="Text me when every stand is taken"
+                          ></empty-tortilla-switch>
+                          <empty-tortilla-switch
+                            name="saturday"
+                            value="yes"
+                            label="Saturday opening (set by the owner)"
+                            checked
+                            readonly
+                          ></empty-tortilla-switch>
+                        </div>
+                        <div class="app-fields">
+                          <empty-tortilla-time-picker
+                            name="last-drop-off"
+                            label="Last drop-off"
+                            hour-cycle="12"
+                            value="17:30"
+                          >
+                            <empty-tortilla-icon
+                              slot="icon"
+                              icon="lucide:clock"
+                              size="16"
+                            ></empty-tortilla-icon>
+                          </empty-tortilla-time-picker>
+                          <empty-tortilla-date-picker
+                            name="closed"
+                            label="Next day closed"
+                            value="2026-12-25"
+                          >
+                            <empty-tortilla-icon
+                              slot="icon"
+                              icon="lucide:calendar"
+                              size="16"
+                            ></empty-tortilla-icon>
+                          </empty-tortilla-date-picker>
+                        </div>
+                      </empty-tortilla-fieldset>
+
+                      <empty-tortilla-fieldset label="Branding">
+                        <empty-tortilla-file-upload
+                          name="logo"
+                          label="Logo"
+                          accept="image/svg+xml,image/png"
+                          helper-text="SVG or PNG, shown on receipts and the booking page."
+                        >
+                          <empty-tortilla-icon
+                            icon="lucide:image-up"
+                            size="24"
+                          ></empty-tortilla-icon>
+                          <span>Drop the logo here, or click to browse</span>
+                        </empty-tortilla-file-upload>
+                      </empty-tortilla-fieldset>
+
+                      <div class="app-row app-end">
+                        <empty-tortilla-button
+                          type="reset"
+                          data-variant="ghost"
+                          label="Discard"
+                        ></empty-tortilla-button>
+                        <empty-tortilla-button
+                          type="submit"
+                          data-variant="primary"
+                          label="Save changes"
+                        ></empty-tortilla-button>
+                      </div>
+                    </div>
+                  </empty-tortilla-form>
+                </empty-tortilla-card>
+              </empty-tortilla-block-ui>
+              <div class="app-stack">
+                <empty-tortilla-card>
+                  <h2 slot="header">Danger zone</h2>
+                  <div class="app-stack">
+                    <empty-tortilla-alert
+                      live="off"
+                      variant="error"
+                      heading="This closes Truing Stand to customers"
+                    >
+                      <span slot="description"
+                        >Online booking stops, bookings are cancelled and every customer with one is
+                        told. The services and the staff stay as they are.</span
+                      >
+                    </empty-tortilla-alert>
+                    <div class="app-row">
+                      <empty-tortilla-button
+                        id="app-close-season"
+                        data-variant="danger"
+                        label="Close for the season"
+                      ></empty-tortilla-button>
+                    </div>
+                  </div>
+                </empty-tortilla-card>
+              </div>
+            </div>
+          </empty-tortilla-tab-panel>
+          <empty-tortilla-tab-panel tab-id="booking">
+            <div class="app-panel app-settings">
+              <div class="app-stack">
+                <empty-tortilla-card>
+                  <h2 slot="header">The picture at the top</h2>
+                  <empty-tortilla-image-cropper
+                    id="app-cover"
+                    label="What the booking page shows of it"
+                    alt="The workshop's front: the sign, the window, and two bikes outside"
+                    aspect-ratio="2.4"
+                    show-controls
+                    helper-text="Drag the frame or its corners. Arrows move it, Ctrl and arrows resize it."
+                  ></empty-tortilla-image-cropper>
+                </empty-tortilla-card>
+                <empty-tortilla-card>
+                  <div slot="header" class="app-card-head">
+                    <h2>What customers are sent</h2>
+                    <empty-tortilla-badge id="app-email-state" label="Saved"></empty-tortilla-badge>
+                  </div>
+                  <empty-tortilla-rich-text
+                    id="app-quote-email"
+                    label="The email with a quote"
+                    helper-text="Words in braces are filled in for each customer: {name}, {work}, {total}."
+                  >
+                    <button slot="toolbar" data-command="bold" aria-label="Bold">
+                      <empty-tortilla-icon
+                        icon="lucide:bold"
+                        size="16"
+                        aria-hidden="true"
+                      ></empty-tortilla-icon>
+                    </button>
+                    <button slot="toolbar" data-command="italic" aria-label="Italic">
+                      <empty-tortilla-icon
+                        icon="lucide:italic"
+                        size="16"
+                        aria-hidden="true"
+                      ></empty-tortilla-icon>
+                    </button>
+                    <span slot="toolbar" role="separator" aria-orientation="vertical"></span>
+                    <button
+                      slot="toolbar"
+                      data-command="insertUnorderedList"
+                      aria-label="Bulleted list"
+                    >
+                      <empty-tortilla-icon
+                        icon="lucide:list"
+                        size="16"
+                        aria-hidden="true"
+                      ></empty-tortilla-icon>
+                    </button>
+                    <button
+                      slot="toolbar"
+                      data-command="insertOrderedList"
+                      aria-label="Numbered list"
+                    >
+                      <empty-tortilla-icon
+                        icon="lucide:list-ordered"
+                        size="16"
+                        aria-hidden="true"
+                      ></empty-tortilla-icon>
+                    </button>
+                  </empty-tortilla-rich-text>
+                  <empty-tortilla-button
+                    slot="footer"
+                    id="app-email-save"
+                    data-variant="primary"
+                    label="Save the email"
+                  ></empty-tortilla-button>
+                </empty-tortilla-card>
+              </div>
+              <div class="app-stack">
+                <empty-tortilla-card>
+                  <h2 slot="header">Online booking</h2>
+                  <div class="app-stack">
+                    <p class="app-text">Customers scan the code on the door, or open the link.</p>
+                    <div class="app-row">
+                      <empty-tortilla-kbd>truingstand.example/book</empty-tortilla-kbd>
+                      <empty-tortilla-copy-button
+                        data-variant="ghost"
+                        data-size="sm"
+                        value="https://truingstand.example/book"
+                        aria-label="Copy the link to the booking page"
+                      >
+                        <empty-tortilla-icon icon="lucide:copy" size="16"></empty-tortilla-icon>
+                        <empty-tortilla-icon
+                          slot="copied"
+                          icon="lucide:check"
+                          size="16"
+                        ></empty-tortilla-icon>
+                      </empty-tortilla-copy-button>
+                    </div>
+                    <empty-tortilla-select label="Language customers see first" value="en">
+                      <option value="es">Spanish</option>
+                      <option value="en">English</option>
+                      <option value="fr">French</option>
+                    </empty-tortilla-select>
+                    <empty-tortilla-checkbox
+                      label="Show prices with tax included"
+                      checked
+                    ></empty-tortilla-checkbox>
+                    <empty-tortilla-checkbox
+                      label="Hide services that are paused"
+                    ></empty-tortilla-checkbox>
+                  </div>
+                </empty-tortilla-card>
+              </div>
+            </div>
+          </empty-tortilla-tab-panel>
+        </empty-tortilla-tabs>
+      </div>
+    </template>
+
+    <!-- ── Customers ───────────────────────────────────────────────────────────────────── -->
+    <template data-view="customers" data-title="Customers">
+      <div class="app-page">
+        <div class="app-head">
+          <div class="app-head-text">
+            <empty-tortilla-text variant="h2" as="h1">Customers</empty-tortilla-text>
+            <empty-tortilla-text variant="caption"
+              >The people whose bikes are in: what they said, how to reach them, and their
+              quotes.</empty-tortilla-text
+            >
+          </div>
+          <div class="app-head-end">
+            <div class="app-find">
+              <empty-tortilla-autocomplete
+                id="app-find-customer"
+                aria-label="Find a customer"
+                placeholder="Find a customer or a bike"
+                highlight-matches
+              ></empty-tortilla-autocomplete>
+            </div>
+          </div>
+        </div>
+
+        <!-- The list and the one picked, side by side: the handle between them gives either
+             more room. On a phone the two are stacked. -->
+        <div class="app-inbox">
+          <empty-tortilla-resizable-group id="app-inbox">
+            <empty-tortilla-resizable-panel default-size="32" min-size="22" max-size="50">
+              <empty-tortilla-pull-to-refresh id="app-customers-refresh" content-label="Customers">
+                <empty-tortilla-listbox
+                  id="app-customers"
+                  aria-label="Customers"
+                ></empty-tortilla-listbox>
+              </empty-tortilla-pull-to-refresh>
+            </empty-tortilla-resizable-panel>
+            <empty-tortilla-resizable-handle
+              resize-label="Resize the list of customers"
+            ></empty-tortilla-resizable-handle>
+            <empty-tortilla-resizable-panel min-size="40">
+              <empty-tortilla-scroll-area id="app-thread" aria-label="The customer picked">
+                <div class="app-thread">
+                  <div class="app-card-head">
+                    <div class="app-person">
+                      <empty-tortilla-avatar
+                        id="app-who-face"
+                        data-size="sm"
+                      ></empty-tortilla-avatar>
+                      <div class="app-lines">
+                        <strong id="app-who-name"></strong>
+                        <empty-tortilla-text
+                          id="app-who-about"
+                          variant="caption"
+                        ></empty-tortilla-text>
+                      </div>
+                    </div>
+                    <empty-tortilla-badge id="app-who-status" label=""></empty-tortilla-badge>
+                  </div>
+                  <empty-tortilla-tabs
+                    id="app-customer-tabs"
+                    default-value="messages"
+                    aria-label="About the customer"
+                  >
+                    <button slot="tabs" data-tab-id="messages">Messages</button>
+                    <button slot="tabs" data-tab-id="details">Details</button>
+                    <button slot="tabs" data-tab-id="quote">Quote</button>
+
+                    <empty-tortilla-tab-panel tab-id="messages">
+                      <div class="app-panel app-stack">
+                        <div class="app-chat">
+                          <empty-tortilla-chat-scroller id="app-chat" label="Messages">
+                            <ol id="app-chat-log"></ol>
+                          </empty-tortilla-chat-scroller>
+                        </div>
+                        <empty-tortilla-chat-composer
+                          id="app-composer"
+                          label="Reply"
+                          maxlength="320"
+                          show-count
+                          helper-text="Sent by text. Enter sends, Shift and Enter starts a new line."
+                        >
+                          <empty-tortilla-icon
+                            slot="attach-icon"
+                            icon="lucide:paperclip"
+                            size="16"
+                          ></empty-tortilla-icon>
+                          <empty-tortilla-icon
+                            slot="send-icon"
+                            icon="lucide:send"
+                            size="16"
+                          ></empty-tortilla-icon>
+                        </empty-tortilla-chat-composer>
+                        <div class="app-row">
+                          <empty-tortilla-popover
+                            id="app-replies-pop"
+                            placement="top-start"
+                            strategy="fixed"
+                          >
+                            <empty-tortilla-button
+                              slot="trigger"
+                              data-size="sm"
+                              data-variant="ghost"
+                              label="Quick replies"
+                            >
+                              <empty-tortilla-icon
+                                slot="start-icon"
+                                icon="lucide:message-square-reply"
+                                size="16"
+                              ></empty-tortilla-icon>
+                            </empty-tortilla-button>
+                            <empty-tortilla-menu id="app-replies" aria-label="Quick replies">
+                              <empty-tortilla-menu-item value="ready"
+                                >Your bike is ready</empty-tortilla-menu-item
+                              >
+                              <empty-tortilla-menu-item value="quote"
+                                >The quote is waiting for your yes</empty-tortilla-menu-item
+                              >
+                              <empty-tortilla-menu-item value="part"
+                                >A part is on order</empty-tortilla-menu-item
+                              >
+                              <empty-tortilla-menu-item value="late"
+                                >It is running a day late</empty-tortilla-menu-item
+                              >
+                            </empty-tortilla-menu>
+                          </empty-tortilla-popover>
+                        </div>
+                      </div>
+                    </empty-tortilla-tab-panel>
+
+                    <empty-tortilla-tab-panel tab-id="details">
+                      <div class="app-panel app-form">
+                        <div class="app-fields">
+                          <empty-tortilla-editable
+                            id="app-who-edit-name"
+                            label="Name"
+                            helper-text="First name only, as on the tag."
+                          ></empty-tortilla-editable>
+                          <empty-tortilla-editable
+                            id="app-who-edit-bike"
+                            label="Bike"
+                          ></empty-tortilla-editable>
+                        </div>
+                        <div class="app-fields">
+                          <empty-tortilla-input-mask
+                            id="app-who-phone"
+                            label="Phone"
+                            mask="(999) 999-9999"
+                            field-input-mode="tel"
+                            autocomplete="tel"
+                            helper-text="Texts about the job go here."
+                          ></empty-tortilla-input-mask>
+                          <empty-tortilla-date-time-picker
+                            id="app-who-collect"
+                            label="Collecting"
+                            hour-cycle="12"
+                            minute-step="15"
+                            strategy="fixed"
+                          >
+                            <empty-tortilla-icon
+                              slot="icon"
+                              icon="lucide:calendar-clock"
+                              size="16"
+                            ></empty-tortilla-icon>
+                          </empty-tortilla-date-time-picker>
+                        </div>
+                        <!-- A plain input in a group: the label is its own component. -->
+                        <div class="app-labelled">
+                          <empty-tortilla-label
+                            for="app-who-limit"
+                            label="Work we can do without calling"
+                          ></empty-tortilla-label>
+                          <empty-tortilla-input-group>
+                            <span slot="start">Up to $</span>
+                            <input id="app-who-limit" type="text" inputmode="decimal" />
+                            <span slot="end">a job</span>
+                          </empty-tortilla-input-group>
+                        </div>
+                        <empty-tortilla-mention
+                          id="app-who-note"
+                          label="Note for the bench"
+                          rows="3"
+                          helper-text="@ and a name tells someone on shift."
+                        ></empty-tortilla-mention>
+                        <empty-tortilla-input-otp
+                          id="app-who-code"
+                          label="Collection code"
+                          length="6"
+                        ></empty-tortilla-input-otp>
+                      </div>
+                    </empty-tortilla-tab-panel>
+
+                    <empty-tortilla-tab-panel tab-id="quote">
+                      <div class="app-panel">
+                        <empty-tortilla-watermark id="app-quote-mark" text="DRAFT">
+                          <empty-tortilla-card>
+                            <div slot="header" class="app-card-head">
+                              <h2 id="app-quote-title">Quote</h2>
+                              <strong id="app-quote-total"></strong>
+                            </div>
+                            <div class="app-stack">
+                              <empty-tortilla-descriptions
+                                id="app-quote-lines"
+                                orientation="horizontal"
+                              ></empty-tortilla-descriptions>
+                              <div id="app-quote-colour" hidden>
+                                <empty-tortilla-color-picker
+                                  id="app-respray"
+                                  label="Colour of the respray"
+                                  swatches="#1f5a43,#14396b,#7a1f2b,#e0a526,#ececec,#1d1d1f"
+                                  helper-text="The paint shop matches the hex."
+                                ></empty-tortilla-color-picker>
+                              </div>
+                              <empty-tortilla-signature-pad
+                                id="app-quote-sign"
+                                label="Signed at the counter"
+                                pen-color="currentColor"
+                                helper-text="The customer signs to say yes to the work and the price."
+                              >
+                                <empty-tortilla-button
+                                  slot="actions"
+                                  id="app-quote-approve"
+                                  data-variant="primary"
+                                  label="Approve the quote"
+                                  disabled
+                                ></empty-tortilla-button>
+                              </empty-tortilla-signature-pad>
+                            </div>
+                            <empty-tortilla-popconfirm
+                              slot="footer"
+                              id="app-quote-send"
+                              placement="top-start"
+                              heading="Send the quote by text?"
+                              description="They get a link and can say yes from their phone."
+                              confirm-label="Send it"
+                              cancel-label="Not yet"
+                            >
+                              <empty-tortilla-button slot="trigger" label="Send by text">
+                                <empty-tortilla-icon
+                                  slot="start-icon"
+                                  icon="lucide:send"
+                                  size="16"
+                                ></empty-tortilla-icon>
+                              </empty-tortilla-button>
+                            </empty-tortilla-popconfirm>
+                          </empty-tortilla-card>
+                        </empty-tortilla-watermark>
+                      </div>
+                    </empty-tortilla-tab-panel>
+                  </empty-tortilla-tabs>
+                </div>
+              </empty-tortilla-scroll-area>
+            </empty-tortilla-resizable-panel>
+          </empty-tortilla-resizable-group>
+        </div>
+      </div>
+    </template>
+
+    <!-- ── Parts ──────────────────────────────────────────────────────────────────────── -->
+    <template data-view="parts" data-title="Parts">
+      <div class="app-page">
+        <div class="app-head">
+          <div class="app-head-text">
+            <empty-tortilla-text variant="h2" as="h1">Parts</empty-tortilla-text>
+            <empty-tortilla-text id="app-parts-summary" variant="caption"></empty-tortilla-text>
+          </div>
+          <div class="app-head-end">
+            <empty-tortilla-button data-add-part data-variant="primary" label="Add a part">
+              <empty-tortilla-icon
+                slot="start-icon"
+                icon="lucide:package-plus"
+                size="16"
+              ></empty-tortilla-icon>
+            </empty-tortilla-button>
+          </div>
+        </div>
+
+        <empty-tortilla-menubar id="app-parts-menu" aria-label="Parts">
+          <empty-tortilla-menubar-menu value="stock" trigger-text="Stock">
+            <empty-tortilla-menu-item value="add">Add a part…</empty-tortilla-menu-item>
+            <empty-tortilla-menu-item value="count">Count the shelves</empty-tortilla-menu-item>
+            <empty-tortilla-menu-item value="labels">Print shelf labels</empty-tortilla-menu-item>
+          </empty-tortilla-menubar-menu>
+          <empty-tortilla-menubar-menu value="order" trigger-text="Order">
+            <empty-tortilla-menu-item value="low">Order what is low</empty-tortilla-menu-item>
+            <empty-tortilla-menu-item value="tubes">Order inner tubes</empty-tortilla-menu-item>
+            <empty-tortilla-separator decorative="false"></empty-tortilla-separator>
+            <empty-tortilla-menu-item value="send" disabled
+              >Send the order now (it goes at 5 pm)</empty-tortilla-menu-item
+            >
+          </empty-tortilla-menubar-menu>
+          <empty-tortilla-menubar-menu value="view" trigger-text="View">
+            <empty-tortilla-menu-item value="by-name" type="menuitemradio" checked
+              >Sorted by name</empty-tortilla-menu-item
+            >
+            <empty-tortilla-menu-item value="by-shelf" type="menuitemradio"
+              >Sorted by shelf</empty-tortilla-menu-item
+            >
+            <empty-tortilla-separator decorative="false"></empty-tortilla-separator>
+            <empty-tortilla-menu-item value="low-only" type="menuitemcheckbox"
+              >Only what is running low</empty-tortilla-menu-item
+            >
+          </empty-tortilla-menubar-menu>
+        </empty-tortilla-menubar>
+
+        <empty-tortilla-tabs id="app-parts-tabs" default-value="stock" aria-label="Parts">
+          <button slot="tabs" data-tab-id="stock">On the shelves</button>
+          <button slot="tabs" data-tab-id="order">
+            On order
+            <empty-tortilla-badge id="app-order-count" label="0"></empty-tortilla-badge>
+          </button>
+          <button slot="tabs" data-tab-id="display">The counter</button>
+
+          <empty-tortilla-tab-panel tab-id="stock">
+            <div class="app-panel app-stack">
+              <!-- The groups, in one row: what does not fit is under "More". -->
+              <empty-tortilla-overflow-list
+                id="app-part-groups"
+                gap="8"
+                menu-label="More groups"
+              ></empty-tortilla-overflow-list>
+              <!-- A right-click on a part, or a long press on a phone: what can be done to it. -->
+              <empty-tortilla-context-menu
+                id="app-part-menu"
+                aria-label="The part"
+                trigger-label="Parts on the shelves"
+              >
+                <div slot="trigger">
+                  <empty-tortilla-data-table
+                    id="app-parts"
+                    label="Parts on the shelves"
+                    row-id="id"
+                    sortable
+                    paginate
+                    page-size="8"
+                  ></empty-tortilla-data-table>
+                </div>
+                <empty-tortilla-menu-item value="order">
+                  <empty-tortilla-icon
+                    slot="icon"
+                    icon="lucide:truck"
+                    size="16"
+                  ></empty-tortilla-icon>
+                  Put it on the order
+                </empty-tortilla-menu-item>
+                <empty-tortilla-menu-item value="count">
+                  <empty-tortilla-icon
+                    slot="icon"
+                    icon="lucide:refresh-cw"
+                    size="16"
+                  ></empty-tortilla-icon>
+                  Count it again
+                </empty-tortilla-menu-item>
+                <empty-tortilla-menu-item value="label">
+                  <empty-tortilla-icon
+                    slot="icon"
+                    icon="lucide:tag"
+                    size="16"
+                  ></empty-tortilla-icon>
+                  Print a shelf label
+                </empty-tortilla-menu-item>
+              </empty-tortilla-context-menu>
+              <empty-tortilla-text variant="caption"
+                >Right-click a part, or hold a finger on it, for what can be done to
+                it.</empty-tortilla-text
+              >
+
+              <empty-tortilla-card>
+                <h2 slot="header">What came in and went out</h2>
+                <empty-tortilla-infinite-scroll
+                  id="app-moves"
+                  manual
+                  load-more-label="Show older moves"
+                  end-label="That is every move since the first of the month"
+                >
+                  <ol id="app-moves-list" class="app-moves"></ol>
+                </empty-tortilla-infinite-scroll>
+              </empty-tortilla-card>
+            </div>
+          </empty-tortilla-tab-panel>
+
+          <empty-tortilla-tab-panel tab-id="order">
+            <div class="app-panel app-stack">
+              <div class="app-card-head">
+                <empty-tortilla-text variant="caption"
+                  >It goes to the wholesaler at 5 pm and comes on Thursday
+                  morning.</empty-tortilla-text
+                >
+                <empty-tortilla-button data-size="sm" data-order-low label="Add what is low">
+                  <empty-tortilla-icon
+                    slot="start-icon"
+                    icon="lucide:plus"
+                    size="16"
+                  ></empty-tortilla-icon>
+                </empty-tortilla-button>
+              </div>
+              <!-- Its columns are written as tags. -->
+              <empty-tortilla-data-table
+                id="app-order"
+                label="Order 7, to the wholesaler"
+                row-id="id"
+              >
+                <empty-tortilla-data-table-column
+                  col-key="name"
+                  header="Part"
+                ></empty-tortilla-data-table-column>
+                <empty-tortilla-data-table-column
+                  col-key="shelf"
+                  header="Shelf"
+                ></empty-tortilla-data-table-column>
+                <empty-tortilla-data-table-column
+                  col-key="count"
+                  header="How many"
+                  type="number"
+                ></empty-tortilla-data-table-column>
+                <empty-tortilla-data-table-column
+                  col-key="each"
+                  header="Each"
+                  type="number"
+                ></empty-tortilla-data-table-column>
+                <empty-tortilla-data-table-column
+                  col-key="line"
+                  header="Line"
+                  type="number"
+                ></empty-tortilla-data-table-column>
+              </empty-tortilla-data-table>
+              <empty-tortilla-text id="app-order-total" variant="caption"></empty-tortilla-text>
+            </div>
+          </empty-tortilla-tab-panel>
+
+          <empty-tortilla-tab-panel tab-id="display">
+            <div class="app-panel app-stack">
+              <p class="app-text">
+                The display by the till holds six things, and customers buy what they can see. Check
+                the ones to move, then the arrow.
+              </p>
+              <empty-tortilla-transfer
+                id="app-display"
+                aria-label="The counter display"
+                source-label="In the back"
+                target-label="On the counter"
+              ></empty-tortilla-transfer>
+              <empty-tortilla-text id="app-display-count" variant="caption"></empty-tortilla-text>
+            </div>
+          </empty-tortilla-tab-panel>
+        </empty-tortilla-tabs>
+      </div>
+    </template>
+
+    <!-- ── Handbook ────────────────────────────────────────────────────────────────────── -->
+    <template data-view="handbook" data-title="Handbook">
+      <div class="app-page">
+        <div class="app-head">
+          <div class="app-head-text">
+            <empty-tortilla-text variant="h2" as="h1">Handbook</empty-tortilla-text>
+            <empty-tortilla-text variant="caption"
+              >How Truing Stand does things. What changed this month is marked.</empty-tortilla-text
+            >
+          </div>
+          <div class="app-head-end">
+            <empty-tortilla-button data-tour label="Show me around the app">
+              <empty-tortilla-icon
+                slot="start-icon"
+                icon="lucide:compass"
+                size="16"
+              ></empty-tortilla-icon>
+            </empty-tortilla-button>
+          </div>
+        </div>
+
+        <empty-tortilla-marquee aria-label="Notices" speed="36" controls>
+          <span>The wholesaler is closed on Monday: order by Friday at 5 pm</span>
+          <span>Torque wrench 2 is away for calibration until the 4th</span>
+          <span>Saturday's market stall opens at 9, with two stands and the pump</span>
+          <span>Carbon seatposts are now 5 Nm, not 6</span>
+        </empty-tortilla-marquee>
+
+        <div class="app-handbook">
+          <aside class="app-toc">
+            <empty-tortilla-affix id="app-toc-pin">
+              <empty-tortilla-table-of-contents
+                id="app-toc"
+                content="#app-handbook-text"
+                levels="2"
+                aria-labelledby="app-toc-label"
+              >
+                <strong slot="label" id="app-toc-label">On this page</strong>
+              </empty-tortilla-table-of-contents>
+            </empty-tortilla-affix>
+          </aside>
+
+          <article id="app-handbook-text" class="app-article">
+            <section class="app-stack">
+              <h2 id="handbook-check-in">Checking a bike in</h2>
+              <p class="app-text">
+                Ask what it does wrong, and when. Ride it round the block if they let you: half the
+                noises a customer describes turn out to be something else.
+              </p>
+              <p class="app-text">
+                Every bike gets a tag before it goes on the rack: the job number, the customer's
+                first name and the colour of the frame.
+                <empty-tortilla-mark
+                  >A bike with no tag does not go on the rack, even for an
+                  hour.</empty-tortilla-mark
+                >
+              </p>
+              <empty-tortilla-figure
+                heading="Bikes in, by day"
+                description="Friday and Saturday bring in half the week's bikes: book the long jobs for Monday to Wednesday."
+                caption="Counted at the counter over the last four weeks. The same numbers are a table for screen readers."
+                table-data='[{"day":"Monday","bikes":31},{"day":"Tuesday","bikes":27},{"day":"Wednesday","bikes":29},{"day":"Thursday","bikes":38},{"day":"Friday","bikes":56},{"day":"Saturday","bikes":61}]'
+                table-columns='[{"key":"day","label":"Day"},{"key":"bikes","label":"Bikes in"}]'
+              >
+                <svg viewBox="0 0 640 300" style="fill: var(--et-fg-subtle); font-size: 13px">
+                  <line x1="52" x2="628" y1="260" y2="260" style="stroke: var(--et-line)" />
+                  <text x="44" y="264" text-anchor="end">0</text>
+                  <line x1="52" x2="628" y1="197" y2="197" style="stroke: var(--et-line)" />
+                  <text x="44" y="201" text-anchor="end">20</text>
+                  <line x1="52" x2="628" y1="134" y2="134" style="stroke: var(--et-line)" />
+                  <text x="44" y="138" text-anchor="end">40</text>
+                  <line x1="52" x2="628" y1="71" y2="71" style="stroke: var(--et-line)" />
+                  <text x="44" y="75" text-anchor="end">60</text>
+                  <rect
+                    x="70"
+                    y="163"
+                    width="56"
+                    height="97"
+                    rx="3"
+                    style="fill: var(--et-cat-1)"
+                  />
+                  <text x="98" y="282" text-anchor="middle">Mon</text>
+                  <rect
+                    x="162"
+                    y="175"
+                    width="56"
+                    height="85"
+                    rx="3"
+                    style="fill: var(--et-cat-1)"
+                  />
+                  <text x="190" y="282" text-anchor="middle">Tue</text>
+                  <rect
+                    x="254"
+                    y="169"
+                    width="56"
+                    height="91"
+                    rx="3"
+                    style="fill: var(--et-cat-1)"
+                  />
+                  <text x="282" y="282" text-anchor="middle">Wed</text>
+                  <rect
+                    x="346"
+                    y="141"
+                    width="56"
+                    height="119"
+                    rx="3"
+                    style="fill: var(--et-cat-1)"
+                  />
+                  <text x="374" y="282" text-anchor="middle">Thu</text>
+                  <rect
+                    x="438"
+                    y="84"
+                    width="56"
+                    height="176"
+                    rx="3"
+                    style="fill: var(--et-cat-2)"
+                  />
+                  <text x="466" y="282" text-anchor="middle">Fri</text>
+                  <rect
+                    x="530"
+                    y="68"
+                    width="56"
+                    height="192"
+                    rx="3"
+                    style="fill: var(--et-cat-2)"
+                  />
+                  <text x="558" y="282" text-anchor="middle">Sat</text>
+                </svg>
+              </empty-tortilla-figure>
+            </section>
+
+            <section class="app-stack">
+              <h2 id="handbook-truing">Truing a wheel</h2>
+              <p class="app-text">
+                On the stand, not in the frame: the stand's callipers see a millimetre the brake
+                pads cannot.
+              </p>
+              <empty-tortilla-card>
+                <h3 slot="header">Four steps on the truing stand</h3>
+                <!-- The slides run to the card's edges: its padding is taken back. -->
+                <empty-tortilla-bleed inline="var(--et-card-padding)">
+                  <empty-tortilla-carousel
+                    id="app-truing"
+                    aria-label="Truing a wheel, step by step"
+                  >
+                    <empty-tortilla-carousel-slide>
+                      <empty-tortilla-background-image data-step="0" min-height="15rem">
+                        <span>Step 1</span>
+                        <h3>Find the wobble</h3>
+                        <p>
+                          Spin the wheel slowly and bring the calliper in until it just touches the
+                          rim.
+                        </p>
+                      </empty-tortilla-background-image>
+                    </empty-tortilla-carousel-slide>
+                    <empty-tortilla-carousel-slide>
+                      <empty-tortilla-background-image data-step="1" min-height="15rem">
+                        <span>Step 2</span>
+                        <h3>Pull it back to the middle</h3>
+                        <p>
+                          A quarter turn tighter on the far side of the wobble, a quarter looser on
+                          the near side.
+                        </p>
+                      </empty-tortilla-background-image>
+                    </empty-tortilla-carousel-slide>
+                    <empty-tortilla-carousel-slide>
+                      <empty-tortilla-background-image data-step="2" min-height="15rem">
+                        <span>Step 3</span>
+                        <h3>Check it is round</h3>
+                        <p>
+                          Swap to the radial gauge. At a high spot, tighten the spokes there in
+                          pairs.
+                        </p>
+                      </empty-tortilla-background-image>
+                    </empty-tortilla-carousel-slide>
+                    <empty-tortilla-carousel-slide>
+                      <empty-tortilla-background-image data-step="3" min-height="15rem">
+                        <span>Step 4</span>
+                        <h3>Even the tension</h3>
+                        <p>
+                          Pluck the spokes: the same note all round. Squeeze them in pairs, then
+                          true it again.
+                        </p>
+                      </empty-tortilla-background-image>
+                    </empty-tortilla-carousel-slide>
+                  </empty-tortilla-carousel>
+                </empty-tortilla-bleed>
+              </empty-tortilla-card>
+            </section>
+
+            <section class="app-stack">
+              <h2 id="handbook-builds">Wheels we build</h2>
+              <p class="app-text">
+                What to suggest, by who rides it and what they carry. Spoke counts are per wheel.
+              </p>
+              <empty-tortilla-masonry
+                id="app-builds"
+                min-column-width="160"
+                gap="16"
+              ></empty-tortilla-masonry>
+            </section>
+
+            <section class="app-stack">
+              <h2 id="handbook-stand">On the stand</h2>
+              <div class="app-stack">
+                <empty-tortilla-collapsible trigger-text="Carbon parts">
+                  <p class="app-text">
+                    The torque wrench, never by feel, and carbon paste where a part clamps, no
+                    grease.
+                    <empty-tortilla-mark
+                      >Carbon seatposts are now 5.5 Nm, not 6: the frame makers changed it in
+                      November.</empty-tortilla-mark
+                    >
+                  </p>
+                </empty-tortilla-collapsible>
+                <empty-tortilla-collapsible trigger-text="Hydraulic brakes">
+                  <p class="app-text">
+                    Mineral oil or brake fluid: read the lever before opening anything, the two do
+                    not mix. Bleed from the calliper up, and leave the bike on the stand ten minutes
+                    before the test ride.
+                  </p>
+                </empty-tortilla-collapsible>
+                <empty-tortilla-collapsible trigger-text="E-bikes">
+                  <p class="app-text">
+                    The battery comes out before the bike goes on the stand, and spends the night in
+                    the cabinet by the door, never on the bench.
+                  </p>
+                </empty-tortilla-collapsible>
+              </div>
+              <!-- A table to read, not to sort or page through: the page writes its rows. -->
+              <empty-tortilla-data-table-primitive
+                id="app-torque-table"
+                label="Torque, by part"
+                caption="Torque, by part"
+              ></empty-tortilla-data-table-primitive>
+              <div class="app-row">
+                <empty-tortilla-button data-torque label="Set the wrench">
+                  <empty-tortilla-icon
+                    slot="start-icon"
+                    icon="lucide:gauge"
+                    size="16"
+                  ></empty-tortilla-icon>
+                </empty-tortilla-button>
+              </div>
+            </section>
+
+            <section class="app-stack">
+              <h2 id="handbook-widget">The booking button</h2>
+              <p class="app-text">
+                For a club's site or the workshop's blog: paste this where the button should be. It
+                books the services that are not paused, in the language the page is in.
+              </p>
+              <empty-tortilla-code-block
+                id="app-widget-code"
+                label="The booking button's code"
+                language="html"
+                show-line-numbers
+              ></empty-tortilla-code-block>
+            </section>
+
+            <section class="app-stack">
+              <h2 id="handbook-closing">Closing up</h2>
+              <p class="app-text">
+                Bikes in from the pavement, the stands lowered, the compressor off at the wall, the
+                till closed. The last one out sets the alarm.
+              </p>
+              <empty-tortilla-spoiler label="Show the alarm code">
+                <p class="app-text">4 8 1 5, then the key with the house on it.</p>
+              </empty-tortilla-spoiler>
+            </section>
+          </article>
+        </div>
+      </div>
+    </template>
+
+    <!-- ── What opens over the page ──────────────────────────────────────────────────────── -->
+
+    <!-- The sections, on a phone: the sidebar is a sheet there. -->
+    <empty-tortilla-sheet
+      id="app-nav-sheet"
+      side="start"
+      heading="Truing Stand"
+      description="Open until 6 pm"
+    >
+      <empty-tortilla-navigation-menu
+        id="app-nav-menu"
+        orientation="vertical"
+        aria-label="Sections"
+      >
+        <empty-tortilla-navigation-menu-item value="today">
+          <a slot="trigger" href="#today" data-nav="today">Today</a>
+        </empty-tortilla-navigation-menu-item>
+        <empty-tortilla-navigation-menu-item value="customers">
+          <a slot="trigger" href="#customers" data-nav="customers">Customers</a>
+        </empty-tortilla-navigation-menu-item>
+        <empty-tortilla-navigation-menu-item value="services">
+          <a slot="trigger" href="#services" data-nav="services">Services</a>
+        </empty-tortilla-navigation-menu-item>
+        <empty-tortilla-navigation-menu-item value="workshop">
+          <a slot="trigger" href="#workshop" data-nav="workshop">Workshop</a>
+        </empty-tortilla-navigation-menu-item>
+        <empty-tortilla-navigation-menu-item value="parts">
+          <a slot="trigger" href="#parts" data-nav="parts">Parts</a>
+        </empty-tortilla-navigation-menu-item>
+        <empty-tortilla-navigation-menu-item value="handbook">
+          <a slot="trigger" href="#handbook" data-nav="handbook">Handbook</a>
+        </empty-tortilla-navigation-menu-item>
+        <empty-tortilla-navigation-menu-item value="settings">
+          <a slot="trigger" href="#settings" data-nav="settings">Settings</a>
+        </empty-tortilla-navigation-menu-item>
+      </empty-tortilla-navigation-menu>
+      <div slot="footer" class="app-user">
+        <empty-tortilla-avatar data-size="sm" name="Lupita Reyes" label-placement="end">
+          <span slot="label">Lupita Reyes, manager</span>
+        </empty-tortilla-avatar>
+      </div>
+    </empty-tortilla-sheet>
+
+    <empty-tortilla-command-palette
+      id="app-palette"
+      label="Commands"
+      placeholder="Search jobs, services and stands"
+      recent-values="new-job"
+    >
+      <empty-tortilla-command-palette-item
+        value="new-job"
+        description="For a bike, a wheel or a part"
+        keywords="add,create,check in"
+      >
+        New job
+        <kbd slot="shortcut">N</kbd>
+      </empty-tortilla-command-palette-item>
+      <empty-tortilla-command-palette-group label="Go to">
+        <empty-tortilla-command-palette-item
+          value="go:today"
+          description="Jobs, the bench and the stock"
+          >Today</empty-tortilla-command-palette-item
+        >
+        <empty-tortilla-command-palette-item
+          value="go:customers"
+          description="Messages, details and quotes"
+          keywords="messages,texts,quotes,people"
+          >Customers</empty-tortilla-command-palette-item
+        >
+        <empty-tortilla-command-palette-item
+          value="go:services"
+          description="Services, prices and what is paused"
+          >Services</empty-tortilla-command-palette-item
+        >
+        <empty-tortilla-command-palette-item
+          value="go:workshop"
+          description="Stands, bookings and who is on shift"
+          >Workshop</empty-tortilla-command-palette-item
+        >
+        <empty-tortilla-command-palette-item
+          value="go:parts"
+          description="The shelves, the order and the counter"
+          keywords="stock,inventory,shelves"
+          >Parts</empty-tortilla-command-palette-item
+        >
+        <empty-tortilla-command-palette-item
+          value="go:handbook"
+          description="How the workshop does things"
+          keywords="help,how to,procedures"
+          >Handbook</empty-tortilla-command-palette-item
+        >
+        <empty-tortilla-command-palette-item value="go:settings"
+          >Settings</empty-tortilla-command-palette-item
+        >
+      </empty-tortilla-command-palette-group>
+      <empty-tortilla-command-palette-group label="Services">
+        <empty-tortilla-command-palette-item value="edit:full" keywords="service,overhaul"
+          >Edit full service</empty-tortilla-command-palette-item
+        >
+        <empty-tortilla-command-palette-item value="edit:puncture" keywords="tubes,flat,paused"
+          >Edit puncture repair</empty-tortilla-command-palette-item
+        >
+        <empty-tortilla-command-palette-item value="edit:build"
+          >Edit wheel build</empty-tortilla-command-palette-item
+        >
+      </empty-tortilla-command-palette-group>
+      <empty-tortilla-command-palette-group label="Counter">
+        <empty-tortilla-command-palette-item value="tubes" description="Forty, from the wholesaler"
+          >Order inner tubes</empty-tortilla-command-palette-item
+        >
+        <empty-tortilla-command-palette-item value="refund" description="Needs the owner" disabled
+          >Refund a job</empty-tortilla-command-palette-item
+        >
+        <empty-tortilla-command-palette-item value="part" keywords="stock,shelf,new part"
+          >Add a part</empty-tortilla-command-palette-item
+        >
+        <empty-tortilla-command-palette-item
+          value="lock"
+          description="Between customers, at the counter"
+          keywords="pin,away"
+          >Lock the screen</empty-tortilla-command-palette-item
+        >
+      </empty-tortilla-command-palette-group>
+      <empty-tortilla-command-palette-group label="Help">
+        <empty-tortilla-command-palette-item
+          value="torque"
+          description="Newton metres, by part"
+          keywords="wrench,nm,bolts"
+          >Torque chart</empty-tortilla-command-palette-item
+        >
+        <empty-tortilla-command-palette-item value="tour" keywords="tour,help,first time"
+          >Show me around</empty-tortilla-command-palette-item
+        >
+      </empty-tortilla-command-palette-group>
+    </empty-tortilla-command-palette>
+
+    <empty-tortilla-sheet
+      id="app-job-sheet"
+      heading="New job"
+      description="It is on the board as soon as you check it in."
+    >
+      <empty-tortilla-form id="app-job-form">
+        <div class="app-form">
+          <div class="app-in-a-row">
+            <empty-tortilla-radio-group name="kind" label="For" value="bike">
+              <empty-tortilla-radio value="bike" label="A bike"></empty-tortilla-radio>
+              <empty-tortilla-radio value="wheel" label="A wheel only"></empty-tortilla-radio>
+              <empty-tortilla-radio value="part" label="A part only"></empty-tortilla-radio>
+            </empty-tortilla-radio-group>
+          </div>
+          <div class="app-fields">
+            <empty-tortilla-select name="bike" label="Bike" value="Road bike">
+              <optgroup label="Sport">
+                <option>Road bike</option>
+                <option>Gravel bike</option>
+                <option>Mountain bike</option>
+                <option>Time-trial bike</option>
+              </optgroup>
+              <optgroup label="Everyday">
+                <option>City bike</option>
+                <option>Folding bike</option>
+                <option>Cargo bike</option>
+                <option>E-bike</option>
+              </optgroup>
+              <optgroup label="Kids">
+                <option>Kids' 16-inch</option>
+                <option>Kids' 20-inch</option>
+                <option>Kids' 24-inch</option>
+              </optgroup>
+            </empty-tortilla-select>
+            <empty-tortilla-number-field
+              name="count"
+              label="How many"
+              value="1"
+              min="1"
+              max="6"
+            ></empty-tortilla-number-field>
+          </div>
+          <empty-tortilla-combobox
+            id="app-job-services"
+            name="services"
+            label="Services"
+            placeholder="Add a service"
+            multiple
+            clearable
+            required
+            helper-text="Enter adds a service, Backspace takes the last one off."
+          ></empty-tortilla-combobox>
+          <empty-tortilla-textarea
+            name="note"
+            label="Note for the mechanic"
+            rows="2"
+            maxlength="120"
+            show-count
+            placeholder="Clicks in the lowest gear, only when climbing"
+          ></empty-tortilla-textarea>
+          <empty-tortilla-checkbox
+            name="rush"
+            value="yes"
+            label="Rush job: it goes to the front of the line"
+          ></empty-tortilla-checkbox>
+        </div>
+      </empty-tortilla-form>
+      <empty-tortilla-button slot="footer" data-close label="Cancel"></empty-tortilla-button>
+      <empty-tortilla-button
+        slot="footer"
+        id="app-job-send"
+        data-variant="primary"
+        label="Check it in"
+      >
+        <empty-tortilla-icon
+          slot="start-icon"
+          icon="lucide:clipboard-check"
+          size="16"
+        ></empty-tortilla-icon>
+      </empty-tortilla-button>
+    </empty-tortilla-sheet>
+
+    <div class="app-roomy">
+      <empty-tortilla-dialog
+        id="app-service-dialog"
+        heading="Edit the service"
+        description="Customers see the change on the booking page as soon as you save."
+      >
+        <empty-tortilla-form id="app-service-form">
+          <div class="app-form">
+            <div class="app-fields">
+              <empty-tortilla-text-field
+                name="name"
+                label="Name"
+                required
+              ></empty-tortilla-text-field>
+              <empty-tortilla-select name="group" label="Group">
+                <option value="tuneups">Tune-ups</option>
+                <option value="wheels">Wheels</option>
+                <option value="brakes">Brakes</option>
+              </empty-tortilla-select>
+            </div>
+            <div class="app-fields">
+              <empty-tortilla-number-field
+                name="price"
+                label="Price"
+                min="0"
+                step="5"
+                decimals="2"
+                number-format='{"style":"currency","currency":"USD"}'
+              ></empty-tortilla-number-field>
+              <empty-tortilla-time-picker name="latest" label="Latest start" hour-cycle="12">
+                <empty-tortilla-icon
+                  slot="icon"
+                  icon="lucide:clock"
+                  size="16"
+                ></empty-tortilla-icon>
+              </empty-tortilla-time-picker>
+            </div>
+            <empty-tortilla-textarea
+              name="description"
+              label="Description"
+              rows="3"
+              maxlength="120"
+              show-count
+              helper-text="One line on the price list by the counter."
+            ></empty-tortilla-textarea>
+            <empty-tortilla-slider
+              name="time"
+              label="Time on the stand"
+              min="0"
+              max="4"
+              restrict-to-marks
+              marks='[{"value":0,"label":"30 min"},{"value":1,"label":"1 hour"},{"value":2,"label":"2 hours"},{"value":3,"label":"Half a day"},{"value":4,"label":"A day"}]'
+            ></empty-tortilla-slider>
+            <div class="app-fields">
+              <empty-tortilla-checkbox-group name="includes" label="Includes">
+                <empty-tortilla-checkbox value="wash" label="Wash"></empty-tortilla-checkbox>
+                <empty-tortilla-checkbox value="parts" label="Parts"></empty-tortilla-checkbox>
+                <empty-tortilla-checkbox value="ride" label="Test ride"></empty-tortilla-checkbox>
+                <empty-tortilla-checkbox
+                  value="sheet"
+                  label="Check sheet"
+                ></empty-tortilla-checkbox>
+              </empty-tortilla-checkbox-group>
+              <empty-tortilla-radio-group name="guarantee" label="Guarantee">
+                <empty-tortilla-radio value="30" label="30 days"></empty-tortilla-radio>
+                <empty-tortilla-radio value="90" label="90 days"></empty-tortilla-radio>
+                <empty-tortilla-radio value="year" label="A year"></empty-tortilla-radio>
+                <empty-tortilla-radio value="none" label="None"></empty-tortilla-radio>
+              </empty-tortilla-radio-group>
+            </div>
+          </div>
+        </empty-tortilla-form>
+        <empty-tortilla-button slot="footer" data-close label="Cancel"></empty-tortilla-button>
+        <empty-tortilla-button
+          slot="footer"
+          id="app-service-save"
+          data-variant="primary"
+          label="Save"
+        ></empty-tortilla-button>
+      </empty-tortilla-dialog>
+    </div>
+
+    <div class="app-roomy">
+      <empty-tortilla-dialog
+        id="app-part-dialog"
+        heading="Add a part"
+        description="It goes on the shelf list and into the stock count at once."
+      >
+        <empty-tortilla-form id="app-part-form">
+          <div class="app-form">
+            <empty-tortilla-text-field
+              name="name"
+              label="Name"
+              placeholder="Chain, 12-speed"
+              required
+            ></empty-tortilla-text-field>
+            <empty-tortilla-cascader
+              name="path"
+              label="Group"
+              placeholder="Pick a group"
+              strategy="fixed"
+              required
+            >
+              <empty-tortilla-cascader-option value="drivetrain" label="Drivetrain">
+                <empty-tortilla-cascader-option value="chains" label="Chains">
+                  <empty-tortilla-cascader-option
+                    value="11"
+                    label="11-speed"
+                  ></empty-tortilla-cascader-option>
+                  <empty-tortilla-cascader-option
+                    value="12"
+                    label="12-speed"
+                  ></empty-tortilla-cascader-option>
+                </empty-tortilla-cascader-option>
+                <empty-tortilla-cascader-option
+                  value="cassettes"
+                  label="Cassettes"
+                ></empty-tortilla-cascader-option>
+                <empty-tortilla-cascader-option
+                  value="derailleurs"
+                  label="Derailleurs"
+                ></empty-tortilla-cascader-option>
+              </empty-tortilla-cascader-option>
+              <empty-tortilla-cascader-option value="brakes" label="Brakes">
+                <empty-tortilla-cascader-option value="pads" label="Pads">
+                  <empty-tortilla-cascader-option
+                    value="disc"
+                    label="Disc"
+                  ></empty-tortilla-cascader-option>
+                  <empty-tortilla-cascader-option
+                    value="rim"
+                    label="Rim"
+                  ></empty-tortilla-cascader-option>
+                </empty-tortilla-cascader-option>
+                <empty-tortilla-cascader-option
+                  value="rotors"
+                  label="Rotors"
+                ></empty-tortilla-cascader-option>
+                <empty-tortilla-cascader-option
+                  value="fluid"
+                  label="Fluid"
+                ></empty-tortilla-cascader-option>
+              </empty-tortilla-cascader-option>
+              <empty-tortilla-cascader-option value="wheels" label="Wheels">
+                <empty-tortilla-cascader-option value="tubes" label="Inner tubes">
+                  <empty-tortilla-cascader-option
+                    value="700"
+                    label="700c"
+                  ></empty-tortilla-cascader-option>
+                  <empty-tortilla-cascader-option
+                    value="29"
+                    label="29-inch"
+                  ></empty-tortilla-cascader-option>
+                  <empty-tortilla-cascader-option
+                    value="20"
+                    label="20-inch"
+                  ></empty-tortilla-cascader-option>
+                </empty-tortilla-cascader-option>
+                <empty-tortilla-cascader-option
+                  value="tyres"
+                  label="Tyres"
+                ></empty-tortilla-cascader-option>
+                <empty-tortilla-cascader-option
+                  value="spokes"
+                  label="Spokes"
+                ></empty-tortilla-cascader-option>
+                <empty-tortilla-cascader-option
+                  value="sealant"
+                  label="Sealant"
+                ></empty-tortilla-cascader-option>
+              </empty-tortilla-cascader-option>
+              <empty-tortilla-cascader-option value="cables" label="Cables">
+                <empty-tortilla-cascader-option
+                  value="brake"
+                  label="Brake"
+                ></empty-tortilla-cascader-option>
+                <empty-tortilla-cascader-option
+                  value="gear"
+                  label="Gear"
+                ></empty-tortilla-cascader-option>
+              </empty-tortilla-cascader-option>
+              <empty-tortilla-cascader-option
+                value="bearings"
+                label="Bearings"
+              ></empty-tortilla-cascader-option>
+              <empty-tortilla-cascader-option
+                value="lights"
+                label="Lights"
+              ></empty-tortilla-cascader-option>
+              <empty-tortilla-cascader-option
+                value="frames"
+                label="Frames, not sold"
+                disabled
+              ></empty-tortilla-cascader-option>
+            </empty-tortilla-cascader>
+            <div class="app-fields">
+              <empty-tortilla-select name="shelf" label="Shelf" value="A1">
+                <option>A1</option>
+                <option>A2</option>
+                <option>A3</option>
+                <option>B1</option>
+                <option>B2</option>
+                <option>C1</option>
+                <option>C2</option>
+                <option>C3</option>
+                <option>D1</option>
+                <option>D2</option>
+                <option>E1</option>
+              </empty-tortilla-select>
+              <empty-tortilla-number-field
+                name="stock"
+                label="How many"
+                value="1"
+                min="0"
+                max="200"
+              ></empty-tortilla-number-field>
+            </div>
+            <div class="app-fields">
+              <empty-tortilla-combobox
+                name="supplier"
+                label="From"
+                placeholder="Pick a supplier"
+                value="wholesaler"
+              >
+                <empty-tortilla-combobox-option
+                  value="wholesaler"
+                  label="The wholesaler"
+                ></empty-tortilla-combobox-option>
+                <empty-tortilla-combobox-option
+                  value="tyres"
+                  label="The tyre importer"
+                ></empty-tortilla-combobox-option>
+                <empty-tortilla-combobox-option
+                  value="builder"
+                  label="The frame builder down the road"
+                ></empty-tortilla-combobox-option>
+                <empty-tortilla-combobox-option
+                  value="used"
+                  label="Second-hand, from a customer"
+                ></empty-tortilla-combobox-option>
+                <empty-tortilla-combobox-option
+                  value="old"
+                  label="The old distributor (closed)"
+                  disabled
+                ></empty-tortilla-combobox-option>
+              </empty-tortilla-combobox>
+              <empty-tortilla-number-field
+                name="price"
+                label="Price"
+                value="10"
+                min="0"
+                step="1"
+                decimals="2"
+                number-format='{"style":"currency","currency":"USD"}'
+              ></empty-tortilla-number-field>
+            </div>
+          </div>
+        </empty-tortilla-form>
+        <empty-tortilla-button slot="footer" data-close label="Cancel"></empty-tortilla-button>
+        <empty-tortilla-button
+          slot="footer"
+          id="app-part-save"
+          data-variant="primary"
+          label="Add the part"
+        ></empty-tortilla-button>
+      </empty-tortilla-dialog>
+    </div>
+
+    <!-- A window, not a dialog: it stays open over whatever page is open, and can be moved. -->
+    <empty-tortilla-floating-panel id="app-torque" heading="Torque" width="300" height="420">
+      <div class="app-stack">
+        <empty-tortilla-select id="app-torque-part" label="Part" value="5">
+          <option value="5">Stem bolts</option>
+          <option value="5.5">Seatpost clamp, carbon</option>
+          <option value="6">Disc rotor bolts</option>
+          <option value="8">Brake calliper</option>
+          <option value="13">Crank arm bolts</option>
+          <option value="35">Pedals</option>
+          <option value="40">Cassette lockring</option>
+        </empty-tortilla-select>
+        <empty-tortilla-knob
+          id="app-torque-knob"
+          label="Set the wrench"
+          min="2"
+          max="40"
+          step="0.5"
+          value="5"
+          show-output
+          value-text="{value} Nm"
+        ></empty-tortilla-knob>
+        <empty-tortilla-text variant="caption"
+          >From the makers' charts. On carbon, never past the figure printed on the
+          part.</empty-tortilla-text
+        >
+      </div>
+      <empty-tortilla-button
+        slot="footer"
+        data-size="sm"
+        data-torque-close
+        label="Close"
+      ></empty-tortilla-button>
+    </empty-tortilla-floating-panel>
+
+    <!-- The first time round: what each part of the bar is for. Its targets are set when it
+         starts, as the window is a phone's or not. -->
+    <empty-tortilla-tour
+      id="app-tour"
+      label="Around Truing Stand"
+      finish-label="Got it"
+      skip-label="Skip the tour"
+    >
+      <empty-tortilla-tour-step
+        data-target="sections"
+        heading="The sections"
+        description="Today's jobs, the customers, the stands, the parts: each has its page. A count says what is waiting."
+      ></empty-tortilla-tour-step>
+      <empty-tortilla-tour-step
+        data-target="palette"
+        heading="Everything from the keyboard"
+        description="Jobs, services and commands, by name. Alt and K open it from any page."
+      ></empty-tortilla-tour-step>
+      <empty-tortilla-tour-step
+        data-target="bell"
+        heading="What needs you"
+        description="A bike ready to bill, a job running late, stock running low."
+      ></empty-tortilla-tour-step>
+      <empty-tortilla-tour-step
+        data-target="new-job"
+        heading="Check a bike in"
+        description="One form for a bike, a wheel or a part. It is on the board as soon as you send it."
+      ></empty-tortilla-tour-step>
+    </empty-tortilla-tour>
+
+    <!-- The counter's screen, locked between customers: the keyboard stays in the box until
+         the PIN opens it, and the page under it cannot be reached. -->
+    <div id="app-lock" class="app-lock" hidden>
+      <empty-tortilla-focus-trap id="app-lock-trap" lock-scroll>
+        <empty-tortilla-card>
+          <div slot="header" class="app-card-head">
+            <h2>The screen is locked</h2>
+            <empty-tortilla-icon icon="lucide:lock" size="18"></empty-tortilla-icon>
+          </div>
+          <div class="app-stack">
+            <p class="app-text">Lupita locked it. Anyone on shift can open it with their PIN.</p>
+            <empty-tortilla-password-input
+              id="app-pin"
+              label="Your PIN"
+              autocomplete="off"
+              helper-text="In this demo every PIN is 2468."
+              show-label="Show the PIN"
+              hide-label="Hide the PIN"
+            >
+              <empty-tortilla-icon
+                slot="prefix"
+                icon="lucide:lock-keyhole"
+                size="16"
+              ></empty-tortilla-icon>
+              <empty-tortilla-icon
+                slot="show-icon"
+                icon="lucide:eye"
+                size="16"
+              ></empty-tortilla-icon>
+              <empty-tortilla-icon
+                slot="hide-icon"
+                icon="lucide:eye-off"
+                size="16"
+              ></empty-tortilla-icon>
+            </empty-tortilla-password-input>
+          </div>
+          <empty-tortilla-button
+            slot="footer"
+            id="app-unlock"
+            data-variant="primary"
+            label="Unlock"
+          ></empty-tortilla-button>
+        </empty-tortilla-card>
+      </empty-tortilla-focus-trap>
+    </div>
+
+    <empty-tortilla-alert-dialog
+      id="app-close-dialog"
+      data-tone="danger"
+      heading="Close Truing Stand for the season?"
+      description="Today's two bookings are cancelled and online booking stops at once. You can open again from Settings."
+      initial-focus="[data-close]"
+    >
+      <empty-tortilla-checkbox
+        id="app-close-tell"
+        label="Email the customers who have a booking"
+        checked
+      ></empty-tortilla-checkbox>
+      <empty-tortilla-button slot="footer" data-close label="Stay open"></empty-tortilla-button>
+      <empty-tortilla-button
+        slot="footer"
+        id="app-close-confirm"
+        data-variant="danger"
+        label="Close Truing Stand"
+      ></empty-tortilla-button>
+    </empty-tortilla-alert-dialog>
+
+    <empty-tortilla-toast-provider
+      id="app-toasts"
+      placement="bottom-end"
+      max-visible="3"
+      region-label="Notifications"
+    ></empty-tortilla-toast-provider>
+
+    <script type="module" src="../src/preview/app.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Demo site · empty-tortilla CSS themes</title>
+    <meta
+      name="description"
+      content="A whole app in every theme: a bike workshop's back office built from empty-tortilla's components, with nothing styled by hand. Pick a theme and watch it change."
+    />
+    <link rel="canonical" href="%SITE_URL%demo/" />
+    <meta property="og:url" content="%SITE_URL%demo/" />
+    <meta property="og:title" content="Demo site · empty-tortilla CSS themes" />
+    <meta
+      property="og:description"
+      content="A whole app in every theme: a bike workshop's back office built from empty-tortilla's components, with nothing styled by hand."
+    />
+    <!-- @include head -->
+  </head>
+  <body class="demo-body">
+    <!-- @include header main=demo -->
+
+    <main id="demo" class="demo-site" tabindex="-1">
+      <div class="demo-site-bar">
+        <h1>A bike workshop's back office, in every theme</h1>
+        <div class="theme-step" role="group" aria-label="Theme">
+          <empty-tortilla-button id="theme-prev" outer-class="step" aria-label="Previous theme"
+            ><span slot="start-icon" class="step-icon" aria-hidden="true"
+              ><empty-tortilla-icon
+                icon="lucide:chevron-left"
+                size="16"
+              ></empty-tortilla-icon></span
+          ></empty-tortilla-button>
+          <span id="theme-name" class="theme-name" aria-live="polite"></span>
+          <empty-tortilla-button id="theme-next" outer-class="step" aria-label="Next theme"
+            ><span slot="start-icon" class="step-icon" aria-hidden="true"
+              ><empty-tortilla-icon
+                icon="lucide:chevron-right"
+                size="16"
+              ></empty-tortilla-icon></span
+          ></empty-tortilla-button>
+        </div>
+        <empty-tortilla-toggle-group
+          id="demo-width"
+          type="single"
+          value="desktop"
+          aria-label="Width"
+          outer-class="chips"
+        >
+          <empty-tortilla-toggle-group-item value="desktop"
+            >Desktop</empty-tortilla-toggle-group-item
+          >
+          <empty-tortilla-toggle-group-item value="tablet">Tablet</empty-tortilla-toggle-group-item>
+          <empty-tortilla-toggle-group-item value="phone">Phone</empty-tortilla-toggle-group-item>
+        </empty-tortilla-toggle-group>
+        <empty-tortilla-link id="open-frame" external outer-class="cta" href="#"
+          >Open alone<span slot="end-icon" class="external-mark"
+            ><empty-tortilla-icon icon="lucide:external-link" size="14"></empty-tortilla-icon
+            ><span class="visually-hidden"> (opens in a new tab)</span></span
+          ></empty-tortilla-link
+        >
+        <p id="theme-credit" class="demo-site-credit"></p>
+      </div>
+      <div id="demo-stage" class="demo-site-stage" data-width="desktop">
+        <iframe id="demo-frame" class="demo-site-frame" title="The demo site"></iframe>
+      </div>
+    </main>
+
+    <!-- @include footer -->
+
+    <script type="module" src="../src/demo.ts"></script>
+  </body>
+</html>

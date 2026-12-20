@@ -1,0 +1,29 @@
+/* The plain button is a dark fill here: copied, its text keeps the colour that reads on it,
+   and the tick beside "Copied" turns green. */
+[data-empty-tortilla-component-name='copy-button'] {
+  &[data-state='copied']:is(:not([data-variant]), [data-variant='ghost'])
+    [data-empty-tortilla-component-name='button'] {
+    --_et-fg: var(--et-button-fg);
+    --_et-hover-fg: var(--et-button-fg);
+  }
+  &[data-state='copied'][data-variant='ghost'] [data-empty-tortilla-component-name='button'] {
+    --_et-fg: var(--et-success-fg);
+    --_et-hover-fg: var(--et-success-fg);
+  }
+  &[data-state='copied']:not([data-variant])
+    [data-part='copied-label']
+    > :is(empty-tortilla-icon, svg) {
+    color: light-dark(#71ba43, #bbedab);
+  }
+
+  /* The soft one fills with blue under the pointer; the ghost one is held down in grey. */
+  &[data-variant='soft'] [data-empty-tortilla-component-name='button'] {
+    --_et-hover-bg: var(--et-theme-tertiary-fill);
+    --_et-hover-fg: var(--et-theme-on-tertiary);
+    --_et-hover-border-color: var(--et-theme-tertiary-fill);
+    --_et-active-bg: var(--et-theme-tertiary-press);
+  }
+  &[data-variant='ghost'] [data-empty-tortilla-component-name='button'] {
+    --_et-active-bg: var(--et-emphasis);
+  }
+}

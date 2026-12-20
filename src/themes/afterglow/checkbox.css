@@ -1,0 +1,22 @@
+/* The box is a dark well with a violet edge; checked, it lights up pink and glows. Its label
+   is the reader's own words, not a caption: no capitals, the text's size. */
+[data-empty-tortilla-component-name='checkbox'] {
+  --et-label-fg: var(--et-fg);
+  --et-label-font-size: var(--et-text-sm);
+  --et-label-font-weight: var(--et-weight-normal);
+  --et-label-transform: none;
+  --et-label-tracking: normal;
+
+  [data-part='input'] {
+    &:checked,
+    &:indeterminate {
+      box-shadow: var(--et-theme-glow-pink);
+    }
+    &:focus-visible {
+      box-shadow: var(--et-theme-focus-glow);
+    }
+    &:disabled {
+      box-shadow: none;
+    }
+  }
+}

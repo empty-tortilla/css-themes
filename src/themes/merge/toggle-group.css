@@ -1,0 +1,40 @@
+/* A segmented control: a grey track, and the chosen segment a white knob ruled in grey and
+   set in bold. The segments are not joined edge to edge: each keeps its own corners, inside
+   the track's. The family properties are set again for what is inside, so the toggles draw
+   all of it themselves. */
+[data-empty-tortilla-component-name='toggle-group'] {
+  --et-button-bg: transparent;
+  --et-button-border-color: transparent;
+  --et-button-shadow: none;
+  --et-button-hover-bg: var(--et-theme-row-hover);
+  --et-button-hover-border-color: transparent;
+  --et-button-active-bg: var(--et-theme-row-hover);
+  --et-toggle-on-bg: var(--et-theme-knob);
+  --et-toggle-on-fg: var(--et-fg);
+  --et-toggle-on-border-color: var(--et-line-strong);
+  --et-toggle-on-hover-bg: var(--et-theme-knob);
+  --et-toggle-on-shadow: var(--et-shadow-sm);
+
+  background: var(--et-theme-track);
+
+  > empty-tortilla-toggle-group-item [data-empty-tortilla-component-name='toggle'] {
+    border-radius: var(--et-button-radius);
+
+    &:is([aria-pressed='true'], [aria-checked='true']) {
+      font-weight: var(--et-weight-bold);
+    }
+  }
+  > empty-tortilla-toggle-group-item + empty-tortilla-toggle-group-item {
+    margin-inline-start: 0;
+  }
+  &[aria-orientation='vertical'],
+  empty-tortilla-toggle-group[orientation='vertical'] > & {
+    > empty-tortilla-toggle-group-item + empty-tortilla-toggle-group-item {
+      margin-block-start: 0;
+    }
+  }
+
+  @media (forced-colors: active) {
+    border: 1px solid ButtonText;
+  }
+}

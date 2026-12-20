@@ -1,0 +1,9 @@
+/* Cascader option: one node of a cascader's tree, written as a tag, with its children nested
+   in it. It only carries data (`value`, `label`, `disabled`): the cascader reads the whole
+   tree as it loads, takes the tags out of the page and draws the rows itself, as listbox
+   options in its columns (or tree items, when vertical), so a row's look is in cascader.css.
+   The span the tag renders is hidden by the component (inline); the tag takes no room either,
+   which also keeps the labels from showing for a moment before the cascader has loaded. */
+empty-tortilla-cascader-option {
+  display: none;
+}

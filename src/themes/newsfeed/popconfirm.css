@@ -1,0 +1,18 @@
+/* The question wears a dialog's band (dialog.css): bold and centred across the top of the
+   panel, over a hairline that runs out to its edges. */
+[data-empty-tortilla-component-name='popconfirm']
+  > empty-tortilla-popover
+  > [data-empty-tortilla-component-name='popover']
+  > [data-part='panel']
+  > [data-part='prompt'] {
+  > [data-part='heading'] {
+    margin: calc(var(--et-popconfirm-padding, var(--et-space-4)) * -1)
+      calc(var(--et-popconfirm-padding, var(--et-space-4)) * -1) var(--et-space-3);
+    padding: var(--et-space-3) var(--et-popconfirm-padding, var(--et-space-4));
+    border-block-end: var(--et-border-width) var(--et-border-style) var(--et-line);
+    text-align: center;
+  }
+  > [data-part='heading'] + [data-part='description'] {
+    margin-block-start: 0;
+  }
+}

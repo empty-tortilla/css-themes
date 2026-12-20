@@ -1,0 +1,12 @@
+/* An invalid group: the typed [ ] of each box still empty turns the error's colour, as the
+   box of an invalid field does (the shared rule rules an edge round it, and these have
+   none). */
+[data-empty-tortilla-component-name='checkbox-group'] {
+  [data-empty-tortilla-component-name='fieldset'][data-state='invalid']
+    > [data-part='items']
+    [data-empty-tortilla-component-name='checkbox']
+    [data-part='input']:not(:checked, :indeterminate, :disabled) {
+    border-color: transparent;
+    color: var(--et-danger-fg);
+  }
+}

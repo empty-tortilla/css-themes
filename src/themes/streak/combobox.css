@@ -1,0 +1,11 @@
+/* A chosen row is a chosen answer, as in every list here (listbox.css): tint, a sky edge and
+   a blue ledge inside the row. Here `aria-selected` is only the keyboard's cursor, so the
+   edge follows `data-state`. */
+[data-empty-tortilla-component-name='combobox'] [data-part='listbox'] [data-part='option'] {
+  &[aria-selected='true']:not([data-state~='selected']) {
+    box-shadow: none;
+  }
+  &[data-state~='selected'] {
+    box-shadow: var(--et-theme-chosen);
+  }
+}

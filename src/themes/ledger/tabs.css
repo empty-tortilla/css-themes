@@ -1,0 +1,30 @@
+/* The selected tab is a pill floating on a small lift. A row of tabs scrolls, and so clips
+   what leaves it: the row keeps a margin of room inside itself for the shadow, and gives it
+   back outside, so the labels stand where they would without it. */
+[data-empty-tortilla-component-name='tabs']
+  > [data-part='list']:not([aria-orientation='vertical']) {
+  --_et-room-block: 0.25rem;
+  --_et-room-end: 0.5rem;
+  --_et-room-inline: 0.375rem;
+
+  max-inline-size: calc(100% + var(--_et-room-inline) * 2);
+  margin: calc(var(--_et-room-block) * -1) calc(var(--_et-room-inline) * -1)
+    calc(var(--_et-room-end) * -1);
+  padding: var(--_et-room-block) var(--_et-room-inline) var(--_et-room-end);
+}
+
+/* Under the pointer, a tab shows the fine ring of the pill it would become. */
+[data-empty-tortilla-component-name='tabs'] > [data-part='list'] [data-part='tab'] {
+  &[data-state='default']:hover {
+    box-shadow: 0 0 0 1px var(--et-theme-edge);
+  }
+}
+
+/* Forced colours drop the pill's fill and its shadow: the selected tab is framed instead. */
+@media (forced-colors: active) {
+  [data-empty-tortilla-component-name='tabs']
+    > [data-part='list']
+    [data-part='tab'][data-state='selected'] {
+    border: 1px solid CanvasText;
+  }
+}

@@ -1,0 +1,273 @@
+/* Data table primitive: the shell of a table. It renders the scroll box (`wrapper`), the
+   <table> (`table`), its <caption> (`caption`) and two parts it shows on request, `empty` and
+   `loading`. The rows are not its own: the page, or the data table built on this shell, slots
+   a real <thead>, <tbody> and <tfoot> into the table.
+
+   Those are plain elements with no part names, so the rules below reach them by tag, and
+   always with the child combinator down from the table: a table inside a cell is not this
+   table. What they answer to is what any table says about itself:
+     th[aria-sort]               a sorted (or sortable) column, with its indicator
+     tr[aria-selected='true']    a selected row
+     th in a body row            the row's header
+
+   The wrapper is the frame (`--et-table-*`) and the only thing that scrolls: sideways when
+   the table is wider than it, and down when `--et-table-max-height` caps it. The header and
+   the footer then stay in place, and hide the rows that pass under them whatever their own
+   fill is (none, a tint): under their cells lies the table's fill, twice over, so a
+   see-through one (glass) is all but opaque there. The footer is drawn as the header is, its
+   fill and its text colour. */
+empty-tortilla-data-table-primitive {
+  display: block;
+  min-inline-size: 0;
+}
+
+[data-empty-tortilla-component-name='data-table-primitive'] {
+  min-inline-size: 0;
+
+  /* The component sets `overflow: auto` and `position: relative` on it itself. A grid of one
+     column as wide as the table, so the `loading` part can lie over the table whole and the
+     `empty` part sit under it, however far the table overflows. */
+  > [data-part='wrapper'] {
+    display: grid;
+    grid-template-columns: auto;
+    max-block-size: var(--et-table-max-height, none);
+    border: var(--et-border-width) var(--et-border-style) var(--et-table-border-color);
+    border-radius: var(--et-table-radius);
+    --et-scrollbar-round: var(--et-table-radius);
+    background: var(--et-table-bg);
+    box-shadow: var(--et-table-shadow, none);
+    color: var(--et-fg);
+    font-size: var(--et-font-size);
+    line-height: var(--et-leading);
+  }
+
+  /* Separate borders with no spacing: a line then belongs to its cell, and travels with a
+     header that sticks (under `border-collapse: collapse` it would stay behind). */
+  > [data-part='wrapper'] > [data-part='table'] {
+    grid-area: 1 / 1;
+    align-self: start;
+    inline-size: 100%;
+    margin: 0;
+    border-collapse: separate;
+    border-spacing: 0;
+
+    > [data-part='caption'] {
+      padding: var(--et-table-cell-padding);
+      border-block-end: var(--et-border-width) var(--et-border-style) var(--et-table-border-color);
+      color: var(--et-fg);
+      font-weight: var(--et-weight-bold);
+      text-align: start;
+      caption-side: top;
+    }
+
+    /* The header stays at the top of the wrapper while the rows scroll under it. Its cells'
+       fill may let them show through, so the row and the header behind the cells are filled
+       as the table is: boxes, not layers of one background, as either fill may be a
+       gradient. (Not the page's colour: it would show at the table's rounded corners.) */
+    > thead {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 1;
+    }
+    > thead,
+    > tfoot,
+    > thead > tr,
+    > tfoot > tr {
+      background: var(--et-table-bg);
+    }
+    > thead > tr > th,
+    > thead > tr > td {
+      padding: var(--et-table-cell-padding);
+      border-block-end: var(--et-border-width) var(--et-border-style) var(--et-table-border-color);
+      background: var(--et-table-header-bg);
+      color: var(--et-table-header-fg);
+      font-family: var(--et-table-header-font);
+      font-size: var(--et-table-header-font-size);
+      font-weight: var(--et-table-header-font-weight);
+      line-height: var(--et-leading-tight);
+      letter-spacing: var(--et-table-header-tracking);
+      text-align: start;
+      text-transform: var(--et-table-header-transform);
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+    /* A header that sorts holds a plain <button> (a part of another component, such as the
+       data table's `sort-button`, is that component's to draw): it reads as the header's own
+       text. */
+    > thead > tr > th > button:not([data-part]) {
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-radius: var(--et-radius-sm);
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      letter-spacing: inherit;
+      text-transform: inherit;
+      cursor: pointer;
+
+      &:hover {
+        color: var(--et-table-header-active-fg);
+      }
+    }
+    /* A column that can be sorted: two carets after its label, and the one that applies in
+       full ink. The data table writes a glyph of its own in a `sort-indicator`; where there
+       is one, this stays out. */
+    > thead > tr > th[aria-sort]:not(:has([data-part='sort-indicator']))::after {
+      --_et-up: color-mix(in srgb, currentColor 30%, transparent);
+      --_et-down: color-mix(in srgb, currentColor 30%, transparent);
+
+      content: '';
+      display: inline-block;
+      inline-size: 0.5rem;
+      block-size: 0.75rem;
+      margin-inline-start: var(--et-space-1);
+      background: linear-gradient(var(--_et-up) 50%, var(--_et-down) 50%);
+      clip-path: polygon(50% 0, 100% 40%, 0 40%, 0 60%, 100% 60%, 50% 100%, 0 60%, 0 40%);
+      vertical-align: -0.125em;
+    }
+    > thead > tr > th[aria-sort='ascending'],
+    > thead > tr > th[aria-sort='descending'] {
+      color: var(--et-table-header-active-fg);
+    }
+    > thead > tr > th[aria-sort='ascending']:not(:has([data-part='sort-indicator']))::after {
+      --_et-up: currentColor;
+    }
+    > thead > tr > th[aria-sort='descending']:not(:has([data-part='sort-indicator']))::after {
+      --_et-down: currentColor;
+    }
+    /* Forced colours drop the gradient the carets are painted with: each is cut out alone in
+       a system colour, the one that applies in the text's, both quiet when none does. */
+    @media (forced-colors: active) {
+      > thead > tr > th[aria-sort]:not(:has([data-part='sort-indicator']))::after {
+        background: GrayText;
+      }
+      > thead > tr > th[aria-sort='ascending']:not(:has([data-part='sort-indicator']))::after {
+        background: CanvasText;
+        clip-path: polygon(50% 0, 100% 40%, 0 40%);
+      }
+      > thead > tr > th[aria-sort='descending']:not(:has([data-part='sort-indicator']))::after {
+        background: CanvasText;
+        clip-path: polygon(0 60%, 100% 60%, 50% 100%);
+      }
+    }
+
+    /* The rows. The fill is the row's, so a stripe, the pointer and a selection read across
+       every cell. */
+    > tbody > tr {
+      transition: background-color var(--et-duration-fast) var(--et-ease);
+
+      &:nth-child(even) {
+        background: var(--et-table-stripe-bg);
+      }
+      &:hover {
+        background: var(--et-table-row-hover-bg);
+      }
+      &[aria-selected='true'] {
+        background: var(--et-table-row-selected-bg);
+
+        /* Forced colours drop the fill that says it: a line round it in the system's
+           selection colour. */
+        @media (forced-colors: active) {
+          outline: var(--et-ring-width) solid Highlight;
+          outline-offset: calc(var(--et-ring-width) * -1);
+        }
+      }
+      /* Rows and cells touch: one that takes focus wears the ring inside itself. */
+      &:focus-visible,
+      > :focus-visible {
+        outline-offset: calc(var(--et-ring-width) * -1);
+      }
+      > td,
+      > th {
+        padding: var(--et-table-cell-padding);
+        border-block-end: var(--et-border-width) var(--et-border-style) var(--et-table-border-color);
+        vertical-align: middle;
+      }
+      > th {
+        font-weight: var(--et-weight-medium);
+        text-align: start;
+      }
+    }
+    /* The frame closes the table, or the footer's own line does. */
+    > tbody:last-of-type > tr:last-child > td,
+    > tbody:last-of-type > tr:last-child > th {
+      border-block-end: 0;
+    }
+
+    /* The footer (totals, a pager) stays at the bottom, as the header does at the top. */
+    > tfoot {
+      position: sticky;
+      inset-block-end: 0;
+      z-index: 1;
+    }
+    > tfoot > tr > td,
+    > tfoot > tr > th {
+      padding: var(--et-table-cell-padding);
+      border-block-start: var(--et-border-width) var(--et-border-style) var(--et-table-border-color);
+      background: var(--et-table-header-bg);
+      color: var(--et-table-header-fg);
+      font-weight: var(--et-weight-medium);
+      text-align: start;
+      vertical-align: middle;
+    }
+  }
+
+  /* "No data", or whatever is slotted: under the header, in the middle of what is in view
+     even when the columns run past the wrapper. */
+  > [data-part='wrapper'] > [data-part='empty'] {
+    position: sticky;
+    inset-inline: 0;
+    grid-area: 2 / 1;
+    justify-self: center;
+    max-inline-size: 100%;
+    padding: var(--et-space-10) var(--et-space-6);
+    color: var(--et-description-fg);
+    font-size: var(--et-description-font-size);
+    text-align: center;
+  }
+
+  /* A veil over the table, which keeps its shape under it (and room for the veil when there
+     are no rows yet). What is slotted stays in view while the table scrolls. */
+  > [data-part='wrapper'] > [data-part='loading'] {
+    z-index: 2;
+    display: grid;
+    grid-area: 1 / 1 / span 2 / auto;
+    place-items: center;
+    min-block-size: 8rem;
+    background: var(
+      --et-table-loading-veil,
+      color-mix(in srgb, var(--et-surface) 70%, transparent)
+    );
+    color: var(--et-fg-muted);
+    font-weight: var(--et-weight-medium);
+
+    > *,
+    &:empty::before {
+      position: sticky;
+      inset: var(--et-space-4);
+    }
+    /* Nothing slotted: a ring that turns, in the spinner's own properties and at its pace.
+       It has to keep turning to mean anything, so the contract's durations do not time it:
+       reduced motion slows it down instead of stopping it. */
+    &:empty::before {
+      content: '';
+      inline-size: var(--et-spinner-size);
+      block-size: var(--et-spinner-size);
+      border: var(--et-spinner-thickness) solid var(--et-spinner-track);
+      border-block-start-color: var(--et-spinner-color);
+      border-radius: var(--et-radius-full);
+      animation: et-data-table-primitive-spin var(--et-spinner-duration, 0.8s) linear infinite;
+
+      @media (prefers-reduced-motion: reduce) {
+        animation-duration: calc(var(--et-spinner-duration, 0.8s) * 3);
+      }
+    }
+  }
+}
+
+@keyframes et-data-table-primitive-spin {
+  to {
+    rotate: 360deg;
+  }
+}

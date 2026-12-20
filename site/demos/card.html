@@ -1,0 +1,83 @@
+<section class="demo-section">
+  <h2 class="demo-title">Header, body and footer</h2>
+  <div class="demo-grid">
+    <empty-tortilla-card>
+      <h3 slot="header">Order #2048</h3>
+      <p class="demo-text">
+        Six tacos al pastor, two quesadillas without cheese and a litre of agua de jamaica, for
+        table 4.
+      </p>
+      <empty-tortilla-button
+        slot="footer"
+        data-variant="ghost"
+        label="Edit"
+      ></empty-tortilla-button>
+      <empty-tortilla-button
+        slot="footer"
+        data-variant="primary"
+        label="Send to kitchen"
+      ></empty-tortilla-button>
+    </empty-tortilla-card>
+
+    <empty-tortilla-card>
+      <h3 slot="header">Friday's special</h3>
+      <p slot="header">On the board from noon until it runs out.</p>
+      <p class="demo-text">
+        Birria de res, slow-cooked overnight, with its consommé on the side and tortillas made to
+        order.
+      </p>
+      <empty-tortilla-badge
+        slot="footer"
+        data-tone="success"
+        label="42 portions left"
+      ></empty-tortilla-badge>
+    </empty-tortilla-card>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Body only</h2>
+  <div class="demo-grid">
+    <empty-tortilla-card>
+      <div class="demo-stack">
+        <strong>Tonight</strong>
+        <p class="demo-text">38 covers booked, the terrace is full from eight.</p>
+      </div>
+    </empty-tortilla-card>
+    <empty-tortilla-card>
+      <div class="demo-stack">
+        <strong>Kitchen</strong>
+        <p class="demo-text">Seven tickets open. The longest has waited eleven minutes.</p>
+      </div>
+    </empty-tortilla-card>
+    <empty-tortilla-card>
+      <div class="demo-stack">
+        <strong>Deliveries</strong>
+        <p class="demo-text">Two riders out, one back in five minutes.</p>
+      </div>
+    </empty-tortilla-card>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">With other components inside</h2>
+  <empty-tortilla-card class="demo-medium">
+    <div slot="header" class="demo-row">
+      <h3>Table 4</h3>
+      <empty-tortilla-badge data-tone="warning" label="Waiting on the bill"></empty-tortilla-badge>
+    </div>
+    <empty-tortilla-descriptions
+      orientation="horizontal"
+      items='[
+        {"term": "Party", "description": "Five, one high chair"},
+        {"term": "Seated", "description": "7:15 pm, by Lucía"},
+        {"term": "Order", "description": "Six tacos al pastor, two quesadillas, agua de jamaica"},
+        {"term": "Total", "description": "$486.00"}
+      ]'
+    ></empty-tortilla-descriptions>
+    <empty-tortilla-button slot="footer" label="Split the bill"></empty-tortilla-button>
+    <empty-tortilla-button slot="footer" data-variant="primary" label="Print the bill">
+      <empty-tortilla-icon slot="start-icon" icon="lucide:printer" size="16"></empty-tortilla-icon>
+    </empty-tortilla-button>
+  </empty-tortilla-card>
+</section>

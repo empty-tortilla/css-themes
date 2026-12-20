@@ -1,0 +1,12 @@
+{
+  "name": "Prism",
+  "summary": "Neutral greys and one electric blue. Bold pill buttons edged in two pixels, two-pixel field borders, hollow ring thumbs, extra-bold headings.",
+  "inspiredBy": "A creative-software maker's design system",
+  "group": "Design systems",
+  "tags": ["neutral", "pill buttons", "ring thumbs", "crisp"],
+  "fonts": [
+    "https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,200..900;1,200..900&family=Source+Code+Pro:wght@400;500;700&display=swap"
+  ],
+  "fontNote": "Source Sans 3, an open stand-in for the original's own typeface, and Source Code Pro, both under the SIL Open Font License.",
+  "order": 109
+}

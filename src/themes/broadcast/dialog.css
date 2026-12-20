@@ -1,0 +1,45 @@
+/* An overlay wears its title on a black bar across its top, out to the panel's edges, with
+   the words in white and the close button a white cross on the black, in both schemes. The
+   alert dialog and the sheet are dialogs, and wear the same bar. */
+[data-empty-tortilla-component-name='dialog']
+  > [data-part='overlay']
+  > [data-part='panel']
+  > empty-tortilla-focus-trap
+  > [data-empty-tortilla-component-name='focus-trap'] {
+  > [data-part='header'] {
+    align-items: center;
+    min-block-size: calc(var(--et-icon-button-size) + var(--et-space-2) * 2);
+    margin: calc(var(--et-modal-padding) * -1) calc(var(--et-modal-padding) * -1) var(--et-space-5);
+    padding-block: var(--et-space-2);
+    padding-inline: var(--et-modal-padding);
+    background: var(--et-theme-bar);
+    color: var(--et-theme-on-bar);
+
+    &:has(> [data-part='close-button']:not([hidden])) {
+      padding-inline-end: var(--et-space-2);
+    }
+
+    > [data-part='title'] {
+      font-size: var(--et-text-xl);
+    }
+    > [data-part='close-button'] {
+      margin: 0;
+      color: var(--et-theme-on-bar);
+
+      &:hover,
+      &:active {
+        background: color-mix(in srgb, var(--et-theme-on-bar) 18%, transparent);
+        color: var(--et-theme-on-bar);
+      }
+      /* The ink ring would be black on black in the light scheme: on the bar it is white. */
+      &:focus-visible {
+        outline-color: var(--et-theme-on-bar);
+        outline-offset: calc(var(--et-ring-width) * -1);
+      }
+    }
+  }
+  /* Under the bar the description is the panel's first line, not the title's second. */
+  > [data-part='header'] + [data-part='description'] {
+    margin-block-start: 0;
+  }
+}

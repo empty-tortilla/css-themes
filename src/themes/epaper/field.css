@@ -1,0 +1,25 @@
+/* A field in error says so in a slip under it, inverted (danger's form, as in alert.css),
+   with a cross before the words: the control's own edge is ink either way. */
+[data-empty-tortilla-component-name='field'] > [data-part='error']:not(:empty, [hidden]) {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4em;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  padding: 0.125rem 0.5rem;
+  border-radius: var(--et-radius-sm);
+  background: var(--et-theme-ink);
+  color: var(--et-theme-paper);
+  font-weight: 600;
+
+  &::before {
+    content: '';
+    flex: none;
+    inline-size: 0.625em;
+    block-size: 0.625em;
+    background: currentColor;
+    clip-path: var(--et-theme-mark-cross);
+    /* Forced colours would drop the fill the mark is made of; it takes the text's colour. */
+    forced-color-adjust: none;
+  }
+}

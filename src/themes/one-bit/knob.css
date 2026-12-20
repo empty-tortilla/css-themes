@@ -1,0 +1,20 @@
+/* The dial's ring: ink up to the value, a light dither for the rest of the sweep (paper alone
+   would vanish on paper), and paper in the gap. */
+[data-empty-tortilla-component-name='knob'] [data-part='dial'] > [data-part='track'] {
+  background:
+    conic-gradient(
+      from var(--_et-start),
+      var(--et-fill-bg) calc(var(--empty-tortilla-knob-angle, var(--_et-start)) - var(--_et-start)),
+      transparent 0 var(--_et-sweep),
+      var(--et-theme-paper) 0
+    ),
+    var(--et-theme-dither-25);
+
+  &::before {
+    background: var(--et-theme-dither-25);
+  }
+
+  @media (forced-colors: active) {
+    background: none;
+  }
+}

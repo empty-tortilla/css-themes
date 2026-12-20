@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>empty-tortilla CSS themes: %themes% fillings for headless web components</title>
+    <meta
+      name="description"
+      content="%Themes% CSS themes for empty-tortilla's headless web components. Plain CSS with no build step, light and dark in every one, importable whole or one component at a time in any framework."
+    />
+    <link rel="canonical" href="%SITE_URL%" />
+    <meta property="og:url" content="%SITE_URL%" />
+    <meta property="og:title" content="empty-tortilla CSS themes" />
+    <meta
+      property="og:description"
+      content="%Themes% CSS themes for empty-tortilla's headless web components. Plain CSS, light and dark, importable whole or one component at a time."
+    />
+    <!-- @include head -->
+  </head>
+  <body>
+    <!-- @include header main=content -->
+
+    <main id="content" tabindex="-1">
+      <section class="hero hero-wide">
+        <div class="hero-copy">
+          <h1>%Themes% fillings for the tortilla</h1>
+          <p class="lede">
+            empty-tortilla's components ship with nothing inside. These are %themes% ways to fill
+            them: plain CSS, light and dark in every one, for every element in the library. Take a
+            whole theme in one file, or only the components you use.
+          </p>
+          <div class="hero-actions">
+            <empty-tortilla-code-block
+              class="install"
+              language="sh"
+              label="Install command"
+              code="npm install @empty-tortilla/css-themes"
+            >
+              <empty-tortilla-copy-button
+                slot="actions"
+                value="npm install @empty-tortilla/css-themes"
+                label="Copy"
+                copied-label="Copied"
+                aria-label="Copy the install command"
+                outer-class="copy"
+                ><span slot="start-icon" class="copy-icon" aria-hidden="true"
+                  ><empty-tortilla-icon icon="lucide:copy" size="14"></empty-tortilla-icon></span
+              ></empty-tortilla-copy-button>
+            </empty-tortilla-code-block>
+            <empty-tortilla-link
+              href="./components/"
+              outer-class="cta"
+              label="See every component"
+            ></empty-tortilla-link>
+            <empty-tortilla-link
+              href="./demo/"
+              outer-class="cta cta-quiet"
+              label="Open the demo site"
+            ></empty-tortilla-link>
+          </div>
+          <ul class="hero-facts">
+            <li><strong id="fact-themes">%THEMES%</strong> themes</li>
+            <li><strong id="fact-components">143</strong> elements styled in each</li>
+            <li><strong>2</strong> colour schemes per theme</li>
+            <li><strong>0</strong> build steps, preprocessors or runtime</li>
+          </ul>
+        </div>
+
+        <!-- The theme chosen in the header, live: the demo app wearing it. -->
+        <div class="hero-theme">
+          <a id="hero-preview" class="hero-preview" href="./demo/">
+            <iframe id="hero-frame" title="" tabindex="-1" aria-hidden="true"></iframe>
+          </a>
+          <div class="hero-theme-bar">
+            <div class="theme-step" role="group" aria-label="Theme shown">
+              <empty-tortilla-button id="hero-prev" outer-class="step" aria-label="Previous theme"
+                ><span slot="start-icon" class="step-icon" aria-hidden="true"
+                  ><empty-tortilla-icon
+                    icon="lucide:chevron-left"
+                    size="16"
+                  ></empty-tortilla-icon></span
+              ></empty-tortilla-button>
+              <span id="hero-theme-name" class="theme-name" aria-live="polite"></span>
+              <empty-tortilla-button id="hero-next" outer-class="step" aria-label="Next theme"
+                ><span slot="start-icon" class="step-icon" aria-hidden="true"
+                  ><empty-tortilla-icon
+                    icon="lucide:chevron-right"
+                    size="16"
+                  ></empty-tortilla-icon></span
+              ></empty-tortilla-button>
+            </div>
+            <span id="hero-theme-count" class="hero-theme-count"></span>
+            <p id="hero-theme-about" class="hero-theme-about"></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="themes" class="gallery" aria-labelledby="themes-title">
+        <div class="gallery-bar">
+          <h2 id="themes-title">The themes</h2>
+          <span id="gallery-count" class="gallery-count" role="status"></span>
+          <empty-tortilla-toggle-group
+            id="gallery-groups"
+            type="single"
+            value="all"
+            aria-label="Kind of theme"
+            outer-class="chips"
+          ></empty-tortilla-toggle-group>
+          <empty-tortilla-text-field
+            id="gallery-search"
+            class="gallery-search"
+            type="search"
+            aria-label="Filter themes"
+            placeholder="Filter themes"
+            autocomplete="off"
+          ></empty-tortilla-text-field>
+        </div>
+        <ul id="theme-grid" class="theme-grid"></ul>
+        <p id="gallery-empty" class="gallery-empty" hidden>No theme matches.</p>
+      </section>
+
+      <section id="use" class="prose">
+        <h2>Whole, or by the slice</h2>
+        <p>
+          A theme is a folder of small stylesheets: one of tokens, one per component. Import the one
+          file that has all of it, or name the components you use and ship nothing else. A
+          component's stylesheet brings what the component is built from (a select brings its
+          popover and its list), and a file shared by two of them is loaded once.
+        </p>
+        <empty-tortilla-tabs default-value="css" outer-class="code-tabs">
+          <button slot="tabs" data-tab-id="css">By component, in CSS</button>
+          <button slot="tabs" data-tab-id="js">By component, in a bundler</button>
+          <button slot="tabs" data-tab-id="whole">The whole theme</button>
+          <button slot="tabs" data-tab-id="cdn">No build step</button>
+
+          <empty-tortilla-tab-panel tab-id="css">
+            <div id="use-css"></div>
+          </empty-tortilla-tab-panel>
+          <empty-tortilla-tab-panel tab-id="js">
+            <div id="use-js"></div>
+          </empty-tortilla-tab-panel>
+          <empty-tortilla-tab-panel tab-id="whole">
+            <div id="use-whole"></div>
+          </empty-tortilla-tab-panel>
+          <empty-tortilla-tab-panel tab-id="cdn">
+            <div id="use-cdn"></div>
+          </empty-tortilla-tab-panel>
+        </empty-tortilla-tabs>
+        <p>
+          The snippets follow the theme chosen in the header. There is a guide for each setup, from
+          a plain HTML page to Vite, webpack, Next.js, Nuxt, SvelteKit, Angular, Astro, Sass and
+          Tailwind:
+          <empty-tortilla-link href="./guides/" label="read the guides"></empty-tortilla-link>
+        </p>
+      </section>
+
+      <section id="how" class="prose">
+        <h2>Tokens first, then the odd rule</h2>
+        <p>
+          Every theme starts from the same structural stylesheets and the same list of custom
+          properties, all named <code>--et-*</code>: colours as <code>light-dark()</code> pairs,
+          type, radii, borders, shadows, motion, and a family of tokens for each kind of control. A
+          theme sets the tokens, and where that is not enough to be itself (a bevelled button, a
+          hand-drawn border, a terminal's cursor) it adds rules of its own for that component.
+        </p>
+        <p>
+          That makes a theme yours to bend: set a few <code>--et-*</code> properties and the whole
+          theme follows, on the page or, with <code>data-et-scope</code> on an element, on that part
+          of it alone. And every rule of a theme is in one cascade layer,
+          <code>empty-tortilla</code>, so a rule of your own wins over it whatever its selector.
+        </p>
+        <div id="how-tokens"></div>
+        <p>
+          The themes need a browser with CSS nesting and <code>light-dark()</code>: Chrome and Edge
+          123, Firefox 120, Safari 17.5. Nothing is prefixed, polyfilled or generated at runtime.
+        </p>
+      </section>
+    </main>
+
+    <!-- @include footer -->
+
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

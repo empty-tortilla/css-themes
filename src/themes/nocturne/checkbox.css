@@ -1,0 +1,4 @@
+/* A focused box glows round its ring, as a button does. */
+[data-empty-tortilla-component-name='checkbox'] [data-part='input']:focus-visible {
+  box-shadow: var(--et-theme-glow);
+}

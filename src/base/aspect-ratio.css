@@ -1,0 +1,36 @@
+/* Aspect ratio: a box that keeps a shape, whatever its width. The component writes
+   `position: relative`, `width: 100%` and the `aspect-ratio` itself, inline. What is left to
+   a stylesheet is to hold the box to that shape and to make the media slotted into it fill
+   it; anything else slotted (a caption, a button over the picture) is the page's to place. */
+empty-tortilla-aspect-ratio {
+  display: block;
+  min-inline-size: 0;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+[data-empty-tortilla-component-name='aspect-ratio'] {
+  /* Without this, content taller than the shape would stretch the box out of it. */
+  overflow: hidden;
+  /* The corner a picture has (image.css), so a plain <img> in the box and an image component
+     beside it look alike. Whatever sets the box flush inside itself sets this to 0. */
+  border-radius: var(--et-aspect-ratio-radius, var(--et-radius-lg));
+
+  /* Media is cropped to the box, not squeezed into it. `:where()`, so any rule of the page's
+     for its own picture wins. */
+  > :where(img, video, canvas, iframe) {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+  > :where(iframe) {
+    border: 0;
+  }
+  /* An `empty-tortilla-image` is as wide as the box already; here it is as tall too. */
+  > empty-tortilla-image {
+    block-size: 100%;
+  }
+}

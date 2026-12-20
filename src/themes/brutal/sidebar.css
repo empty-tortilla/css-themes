@@ -1,0 +1,8 @@
+/* The link of the page the reader is on is the yellow one, as a selected tab is: the whole
+   row, ink on yellow, inside the sidebar's ink edge (an icon alone, in a rail). */
+[data-empty-tortilla-component-name='sidebar'] {
+  --et-item-selected-bg: var(--et-accent);
+  --et-item-selected-fg: var(--et-on-accent);
+  --et-item-selected-active-bg: var(--et-accent-hover);
+  --et-item-selected-active-fg: var(--et-on-accent);
+}

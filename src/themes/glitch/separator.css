@@ -1,0 +1,26 @@
+/* A rule starts with a short bar of the ink colour, the tech line every frame here carries. */
+[data-empty-tortilla-component-name='separator'] {
+  border-image: linear-gradient(
+      90deg,
+      var(--et-theme-ink) 0 1.5rem,
+      var(--et-separator-color) 1.5rem
+    )
+    1;
+
+  &:dir(rtl) {
+    border-image: linear-gradient(
+        270deg,
+        var(--et-theme-ink) 0 1.5rem,
+        var(--et-separator-color) 1.5rem
+      )
+      1;
+  }
+  &[data-orientation='vertical'] {
+    border-image: linear-gradient(
+        180deg,
+        var(--et-theme-ink) 0 0.5rem,
+        var(--et-separator-color) 0.5rem
+      )
+      1;
+  }
+}

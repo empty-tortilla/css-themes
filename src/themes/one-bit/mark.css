@@ -1,0 +1,29 @@
+/* The highlighter inverts, as selected text does. A tone is told by its frame, as a badge's
+   is: accent a box, success a box with a second one round it, warning dashed, info dotted,
+   danger inverted inside a ring. */
+empty-tortilla-mark {
+  &[data-tone] > [data-empty-tortilla-component-name='mark'] {
+    --_et-bg: var(--et-theme-paper);
+    --_et-fg: var(--et-theme-ink);
+
+    outline: 1px solid var(--et-theme-ink);
+    outline-offset: -1px;
+  }
+  &[data-tone='success'] > [data-empty-tortilla-component-name='mark'] {
+    box-shadow:
+      0 0 0 2px var(--et-theme-paper),
+      0 0 0 3px var(--et-theme-ink);
+  }
+  &[data-tone='warning'] > [data-empty-tortilla-component-name='mark'] {
+    outline-style: dashed;
+  }
+  &[data-tone='info'] > [data-empty-tortilla-component-name='mark'] {
+    outline-style: dotted;
+  }
+  &[data-tone='danger'] > [data-empty-tortilla-component-name='mark'] {
+    --_et-bg: var(--et-theme-ink);
+    --_et-fg: var(--et-theme-paper);
+
+    outline-offset: 1px;
+  }
+}

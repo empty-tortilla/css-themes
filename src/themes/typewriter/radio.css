@@ -1,0 +1,62 @@
+/* A choice is typed: a pair of round brackets, and an o struck between them in the ribbon's
+   red when it is the one chosen. The brackets are the input's ::before and the mark its
+   ::after, in one cell. In forced colours they are text, in the system's text colour. */
+[data-empty-tortilla-component-name='radio'] {
+  [data-part='input'] {
+    display: grid;
+    place-content: center;
+    inline-size: 3ch;
+    border: 0;
+    border-radius: 0;
+    font-family: var(--et-font);
+    font-size: calc(var(--et-check-size) * 0.95);
+    font-weight: var(--et-weight-bold);
+    line-height: 1;
+
+    &::before,
+    &::after {
+      position: static;
+      grid-area: 1 / 1;
+      inline-size: auto;
+      block-size: auto;
+      margin: 0;
+      border-radius: 0;
+      background: none;
+      text-align: center;
+      white-space: pre;
+
+      @media (forced-colors: active) {
+        background: none;
+        forced-color-adjust: auto;
+      }
+    }
+    &::before {
+      content: '( )' / '';
+      color: var(--et-fg);
+      scale: 1;
+      transition: color var(--et-duration-fast) var(--et-ease);
+    }
+    &::after {
+      content: 'o' / '';
+      color: var(--et-check-checked-fg);
+      scale: 0;
+      transition: scale var(--et-duration-fast) var(--et-ease);
+    }
+    &:checked::before {
+      scale: 1;
+    }
+    &:checked::after {
+      scale: 1;
+    }
+    &:hover:not(:disabled)::before {
+      color: var(--et-accent-fg);
+    }
+    &[data-state='invalid']::before {
+      color: var(--et-danger-fg);
+    }
+  }
+
+  [data-part='field'][data-state='disabled'] [data-empty-tortilla-component-name='label'] {
+    text-decoration: line-through;
+  }
+}

@@ -1,0 +1,21 @@
+/* The page's own text: old-style figures in the running text, the caption in italic, and a
+   quotation set as a pull quote, in the headline face and italic between a thick rule and a
+   thin one, as a paper lifts a line out of the article. */
+[data-empty-tortilla-component-name='text'] {
+  font-variant-numeric: oldstyle-nums proportional-nums;
+
+  &[data-variant='caption'] {
+    font-style: italic;
+  }
+
+  &[data-variant='blockquote'] {
+    padding: var(--et-space-3) 0;
+    border-inline-start: 0;
+    border-block-start: var(--et-theme-rule-thick) solid var(--et-theme-ink);
+    border-block-end: var(--et-theme-rule-thin) solid var(--et-theme-ink);
+    font-family: var(--et-font-heading);
+    font-size: var(--et-text-xl);
+    font-style: italic;
+    line-height: 1.3;
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "Mochi",
+  "summary": "Pastel pink, mint and lavender pills with fat outlines a shade darker, plum for ink, a heart in the checkbox, a face on the switch, sparkles, a little hop.",
+  "inspiredBy": "Kawaii stationery and Japanese cute design",
+  "group": "Movements",
+  "tags": ["kawaii", "pastel", "rounded", "playful", "bouncy"],
+  "fonts": [
+    "https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap"
+  ],
+  "fontNote": "M PLUS Rounded 1c, under the SIL Open Font License.",
+  "order": 419
+}

@@ -1,0 +1,9 @@
+/* A toast floats over the page: a pane tinted enough to be read over anything, blurring what
+   it covers. */
+[data-empty-tortilla-component-name='toast'] {
+  backdrop-filter: var(--et-theme-blur);
+
+  > empty-tortilla-alert > [data-empty-tortilla-component-name='alert'] {
+    --et-alert-bg: var(--et-theme-pane);
+  }
+}

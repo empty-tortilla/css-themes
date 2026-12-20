@@ -1,0 +1,5 @@
+/* A knob's ring has no frame of ink to stand in, as a bar has: the part of the sweep still
+   to go is drawn grey. */
+[data-empty-tortilla-component-name='knob'] {
+  --et-track-bg: var(--et-theme-tint);
+}

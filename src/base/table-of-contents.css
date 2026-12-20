@@ -1,0 +1,110 @@
+/* Table of contents: the "on this page" list beside an article, with the section being read
+   marked. A <nav> around the page's `label` slot and nested lists of links, one <ol> per
+   depth of heading.
+
+     nav[table-of-contents]
+       (the page's label, `slot="label"`)
+       ol[data-part="list"]
+         li[data-part="item"]         data-level="2 | 3 | …" (the heading's)
+           a[data-part="link"]        data-state="active | default", `aria-current="location"`
+           ol[data-part="list"]       the headings under it
+
+   A rule runs down the start edge, and the active entry recolours its own stretch of it:
+   nothing moves when the mark does. A nested entry sets its text in, not its stretch of the
+   rule, so the rule runs straight.
+
+   The active entry is in `--et-accent-fg` (it has no fill of its own) or
+   `--et-table-of-contents-active-fg`. So that it is not told by colour alone, a theme may
+   thicken its stretch of the rule, `--et-table-of-contents-active-line-size` (a length; the
+   rule's own size by default): its text stays where it is. */
+empty-tortilla-table-of-contents {
+  display: block;
+  min-inline-size: 0;
+}
+
+[data-empty-tortilla-component-name='table-of-contents'] {
+  /* The rule: at least two hairlines, or a theme's own heavy border. */
+  --_et-line: var(--et-table-of-contents-line-size, max(var(--et-border-width), 0.125rem));
+  /* How far one depth of heading is set in from the one above it. */
+  --_et-indent: var(--et-table-of-contents-indent, var(--et-space-3));
+  --_et-active-line: var(--et-table-of-contents-active-line-size, var(--_et-line));
+  --_et-depth: 0;
+
+  color: var(--et-table-of-contents-fg, var(--et-fg-muted));
+  font-size: var(--et-font-size);
+  line-height: var(--et-leading);
+
+  /* The heading the page slots above the list: the label of a group. */
+  > [slot='label'] {
+    margin: 0 0 var(--et-space-2);
+    color: var(--et-group-label-fg);
+    font: inherit;
+    font-size: var(--et-group-label-font-size);
+    font-weight: var(--et-weight-bold);
+    letter-spacing: var(--et-group-label-tracking);
+    text-transform: var(--et-group-label-transform);
+  }
+
+  [data-part='list'] {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  /* One step in for each list a list is in (a heading has six levels, so five depths). */
+  [data-part='list'] [data-part='list'] {
+    --_et-depth: 1;
+  }
+  [data-part='list'] [data-part='list'] [data-part='list'] {
+    --_et-depth: 2;
+  }
+  [data-part='list'] [data-part='list'] [data-part='list'] [data-part='list'] {
+    --_et-depth: 3;
+  }
+  [data-part='list'] [data-part='list'] [data-part='list'] [data-part='list'] [data-part='list'] {
+    --_et-depth: 4;
+  }
+
+  [data-part='link'] {
+    display: block;
+    padding: var(--et-space-1) var(--et-space-2);
+    padding-inline-start: calc(var(--et-space-3) + var(--_et-depth) * var(--_et-indent));
+    border-inline-start: var(--_et-line) var(--et-border-style)
+      var(--et-table-of-contents-line-color, var(--et-line));
+    color: inherit;
+    text-decoration-line: none;
+    overflow-wrap: anywhere;
+    transition:
+      border-color var(--et-duration-fast) var(--et-ease),
+      color var(--et-duration-fast) var(--et-ease);
+
+    &:hover {
+      border-inline-start-color: var(--et-line-strong);
+      color: var(--et-table-of-contents-hover-fg, var(--et-fg));
+    }
+    /* Where the reader is. The colour and the rule only: a heavier weight would widen the
+       text, and could wrap it onto another line as the mark passes. A thicker stretch of the
+       rule takes its width from the room before the text. */
+    &[data-state='active'] {
+      padding-inline-start: max(
+        0px,
+        calc(
+          var(--et-space-3) + var(--_et-depth) * var(--_et-indent) - var(--_et-active-line) +
+            var(--_et-line)
+        )
+      );
+      border-inline-start-width: var(--_et-active-line);
+      border-inline-start-color: var(--et-table-of-contents-active-line-color, var(--et-accent));
+      color: var(--et-table-of-contents-active-fg, var(--et-accent-fg));
+
+      /* Forced colours turn every colour of the rule into the text's: the active stretch is
+         drawn in the system's selection colour, which they keep. */
+      @media (forced-colors: active) {
+        border-inline-start-color: Highlight;
+      }
+    }
+    /* The entries touch: the ring is pulled inside. */
+    &:focus-visible {
+      outline-offset: calc(var(--et-ring-width) * -1);
+    }
+  }
+}

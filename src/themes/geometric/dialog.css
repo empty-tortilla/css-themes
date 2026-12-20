@@ -1,0 +1,5 @@
+/* A modal is a ruled sheet with a solid red bar across its top edge. Drawers keep the base's
+   single edge on their open side. */
+[data-empty-tortilla-component-name='dialog'] > [data-part='overlay'] > [data-part='panel'] {
+  border-block-start: 0.625rem solid var(--et-theme-red);
+}

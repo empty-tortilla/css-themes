@@ -1,0 +1,25 @@
+/* The current row of a list of actions: bold on grey, with a blue bar in the gutter before
+   it. Not where `aria-selected` is the keyboard's cursor (a mention list, a command palette),
+   nor in a transfer, which draws a checkbox in that place. */
+[data-empty-tortilla-component-name='listbox-option'] {
+  position: relative;
+
+  &[aria-selected='true']:not(
+      [data-empty-tortilla-component-name='transfer'] *,
+      [data-empty-tortilla-component-name='mention'] *,
+      [data-empty-tortilla-component-name='rich-text'] *,
+      [data-empty-tortilla-component-name='command-palette'] *,
+      [data-part='column-list'] *
+    )::before {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: calc(var(--et-popup-padding) * -1);
+    inline-size: 4px;
+    block-size: min(1.5rem, 100%);
+    margin-block: auto;
+    border-radius: 6px;
+    background: var(--et-accent);
+    pointer-events: none;
+  }
+}

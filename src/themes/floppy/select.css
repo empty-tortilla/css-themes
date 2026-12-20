@@ -1,0 +1,134 @@
+/* A select is a cycling button: raised, with the looped arrow at its start, a groove after
+   it, then the value. Pressed, or open, it is held down in the chosen pen. A list box that
+   is always open (`size`) is a list, not a button: it keeps the field's frame. */
+[data-empty-tortilla-component-name='select'] {
+  /* The loop, ten pixels across and eight tall pixels down. */
+  --_et-cycle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 16' shape-rendering='crispEdges'%3E%3Cpath d='M1 0h6v2H1zM0 2h1v12H0zM7 2h1v4H7zM5 6h5v2H5zM6 8h3v2H6zM7 10h1v2H7zM1 14h6v2H1z'/%3E%3C/svg%3E");
+  --_et-cycle-w: 10px;
+  --_et-cycle-h: 16px;
+  /* Where the value starts: past the loop and the groove. */
+  --_et-value-start: calc(
+    var(--et-field-padding) + var(--_et-cycle-w) + var(--et-control-gap) * 2 + 2px
+  );
+  /* The groove: one dark line and one light (in the older release, one white line). */
+  --_et-groove: linear-gradient(
+    90deg,
+    var(--et-theme-ink) 0 1px,
+    var(--et-theme-ridge-in-lit) 1px 2px
+  );
+
+  /* ── Native ─────────────────────────────────────────────────────────────────────────── */
+  [data-part='select-wrapper'] {
+    box-shadow: var(--et-theme-raised);
+
+    &:focus-within {
+      box-shadow: var(--et-theme-raised);
+    }
+    &:active {
+      background: var(--et-theme-select);
+      box-shadow: var(--et-theme-pressed);
+      color: var(--et-theme-on-select);
+    }
+    &::before {
+      content: '';
+      position: absolute;
+      inset-block: 0.375rem;
+      inset-inline-start: calc(
+        var(--et-field-padding) + var(--_et-cycle-w) + var(--et-control-gap)
+      );
+      inline-size: 2px;
+      background: var(--_et-groove);
+      pointer-events: none;
+    }
+    &::after,
+    &:dir(rtl)::after {
+      inset-block-start: calc(50% - var(--_et-cycle-h) / 2);
+      inset-inline: var(--et-field-padding) auto;
+      inline-size: var(--_et-cycle-w);
+      block-size: var(--_et-cycle-h);
+      border: 0;
+      background: currentColor;
+      mask: var(--_et-cycle) center / 100% 100% no-repeat;
+      translate: none;
+      rotate: none;
+    }
+    &[data-state='disabled'] {
+      opacity: 1;
+      color: var(--et-fg-disabled);
+    }
+  }
+  [data-part='select'] {
+    padding-inline: var(--_et-value-start) var(--et-field-padding);
+  }
+
+  /* With `size`: the field's frame again, and nothing drawn before the rows. */
+  [data-part='select-wrapper']:has(> [data-part='select'][size]:not([size='0'], [size='1'])) {
+    &,
+    &:focus-within {
+      box-shadow: var(--et-field-shadow);
+    }
+    &:active {
+      background: var(--et-field-bg);
+      box-shadow: var(--et-field-shadow);
+      color: var(--et-field-fg);
+    }
+    &::before {
+      content: none;
+    }
+    > [data-part='select'] {
+      padding-inline: 0;
+    }
+    option:checked {
+      background: linear-gradient(var(--et-theme-select), var(--et-theme-select));
+      color: var(--et-theme-on-select);
+      -webkit-text-fill-color: var(--et-theme-on-select);
+    }
+  }
+
+  /* ── Custom ─────────────────────────────────────────────────────────────────────────── */
+  [data-part='trigger-button'] {
+    justify-content: flex-start;
+    box-shadow: var(--et-theme-raised);
+
+    &:focus {
+      box-shadow: var(--et-theme-raised);
+    }
+    &:active,
+    &[aria-expanded='true'],
+    &[aria-expanded='true']:hover {
+      background: var(--et-theme-select);
+      box-shadow: var(--et-theme-pressed);
+      color: var(--et-theme-on-select);
+    }
+    &[aria-expanded='true'] > [data-part='trigger-label'][data-state='empty'] {
+      color: inherit;
+    }
+    &[data-state='disabled'] {
+      opacity: 1;
+      color: var(--et-fg-disabled);
+    }
+
+    /* The loop stands first, the groove after it. */
+    > [data-part='chevron'],
+    > [data-part='chevron'][data-open='true'] {
+      order: -1;
+      inline-size: var(--_et-cycle-w);
+      block-size: var(--_et-cycle-h);
+      background: currentColor;
+      color: inherit;
+      mask: var(--_et-cycle) center / 100% 100% no-repeat;
+      rotate: none;
+
+      > * {
+        visibility: hidden;
+      }
+    }
+    > [data-part='trigger-label'] {
+      padding-inline-start: calc(var(--et-control-gap) + 2px);
+      background: var(--_et-groove) 0 50% / 2px calc(100% + 0.25rem) no-repeat;
+    }
+    > [data-part='trigger-label']:dir(rtl) {
+      background-position: 100% 50%;
+    }
+  }
+}

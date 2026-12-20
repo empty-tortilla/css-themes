@@ -1,0 +1,12 @@
+{
+  "name": "Bevel",
+  "summary": "Battleship grey, two-pixel bevels, a navy title bar on every dialog. Nothing is rounded and everything can be pressed.",
+  "inspiredBy": "A mid-1990s desktop operating system",
+  "group": "Desktops",
+  "tags": ["retro", "bevelled", "dense", "square"],
+  "fonts": [],
+  "order": 200,
+  "contrastNotes": {
+    "check-checked-bg on bg": "The box is white in a two-pixel sunken bevel whose dark edge is over 3:1 on the grey, and its state is the mark, black on white."
+  }
+}

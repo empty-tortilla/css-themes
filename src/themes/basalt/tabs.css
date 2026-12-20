@@ -1,0 +1,59 @@
+/* Tabs are a matrix of buttons sharing their edges, as a preferences window's row of
+   choices was: each raised from the face, the selected one pushed in and lit white (its fill
+   and edge are the properties'). A column of them is the same matrix, turned. */
+[data-empty-tortilla-component-name='tabs'] {
+  > [data-part='list'] {
+    [data-part='tab'] {
+      background: var(--et-theme-face);
+      box-shadow: var(--et-theme-raised);
+    }
+    [data-part='tab'][data-state='default']:hover {
+      background: var(--et-tab-hover-bg);
+    }
+    [data-part='tab'][data-state='selected'] {
+      background: var(--et-tab-selected-bg);
+      box-shadow: var(--et-tab-selected-shadow);
+    }
+    [data-part='tab']:focus-visible {
+      outline-offset: -5px;
+    }
+    /* Inside a lit tab the ring is black, whatever the scheme's ring is. */
+    [data-part='tab'][data-state='selected']:focus-visible {
+      outline-color: var(--et-theme-on-select);
+    }
+    /* With forced colours the bevels and the white fill are gone: each tab gets its edge
+       back, and the selected one is underlined (there is no indicator bar in this theme). */
+    @media (forced-colors: active) {
+      [data-part='tab'] {
+        border: 1px solid ButtonText;
+      }
+      [data-part='tab'][data-state='selected'] {
+        text-decoration: underline 2px;
+        text-underline-offset: 0.25em;
+      }
+    }
+  }
+
+  /* The "more" button of tabs folded into a menu is one more button of the matrix. */
+  > [data-part='list']
+    [data-empty-tortilla-component-name='overflow-list']
+    [data-part='more']
+    > empty-tortilla-popover
+    > [data-empty-tortilla-component-name='popover']
+    > [data-part='trigger']
+    > [data-part='trigger-button'] {
+    --_et-bg: var(--et-theme-face);
+    --_et-shadow: var(--et-theme-raised);
+    --_et-hover-bg: var(--et-tab-hover-bg);
+    --_et-hover-shadow: var(--et-theme-raised);
+    --_et-active-bg: var(--et-theme-lit);
+    --_et-active-shadow: var(--et-theme-pressed);
+
+    &[data-selected='true'] {
+      --_et-bg: var(--et-tab-selected-bg);
+      --_et-shadow: var(--et-tab-selected-shadow);
+      --_et-hover-bg: var(--et-tab-selected-bg);
+      --_et-hover-shadow: var(--et-tab-selected-shadow);
+    }
+  }
+}

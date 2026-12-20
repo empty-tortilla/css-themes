@@ -1,0 +1,5 @@
+/* A toast is the alert's solid bar (alert.css): the countdown under it runs in the bar's
+   words, since the tone is already the bar. */
+[data-empty-tortilla-component-name='toast'] > [data-part='progress-bar'] {
+  background: color-mix(in srgb, var(--et-theme-on-tone) 70%, transparent);
+}

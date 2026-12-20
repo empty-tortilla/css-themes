@@ -1,0 +1,10 @@
+/* A checked box is pressed: it sits on its shadow while an empty one stands off the page. */
+[data-empty-tortilla-component-name='checkbox'] [data-part='input'] {
+  box-shadow: var(--et-theme-hard-sm);
+
+  &:checked,
+  &:indeterminate {
+    box-shadow: none;
+    translate: 2px 2px;
+  }
+}

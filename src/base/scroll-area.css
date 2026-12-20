@@ -1,0 +1,71 @@
+/* Scroll area: a box whose content scrolls inside it. The rendered element carries
+   `data-orientation` (`vertical`, `horizontal`, `both`) and `data-type` (`classic`,
+   `overlay`); [data-part='viewport'] inside it is the box that scrolls. While the content
+   overflows, the component makes the viewport a tab stop and a named region.
+
+   It brings the scrolling and the scrollbars, no frame: the border, the fill and the corner
+   belong to whatever the area sits in.
+
+   The tag is the box the page lays out. It scrolls as soon as something holds it shorter
+   than its content: a height or a maximum height of its own, a parent with a height, a
+   place in a flex or grid layout. Sideways, the width of its container does that already. */
+empty-tortilla-scroll-area {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  min-block-size: 0;
+  max-block-size: 100%;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+[data-empty-tortilla-component-name='scroll-area'] {
+  /* The height the tag was given comes down to the viewport through two flex boxes, so a
+     `max-height` on the tag works as well as a `height`. */
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-inline-size: 0;
+  min-block-size: 0;
+
+  > [data-part='viewport'] {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    min-block-size: 0;
+    overflow: hidden auto;
+
+    /* The ring is drawn inside: an area that fills a clipped frame would lose it outside. */
+    &:focus-visible {
+      outline-offset: calc(var(--et-ring-width) * -1);
+    }
+  }
+  &[data-orientation='horizontal'] > [data-part='viewport'] {
+    overflow: auto hidden;
+  }
+  &[data-orientation='both'] > [data-part='viewport'] {
+    overflow: auto;
+  }
+
+  /* Overlay: the bar keeps out of sight until the pointer or the keyboard is in the area.
+     On a touch screen, where nothing hovers, it stays. The bar itself is the theme's, drawn
+     as every scrollbar in the package is (see the tokens' file): what is taken away here is
+     what it is drawn from, so every piece goes at once. */
+  @media (hover: hover) {
+    &[data-type='overlay'] > [data-part='viewport']:not(:hover, :focus-visible, :focus-within) {
+      --et-scrollbar-thumb: transparent;
+      --et-scrollbar-thumb-image: none;
+      --et-scrollbar-thumb-image-x: none;
+      --et-scrollbar-thumb-shadow: none;
+      --et-scrollbar-track: transparent;
+      --et-scrollbar-track-image: none;
+      --et-scrollbar-track-image-x: none;
+      --et-scrollbar-track-shadow: none;
+      --et-scrollbar-button-bg: transparent;
+      --et-scrollbar-button-shadow: none;
+      --et-scrollbar-arrow: transparent;
+      --et-scrollbar-corner: transparent;
+    }
+  }
+}

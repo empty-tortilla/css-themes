@@ -1,0 +1,14 @@
+/* The card's foot is a band on a hairline, as a dialog's footer is (dialog.css): the step
+   ends on the line, and the progress and the buttons stand under it. */
+[data-empty-tortilla-component-name='tour']
+  > empty-tortilla-popover
+  > [data-empty-tortilla-component-name='popover']
+  > [data-part='panel']
+  > div
+  > [data-part='step-panel']
+  > [data-part='body'] {
+  flex-basis: calc(100% + var(--et-tour-padding, var(--et-space-4)) * 2);
+  margin-inline: calc(var(--et-tour-padding, var(--et-space-4)) * -1);
+  padding: 0 var(--et-tour-padding, var(--et-space-4)) var(--et-tour-padding, var(--et-space-4));
+  border-block-end: var(--et-border-width) var(--et-border-style) var(--et-line);
+}

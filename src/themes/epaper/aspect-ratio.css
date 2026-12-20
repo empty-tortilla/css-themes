@@ -1,0 +1,5 @@
+/* A plain picture or film slotted into the box is grey, as the image component's is
+   (image.css). `:where()`, as the box's own rule is, so the page's word on its picture wins. */
+[data-empty-tortilla-component-name='aspect-ratio'] > :where(img, video) {
+  filter: grayscale(1);
+}

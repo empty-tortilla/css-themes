@@ -1,0 +1,158 @@
+/* Menu item: one action in a menu. A <div role="menuitem"> (an <a> with `href`; with `type`,
+   a `menuitemcheckbox` or a `menuitemradio` that carries `aria-checked`) around three parts
+   that are always rendered: `icon`, `label` and `shortcut`.
+
+   It is the item of the `--et-item-*` family, as a listbox option is. What a menu does
+   differently:
+   - focus really moves from item to item, so the keyboard's cursor is `:focus-visible`;
+   - a checked item is a selected row, with its mark at the start, in the icon's place, where
+     menus have it. With nothing slotted as `icon` the mark is drawn here (a check; a dot for
+     a radio). An icon slotted into a checkable item is taken for its mark and shows only
+     while the item is checked, which is how the library's own examples write one.
+
+   Whatever puts items in a list of its own (a context menu, a menubar, a split button) gets
+   all of this from here and from menu.css.
+
+   On the tag:
+     data-variant="danger"   an action that destroys (Delete, Cancel order) */
+empty-tortilla-menu-item {
+  display: block;
+
+  &[data-variant='danger'] > [data-empty-tortilla-component-name='menu-item'] {
+    --_et-fg: var(--et-danger-fg);
+    --_et-hover-bg: var(--et-danger-soft);
+    --_et-hover-fg: var(--et-danger-fg);
+    --_et-active-bg: var(--et-danger-soft);
+    --_et-active-fg: var(--et-danger-fg);
+  }
+}
+
+[data-empty-tortilla-component-name='menu-item'] {
+  /* What the variant above changes. */
+  --_et-fg: var(--et-item-fg);
+  --_et-hover-bg: var(--et-item-hover-bg);
+  --_et-hover-fg: var(--et-item-hover-fg);
+  --_et-active-bg: var(--et-item-active-bg);
+  --_et-active-fg: var(--et-item-active-fg);
+
+  display: flex;
+  align-items: center;
+  gap: var(--et-item-gap);
+  min-block-size: var(--et-item-height);
+  padding: var(--et-space-1) var(--et-item-padding);
+  border-width: var(--et-item-border-width);
+  border-style: var(--et-border-style);
+  border-color: var(--et-item-border-color);
+  border-radius: var(--et-item-radius);
+  color: var(--_et-fg);
+  font-size: var(--et-item-font-size);
+  line-height: var(--et-leading-tight);
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+
+  &:hover {
+    border-color: var(--et-item-active-border-color);
+    background: var(--_et-hover-bg);
+    color: var(--_et-hover-fg);
+  }
+  /* The keyboard's cursor: the row, and the ring pulled inside it, in the colour a theme with
+     strong fills gives it (`--et-item-ring`). */
+  &:focus-visible {
+    border-color: var(--et-item-active-border-color);
+    outline-color: var(--et-item-ring, var(--et-ring));
+    outline-offset: calc(var(--et-ring-width) * -1);
+    background: var(--_et-active-bg);
+    color: var(--_et-active-fg);
+  }
+  &[aria-checked='true'] {
+    border-color: var(--et-item-selected-border-color);
+    background: var(--et-item-selected-bg);
+    color: var(--et-item-selected-fg);
+    font-weight: var(--et-item-selected-font-weight);
+  }
+  &[aria-checked='true']:hover,
+  &[aria-checked='true']:focus-visible {
+    border-color: var(--et-item-active-border-color);
+    background: var(--et-item-selected-active-bg);
+    color: var(--et-item-selected-active-fg);
+  }
+  &[aria-disabled='true'],
+  &[aria-disabled='true']:hover {
+    border-color: var(--et-item-border-color);
+    background: transparent;
+    color: var(--et-item-disabled-fg);
+    cursor: not-allowed;
+  }
+
+  > [data-part='icon'],
+  > [data-part='shortcut'] {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+  }
+  /* A column as wide as an icon, so a row whose icon is narrower or missing keeps its label
+     in line with the others (see menu.css for when an empty one is kept). */
+  > [data-part='icon'] {
+    justify-content: center;
+    min-inline-size: var(--et-menu-item-icon-size, 1rem);
+  }
+  /* Always rendered: an unused one must not take a gap. */
+  > [data-part='icon']:empty,
+  > [data-part='shortcut']:empty {
+    display: none;
+  }
+  > [data-part='label'] {
+    flex: 1;
+    min-inline-size: 0;
+    text-align: start;
+  }
+  /* The hint at the end: the row's own colour, quieter, so it follows the row through hover,
+     selection and the danger variant. */
+  > [data-part='shortcut'] {
+    gap: var(--et-space-1);
+    margin-inline-start: var(--et-space-4);
+    color: var(--et-menu-item-shortcut-fg, color-mix(in srgb, currentColor 70%, transparent));
+    font-size: var(--et-text-xs);
+    font-weight: var(--et-weight-normal);
+
+    /* A plain <kbd> slotted here is the hint's text, not a key cap. */
+    > kbd {
+      font: inherit;
+    }
+  }
+
+  /* A checkable item: the icon's column is kept for the mark, and shows while checked. */
+  &[aria-checked] > [data-part='icon'],
+  &[aria-checked] > [data-part='icon']:empty {
+    display: inline-flex;
+  }
+  &[aria-checked='false'] > [data-part='icon'] {
+    visibility: hidden;
+  }
+  &[aria-checked] > [data-part='icon']:empty::before {
+    content: '';
+    inline-size: var(--et-item-check-size);
+    block-size: var(--et-item-check-size);
+    background: currentColor;
+    clip-path: var(--et-item-check-mark);
+  }
+  &[role='menuitemradio'] > [data-part='icon']:empty::before {
+    inline-size: calc(var(--et-item-check-size) / 2);
+    block-size: calc(var(--et-item-check-size) / 2);
+    border-radius: var(--et-radius-full);
+    clip-path: none;
+  }
+
+  /* Forced colours drop the fill the mark is cut from: it is painted in the text's system
+     colour, which they keep. */
+  @media (forced-colors: active) {
+    &[aria-checked] > [data-part='icon']:empty::before {
+      background: CanvasText;
+    }
+    &[aria-checked][aria-disabled='true'] > [data-part='icon']:empty::before {
+      background: GrayText;
+    }
+  }
+}

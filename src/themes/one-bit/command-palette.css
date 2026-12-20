@@ -1,0 +1,19 @@
+/* The palette is a window with no title: the bar across its top is the pinstripes alone, as
+   a window's whose title was empty. It is drawn by the panel, above what it holds. */
+[data-empty-tortilla-component-name='command-palette']
+  > empty-tortilla-dialog
+  > [data-empty-tortilla-component-name='dialog']
+  > [data-part='overlay']
+  > [data-part='panel'] {
+  &::before {
+    content: '';
+    display: block;
+    flex: none;
+    block-size: 1.125rem;
+    border-block-end: 1px solid var(--et-theme-ink);
+    background:
+      var(--et-theme-stripes) 50% 50% / calc(100% - 4px) 11px no-repeat,
+      var(--et-theme-paper);
+    pointer-events: none;
+  }
+}

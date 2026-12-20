@@ -1,0 +1,32 @@
+/* A rule drawn by hand: the border, a little off level, and a second fainter stroke that
+   crossed it, leaning the other way. Both are the rule's own, so forced colours keep the
+   first. */
+[data-empty-tortilla-component-name='separator'] {
+  position: relative;
+  rotate: -0.35deg;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset-inline: 6% 2%;
+    inset-block-start: -1px;
+    border-block-start: 1px solid var(--et-separator-color);
+    rotate: 0.6deg;
+    pointer-events: none;
+  }
+  &[data-orientation='vertical'] {
+    rotate: 1.5deg;
+
+    &::after {
+      content: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    rotate: none;
+
+    &::after {
+      content: none;
+    }
+  }
+}

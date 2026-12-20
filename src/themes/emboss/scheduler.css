@@ -1,0 +1,5 @@
+/* The scheduler is a raised card, and the card's rim is drawn inside its edge: the grid, and
+   the scrollbar at the grid's side, keep a pixel off it. */
+[data-empty-tortilla-component-name='scheduler'] {
+  padding: 1px;
+}

@@ -1,0 +1,19 @@
+/* A group's error starts with the same mark as a field's (field.css). */
+[data-empty-tortilla-component-name='fieldset'] > [data-part='error']:not(:empty)::before {
+  content: '';
+  display: inline-block;
+  inline-size: 1.05em;
+  block-size: 1.05em;
+  margin-inline-end: 0.4em;
+  border-radius: var(--et-radius-full);
+  background: var(--et-theme-alarm);
+  vertical-align: -0.17em;
+
+  @media (forced-colors: active) {
+    background:
+      linear-gradient(Canvas 0 0) 50% 20% / 0.14em 0.42em no-repeat,
+      linear-gradient(Canvas 0 0) 50% 80% / 0.14em 0.14em no-repeat,
+      CanvasText;
+    forced-color-adjust: none;
+  }
+}

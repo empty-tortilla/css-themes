@@ -1,0 +1,20 @@
+/* A notification: the tone's bar down the start, a faint edge of the tone all round, and a
+   title in semibold body type on the line, not a heading over it. */
+[data-empty-tortilla-component-name='alert'] {
+  --et-alert-border-color: color-mix(in srgb, var(--_et-tone) 45%, transparent);
+  --_et-line: calc(var(--et-text-sm) * var(--et-leading-tight));
+
+  > [data-part='title'] {
+    font-family: var(--et-font);
+    font-size: var(--et-text-sm);
+    font-weight: var(--et-weight-bold);
+    letter-spacing: var(--et-tracking);
+  }
+  /* The message is in the text colour the box is in, not a grey under the title. */
+  > [data-part='description'] {
+    color: inherit;
+  }
+  > [data-part='icon'] {
+    margin-inline-end: var(--et-space-4);
+  }
+}

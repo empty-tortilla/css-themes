@@ -1,0 +1,11 @@
+/* A table has no frame: bold headings, a grey rule under each row and the first column flush
+   with the text around it. Its caption is a heading over it, with no rule of its own. The
+   frame's border stays, transparent, for forced colours. */
+[data-empty-tortilla-component-name='data-table-primitive'] > [data-part='wrapper'] {
+  border-color: transparent;
+
+  > [data-part='table'] > [data-part='caption'] {
+    border-block-end: 0;
+    font-size: var(--et-text-lg);
+  }
+}

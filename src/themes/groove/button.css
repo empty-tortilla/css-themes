@@ -1,0 +1,15 @@
+/* Every button is a keycap, and a keycap's ledge is a darker shade of its own colour: the
+   danger key stands on red, the soft one on orange (the shared rules give both the primary
+   ledge, or the plain one). A ghost is a key with no cap until the pointer is over it. */
+empty-tortilla-button {
+  &[data-variant='danger'] > [data-empty-tortilla-component-name='button'] {
+    --_et-shadow: 0 4px 0 var(--et-theme-danger-edge), var(--et-theme-sheen);
+    --_et-hover-shadow: 0 4px 0 var(--et-theme-danger-edge), var(--et-theme-sheen);
+    --_et-active-shadow: 0 1px 0 var(--et-theme-danger-edge), var(--et-theme-sheen);
+  }
+  &[data-variant='soft'] > [data-empty-tortilla-component-name='button'] {
+    --_et-shadow: 0 4px 0 var(--et-theme-accent-edge), var(--et-theme-sheen);
+    --_et-hover-shadow: 0 4px 0 var(--et-theme-accent-edge), var(--et-theme-sheen);
+    --_et-active-shadow: 0 1px 0 var(--et-theme-accent-edge), var(--et-theme-sheen);
+  }
+}

@@ -1,0 +1,122 @@
+<section class="demo-section">
+  <h2 class="demo-title">A chart, with its legend and caption</h2>
+  <empty-tortilla-figure
+    class="demo-medium"
+    heading="Sold this week"
+    description="Tacos and tortas, by day. Friday and Saturday carry the week."
+    caption="Counted at the till, 9 to 15 June. The same numbers are a table for screen readers."
+    table-data='[{"day": "Monday", "tacos": 212, "tortas": 64}, {"day": "Tuesday", "tacos": 238, "tortas": 71}, {"day": "Wednesday", "tacos": 251, "tortas": 58}, {"day": "Thursday", "tacos": 304, "tortas": 90}, {"day": "Friday", "tacos": 412, "tortas": 131}, {"day": "Saturday", "tacos": 468, "tortas": 152}, {"day": "Sunday", "tacos": 355, "tortas": 97}]'
+    table-columns='[{"key": "day", "label": "Day"}, {"key": "tacos", "label": "Tacos"}, {"key": "tortas", "label": "Tortas"}]'
+  >
+    <svg viewBox="0 0 640 300" style="fill: var(--et-fg-subtle); font-size: 12px">
+      <line x1="44" x2="628" y1="260" y2="260" style="stroke: var(--et-line)" />
+      <text x="36" y="264" text-anchor="end">0</text>
+      <line x1="44" x2="628" y1="216" y2="216" style="stroke: var(--et-line)" />
+      <text x="36" y="220" text-anchor="end">100</text>
+      <line x1="44" x2="628" y1="172" y2="172" style="stroke: var(--et-line)" />
+      <text x="36" y="176" text-anchor="end">200</text>
+      <line x1="44" x2="628" y1="128" y2="128" style="stroke: var(--et-line)" />
+      <text x="36" y="132" text-anchor="end">300</text>
+      <line x1="44" x2="628" y1="84" y2="84" style="stroke: var(--et-line)" />
+      <text x="36" y="88" text-anchor="end">400</text>
+      <line x1="44" x2="628" y1="40" y2="40" style="stroke: var(--et-line)" />
+      <text x="36" y="44" text-anchor="end">500</text>
+      <rect x="58" y="167" width="26" height="93" rx="3" style="fill: var(--et-cat-1)" />
+      <rect x="88" y="232" width="26" height="28" rx="3" style="fill: var(--et-cat-2)" />
+      <text x="86" y="280" text-anchor="middle">Mon</text>
+      <rect x="141" y="155" width="26" height="105" rx="3" style="fill: var(--et-cat-1)" />
+      <rect x="171" y="229" width="26" height="31" rx="3" style="fill: var(--et-cat-2)" />
+      <text x="169" y="280" text-anchor="middle">Tue</text>
+      <rect x="225" y="150" width="26" height="110" rx="3" style="fill: var(--et-cat-1)" />
+      <rect x="255" y="234" width="26" height="26" rx="3" style="fill: var(--et-cat-2)" />
+      <text x="253" y="280" text-anchor="middle">Wed</text>
+      <rect x="308" y="126" width="26" height="134" rx="3" style="fill: var(--et-cat-1)" />
+      <rect x="338" y="220" width="26" height="40" rx="3" style="fill: var(--et-cat-2)" />
+      <text x="336" y="280" text-anchor="middle">Thu</text>
+      <rect x="391" y="79" width="26" height="181" rx="3" style="fill: var(--et-cat-1)" />
+      <rect x="421" y="202" width="26" height="58" rx="3" style="fill: var(--et-cat-2)" />
+      <text x="419" y="280" text-anchor="middle">Fri</text>
+      <rect x="475" y="54" width="26" height="206" rx="3" style="fill: var(--et-cat-1)" />
+      <rect x="505" y="193" width="26" height="67" rx="3" style="fill: var(--et-cat-2)" />
+      <text x="503" y="280" text-anchor="middle">Sat</text>
+      <rect x="558" y="104" width="26" height="156" rx="3" style="fill: var(--et-cat-1)" />
+      <rect x="588" y="217" width="26" height="43" rx="3" style="fill: var(--et-cat-2)" />
+      <text x="586" y="280" text-anchor="middle">Sun</text>
+    </svg>
+    <span slot="legend"><span style="color: var(--et-cat-1)">■</span> Tacos</span>
+    <span slot="legend"><span style="color: var(--et-cat-2)">■</span> Tortas</span>
+  </empty-tortilla-figure>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Loading, and nothing to show</h2>
+  <div class="demo-grid">
+    <empty-tortilla-figure
+      heading="Sold this week"
+      description="Tacos and tortas, by day."
+      ratio="16 / 9"
+      loading
+    ></empty-tortilla-figure>
+    <empty-tortilla-figure
+      heading="Sold this week"
+      description="Tacos and tortas, by day."
+      ratio="16 / 9"
+      empty
+      empty-heading="Nothing sold yet"
+      empty-description="The first ticket of the week will show up here."
+    ></empty-tortilla-figure>
+    <empty-tortilla-figure
+      heading="Deliveries"
+      loading
+      loading-label="Loading deliveries"
+    ></empty-tortilla-figure>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">The numbers, shown as a table</h2>
+  <empty-tortilla-figure
+    class="demo-medium"
+    heading="Sold this week"
+    table-visible
+    table-caption="Tacos and tortas sold, by day"
+    table-data='[{"day": "Monday", "tacos": 212, "tortas": 64}, {"day": "Tuesday", "tacos": 238, "tortas": 71}, {"day": "Wednesday", "tacos": 251, "tortas": 58}, {"day": "Thursday", "tacos": 304, "tortas": 90}, {"day": "Friday", "tacos": 412, "tortas": 131}, {"day": "Saturday", "tacos": 468, "tortas": 152}, {"day": "Sunday", "tacos": 355, "tortas": 97}]'
+    table-columns='[{"key": "day", "label": "Day"}, {"key": "tacos", "label": "Tacos"}, {"key": "tortas", "label": "Tortas"}]'
+    ratio="4 / 1"
+  >
+    <svg
+      viewBox="0 0 640 160"
+      preserveAspectRatio="none"
+      style="fill: none; stroke: var(--et-cat-1); stroke-width: 3"
+    >
+      <polyline
+        points="20,91 120,83 220,80 320,65 420,35 520,19 620,51"
+        vector-effect="non-scaling-stroke"
+      />
+      <polyline
+        points="20,132 120,130 220,134 320,125 420,113 520,107 620,123"
+        vector-effect="non-scaling-stroke"
+        style="stroke: var(--et-cat-2)"
+      />
+    </svg>
+  </empty-tortilla-figure>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">A picture and its caption</h2>
+  <empty-tortilla-figure
+    class="demo-narrow"
+    ratio="3 / 2"
+    aria-label="The trompo, drawn"
+    caption="The trompo goes on at noon and is carved until it is gone."
+  >
+    <svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice">
+      <rect width="300" height="200" style="fill: var(--et-accent-soft)" />
+      <ellipse cx="150" cy="168" rx="70" ry="12" style="fill: var(--et-emphasis)" />
+      <rect x="147" y="18" width="6" height="150" rx="3" style="fill: var(--et-fg-subtle)" />
+      <path d="M106 58h88l-18 104h-52z" style="fill: var(--et-cat-6)" />
+      <ellipse cx="150" cy="58" rx="44" ry="9" style="fill: var(--et-cat-3)" />
+      <circle cx="150" cy="38" r="13" style="fill: var(--et-cat-2)" />
+    </svg>
+  </empty-tortilla-figure>
+</section>

@@ -1,0 +1,14 @@
+/* What stands at the end of a row of its mention list is the row's own colour, smaller: a
+   quieter grey would vanish on the accent the keyboard's row is filled with. */
+[data-empty-tortilla-component-name='rich-text']
+  > empty-tortilla-field
+  > [data-empty-tortilla-component-name='field']
+  > [data-part='control']
+  > empty-tortilla-popover
+  > [data-empty-tortilla-component-name='popover']
+  > [data-part='panel']
+  [data-part='listbox']
+  [data-part='option']
+  > [data-part='option-description'] {
+  color: inherit;
+}

@@ -1,0 +1,18 @@
+/* An alert is a note on the drawing: a ruled box in the note's ink with a hatched margin
+   down its start, ruled off from the text; its mark is drawn in a circle, a detail bubble,
+   not filled in. */
+[data-empty-tortilla-component-name='alert'] {
+  &::before {
+    border-inline-end: 1px solid var(--_et-tone);
+    background: repeating-linear-gradient(-45deg, var(--_et-tone) 0 1px, transparent 1px 4px);
+  }
+
+  > [data-part='icon']:empty {
+    border: 1px solid var(--_et-tone);
+    background: transparent;
+
+    &::before {
+      background: var(--_et-tone);
+    }
+  }
+}

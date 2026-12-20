@@ -1,0 +1,367 @@
+/* Geometric: the geometric modernism of the German design schools of the 1920s.
+
+   Three colours and three shapes, after a questionnaire of 1923 from one of those schools,
+   which gave the square red and the circle blue. So a button and a checked box are red
+   squares; a radio, a switch's thumb, a slider's thumb, a picked day and an avatar are blue
+   circles; the marks of a slider, a rating and every chevron are triangles; yellow is the
+   ground things are picked from (the tab strip, a switch that is on, the row under the
+   pointer). Black does the drawing: two-pixel lines around everything, never a shadow,
+   never a gradient, never a rounded corner that is not a whole circle. Titles are spaced
+   capitals in a geometric sans of the period's kind. The dark scheme is the same poster
+   printed on black, its lines off-white. */
+:where(:root, [data-et-scope]) {
+  /* ── Helpers ─────────────────────────────────────────────────────────────────────────── */
+  --et-theme-ink: light-dark(#111111, #f3eee3); /* the lines, and what is drawn in them */
+  --et-theme-on-ink: light-dark(#ffffff, #111111);
+  --et-theme-ink-hover: light-dark(#34312c, #d8d2c5);
+  --et-theme-rule: 2px solid var(--et-theme-ink);
+  --et-theme-red: #d5322b;
+  --et-theme-red-deep: #a8241e;
+  --et-theme-blue: light-dark(#1f4e9a, #3d6fd0);
+  --et-theme-blue-deep: light-dark(#173c78, #2f5bb2);
+  --et-theme-yellow: #f4c20d;
+  --et-theme-yellow-deep: #dcac00;
+  --et-theme-black: #111111; /* black in both schemes: the selected tab, text on yellow */
+  /* A chevron: a triangle pointing down, cut out of a square box. */
+  --et-theme-triangle: polygon(18% 30%, 82% 30%, 50% 75%);
+
+  /* ── Colour ──────────────────────────────────────────────────────────────────────────── */
+  --et-bg: light-dark(#f3eee3, #0e0e0e);
+  --et-surface: light-dark(#fbf8f1, #191817);
+  --et-subtle: light-dark(#ece6d9, #141413);
+  --et-muted: light-dark(#e3dccd, #2a2826);
+  --et-emphasis: light-dark(#d4ccba, #3b3834);
+
+  --et-fg: light-dark(#111111, #f3eee3);
+  --et-fg-muted: light-dark(#33312d, #d8d2c5);
+  --et-fg-subtle: light-dark(#57534b, #aaa395);
+  --et-fg-disabled: light-dark(#9d978a, #67625a);
+
+  --et-line: light-dark(#111111, #f3eee3);
+  --et-line-strong: light-dark(#111111, #f3eee3);
+
+  --et-accent: light-dark(#d5322b, #d5322b);
+  --et-accent-hover: #a8241e;
+  --et-on-accent: #ffffff;
+  --et-accent-fg: light-dark(#b02a22, #f0675d);
+  --et-accent-soft: light-dark(#f5d8d2, #3a1412);
+  --et-ring: light-dark(#1f4e9a, #f4c20d);
+
+  --et-danger: #d5322b;
+  --et-danger-hover: #a8241e;
+  --et-on-danger: #ffffff;
+  --et-danger-fg: light-dark(#b02a22, #f0675d);
+  --et-danger-soft: light-dark(#f5d8d2, #3a1412);
+
+  /* Green is not one of the three: it is mixed from two of them, and kept deep. */
+  --et-success: light-dark(#1f7a3a, #4fb46a);
+  --et-success-hover: light-dark(#175c2c, #6cc985);
+  --et-on-success: light-dark(#ffffff, #0e0e0e);
+  --et-success-fg: light-dark(#1b6c33, #6cc985);
+  --et-success-soft: light-dark(#d6e9d9, #0f2717);
+
+  /* Yellow cannot be read on the paper: a warning is black and yellow, as a hazard is. */
+  --et-warning: light-dark(#111111, #f4c20d);
+  --et-warning-hover: light-dark(#000000, #ffd43b);
+  --et-on-warning: light-dark(#f4c20d, #111111);
+  --et-warning-fg: light-dark(#4a3700, #f4c20d);
+  --et-warning-soft: light-dark(#f7dc78, #2b2306);
+
+  --et-info: light-dark(#1f4e9a, #3d6fd0);
+  --et-info-hover: light-dark(#173c78, #2f5bb2);
+  --et-on-info: #ffffff;
+  --et-info-fg: light-dark(#1f4e9a, #8fb0ec);
+  --et-info-soft: light-dark(#d6dff0, #111c33);
+
+  --et-fg-hover: light-dark(#34312c, #d8d2c5);
+  --et-highlight: light-dark(#f4c20d, #5c4a00);
+
+  --et-cat-1: #d5322b;
+  --et-cat-2: light-dark(#1f4e9a, #3d6fd0);
+  --et-cat-3: light-dark(#9a7200, #f4c20d);
+  --et-cat-4: light-dark(#111111, #f3eee3);
+  --et-cat-5: light-dark(#1f7a3a, #4fb46a);
+  --et-cat-6: light-dark(#c0561e, #f08a4b);
+  --et-cat-7: light-dark(#5b3f8c, #a68be0);
+  --et-cat-8: light-dark(#6b6255, #a39a8a);
+
+  --et-overlay: light-dark(rgb(17 17 17 / 0.55), rgb(0 0 0 / 0.72));
+
+  /* ── Elevation: none. Things lie on the sheet; the lines keep them apart. ────────────── */
+  --et-shadow-color: transparent;
+  --et-shadow-sm: none;
+  --et-shadow: none;
+  --et-shadow-up: none;
+  --et-shadow-lg: none;
+
+  /* ── Shape ───────────────────────────────────────────────────────────────────────────── */
+  --et-radius-sm: 0px;
+  --et-radius: 0px;
+  --et-radius-lg: 0px;
+  --et-radius-xl: 0px;
+  --et-border-width: 2px;
+
+  /* ── Type ────────────────────────────────────────────────────────────────────────────── */
+  --et-font: 'Jost', system-ui, sans-serif;
+  --et-font-mono: ui-monospace, monospace;
+  --et-weight-medium: 500;
+  --et-weight-bold: 600;
+  --et-heading-weight: 600;
+  --et-heading-tracking: 0.1em;
+  --et-heading-transform: uppercase;
+
+  /* ── Motion: mechanical, short, no overshoot ─────────────────────────────────────────── */
+  --et-duration-fast: 80ms;
+  --et-duration: 140ms;
+  --et-duration-slow: 240ms;
+  --et-ease: cubic-bezier(0.45, 0, 0.2, 1);
+  --et-ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --et-ease-spring: cubic-bezier(0.45, 0, 0.2, 1);
+
+  /* ── Focus ───────────────────────────────────────────────────────────────────────────── */
+  --et-ring-width: 3px;
+  --et-ring-offset: 2px;
+  --et-disabled-opacity: 0.45;
+
+  /* ── Controls ────────────────────────────────────────────────────────────────────────── */
+  --et-control-height-sm: 1.875rem;
+  --et-control-height: 2.5rem;
+  --et-control-height-lg: 3rem;
+  --et-control-padding-sm: 0.625rem;
+  --et-control-padding: 0.875rem;
+  --et-control-padding-lg: 1.25rem;
+
+  /* Buttons: rectangles. The plain one is the sheet with a black edge and turns yellow under
+     the pointer; the primary is a red block; the soft one a yellow block. */
+  --et-button-bg: var(--et-surface);
+  --et-button-border-color: var(--et-theme-ink);
+  --et-button-font-weight: 600;
+  --et-button-transform: uppercase;
+  --et-button-tracking: 0.1em;
+  --et-button-hover-bg: var(--et-theme-yellow);
+  --et-button-hover-fg: var(--et-theme-black);
+  --et-button-active-bg: var(--et-theme-yellow-deep);
+  --et-button-primary-hover-bg: var(--et-theme-red-deep);
+  --et-button-primary-active-bg: var(--et-theme-red-deep);
+  --et-button-danger-border-color: var(--et-theme-ink);
+  --et-button-soft-bg: var(--et-theme-yellow);
+  --et-button-soft-fg: var(--et-theme-black);
+  --et-button-soft-hover-bg: var(--et-theme-yellow-deep);
+  --et-button-ghost-hover-bg: var(--et-muted);
+
+  /* Icon buttons are circles, and a circle is blue. */
+  --et-icon-button-fg: var(--et-fg);
+  --et-icon-button-radius: var(--et-radius-full);
+  --et-icon-button-hover-bg: var(--et-theme-blue);
+  --et-icon-button-hover-fg: #ffffff;
+  --et-icon-button-active-bg: var(--et-theme-blue-deep);
+
+  /* A pressed toggle is a black block, as the selected tab is. */
+  --et-toggle-on-bg: var(--et-theme-ink);
+  --et-toggle-on-fg: var(--et-theme-on-ink);
+  --et-toggle-on-border-color: var(--et-theme-ink);
+  --et-toggle-on-hover-bg: var(--et-theme-ink-hover);
+
+  --et-field-bg: light-dark(#fffdf7, #141312);
+  --et-field-border-color: var(--et-theme-ink);
+  --et-field-hover-border-color: var(--et-theme-ink);
+  --et-field-focus-border-color: var(--et-theme-ink);
+  --et-field-readonly-bg: var(--et-subtle);
+  --et-field-adornment-fg: var(--et-fg-muted);
+  --et-select-listbox-selected-bg: var(--et-theme-ink);
+  --et-select-listbox-selected-fg: var(--et-theme-on-ink);
+
+  --et-label-font-weight: 500;
+  --et-helper-fg: var(--et-fg-subtle);
+
+  /* The checkbox is a square, red when it is checked. (The radio is the circle: radio.css.) */
+  --et-check-size: 1.25rem;
+  --et-check-bg: var(--et-field-bg);
+  --et-check-border-width: 2px;
+  --et-check-border-color: var(--et-theme-ink);
+  --et-check-hover-border-color: var(--et-theme-ink);
+  --et-check-checked-bg: var(--et-theme-red);
+  --et-check-checked-border-color: var(--et-theme-red);
+  --et-check-checked-fg: #ffffff;
+  --et-check-mark-scale: 0.66;
+  --et-radio-dot-size: 36%;
+
+  /* The switch: a ruled rectangle that fills with yellow, and a blue circle that crosses it. */
+  --et-switch-width: 3rem;
+  --et-switch-height: 1.625rem;
+  --et-switch-padding: 0.1875rem;
+  --et-switch-radius: 0px;
+  --et-switch-bg: var(--et-field-bg);
+  --et-switch-border: var(--et-theme-rule);
+  --et-switch-checked-bg: var(--et-theme-yellow);
+  --et-switch-checked-border-color: var(--et-theme-ink);
+  --et-switch-thumb-bg: var(--et-theme-blue);
+  --et-switch-thumb-checked-bg: var(--et-theme-blue);
+  --et-switch-thumb-shadow: none;
+
+  /* A slider is a blue circle on a thick black line, red where it has been. Progress bars and
+     meters are ruled boxes instead (progress.css, meter.css). */
+  --et-track-size: 0.375rem;
+  --et-track-bg: var(--et-theme-ink);
+  --et-track-radius: 0px;
+  --et-fill-bg: var(--et-theme-red);
+  --et-thumb-size: 1.375rem;
+  --et-thumb-bg: var(--et-theme-blue);
+  --et-thumb-border: 2px solid var(--et-theme-blue);
+  --et-thumb-shadow: none;
+  --et-slider-thumb-hover-shadow: 0 0 0 0.3125rem var(--et-theme-yellow);
+  --et-slider-thumb-active-scale: 1.15;
+
+  --et-card-border: var(--et-theme-rule);
+  --et-card-padding: 1.5rem;
+  --et-card-divider: var(--et-theme-rule);
+
+  --et-popup-border: var(--et-theme-rule);
+  --et-popup-padding: 0px;
+
+  --et-item-height: 2.25rem;
+  --et-item-padding: 0.75rem;
+  --et-item-hover-bg: var(--et-theme-yellow);
+  --et-item-hover-fg: var(--et-theme-black);
+  --et-item-active-bg: var(--et-theme-yellow);
+  --et-item-active-fg: var(--et-theme-black);
+  --et-item-selected-bg: var(--et-theme-ink);
+  --et-item-selected-fg: var(--et-theme-on-ink);
+  --et-item-selected-font-weight: 600;
+  --et-item-selected-active-bg: var(--et-theme-ink-hover);
+  --et-item-selected-active-fg: var(--et-theme-on-ink);
+  --et-group-label-font-size: var(--et-text-xs);
+  --et-group-label-transform: uppercase;
+  --et-group-label-tracking: 0.12em;
+
+  --et-modal-border: var(--et-theme-rule);
+  --et-modal-padding: 1.75rem;
+  --et-modal-width: 30rem;
+
+  --et-title-font-size: var(--et-text-md);
+
+  /* A tooltip is a yellow label with a black edge. */
+  --et-tooltip-bg: var(--et-theme-yellow);
+  --et-tooltip-fg: var(--et-theme-black);
+  --et-tooltip-border: 2px solid var(--et-theme-black);
+  --et-tooltip-padding: 0.3125rem 0.625rem;
+  --et-tooltip-font-weight: 500;
+
+  --et-badge-bg: var(--et-theme-yellow);
+  --et-badge-radius: 0px;
+  --et-badge-fg: var(--et-theme-black);
+  --et-badge-padding: 0.125rem 0.5rem;
+  --et-badge-font-weight: 600;
+  --et-badge-transform: uppercase;
+  --et-badge-tracking: 0.08em;
+  --et-badge-height: 1.375rem;
+  --et-chip-height: 1.875rem;
+  --et-chip-bg: var(--et-surface);
+  --et-chip-border: var(--et-theme-rule);
+  --et-chip-radius: 0px;
+
+  /* Tabs: a yellow strip of blocks ruled apart (tabs.css), the selected one black. */
+  --et-tabs-gap: 0px;
+  --et-tabs-list-width: fit-content;
+  --et-tabs-list-bg: var(--et-theme-yellow);
+  --et-tabs-list-border-width: 2px;
+  --et-tabs-list-border-color: var(--et-theme-ink);
+  --et-tabs-list-vertical-border-width: 2px;
+  --et-tab-padding: 1rem;
+  --et-tab-fg: var(--et-theme-black);
+  --et-tab-font-weight: 600;
+  --et-tab-transform: uppercase;
+  --et-tab-tracking: 0.1em;
+  --et-tab-hover-bg: var(--et-theme-yellow-deep);
+  --et-tab-hover-fg: var(--et-theme-black);
+  --et-tab-selected-bg: var(--et-theme-black);
+  --et-tab-selected-fg: #ffffff;
+  --et-tab-indicator-size: 0px;
+  /* Where the reader is, in a menu of links or a page's contents: in ink, by a red rule (the
+     selected row's white is written for a band of ink, and these have none). */
+  --et-navigation-menu-current-fg: var(--et-fg);
+  --et-table-of-contents-active-fg: var(--et-fg);
+
+  /* Tables: a black head with white capitals over ruled rows. */
+  --et-table-border-color: var(--et-theme-ink);
+  --et-table-cell-padding: 0.75rem 0.875rem;
+  --et-table-header-bg: var(--et-theme-ink);
+  --et-table-header-fg: var(--et-theme-on-ink);
+  --et-table-header-transform: uppercase;
+  --et-table-header-tracking: 0.1em;
+  --et-table-row-hover-bg: var(--et-subtle);
+  --et-table-row-selected-bg: light-dark(#f7dc78, #3a3005);
+
+  /* Days are circles: a blue one for the day picked. */
+  --et-day-radius: var(--et-radius-full);
+  --et-day-hover-bg: light-dark(#f4c20d, #3b3834);
+  --et-day-today-fg: var(--et-fg);
+  --et-day-today-border-color: var(--et-theme-ink);
+  --et-day-selected-bg: var(--et-theme-blue);
+  --et-day-selected-fg: #ffffff;
+  --et-day-range-bg: light-dark(#d6dff0, #172544);
+
+  --et-link-fg: light-dark(#1f4e9a, #8fb0ec);
+  --et-link-hover-fg: var(--et-accent-fg);
+  --et-link-underline-thickness: 2px;
+  --et-link-underline-offset: 0.2em;
+  --et-link-font-weight: 500;
+
+  --et-separator-color: var(--et-theme-ink);
+
+  --et-avatar-bg: var(--et-theme-blue);
+  --et-avatar-fg: #ffffff;
+  --et-avatar-font-weight: 600;
+
+  --et-kbd-bg: var(--et-surface);
+  --et-kbd-fg: var(--et-fg);
+  --et-kbd-border: var(--et-theme-rule);
+  --et-kbd-shadow: none;
+
+  --et-code-border: 0 solid transparent;
+
+  --et-spinner-color: var(--et-theme-blue);
+  --et-spinner-thickness: 3px;
+
+  /* Alerts are ruled boxes with a solid bar of their colour down the starting edge. */
+  --et-alert-border-width: 2px;
+  --et-alert-border-color: var(--et-theme-ink);
+  --et-alert-stripe: 0.625rem;
+  --et-alert-padding: 0.875rem 1rem;
+  --et-toast-shadow: none;
+
+  --et-rating-color: #d5322b;
+  --et-rating-empty-color: light-dark(#d6cfbd, #3d3a36);
+  --et-rating-mark: polygon(50% 4%, 100% 92%, 0 92%);
+
+  --et-timeline-connector-color: var(--et-theme-ink);
+  --et-file-upload-border-style: dashed;
+  /* A group's band in a table is grey paper, under the header's ink. */
+  --et-data-table-group-bg: var(--et-muted);
+  /* Spaced capitals are wide: the cropper's buttons get room for two words on a line. */
+  --et-image-cropper-control-min-width: 8.5rem;
+
+  --et-scrollbar-inset: 1px;
+  --et-scrollbar-radius: 0px;
+  --et-scrollbar-thumb: var(--et-theme-ink);
+}
+
+:where(
+  [data-et-page],
+  [data-et-page] *,
+  [data-empty-tortilla-component-name],
+  [data-empty-tortilla-component-name] *
+)::selection {
+  background: var(--et-theme-yellow);
+  color: var(--et-theme-black);
+}
+
+/* Forced colours drop the fills that tell a primary or soft button from the others: a line
+   draws their edge there. (The picked tab is in tabs.css.) */
+@media (forced-colors: active) {
+  :root,
+  [data-et-scope] {
+    --et-button-primary-border-color: ButtonText;
+    --et-button-soft-border-color: ButtonText;
+  }
+}

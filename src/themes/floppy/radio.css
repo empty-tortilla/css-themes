@@ -1,0 +1,21 @@
+/* A radio is a round button, raised; chosen, it is held down with a dot in it. Disabled, it
+   is ghosted. */
+[data-empty-tortilla-component-name='radio'] [data-part='input'] {
+  background-clip: padding-box;
+
+  &:checked {
+    box-shadow: var(--et-theme-sunken);
+  }
+  &:disabled {
+    opacity: 1;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: var(--et-theme-ghost);
+      pointer-events: none;
+    }
+  }
+}

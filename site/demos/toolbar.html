@@ -1,0 +1,118 @@
+<section class="demo-section">
+  <h2 class="demo-title">One Tab stop: the arrow keys move between the controls</h2>
+  <div class="demo-row">
+    <empty-tortilla-toolbar aria-label="Order 2048">
+      <empty-tortilla-button data-variant="ghost" label="Edit">
+        <empty-tortilla-icon slot="start-icon" icon="lucide:pencil" size="16"></empty-tortilla-icon>
+      </empty-tortilla-button>
+      <empty-tortilla-button data-variant="ghost" label="Refund" disabled>
+        <empty-tortilla-icon slot="start-icon" icon="lucide:undo-2" size="16"></empty-tortilla-icon>
+      </empty-tortilla-button>
+      <empty-tortilla-separator
+        decorative="false"
+        orientation="vertical"
+      ></empty-tortilla-separator>
+      <empty-tortilla-dropdown-menu data-variant="ghost" label="More">
+        <empty-tortilla-menu-item value="print">Print the ticket</empty-tortilla-menu-item>
+        <empty-tortilla-menu-item value="receipt">Open the receipt</empty-tortilla-menu-item>
+      </empty-tortilla-dropdown-menu>
+      <empty-tortilla-button data-variant="primary" label="Send"></empty-tortilla-button>
+    </empty-tortilla-toolbar>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Icons, a field, the bar as wide as its tag</h2>
+  <div class="demo-stack">
+    <empty-tortilla-toolbar aria-label="Ticket text">
+      <empty-tortilla-button data-variant="ghost" aria-label="Bold">
+        <empty-tortilla-icon slot="start-icon" icon="lucide:bold" size="16"></empty-tortilla-icon>
+      </empty-tortilla-button>
+      <empty-tortilla-button data-variant="ghost" aria-label="Italic">
+        <empty-tortilla-icon slot="start-icon" icon="lucide:italic" size="16"></empty-tortilla-icon>
+      </empty-tortilla-button>
+      <empty-tortilla-button data-variant="ghost" aria-label="Underline">
+        <empty-tortilla-icon
+          slot="start-icon"
+          icon="lucide:underline"
+          size="16"
+        ></empty-tortilla-icon>
+      </empty-tortilla-button>
+      <empty-tortilla-separator
+        decorative="false"
+        orientation="vertical"
+      ></empty-tortilla-separator>
+      <empty-tortilla-button data-variant="ghost" aria-label="Bulleted list">
+        <empty-tortilla-icon slot="start-icon" icon="lucide:list" size="16"></empty-tortilla-icon>
+      </empty-tortilla-button>
+      <empty-tortilla-button data-variant="ghost" aria-label="Numbered list">
+        <empty-tortilla-icon
+          slot="start-icon"
+          icon="lucide:list-ordered"
+          size="16"
+        ></empty-tortilla-icon>
+      </empty-tortilla-button>
+    </empty-tortilla-toolbar>
+
+    <empty-tortilla-toolbar class="demo-medium" aria-label="Orders">
+      <empty-tortilla-text-field
+        class="demo-narrow"
+        type="search"
+        aria-label="Find an order"
+        placeholder="Find an order"
+      >
+        <empty-tortilla-icon slot="prefix" icon="lucide:search" size="16"></empty-tortilla-icon>
+      </empty-tortilla-text-field>
+      <empty-tortilla-button data-variant="ghost" label="Filters">
+        <empty-tortilla-icon
+          slot="start-icon"
+          icon="lucide:sliders-horizontal"
+          size="16"
+        ></empty-tortilla-icon>
+      </empty-tortilla-button>
+      <empty-tortilla-button label="Export"></empty-tortilla-button>
+    </empty-tortilla-toolbar>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Vertical, and small</h2>
+  <div class="demo-row start">
+    <empty-tortilla-toolbar orientation="vertical" aria-label="Floor plan">
+      <empty-tortilla-button data-variant="ghost" aria-label="Select">
+        <empty-tortilla-icon
+          slot="start-icon"
+          icon="lucide:mouse-pointer-2"
+          size="16"
+        ></empty-tortilla-icon>
+      </empty-tortilla-button>
+      <empty-tortilla-button data-variant="ghost" aria-label="Add a table">
+        <empty-tortilla-icon
+          slot="start-icon"
+          icon="lucide:square-plus"
+          size="16"
+        ></empty-tortilla-icon>
+      </empty-tortilla-button>
+      <empty-tortilla-button data-variant="ghost" aria-label="Add a wall">
+        <empty-tortilla-icon slot="start-icon" icon="lucide:minus" size="16"></empty-tortilla-icon>
+      </empty-tortilla-button>
+      <empty-tortilla-separator decorative="false"></empty-tortilla-separator>
+      <empty-tortilla-button data-variant="ghost" aria-label="Undo">
+        <empty-tortilla-icon slot="start-icon" icon="lucide:undo-2" size="16"></empty-tortilla-icon>
+      </empty-tortilla-button>
+      <empty-tortilla-button data-variant="ghost" aria-label="Redo" disabled>
+        <empty-tortilla-icon slot="start-icon" icon="lucide:redo-2" size="16"></empty-tortilla-icon>
+      </empty-tortilla-button>
+    </empty-tortilla-toolbar>
+
+    <empty-tortilla-toolbar data-size="sm" aria-label="Table 7">
+      <empty-tortilla-button data-variant="ghost" label="Seat"></empty-tortilla-button>
+      <empty-tortilla-button data-variant="ghost" label="Order"></empty-tortilla-button>
+      <empty-tortilla-separator
+        decorative="false"
+        orientation="vertical"
+      ></empty-tortilla-separator>
+      <empty-tortilla-button data-variant="ghost" label="Bill"></empty-tortilla-button>
+    </empty-tortilla-toolbar>
+  </div>
+</section>

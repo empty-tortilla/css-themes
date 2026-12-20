@@ -1,0 +1,61 @@
+/* The label inside the box, as a text field has it (text-field.css): small bold capitals in
+   ink over the value, for a select of the usual size or larger that shows one line, the
+   browser's own or the custom one. A native list box (`size` over 1) keeps its label above,
+   and a select named by something else (`aria-label`, or a field around it: its own label is
+   rendered with no words in it) keeps its value in the middle of the box. */
+empty-tortilla-select:not([data-size='sm'], [data-size='sm'] *)
+  > [data-empty-tortilla-component-name='select']
+  > empty-tortilla-field
+  > [data-empty-tortilla-component-name='field']:has(
+    > empty-tortilla-label:not([hidden]) > [data-empty-tortilla-component-name='label']
+  ):has(
+    > [data-part='control']
+      > [data-part='select-wrapper']
+      > [data-part='select']:not([multiple], [size]:not([size='0'], [size='1'])),
+    > [data-part='control'] > empty-tortilla-popover
+  ):not(
+    :has(
+      > [data-part='control'] [data-part='select']:is([aria-label], [aria-labelledby]),
+      > [data-part='control'] [data-part='trigger-button']:is([aria-label], [aria-labelledby])
+    )
+  ) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+
+  > empty-tortilla-label > [data-empty-tortilla-component-name='label'] {
+    z-index: 1;
+    grid-area: 1 / 1;
+    align-self: start;
+    padding: 0.625rem calc(var(--et-field-padding) + var(--et-field-border-width)) 0;
+    color: var(--et-fg);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    pointer-events: none;
+
+    &[data-state='disabled'] {
+      color: var(--et-fg-disabled);
+    }
+  }
+  &:has(
+      > [data-part='control'] [data-part='select-wrapper'][data-state='invalid'],
+      > [data-part='control'] [data-part='trigger-button'][data-state='invalid']
+    )
+    > empty-tortilla-label
+    > [data-empty-tortilla-component-name='label'] {
+    color: var(--et-error-fg);
+  }
+  > [data-part='control'] {
+    grid-area: 1 / 1;
+
+    [data-part='select-wrapper'],
+    [data-part='trigger-button'] {
+      min-block-size: max(var(--et-field-height), 3.5rem);
+    }
+    [data-part='select'],
+    [data-part='trigger-button'] {
+      padding-block: 1.5rem 0.5rem;
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "Mixtape",
+  "summary": "Near-black and raised greys, white type: a green pill that swells under the pointer, chip tabs that turn white, grey fields, thin lines that light up green.",
+  "inspiredBy": "A music streaming service's design system",
+  "group": "Design systems",
+  "tags": ["near-black", "green", "pills", "heavy type"],
+  "fonts": ["https://fonts.googleapis.com/css2?family=Onest:wght@400..900&display=swap"],
+  "fontNote": "Onest, under the SIL Open Font License.",
+  "order": 118
+}

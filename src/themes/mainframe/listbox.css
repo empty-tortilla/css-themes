@@ -1,0 +1,13 @@
+/* The rows it renders from `options` are ruled as slotted rows are (listbox-option.css): a
+   hairline that stops short of the edges, gone beside a row that is filled. */
+[data-empty-tortilla-component-name='listbox'] {
+  [data-part='option'] {
+    background: var(--et-theme-row-rule);
+  }
+  [data-part='option']:first-child,
+  [data-part='group-label'] + [data-part='option'],
+  [data-part='option']:is(:hover, [aria-selected='true'], [data-state~='active'])
+    + [data-part='option'] {
+    background-image: none;
+  }
+}

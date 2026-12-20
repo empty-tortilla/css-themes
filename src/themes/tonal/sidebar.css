@@ -1,0 +1,14 @@
+/* A side drawer: its rows are 56px pills, the current one filled with the secondary container
+   and marked by nothing else; no bar at its start. Folded to a rail, the pill holds the icon
+   alone. */
+[data-empty-tortilla-component-name='sidebar'] {
+  --et-item-height: 3.5rem;
+  --et-item-radius: var(--et-radius-full);
+  --et-item-padding: var(--et-space-4);
+  --et-tab-indicator-size: 0px;
+
+  > [data-part='content']
+    a:not([data-empty-tortilla-component-name], & [data-empty-tortilla-component-name] *) {
+    font-weight: var(--et-weight-medium);
+  }
+}

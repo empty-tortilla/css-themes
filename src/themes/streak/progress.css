@@ -1,0 +1,24 @@
+/* A fat round bar whose fill carries a highlight: a lighter stripe along its top, held in
+   from the ends, flat (no gradient). */
+[data-empty-tortilla-component-name='progress'] > [data-part='track'] > [data-part='bar'] {
+  &[data-state='determinate'] {
+    position: relative;
+  }
+  &[data-state='determinate']::after {
+    content: '';
+    position: absolute;
+    inset-block-start: 20%;
+    inset-inline: calc(var(--_et-size) * 0.5);
+    block-size: 24%;
+    border-radius: var(--et-radius-full);
+    background: var(--et-theme-gleam);
+    pointer-events: none;
+  }
+  /* No value yet: the moving piece (the bar's ::before) carries the stripe as two flat inset
+     bands, the fill's colour over the top fifth and the highlight under it. */
+  &[data-state='indeterminate']::before {
+    box-shadow:
+      inset 0 calc(var(--_et-size) * 0.2) 0 var(--_et-fill),
+      inset 0 calc(var(--_et-size) * 0.44) 0 var(--et-theme-gleam);
+  }
+}

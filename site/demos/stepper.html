@@ -1,0 +1,104 @@
+<section class="demo-section">
+  <h2 class="demo-title">Done, current, still ahead: any step can be chosen</h2>
+  <empty-tortilla-stepper class="demo-medium" aria-label="Your order" default-step="2">
+    <empty-tortilla-stepper-item
+      value="basket"
+      label="Basket"
+      description="Three tacos, one horchata"
+    ></empty-tortilla-stepper-item>
+    <empty-tortilla-stepper-item
+      value="delivery"
+      label="Delivery"
+      description="Calle Luna 14"
+    ></empty-tortilla-stepper-item>
+    <empty-tortilla-stepper-item
+      value="payment"
+      label="Payment"
+      description="Card or cash"
+    ></empty-tortilla-stepper-item>
+    <empty-tortilla-stepper-item value="confirm" label="Confirm"></empty-tortilla-stepper-item>
+  </empty-tortilla-stepper>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Linear (the steps ahead are locked), and a step that is disabled</h2>
+  <div class="demo-stack">
+    <empty-tortilla-stepper class="demo-medium" aria-label="Book a table" default-step="1" linear>
+      <empty-tortilla-stepper-item value="party" label="Party"></empty-tortilla-stepper-item>
+      <empty-tortilla-stepper-item value="time" label="Day and time"></empty-tortilla-stepper-item>
+      <empty-tortilla-stepper-item
+        value="details"
+        label="Your details"
+      ></empty-tortilla-stepper-item>
+    </empty-tortilla-stepper>
+    <empty-tortilla-stepper class="demo-medium" aria-label="Catering request" default-step="0">
+      <empty-tortilla-stepper-item value="menu" label="Menu"></empty-tortilla-stepper-item>
+      <empty-tortilla-stepper-item
+        value="staff"
+        label="Staff"
+        description="Not for under 20 guests"
+        disabled
+      ></empty-tortilla-stepper-item>
+      <empty-tortilla-stepper-item value="quote" label="Quote"></empty-tortilla-stepper-item>
+    </empty-tortilla-stepper>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Vertical, with icons for indicators, and sizes</h2>
+  <div class="demo-grid">
+    <empty-tortilla-stepper
+      orientation="vertical"
+      aria-label="Opening the kitchen"
+      default-step="1"
+    >
+      <empty-tortilla-stepper-item
+        value="prep"
+        label="Prep"
+        description="Salsas, onions, cilantro"
+      ></empty-tortilla-stepper-item>
+      <empty-tortilla-stepper-item
+        value="masa"
+        label="Press the masa"
+        description="240 tortillas for the first service"
+      ></empty-tortilla-stepper-item>
+      <empty-tortilla-stepper-item
+        value="grill"
+        label="Light the grill"
+      ></empty-tortilla-stepper-item>
+      <empty-tortilla-stepper-item
+        value="doors"
+        label="Open the doors"
+        description="At noon"
+      ></empty-tortilla-stepper-item>
+    </empty-tortilla-stepper>
+
+    <empty-tortilla-stepper orientation="vertical" aria-label="Order 2048" default-step="2">
+      <empty-tortilla-stepper-item value="received" label="Received" description="7:42 pm">
+        <empty-tortilla-icon slot="indicator" icon="lucide:receipt" size="16"></empty-tortilla-icon>
+      </empty-tortilla-stepper-item>
+      <empty-tortilla-stepper-item value="kitchen" label="In the kitchen" description="7:44 pm">
+        <empty-tortilla-icon slot="indicator" icon="lucide:flame" size="16"></empty-tortilla-icon>
+      </empty-tortilla-stepper-item>
+      <empty-tortilla-stepper-item value="road" label="On the road" description="Ana, on a bicycle">
+        <empty-tortilla-icon slot="indicator" icon="lucide:bike" size="16"></empty-tortilla-icon>
+      </empty-tortilla-stepper-item>
+      <empty-tortilla-stepper-item value="delivered" label="Delivered">
+        <empty-tortilla-icon slot="indicator" icon="lucide:house" size="16"></empty-tortilla-icon>
+      </empty-tortilla-stepper-item>
+    </empty-tortilla-stepper>
+
+    <div class="demo-stack">
+      <empty-tortilla-stepper data-size="sm" aria-label="Small" default-step="1">
+        <empty-tortilla-stepper-item value="a" label="Basket"></empty-tortilla-stepper-item>
+        <empty-tortilla-stepper-item value="b" label="Delivery"></empty-tortilla-stepper-item>
+        <empty-tortilla-stepper-item value="c" label="Payment"></empty-tortilla-stepper-item>
+      </empty-tortilla-stepper>
+      <empty-tortilla-stepper data-size="lg" aria-label="Large" default-step="1">
+        <empty-tortilla-stepper-item value="a" label="Basket"></empty-tortilla-stepper-item>
+        <empty-tortilla-stepper-item value="b" label="Delivery"></empty-tortilla-stepper-item>
+        <empty-tortilla-stepper-item value="c" label="Payment"></empty-tortilla-stepper-item>
+      </empty-tortilla-stepper>
+    </div>
+  </div>
+</section>

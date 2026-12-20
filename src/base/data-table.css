@@ -1,0 +1,652 @@
+/* Data table: rows of data with what is done to them: sorting, searching, selecting, grouping,
+   opening, paging, and columns that are resized and moved. The tag is the outer element and
+   carries the name.
+
+   The frame, the <table>, its header, rows and footer, the empty text, the selected row
+   (`aria-selected`) and the ring of a focused row are the data table primitive's, and stay in
+   its stylesheet. Here are the parts this component adds to it:
+
+     [data-part='data-table']               only with `filterable`: the toolbar, then the table
+       [data-part='toolbar'] > input[data-part='filter-input']
+     thead
+       tr[data-part='column-group-row'] > th[data-part='column-group-header']
+       tr[data-part='header-row'] > th[data-part='header-cell'][aria-sort]
+         [data-part='reorder']              a dropdown menu whose trigger is the empty
+                                            button[data-part='drag-handle']
+         button[data-part='sort-button'][data-state='ascending | descending | none']
+           [data-part='sort-indicator']     holds "↑", "↓" or "↕"
+         [data-part='resize-handle']        a focusable separator, positioned from here
+       th[data-part='select-header'] > input[data-part='select-all']
+     tbody
+       tr[data-part='body-row']             `data-level` and `data-expanded` with `childrenKey`
+         td[data-part='select-cell'] > input[data-part='select-checkbox']
+         td[data-part='body-cell']          the first holds button[data-part='expand-toggle']
+       tr[data-part='group-row'] > td[data-part='group-cell'] > button[data-part='group-button']
+         [data-part='group-toggle'] [data-part='group-value'] [data-part='group-count']
+       tr[data-part='spacer']               stands in for the rows `virtualize` leaves out
+     tfoot [data-part='pagination']
+       [data-part='pagination-left'] > label[data-part='page-size-label'] > select[data-part='page-size-select']
+       [data-part='pagination-right']       button[data-part='pagination-previous-button'],
+                                            [data-part='pagination-info'],
+                                            button[data-part='pagination-next-button']
+
+   The arrows the component writes as characters ("↕", "▸", "▼") are drawn here instead, with
+   borders, so they keep one weight in every font and survive forced colours. */
+empty-tortilla-data-table {
+  display: block;
+  min-inline-size: 0;
+}
+
+[data-empty-tortilla-component-name='data-table'] {
+  /* What a level of nesting adds before a row's first cell, and where a row of level 0
+     starts: the cell's own inline padding. */
+  --_et-indent: var(--et-data-table-indent, var(--et-space-3));
+  --_et-indent-step: var(--et-data-table-indent-step, var(--et-space-5));
+  /* The square a small arrow button takes in a cell: less than a line, so a row that has one
+     is no taller than a row that has none. */
+  --_et-toggle: var(--et-data-table-toggle-size, 1.25rem);
+  --_et-toggle-gap: var(--et-space-1);
+
+  /* The component writes a group cell's indent inline, from these two properties of its own:
+     setting them is the only way to it. */
+  --empty-tortilla-data-table-group-indent: var(--_et-indent);
+  --empty-tortilla-data-table-group-indent-step: var(--_et-indent-step);
+
+  > [data-part='data-table'] {
+    display: flex;
+    flex-direction: column;
+    gap: var(--et-space-3);
+    min-inline-size: 0;
+  }
+
+  /* The search field: a text field's box. */
+  [data-part='toolbar'] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--et-space-2);
+    min-inline-size: 0;
+  }
+  [data-part='filter-input'] {
+    appearance: none;
+    box-sizing: border-box;
+    flex: 0 1 var(--et-data-table-filter-width, 18rem);
+    min-inline-size: 0;
+    block-size: var(--et-field-height);
+    margin: 0;
+    padding: 0 var(--et-field-padding);
+    border-width: var(--et-field-border-width);
+    border-style: var(--et-field-border-style);
+    border-color: var(--et-field-border-color);
+    border-radius: var(--et-field-radius);
+    background: var(--et-field-bg);
+    box-shadow: var(--et-field-shadow);
+    color: var(--et-field-fg);
+    font: inherit;
+    font-size: var(--et-control-font-size);
+    line-height: var(--et-leading-tight);
+    transition:
+      background-color var(--et-duration-fast) var(--et-ease),
+      border-color var(--et-duration-fast) var(--et-ease),
+      box-shadow var(--et-duration-fast) var(--et-ease);
+
+    &::placeholder {
+      color: var(--et-field-placeholder);
+      opacity: 1;
+    }
+    &::-webkit-search-cancel-button {
+      cursor: pointer;
+    }
+    &:hover {
+      border-color: var(--et-field-hover-border-color);
+      background: var(--et-field-hover-bg);
+    }
+    &:focus-visible {
+      border-color: var(--et-field-focus-border-color);
+      background: var(--et-field-focus-bg);
+      box-shadow: var(--et-field-focus-shadow);
+      outline: var(--et-field-focus-outline);
+      outline-offset: var(--et-field-focus-outline-offset);
+    }
+  }
+
+  /* ── The header ─────────────────────────────────────────────────────────────────────── */
+
+  /* A header that sorts: its label is a button that reads as the header's own text. */
+  [data-part='sort-button'] {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--et-space-1);
+    max-inline-size: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--et-radius-sm);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-align: inherit;
+    text-transform: inherit;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: color var(--et-duration-fast) var(--et-ease);
+
+    &:hover {
+      color: var(--et-table-header-active-fg);
+    }
+  }
+  /* Two carets, the one that applies in full ink: an up arrow and a down arrow made of
+     borders, one over the other. The character the component wrote is not shown. */
+  [data-part='sort-indicator'] {
+    --_et-up: color-mix(in srgb, currentColor 30%, transparent);
+    --_et-down: color-mix(in srgb, currentColor 30%, transparent);
+
+    display: inline-flex;
+    flex: none;
+    flex-direction: column;
+    gap: 0.125rem;
+    font-size: 0;
+
+    &::before,
+    &::after {
+      content: '';
+      border: 0.25rem solid transparent;
+    }
+    &::before {
+      border-block-start-width: 0;
+      border-block-end-color: var(--_et-up);
+    }
+    &::after {
+      border-block-end-width: 0;
+      border-block-start-color: var(--_et-down);
+    }
+  }
+  [data-part='sort-button'][data-state='ascending'] > [data-part='sort-indicator'] {
+    --_et-up: currentColor;
+  }
+  [data-part='sort-button'][data-state='descending'] > [data-part='sort-indicator'] {
+    --_et-down: currentColor;
+  }
+
+  /* The handle that moves a column: an empty button, the trigger of a menu ("Move earlier",
+     "Move later") and the thing to drag. Six dots. */
+  [data-part='reorder'] {
+    margin-inline: calc(var(--et-space-1) * -1) var(--et-space-1);
+    vertical-align: middle;
+  }
+  [data-part='drag-handle'] {
+    display: grid;
+    place-items: center;
+    inline-size: var(--_et-toggle);
+    block-size: var(--_et-toggle);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--et-radius-sm);
+    background: transparent;
+    color: var(--et-fg-subtle);
+    cursor: grab;
+    /* The label is a hair away: the ring hugs the button. */
+    outline-offset: 0;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      background-color var(--et-duration-fast) var(--et-ease),
+      color var(--et-duration-fast) var(--et-ease);
+
+    /* Each dot is a dotted border's: forced colours keep borders and drop fills. */
+    &::before,
+    &::after {
+      content: '';
+      grid-area: 1 / 1;
+      inline-size: 0.125rem;
+      block-size: 0.625rem;
+      border-inline-start: 0.125rem dotted currentColor;
+      translate: -0.125rem 0;
+    }
+    &::after {
+      translate: 0.1875rem 0;
+    }
+    &:hover,
+    &[aria-expanded='true'] {
+      background: var(--et-icon-button-hover-bg);
+      color: var(--et-icon-button-hover-fg);
+    }
+    &:active {
+      background: var(--et-icon-button-active-bg);
+      cursor: grabbing;
+    }
+  }
+  /* While a column is dragged: the one it left is dimmed, the one it is over is ringed. */
+  [data-part='header-cell'][data-drag-source='true'] {
+    opacity: var(--et-disabled-opacity);
+  }
+  [data-part='header-cell'][data-drag-over='true'] {
+    box-shadow: inset 0 0 0 var(--et-ring-width) var(--et-accent);
+  }
+
+  /* The grip that resizes a column: a strip on the header's inline-end edge (the component
+     makes the header its containing block), wide enough for a finger, with a tick drawn in
+     its middle beside the label. Pointed at, focused or dragged, the tick is a rule down the
+     whole header. */
+  [data-part='resize-handle'] {
+    --_et-size: var(--et-data-table-resize-handle-size, 0.5625rem);
+
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    z-index: 1;
+    inline-size: var(--_et-size);
+    cursor: col-resize;
+    user-select: none;
+    /* Between cells: the ring goes inside. */
+    outline-offset: calc(var(--et-ring-width) * -1);
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset-block: auto var(--et-space-2);
+      inset-inline-start: calc((var(--_et-size) - var(--et-border-width)) / 2);
+      block-size: 1.25rem;
+      border-inline-start: var(--et-border-width) solid var(--et-line-strong);
+    }
+    &:hover::after,
+    &:active::after,
+    &:focus-visible::after {
+      inset-block: 0;
+      inset-inline-start: calc((var(--_et-size) - 0.125rem) / 2);
+      block-size: auto;
+      border-inline-start-width: 0.125rem;
+      border-inline-start-color: var(--et-accent);
+    }
+  }
+
+  /* ── Selection ──────────────────────────────────────────────────────────────────────── */
+
+  /* The column of checkboxes takes the room of a checkbox. */
+  [data-part='select-header'],
+  [data-part='select-cell'] {
+    inline-size: var(--et-check-size);
+    line-height: 0;
+  }
+  /* Native checkboxes, drawn as the checkbox component draws its own: the box is the input,
+     the mark its ::before, cut from `--et-check-mark`. */
+  [data-part='select-all'],
+  [data-part='select-checkbox'] {
+    appearance: none;
+    display: inline-grid;
+    place-content: center;
+    inline-size: var(--et-check-size);
+    block-size: var(--et-check-size);
+    margin: 0;
+    border: var(--et-check-border-width) var(--et-border-style) var(--et-check-border-color);
+    border-radius: var(--et-check-radius);
+    background: var(--et-check-bg);
+    box-shadow: var(--et-check-shadow);
+    color: var(--et-check-checked-fg);
+    vertical-align: middle;
+    cursor: pointer;
+    transition:
+      background-color var(--et-duration-fast) var(--et-ease),
+      border-color var(--et-duration-fast) var(--et-ease);
+
+    &::before {
+      content: '';
+      inline-size: calc(var(--et-check-size) * var(--et-check-mark-scale, 0.62));
+      block-size: calc(var(--et-check-size) * var(--et-check-mark-scale, 0.62));
+      background: currentColor;
+      clip-path: var(--et-check-mark);
+      scale: 0;
+      transition: scale var(--et-duration-fast) var(--et-ease-spring);
+
+      /* Forced colours keep no fill: the mark in the text's colour (checkbox.css). */
+      @media (forced-colors: active) {
+        background: CanvasText;
+        forced-color-adjust: none;
+      }
+    }
+    &:hover:not(:disabled) {
+      border-color: var(--et-check-hover-border-color);
+    }
+    &:checked,
+    &:indeterminate {
+      border-color: var(--et-check-checked-border-color);
+      background: var(--et-check-checked-bg);
+    }
+    &:checked::before,
+    &:indeterminate::before {
+      scale: 1;
+    }
+    /* Some rows, not all: a bar instead of the mark. */
+    &:indeterminate::before {
+      block-size: max(2px, calc(var(--et-check-size) * 0.12));
+      border-radius: 1px;
+      clip-path: none;
+    }
+    &:disabled {
+      opacity: var(--et-disabled-opacity);
+      cursor: not-allowed;
+    }
+  }
+  /* With no column of checkboxes, a press on the row is what selects it. */
+  [data-part='body-row'][aria-selected]:not(:has(> [data-part='select-cell'])) {
+    cursor: pointer;
+  }
+
+  /* ── Rows that open, and groups ─────────────────────────────────────────────────────── */
+
+  /* The arrow of a row that opens and the arrow of a group are one drawing: two sides of a
+     small square, pointing along the line when closed and down when open. */
+  [data-part='expand-toggle'],
+  [data-part='group-toggle'] {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    inline-size: var(--_et-toggle);
+    block-size: var(--_et-toggle);
+    font-size: 0;
+
+    &::before {
+      content: '';
+      inline-size: 0.4375rem;
+      block-size: 0.4375rem;
+      border: 0 solid currentColor;
+      border-block-end-width: 0.09375rem;
+      border-inline-end-width: 0.09375rem;
+      rotate: -45deg;
+      translate: -0.0625rem 0;
+      transition:
+        rotate var(--et-duration-fast) var(--et-ease),
+        translate var(--et-duration-fast) var(--et-ease);
+    }
+    &:dir(rtl)::before {
+      rotate: 45deg;
+      translate: 0.0625rem 0;
+    }
+  }
+  [data-part='expand-toggle'][data-state='open']::before,
+  [data-part='group-button'][aria-expanded='true'] > [data-part='group-toggle']::before {
+    rotate: 45deg;
+    translate: 0 -0.0625rem;
+  }
+  [data-part='expand-toggle'][data-state='open']:dir(rtl)::before,
+  [data-part='group-button'][aria-expanded='true'] > [data-part='group-toggle']:dir(rtl)::before {
+    rotate: -45deg;
+  }
+
+  [data-part='expand-toggle'] {
+    margin: 0;
+    margin-inline: calc((var(--_et-toggle) + var(--_et-toggle-gap)) * -1) var(--_et-toggle-gap);
+    padding: 0;
+    border: 0;
+    border-radius: var(--et-radius-sm);
+    background: transparent;
+    color: var(--et-fg-muted);
+    vertical-align: middle;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      background-color var(--et-duration-fast) var(--et-ease),
+      color var(--et-duration-fast) var(--et-ease);
+
+    /* The character the component wrote. */
+    > [aria-hidden='true'] {
+      display: none;
+    }
+    &:hover {
+      background: var(--et-icon-button-hover-bg);
+      color: var(--et-icon-button-hover-fg);
+    }
+    &:active {
+      background: var(--et-icon-button-active-bg);
+    }
+  }
+
+  /* A row's level is in `data-level`, from 0. Its first cell starts one step further in for
+     each, past the room of an arrow, which hangs in that room: rows with and without one line
+     up, and so does a name that takes two lines. */
+  [data-part='body-row'][data-level] {
+    --_et-level: 0;
+
+    > [data-part='body-cell']:not([data-part='body-cell'] ~ *) {
+      padding-inline-start: calc(
+        var(--_et-indent) + var(--_et-indent-step) * var(--_et-level) + var(--_et-toggle) +
+          var(--_et-toggle-gap)
+      );
+    }
+    &[data-level='1'] {
+      --_et-level: 1;
+    }
+    &[data-level='2'] {
+      --_et-level: 2;
+    }
+    &[data-level='3'] {
+      --_et-level: 3;
+    }
+    &[data-level='4'] {
+      --_et-level: 4;
+    }
+    &[data-level='5'] {
+      --_et-level: 5;
+    }
+    &[data-level='6'] {
+      --_et-level: 6;
+    }
+  }
+
+  /* A group's row: a band across the table, the header's colour. The cell paints it, over
+     the stripe and the hover the primitive gives every row. A press anywhere on it opens or
+     closes the group. The label is in the header's strong text (`--et-table-header-active-fg`,
+     a sorted heading's), the arrow and the count in the muted and subtle text. A theme that
+     gives the band a fill of its own (`--et-data-table-group-bg`, default the header's) gives
+     its text a colour with it: `--et-data-table-group-fg`, for the label, the arrow and the
+     count alike. */
+  [data-part='group-row'] {
+    cursor: pointer;
+  }
+  [data-part='group-cell'] {
+    background: var(--et-data-table-group-bg, var(--et-table-header-bg));
+  }
+  [data-part='group-button'] {
+    /* Stays in view when the columns run past the frame. */
+    position: sticky;
+    inset-inline-start: var(--_et-indent);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--_et-toggle-gap);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--et-radius-sm);
+    background: transparent;
+    color: var(--et-data-table-group-fg, var(--et-table-header-active-fg));
+    font: inherit;
+    font-weight: var(--et-data-table-group-font-weight, var(--et-weight-medium));
+    text-align: start;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  [data-part='group-toggle'] {
+    color: var(--et-data-table-group-fg, var(--et-fg-muted));
+  }
+  [data-part='group-count'] {
+    color: var(--et-data-table-group-fg, var(--et-fg-subtle));
+    font-weight: var(--et-weight-normal);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ── The pager ──────────────────────────────────────────────────────────────────────── */
+
+  /* The footer's one cell (which the primitive paints, fill and text: the bar takes the
+     cell's text colour, so a theme that recolours the footer recolours the bar) has no
+     padding of its own, and is as wide as the table, which may be wider than the frame. The
+     bar stays at the frame's start while the columns scroll, and is no wider than the frame,
+     which is a container for that alone: on a narrow screen its two halves take a line each,
+     where they can both be reached. */
+  [data-empty-tortilla-component-name='data-table-primitive'] > [data-part='wrapper'] {
+    container-type: inline-size;
+  }
+  [data-part='pagination'] {
+    position: sticky;
+    inset-inline-start: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--et-space-2) var(--et-space-4);
+    box-sizing: border-box;
+    max-inline-size: 100cqi;
+    padding: var(--et-space-2) var(--_et-indent);
+    color: inherit;
+    font-size: var(--et-text-sm);
+    font-weight: var(--et-weight-normal);
+    line-height: var(--et-leading-tight);
+  }
+  [data-part='pagination-left'],
+  [data-part='pagination-right'] {
+    display: flex;
+    align-items: center;
+    gap: var(--et-space-2);
+    min-inline-size: 0;
+  }
+  /* No choice of page size: the buttons are alone, at the end of the bar, and held at the
+     frame's end as the bar is at its start. */
+  [data-part='pagination-left']:empty {
+    display: none;
+  }
+  [data-part='pagination-left']:empty + [data-part='pagination-right'] {
+    position: sticky;
+    inset-inline-end: var(--_et-indent);
+    margin-inline-start: auto;
+  }
+  [data-part='pagination-info'] {
+    font-variant-numeric: tabular-nums;
+  }
+  [data-part='page-size-label'] {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--et-space-2);
+    white-space: nowrap;
+  }
+
+  /* A native <select>, in a small field's box. Its arrow is two gradients that meet in a
+     point, in the text's colour. */
+  [data-part='page-size-select'] {
+    --_et-arrow: 0.25rem;
+
+    appearance: none;
+    box-sizing: border-box;
+    block-size: var(--et-control-height-sm);
+    margin: 0;
+    padding-block: 0;
+    padding-inline: var(--et-control-padding-sm)
+      calc(var(--et-control-padding-sm) * 2 + var(--_et-arrow) * 2);
+    border-width: var(--et-field-border-width);
+    border-style: var(--et-field-border-style);
+    border-color: var(--et-field-border-color);
+    border-radius: var(--et-field-radius);
+    background-color: var(--et-field-bg);
+    background-image:
+      linear-gradient(45deg, transparent 50%, currentColor 50%),
+      linear-gradient(-45deg, transparent 50%, currentColor 50%);
+    background-position:
+      right calc(var(--et-control-padding-sm) + var(--_et-arrow)) center,
+      right var(--et-control-padding-sm) center;
+    background-size: var(--_et-arrow) var(--_et-arrow);
+    background-repeat: no-repeat;
+    box-shadow: var(--et-field-shadow);
+    color: var(--et-field-fg);
+    font: inherit;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    transition: border-color var(--et-duration-fast) var(--et-ease);
+
+    &:dir(rtl) {
+      background-position:
+        left var(--et-control-padding-sm) center,
+        left calc(var(--et-control-padding-sm) + var(--_et-arrow)) center;
+    }
+    &:hover {
+      border-color: var(--et-field-hover-border-color);
+    }
+    &:focus-visible {
+      border-color: var(--et-field-focus-border-color);
+      outline: var(--et-field-focus-outline);
+      outline-offset: var(--et-field-focus-outline-offset);
+    }
+    /* Forced colours drop a gradient: the platform's own select, arrow and all. */
+    @media (forced-colors: active) {
+      appearance: auto;
+      background-image: none;
+    }
+  }
+
+  /* Previous and next: small buttons. */
+  [data-part='pagination-previous-button'],
+  [data-part='pagination-next-button'] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: var(--et-control-height-sm);
+    margin: 0;
+    padding: 0 var(--et-control-padding-sm);
+    border-width: var(--et-button-border-width);
+    border-style: var(--et-button-border-style);
+    border-color: var(--et-button-border-color);
+    border-radius: var(--et-button-radius);
+    background: var(--et-button-bg);
+    box-shadow: var(--et-button-shadow);
+    color: var(--et-button-fg);
+    font: inherit;
+    font-family: var(--et-button-font, inherit);
+    font-weight: var(--et-button-font-weight);
+    letter-spacing: var(--et-button-tracking);
+    text-transform: var(--et-button-transform);
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      background-color var(--et-duration-fast) var(--et-ease),
+      border-color var(--et-duration-fast) var(--et-ease),
+      color var(--et-duration-fast) var(--et-ease);
+
+    &:hover:not([aria-disabled='true']) {
+      border-color: var(--et-button-hover-border-color);
+      background: var(--et-button-hover-bg);
+      color: var(--et-button-hover-fg);
+    }
+    &:active:not([aria-disabled='true']) {
+      background: var(--et-button-active-bg);
+      color: var(--et-button-active-fg, var(--et-button-hover-fg));
+    }
+    /* At an end: still focusable, so paging with Enter never loses its place. A disabled
+       button as button.css draws one, the colours with no more weight than the rules above. */
+    &[aria-disabled='true'] {
+      opacity: var(--et-button-disabled-opacity, var(--et-disabled-opacity));
+      cursor: not-allowed;
+    }
+    &:where([aria-disabled='true']) {
+      border-color: var(--et-button-disabled-border-color, var(--et-button-border-color));
+      background: var(--et-button-disabled-bg, var(--et-button-bg));
+      box-shadow: var(--et-button-disabled-shadow, var(--et-button-shadow));
+      color: var(--et-button-disabled-fg, var(--et-button-fg));
+    }
+  }
+
+  /* ── What changes in the primitive's table, here ────────────────────────────────────── */
+
+  [data-empty-tortilla-component-name='data-table-primitive']
+    > [data-part='wrapper']
+    > [data-part='table'] {
+    /* A header over several columns is centred on them: the rule under it is as long as
+       they are wide. */
+    > thead > tr > [data-part='column-group-header'] {
+      text-align: center;
+    }
+    /* A spacer is not a row: no stripe, no hover. */
+    > tbody > [data-part='spacer'] {
+      background: none;
+    }
+  }
+}

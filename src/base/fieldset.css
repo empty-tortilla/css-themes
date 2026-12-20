@@ -1,0 +1,63 @@
+/* Fieldset: a group of form controls under one name. A native <fieldset>, with its legend
+   drawn by a label (`<legend data-empty-tortilla-component-name="label">`, one level down,
+   inside the label's tag), then whatever the page slots in, then the group's own helper and
+   error text.
+
+   The default is a plain stack with no frame: the legend is the heading, a notch above the
+   labels of the fields under it, and the controls keep their own rhythm. A theme that wants
+   the group in a box sets `--et-fieldset-border`, `-radius`, `-padding` and `-bg`.
+
+   `disabled` and `readonly` reach every control inside, and each control draws that itself:
+   nothing fades here a second time. Radio group and checkbox group are built on this
+   component and say in their own stylesheets what they do differently. */
+empty-tortilla-fieldset {
+  display: block;
+  min-inline-size: 0;
+}
+
+[data-empty-tortilla-component-name='fieldset'] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--et-fieldset-gap, var(--et-space-4));
+  /* A <fieldset> will not shrink below its widest control unless told to. */
+  min-inline-size: 0;
+  margin: 0;
+  padding: var(--et-fieldset-padding, 0);
+  border: var(--et-fieldset-border, 0 solid transparent);
+  border-radius: var(--et-fieldset-radius, 0);
+  background: var(--et-fieldset-bg, transparent);
+
+  &[data-state='invalid'] {
+    border-color: var(--et-field-invalid-border-color);
+  }
+
+  /* The legend: a line of its own, heavier and larger than a field's label. The label's tag
+     takes no box (the library sets `display: contents` on it inline), so the browser would
+     lay the <legend> out as the fieldset's own: on the border, outside the stack and its
+     gap. A floated legend is never that one, and an item of a flex stack does not float:
+     it is an ordinary item of the stack, in every browser. */
+  > empty-tortilla-label > [data-empty-tortilla-component-name='label'] {
+    float: inline-start;
+    display: flex;
+    font-size: var(--et-fieldset-legend-font-size, var(--et-text-md));
+    font-weight: var(--et-fieldset-legend-font-weight, var(--et-weight-bold));
+  }
+
+  /* The group's own helper and error: direct children, so the helper of a field inside the
+     group is not caught. */
+  > [data-part='helper'],
+  > [data-part='error'] {
+    font-size: var(--et-helper-font-size);
+    line-height: var(--et-leading);
+  }
+  > [data-part='helper'] {
+    color: var(--et-helper-fg);
+
+    &[data-state='disabled'] {
+      color: var(--et-fg-disabled);
+    }
+  }
+  > [data-part='error'] {
+    color: var(--et-error-fg);
+  }
+}

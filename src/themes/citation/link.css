@@ -1,0 +1,15 @@
+/* A link is bare blue on the light page (the blue stands 3:1 off the text, and the pointer and
+   the focus ring bring the underline); in the dark the pale blue is too close to the pale
+   text, so the underline stays. A link once followed is purple. Forced colours paint the
+   underline whatever its colour here. */
+[data-empty-tortilla-component-name='link']:any-link {
+  text-decoration-color: light-dark(transparent, currentColor);
+
+  &:hover,
+  &:focus-visible {
+    text-decoration-color: currentColor;
+  }
+  &:visited:not([aria-current]) {
+    color: var(--et-theme-visited);
+  }
+}

@@ -1,0 +1,43 @@
+/* Reorder: a list whose items can be put in another order, by dragging a handle or with the
+   arrow keys on it. The component renders the list; the rows are `empty-tortilla-reorder-item`
+   (see its stylesheet for everything a row looks like, its states while dragged included).
+
+     [reorder]                 data-orientation="vertical | horizontal", data-state="default | disabled"
+       [data-part="status"]    for screen readers only (inline)
+       [data-part="list"]      role="list", holding the page's items
+
+   Here: how the rows are laid out, and what a list of a `group` looks like while an item
+   dragged from another list of the group is over it (`data-drag-over="true"`, on the tag). */
+empty-tortilla-reorder {
+  display: block;
+  min-inline-size: 0;
+
+  /* A list that takes items from others keeps room to land on when it has been emptied. */
+  &[group] > [data-empty-tortilla-component-name='reorder'] > [data-part='list'] {
+    min-block-size: calc(var(--et-control-height) + var(--et-space-2));
+  }
+  /* The ring is drawn off the rows, so it reads as the list and not as one of them. */
+  &[data-drag-over='true'] > [data-empty-tortilla-component-name='reorder'] > [data-part='list'] {
+    outline: var(--et-ring-width) dashed var(--et-accent);
+    outline-offset: var(--et-space-1);
+    background: var(--et-accent-soft);
+    box-shadow: 0 0 0 var(--et-space-1) var(--et-accent-soft);
+  }
+}
+
+[data-empty-tortilla-component-name='reorder'] {
+  > [data-part='list'] {
+    display: flex;
+    flex-direction: column;
+    gap: var(--et-reorder-gap, var(--et-space-2));
+    border-radius: var(--et-card-radius);
+    transition:
+      background-color var(--et-duration-fast) var(--et-ease),
+      box-shadow var(--et-duration-fast) var(--et-ease);
+  }
+  /* A row of items wraps: the order still reads start to end, line by line. */
+  &[data-orientation='horizontal'] > [data-part='list'] {
+    flex-flow: row wrap;
+    align-items: stretch;
+  }
+}

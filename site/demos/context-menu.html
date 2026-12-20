@@ -1,0 +1,83 @@
+<section class="demo-section demo-room tall">
+  <h2 class="demo-title">Open</h2>
+  <empty-tortilla-context-menu
+    id="demo-context-menu-ticket"
+    class="demo-medium"
+    aria-label="Order 2048"
+    trigger-label="Order 2048"
+  >
+    <div slot="trigger" class="demo-box">
+      Order 2048, table 7: right-click, or hold a finger on it
+    </div>
+    <empty-tortilla-menu-item value="edit">
+      <empty-tortilla-icon slot="icon" icon="lucide:pencil" size="16"></empty-tortilla-icon>
+      Edit the order
+      <kbd slot="shortcut">⌘E</kbd>
+    </empty-tortilla-menu-item>
+    <empty-tortilla-menu-item value="duplicate">
+      <empty-tortilla-icon slot="icon" icon="lucide:copy" size="16"></empty-tortilla-icon>
+      Duplicate
+      <kbd slot="shortcut">⌘D</kbd>
+    </empty-tortilla-menu-item>
+    <empty-tortilla-menu-item value="print">
+      <empty-tortilla-icon slot="icon" icon="lucide:printer" size="16"></empty-tortilla-icon>
+      Print the ticket
+      <kbd slot="shortcut">⌘P</kbd>
+    </empty-tortilla-menu-item>
+    <empty-tortilla-menu-item value="refund" disabled>
+      <empty-tortilla-icon slot="icon" icon="lucide:undo-2" size="16"></empty-tortilla-icon>
+      Refund
+    </empty-tortilla-menu-item>
+    <empty-tortilla-separator decorative="false"></empty-tortilla-separator>
+    <empty-tortilla-menu-item value="cancel" data-variant="danger">
+      <empty-tortilla-icon slot="icon" icon="lucide:trash-2" size="16"></empty-tortilla-icon>
+      Cancel the order
+    </empty-tortilla-menu-item>
+  </empty-tortilla-context-menu>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Right-click, the Menu key or Shift+F10</h2>
+  <div class="demo-grid">
+    <empty-tortilla-context-menu aria-label="Columns" trigger-label="Orders table">
+      <div slot="trigger" class="demo-box">Things to tick</div>
+      <empty-tortilla-menu-item value="dish" type="menuitemcheckbox" checked
+        >Dish</empty-tortilla-menu-item
+      >
+      <empty-tortilla-menu-item value="table" type="menuitemcheckbox" checked
+        >Table</empty-tortilla-menu-item
+      >
+      <empty-tortilla-menu-item value="server" type="menuitemcheckbox"
+        >Server</empty-tortilla-menu-item
+      >
+      <empty-tortilla-separator decorative="false"></empty-tortilla-separator>
+      <empty-tortilla-menu-item value="reset">Show every column</empty-tortilla-menu-item>
+    </empty-tortilla-context-menu>
+
+    <empty-tortilla-context-menu aria-label="Sort" trigger-label="Sort the orders">
+      <div slot="trigger" class="demo-box">One of several</div>
+      <empty-tortilla-menu-item value="newest" type="menuitemradio" checked
+        >Newest first</empty-tortilla-menu-item
+      >
+      <empty-tortilla-menu-item value="table" type="menuitemradio"
+        >Table number</empty-tortilla-menu-item
+      >
+      <empty-tortilla-menu-item value="total" type="menuitemradio">Total</empty-tortilla-menu-item>
+    </empty-tortilla-context-menu>
+
+    <empty-tortilla-context-menu aria-label="Table 4" trigger-label="Table 4">
+      <div slot="trigger" class="demo-box">Plain actions</div>
+      <empty-tortilla-menu-item value="seat">Seat a party</empty-tortilla-menu-item>
+      <empty-tortilla-menu-item value="move">Move to another table</empty-tortilla-menu-item>
+      <empty-tortilla-menu-item value="bill">Bring the bill</empty-tortilla-menu-item>
+    </empty-tortilla-context-menu>
+  </div>
+</section>
+
+<script type="module">
+  // A context menu opens where it is asked for: here, as its `show()` does, on its area.
+  const menu = document.getElementById('demo-context-menu-ticket');
+  await customElements.whenDefined('empty-tortilla-context-menu');
+  await menu.componentOnReady?.();
+  await menu.show();
+</script>

@@ -1,0 +1,11 @@
+/* Under a row of tabs the panel is the rest of the folder: framed on three sides, the chosen
+   tab its open top, with room inside. */
+[data-empty-tortilla-component-name='tabs']
+  > [data-part='list']:not([aria-orientation='vertical'])
+  ~ empty-tortilla-tab-panel {
+  margin-block-start: 0;
+  padding: 1.875rem 1.25rem;
+  border: 1px solid var(--et-tabs-list-border-color);
+  border-block-start: 0;
+  border-radius: 0;
+}

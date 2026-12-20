@@ -1,0 +1,19 @@
+/* A progress bar: a shallow groove in the face, filled with blocks. The value moves a block
+   at a time because the fill is cut into them, not because it is rounded. */
+[data-empty-tortilla-component-name='progress'] {
+  --_et-size: 1rem;
+
+  > [data-part='track'] {
+    min-block-size: 0.625rem;
+    padding: 2px;
+    background: var(--et-theme-face);
+    box-shadow: var(--et-theme-thin-sunken);
+  }
+  > [data-part='track'] > [data-part='bar'] {
+    mask: repeating-linear-gradient(90deg, #000000 0 0.5rem, transparent 0.5rem 0.625rem);
+  }
+  /* No value yet: the blocks march, twelve steps to a crossing. */
+  > [data-part='track'] > [data-part='bar'][data-state='indeterminate']::before {
+    animation-timing-function: steps(12, end);
+  }
+}

@@ -1,0 +1,34 @@
+<section class="demo-section">
+  <h2 class="demo-title">Pins to the top of the window once the page scrolls past it</h2>
+  <div class="demo-stack">
+    <p class="demo-text">
+      Today's orders, newest first. The bar below stays in view while the list scrolls.
+    </p>
+    <empty-tortilla-affix offset="12">
+      <empty-tortilla-card>
+        <div class="demo-row">
+          <strong>Kitchen · 7 tickets open</strong>
+          <empty-tortilla-badge
+            data-tone="warning"
+            label="Longest wait 11 min"
+          ></empty-tortilla-badge>
+          <empty-tortilla-button
+            data-size="sm"
+            data-variant="primary"
+            label="New order"
+          ></empty-tortilla-button>
+        </div>
+      </empty-tortilla-card>
+    </empty-tortilla-affix>
+    <div class="demo-box">Order 2048 · table 7</div>
+    <div class="demo-box">Order 2047 · terrace</div>
+    <div class="demo-box">Order 2046 · to go</div>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Disabled: it scrolls away like any block</h2>
+  <empty-tortilla-affix disabled>
+    <div class="demo-box">The lunch menu ends at four</div>
+  </empty-tortilla-affix>
+</section>

@@ -1,0 +1,16 @@
+{
+  "name": "Napkin",
+  "summary": "Sketched in pencil on a paper napkin: wobbly outlines a degree off true, handwritten labels, highlighter yellow, hatched bars. Dark is a chalkboard.",
+  "inspiredBy": "Hand-drawn sketches and wireframes on paper",
+  "group": "Movements",
+  "tags": ["hand-drawn", "pencil", "highlighter", "sketch"],
+  "fonts": [
+    "https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Patrick+Hand&display=swap"
+  ],
+  "fontNote": "Patrick Hand for text and Caveat for titles, both under the SIL Open Font License.",
+  "order": 412,
+  "contrastNotes": {
+    "check-checked-bg on bg": "A checked box keeps its two-pixel pencil (chalk) outline, over 10:1 on the page, and is ticked in pencil on yellow (yellow chalk on the board): the fill is only what is inside the drawn box.",
+    "switch-checked-bg on bg": "A switch that is on keeps its two-pixel pencil (chalk) outline, and its dark knob moves to the other end: the highlighter is only the fill inside the drawn track."
+  }
+}

@@ -1,0 +1,142 @@
+/* Text field: an <input> (or, with `multiline`, a <textarea>) in a wrapper that is the box
+   the eye reads as the field. The wrapper wears the border and the focus ring, so a prefix
+   and a suffix sit inside the same box as the text.
+
+   Textarea, number field, password input and input mask are this component in other modes,
+   so these rules are theirs too. */
+empty-tortilla-text-field {
+  display: block;
+  min-inline-size: 0;
+}
+
+[data-empty-tortilla-component-name='text-field'] {
+  min-inline-size: 0;
+
+  [data-part='input-wrapper'] {
+    display: flex;
+    align-items: center;
+    min-block-size: var(--et-field-height);
+    border-width: var(--et-field-border-width);
+    border-style: var(--et-field-border-style);
+    border-color: var(--et-field-border-color);
+    border-radius: var(--et-field-radius);
+    background: var(--et-field-bg);
+    box-shadow: var(--et-field-shadow);
+    color: var(--et-field-fg);
+    transition:
+      background-color var(--et-duration-fast) var(--et-ease),
+      border-color var(--et-duration-fast) var(--et-ease),
+      box-shadow var(--et-duration-fast) var(--et-ease);
+
+    &[data-state='default']:hover,
+    &[data-state='invalid']:hover {
+      border-color: var(--et-field-hover-border-color);
+      background: var(--et-field-hover-bg);
+    }
+    &:focus-within {
+      border-color: var(--et-field-focus-border-color);
+      background: var(--et-field-focus-bg);
+      box-shadow: var(--et-field-focus-shadow);
+      outline: var(--et-field-focus-outline);
+      outline-offset: var(--et-field-focus-outline-offset);
+    }
+    &[data-state='invalid'],
+    &[data-state='invalid']:hover {
+      border-color: var(--et-field-invalid-border-color);
+    }
+    /* Invalid and focused: both at once (`--et-field-invalid-focus-*`). `:where`: no more
+       specific than the two rules above, so a theme's own invalid rule still wins. */
+    &[data-state='invalid']:where(:focus-within),
+    &[data-state='invalid']:hover:where(:focus-within) {
+      border-color: var(--et-field-invalid-focus-border-color);
+      box-shadow: var(--et-field-invalid-focus-shadow);
+    }
+    &[data-state='readonly'] {
+      background: var(--et-field-readonly-bg);
+    }
+    &[data-state='disabled'] {
+      opacity: var(--et-disabled-opacity);
+      cursor: not-allowed;
+    }
+  }
+
+  [data-part='input'] {
+    flex: 1;
+    align-self: stretch;
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0 var(--et-field-padding);
+    border: 0;
+    border-radius: inherit;
+    /* The wrapper wears the ring; forced-colors mode still shows this one, while the
+       control has the focus (at rest it would draw a second frame in the box). */
+    outline: 0 solid transparent;
+    outline-offset: -2px;
+    &:where(:focus) {
+      outline-width: 2px;
+    }
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: var(--et-control-font-size);
+    line-height: var(--et-leading-tight);
+    letter-spacing: inherit;
+
+    &::placeholder {
+      color: var(--et-field-placeholder);
+      opacity: 1;
+    }
+    &:disabled {
+      cursor: not-allowed;
+    }
+  }
+  /* A search field's own clear button and decorations follow the text colour. */
+  input[data-part='input']::-webkit-search-cancel-button {
+    cursor: pointer;
+  }
+  textarea[data-part='input'] {
+    min-block-size: calc(var(--et-field-height) * 2);
+    padding-block: var(--et-space-2);
+    line-height: var(--et-leading);
+  }
+
+  /* Always rendered: an unused one must not take room. */
+  [data-part='prefix']:empty,
+  [data-part='suffix']:empty {
+    display: none;
+  }
+  [data-part='prefix'],
+  [data-part='suffix'] {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--et-space-1);
+    color: var(--et-field-adornment-fg);
+    font-size: var(--et-control-font-size);
+  }
+  [data-part='prefix'] {
+    padding-inline-start: var(--et-field-padding);
+  }
+  [data-part='suffix'] {
+    padding-inline-end: var(--et-field-padding);
+  }
+  /* Beside a prefix or a suffix the text keeps half its padding. */
+  [data-part='prefix']:not(:empty) + [data-part='input'] {
+    padding-inline-start: calc(var(--et-field-padding) / 2);
+  }
+  [data-part='input']:has(+ [data-part='suffix']:not(:empty)) {
+    padding-inline-end: calc(var(--et-field-padding) / 2);
+  }
+
+  [data-part='count'] {
+    align-self: flex-end;
+    color: var(--et-helper-fg);
+    font-size: var(--et-helper-font-size);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--et-leading);
+
+    &[data-state='over'] {
+      color: var(--et-error-fg);
+    }
+  }
+}

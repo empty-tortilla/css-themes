@@ -1,0 +1,5 @@
+/* Tabs are tracked capitals in the wide cut (the tab properties), a step under the control's
+   size, over the list's line; the selected one is white over the 2px white line. */
+[data-empty-tortilla-component-name='tabs'] > [data-part='list'] [data-part='tab'] {
+  font-size: var(--et-theme-caps-size);
+}

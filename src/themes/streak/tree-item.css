@@ -1,0 +1,5 @@
+/* A chosen row is a chosen answer, as in every list here (listbox.css): tint, a sky edge and
+   a blue ledge inside the row. */
+[data-empty-tortilla-component-name='tree-item'] > [data-part='item'][aria-selected='true'] {
+  box-shadow: var(--et-theme-chosen);
+}

@@ -1,0 +1,5 @@
+/* The step's title, as every window's: italic capitals that bloom. */
+[data-empty-tortilla-component-name='tour-step'] > [data-part='title'] {
+  font-style: italic;
+  text-shadow: var(--et-theme-bloom);
+}

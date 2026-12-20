@@ -1,0 +1,25 @@
+/* An alert in the page: a two-pixel edge in the tone, the bold title first, and the tone's
+   mark at the far end of the title's line, where the eye lands last. */
+[data-empty-tortilla-component-name='alert'] {
+  grid-template-columns: minmax(0, 1fr) auto auto;
+
+  > [data-part='title'],
+  > [data-part='description'],
+  > [data-part='actions'] {
+    grid-column: 1;
+  }
+  > [data-part='icon'] {
+    grid-area: 1 / 2;
+    margin-inline: var(--et-space-4) 0;
+  }
+  > [data-part='close-button'] {
+    grid-area: 1 / 3;
+  }
+  > [data-part='title'] {
+    font-size: var(--et-text-md);
+    font-weight: var(--et-weight-bold);
+  }
+  > [data-part='actions'] {
+    margin-block-start: var(--et-space-3);
+  }
+}

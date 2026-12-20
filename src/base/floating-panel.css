@@ -1,0 +1,322 @@
+/* Floating panel: a small window over the page that the reader moves and resizes, while the
+   page behind stays usable (a tool palette, an inspector, a mini player). It is a dialog that
+   is not modal, so dialog.css gives the panel its modal look and its way in and out; the
+   component writes the box itself (inline `position`, `left`, `top`, `width`, `height`).
+   Here the panel becomes a window: a bar to drag it by, a body that scrolls, and handles
+   round its edge.
+
+     empty-tortilla-floating-panel[…component-name="floating-panel"]   the tag is the outer element
+       empty-tortilla-dialog
+         [dialog]
+           [data-part="trigger-wrapper"]
+           [data-part="overlay"]             no box here: the panel is placed against the
+                                             window, or the page's own positioned box
+             [data-part="panel"]             `data-dragging`, `data-resizing` under the pointer
+               focus-trap                    no box
+                 [data-part="header"]        `data-movable` when it drags the panel
+                   button[data-part="move-handle"]   a grip; the arrow keys move the panel
+                   [data-part="title"]
+                   button[data-part="close-button"]
+                 [data-part="body"]          the page's content
+                 [data-part="resize-handle"] eight: data-edge="n | e | s | w | ne | nw | se |
+                                             sw"; `se` is a button, for the arrow keys
+                 [data-part="step-controls"] only with `stepControls`: buttons that move and
+                   button[data-part="step-control"]   resize it, for who cannot drag
+                 [data-part="status"]        for screen readers; hidden by the component
+                 [data-part="footer"]        the page's actions
+
+   `x` and `y` count from the top left in every writing direction, and the handles are named
+   after the points of a compass: the insets and cursors of the handles are physical on
+   purpose. */
+empty-tortilla-floating-panel {
+  /* The trigger stands in the page as if nothing were around it; the rest is out of flow. */
+  display: contents;
+}
+
+[data-empty-tortilla-component-name='floating-panel']
+  > empty-tortilla-dialog
+  > [data-empty-tortilla-component-name='dialog']
+  > [data-part='overlay'] {
+  /* A dialog's overlay covers the window and centres its panel. This panel is placed by the
+     component, against whatever the page positioned around it: the overlay steps aside. */
+  display: contents;
+
+  > [data-part='panel'] {
+    /* How deep the strips along the edges are, and how big the corners. */
+    --_et-edge: var(--et-floating-panel-handle-size, 0.375rem);
+    --_et-corner: calc(var(--_et-edge) * 2.5);
+    --_et-bar-padding: var(--et-space-1);
+
+    /* A column: the bar and the footer keep their height, the body takes the rest. Its size
+       is the component's alone, and what leaves the box is cut off with its corners. The
+       bars go to the panel's edge; a theme that draws that edge inside the box (a bevel made
+       of inset shadows) keeps them off it with `--et-floating-panel-inset`. */
+    display: flex;
+    flex-direction: column;
+    max-inline-size: none;
+    max-block-size: none;
+    padding: var(--et-floating-panel-inset, 0);
+    overflow: hidden;
+
+    /* Under the pointer: the edge says it is held, and no text is selected on the way. */
+    &[data-dragging='true'],
+    &[data-resizing='true'] {
+      border-color: var(--et-floating-panel-active-border-color, var(--et-accent));
+      user-select: none;
+    }
+
+    > empty-tortilla-focus-trap > [data-empty-tortilla-component-name='focus-trap'] {
+      /* ── The bar ────────────────────────────────────────────────────────────────────── */
+      > [data-part='header'] {
+        flex: none;
+        align-items: center;
+        gap: var(--et-space-1);
+        margin: 0;
+        padding: var(--_et-bar-padding) var(--et-space-2);
+        border-block-end: var(--et-border-width) var(--et-border-style) var(--et-line);
+        background: var(--et-floating-panel-header-bg, var(--et-subtle));
+        /* Said with the fill, so a theme that colours every dialog's header does not leave
+           its text colour on this one. */
+        color: var(--et-floating-panel-header-fg, var(--et-modal-fg));
+
+        &[data-movable='true'] {
+          cursor: move;
+          user-select: none;
+        }
+
+        /* One line: a window's title is cut short, never wrapped. */
+        > [data-part='title'] {
+          padding-inline: var(--et-space-1);
+          overflow: hidden;
+          overflow-wrap: normal;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
+
+        /* The grip: an icon button that does not light up, since it is dragged like the bar
+           around it. With focus, the arrow keys move the panel. On a header a theme gives a
+           text colour, it takes that colour, in every state. */
+        > [data-part='move-handle'] {
+          display: inline-grid;
+          place-items: center;
+          flex: none;
+          inline-size: var(--et-icon-button-size);
+          block-size: var(--et-icon-button-size);
+          margin: 0;
+          padding: 0;
+          border: var(--et-icon-button-border);
+          border-radius: var(--et-icon-button-radius);
+          background: transparent;
+          color: var(--et-floating-panel-header-fg, var(--et-fg-subtle));
+          font: inherit;
+          font-size: 1rem;
+          line-height: 1;
+          cursor: move;
+          transition: color var(--et-duration-fast) var(--et-ease);
+
+          &:hover,
+          &:focus-visible {
+            color: var(--et-floating-panel-header-fg, var(--et-icon-button-hover-fg));
+          }
+          /* Its glyph is 1em wide: a block, so no line of text stands around it. */
+          svg,
+          > slot-fb {
+            display: block;
+          }
+        }
+        /* Level with the bar, not hung on the first line of a title that wraps. */
+        > [data-part='close-button'] {
+          margin: 0;
+        }
+        /* The panel cuts off what leaves it: the rings of its bar keep inside. */
+        > [data-part='move-handle']:focus-visible,
+        > [data-part='close-button']:focus-visible {
+          outline-offset: calc(var(--et-ring-width) * -1);
+        }
+      }
+
+      /* The dialog's body is this component's own parts, laid out by the panel: no box. */
+      > div:not([data-part]) {
+        display: contents !important;
+        margin: 0;
+        padding: 0;
+        overflow: visible;
+      }
+
+      /* ── The body, the one part that scrolls ────────────────────────────────────────── */
+      > div:not([data-part]) > [data-part='body'] {
+        --et-scrollbar-round: var(--et-modal-radius);
+
+        flex: 1;
+        min-block-size: 0;
+        padding: var(--et-floating-panel-padding, var(--et-space-4));
+        overflow: auto;
+        overscroll-behavior: contain;
+      }
+
+      /* ── Buttons that do what a drag does ───────────────────────────────────────────── */
+      /* Rows of buttons of one width, as many as fit; none narrower than its own words. */
+      > div:not([data-part]) > [data-part='step-controls'] {
+        display: flex;
+        flex: none;
+        flex-wrap: wrap;
+        gap: var(--et-space-2);
+        padding: var(--et-space-2) var(--et-space-3);
+        border-block-start: var(--et-border-width) var(--et-border-style) var(--et-line);
+
+        > [data-part='step-control'] {
+          display: inline-flex;
+          flex: 1 1 5rem;
+          align-items: center;
+          justify-content: center;
+          min-inline-size: max-content;
+          min-block-size: var(--et-control-height-sm);
+          margin: 0;
+          padding: 0 var(--et-control-padding-sm);
+          border-width: var(--et-button-border-width);
+          border-style: var(--et-button-border-style);
+          border-color: var(--et-button-border-color);
+          border-radius: var(--et-button-radius);
+          background: var(--et-button-bg);
+          box-shadow: var(--et-button-shadow);
+          color: var(--et-button-fg);
+          font: inherit;
+          font-family: var(--et-button-font, inherit);
+          font-size: var(--et-text-xs);
+          font-weight: var(--et-button-font-weight);
+          line-height: var(--et-leading-tight);
+          letter-spacing: var(--et-button-tracking);
+          text-transform: var(--et-button-transform);
+          white-space: nowrap;
+          cursor: pointer;
+          transition:
+            background-color var(--et-duration-fast) var(--et-ease),
+            border-color var(--et-duration-fast) var(--et-ease),
+            color var(--et-duration-fast) var(--et-ease),
+            box-shadow var(--et-duration-fast) var(--et-ease);
+
+          /* Each fill with its text (button.css). */
+          &:hover {
+            border-color: var(--et-button-hover-border-color);
+            background: var(--et-button-hover-bg);
+            box-shadow: var(--et-button-hover-shadow);
+            color: var(--et-button-hover-fg);
+          }
+          &:active {
+            background: var(--et-button-active-bg);
+            box-shadow: var(--et-button-active-shadow);
+            color: var(--et-button-active-fg, var(--et-button-hover-fg));
+          }
+        }
+      }
+
+      /* ── The actions: a bar at the foot, clear of the corner the panel is resized by ── */
+      > [data-part='footer'] {
+        flex: none;
+        margin: 0;
+        padding: var(--et-space-2) var(--et-space-3);
+        border-block-start: var(--et-border-width) var(--et-border-style) var(--et-line);
+      }
+      > div:not([data-part]):has(> [data-part='resize-handle']) ~ [data-part='footer'] {
+        padding-right: calc(var(--_et-corner) + var(--et-space-2));
+      }
+
+      /* ── The handles: strips along the sides, squares on the corners, nothing drawn but
+         in the corner that the keyboard resizes from ─────────────────────────────────── */
+      > div:not([data-part]) > [data-part='resize-handle'] {
+        position: absolute;
+        z-index: 1;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        background: transparent;
+      }
+      > div:not([data-part]) > [data-edge='n'],
+      > div:not([data-part]) > [data-edge='s'] {
+        right: var(--_et-corner);
+        left: var(--_et-corner);
+        block-size: var(--_et-edge);
+        cursor: ns-resize;
+      }
+      > div:not([data-part]) > [data-edge='e'],
+      > div:not([data-part]) > [data-edge='w'] {
+        top: var(--_et-corner);
+        bottom: var(--_et-corner);
+        inline-size: var(--_et-edge);
+        cursor: ew-resize;
+      }
+      > div:not([data-part]) > [data-edge='ne'],
+      > div:not([data-part]) > [data-edge='nw'],
+      > div:not([data-part]) > [data-edge='se'],
+      > div:not([data-part]) > [data-edge='sw'] {
+        inline-size: var(--_et-corner);
+        block-size: var(--_et-corner);
+      }
+      > div:not([data-part]) > [data-edge='n'],
+      > div:not([data-part]) > [data-edge='ne'],
+      > div:not([data-part]) > [data-edge='nw'] {
+        top: 0;
+      }
+      > div:not([data-part]) > [data-edge='s'],
+      > div:not([data-part]) > [data-edge='se'],
+      > div:not([data-part]) > [data-edge='sw'] {
+        bottom: 0;
+      }
+      > div:not([data-part]) > [data-edge='e'],
+      > div:not([data-part]) > [data-edge='ne'],
+      > div:not([data-part]) > [data-edge='se'] {
+        right: 0;
+      }
+      > div:not([data-part]) > [data-edge='w'],
+      > div:not([data-part]) > [data-edge='nw'],
+      > div:not([data-part]) > [data-edge='sw'] {
+        left: 0;
+      }
+      > div:not([data-part]) > [data-edge='ne'],
+      > div:not([data-part]) > [data-edge='sw'] {
+        cursor: nesw-resize;
+      }
+      > div:not([data-part]) > [data-edge='nw'],
+      > div:not([data-part]) > [data-edge='se'] {
+        cursor: nwse-resize;
+      }
+      /* The corner that is a button: two strokes across it, as on a window. */
+      > div:not([data-part]) > [data-edge='se'] {
+        color: var(--et-floating-panel-handle-fg, var(--et-line-strong));
+        transition: color var(--et-duration-fast) var(--et-ease);
+
+        &::before {
+          content: '';
+          position: absolute;
+          inset: 0.125rem;
+          background: linear-gradient(
+            135deg,
+            transparent 0 50%,
+            currentColor 50% 60%,
+            transparent 60% 75%,
+            currentColor 75% 85%,
+            transparent 85%
+          );
+        }
+        &:hover,
+        &:focus-visible {
+          color: var(--et-fg);
+        }
+        &:focus-visible {
+          border-radius: var(--et-radius-sm);
+          outline-offset: calc(var(--et-ring-width) * -1);
+        }
+        /* Forced colours drop a gradient: the strokes kept, in the text's colour. */
+        @media (forced-colors: active) {
+          &,
+          &:hover,
+          &:focus-visible {
+            forced-color-adjust: none;
+            color: CanvasText;
+            outline-color: CanvasText;
+          }
+        }
+      }
+    }
+  }
+}

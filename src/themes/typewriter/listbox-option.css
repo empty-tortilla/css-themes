@@ -1,0 +1,15 @@
+/* A chosen option is not filled in: its words are underlined in the ribbon's red, and the
+   tick at its end is red too. One that is out of use is struck through. */
+[data-empty-tortilla-component-name='listbox-option'] {
+  &[aria-selected='true'] {
+    text-decoration: underline 2px var(--et-theme-ribbon);
+    text-underline-offset: 0.25em;
+  }
+  &[aria-selected='true']::after {
+    background: var(--et-theme-ribbon);
+  }
+  &[aria-disabled='true'],
+  &[aria-disabled='true']:hover {
+    text-decoration: line-through;
+  }
+}

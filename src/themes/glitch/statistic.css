@@ -1,0 +1,27 @@
+/* A statistic is a readout: the frame of a card (card.css), cut and edged, with its figure in
+   the machine's type and the ink colour. Inside a card the card is the frame. */
+[data-empty-tortilla-component-name='statistic'] {
+  --_et-cut: var(--et-theme-cut-lg);
+
+  border-color: transparent;
+  background:
+    linear-gradient(var(--et-theme-ink) 0 0) 0 0 / 1.5rem 3px no-repeat border-box,
+    linear-gradient(225deg, transparent calc(var(--_et-cut) * 0.7071 - 0.4px), var(--et-card-bg) 0)
+      padding-box,
+    linear-gradient(225deg, transparent calc(var(--_et-cut) * 0.7071), var(--et-line-strong) 0)
+      border-box;
+
+  :where([data-empty-tortilla-component-name='card']) & {
+    background: none;
+  }
+
+  > [data-part='value'] {
+    color: var(--et-accent-fg);
+    font-family: var(--et-font-mono);
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+  > [data-part='trend'] {
+    font-family: var(--et-font-mono);
+  }
+}

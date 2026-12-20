@@ -1,0 +1,11 @@
+/* The section being read is selected, as the open topic of a help file's contents was: navy
+   with white text, its stretch of the rule navy as well. */
+[data-empty-tortilla-component-name='table-of-contents'] [data-part='link'] {
+  &[data-state='active'] {
+    background: var(--et-theme-select);
+    color: var(--et-theme-on-select);
+  }
+  &[data-state='active']:focus-visible {
+    outline-color: var(--et-theme-on-select);
+  }
+}

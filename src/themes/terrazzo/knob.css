@@ -1,0 +1,5 @@
+/* A dial has no ink outline to draw its ring (it is a masked gradient), so the part of the
+   ring still to go is lilac rather than white: it shows on the mint page and under the pink. */
+[data-empty-tortilla-component-name='knob'] {
+  --et-track-bg: color-mix(in srgb, var(--et-theme-violet) 45%, var(--et-surface));
+}

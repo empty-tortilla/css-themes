@@ -1,0 +1,9 @@
+/* The words beside a box are what is chosen, not the name of a field: they keep the text's
+   own face and case. */
+[data-empty-tortilla-component-name='checkbox'] {
+  [data-part='field'] [data-empty-tortilla-component-name='label'] {
+    font-family: var(--et-font);
+    letter-spacing: var(--et-tracking);
+    text-transform: none;
+  }
+}

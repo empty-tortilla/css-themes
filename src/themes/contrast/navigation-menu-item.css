@@ -1,0 +1,9 @@
+/* A row of a panel's list: the focused row is filled with the accent, and its ring (in the
+   fill's text colour, `--et-item-ring`) is set in from its edge (see menu-item.css). */
+[data-empty-tortilla-component-name='navigation-menu-item']
+  > empty-tortilla-collapsible
+  > [data-empty-tortilla-component-name='collapsible']
+  > [data-part='content']
+  a:not([data-empty-tortilla-component-name]):focus-visible {
+  outline-offset: calc(var(--et-ring-width) * -2);
+}

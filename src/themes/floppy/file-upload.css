@@ -1,0 +1,17 @@
+/* A drop area is a dotted outline in the screen's own pen, twice as thick across as down,
+   and each file below it a raised plate. */
+[data-empty-tortilla-component-name='file-upload'] {
+  [data-part='dropzone'] {
+    border-width: 2px 1px;
+    border-color: var(--et-line);
+
+    &[data-state='default']:hover {
+      border-color: var(--et-line);
+    }
+  }
+
+  > [data-part='file-list'] > [data-part='file-item'] [data-empty-tortilla-component-name='chip'] {
+    background: var(--et-theme-back);
+    box-shadow: var(--et-theme-raised);
+  }
+}

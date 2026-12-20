@@ -1,0 +1,48 @@
+/* A dialog is a plain white box: the title a little larger than the text, the description a
+   small grey line under it, the actions at the end with ordinary room above them. The close
+   button is not part of the title's row: a bare cross in the top corner, faint until it is
+   pointed at. An alert dialog and a sheet are this dialog and take the same; a floating
+   panel keeps its own bar. */
+empty-tortilla-dialog:not([data-empty-tortilla-component-name='floating-panel'] > *)
+  > [data-empty-tortilla-component-name='dialog']
+  > [data-part='overlay']
+  > [data-part='panel']
+  > empty-tortilla-focus-trap
+  > [data-empty-tortilla-component-name='focus-trap'] {
+  > [data-part='header'] {
+    > [data-part='title'] {
+      font-size: var(--et-text-lg);
+      line-height: var(--et-leading-tight);
+    }
+    > [data-part='close-button'] {
+      position: absolute;
+      inset-block-start: var(--et-space-4);
+      inset-inline-end: var(--et-space-4);
+      inline-size: 1.5rem;
+      block-size: 1.5rem;
+      margin: 0;
+      border-radius: var(--et-radius-sm);
+      color: var(--et-fg);
+      opacity: 0.7;
+      transition: opacity var(--et-duration-fast) var(--et-ease);
+
+      &:hover,
+      &:active,
+      &:focus-visible {
+        background: transparent;
+        opacity: 1;
+      }
+    }
+    /* The title keeps clear of the cross. */
+    &:has(> [data-part='close-button']) {
+      padding-inline-end: var(--et-space-6);
+    }
+  }
+  /* Under a header the description is the title's second line, eight pixels down. */
+  > [data-part='header'] + [data-part='description'] {
+    margin-block-start: calc(var(--et-space-2) * -1);
+  }
+  > [data-part='footer'] {
+    margin-block-start: var(--et-space-4);
+  }
+}

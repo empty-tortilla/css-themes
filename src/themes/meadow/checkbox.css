@@ -1,0 +1,6 @@
+/* Under the pointer a box glows orange inside its edge, as a button does. */
+[data-empty-tortilla-component-name='checkbox'] [data-part='input'] {
+  &:hover:not(:disabled) {
+    box-shadow: var(--et-theme-glow-check);
+  }
+}

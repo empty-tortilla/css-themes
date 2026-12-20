@@ -1,0 +1,11 @@
+/* A card is paper (black leather in the dark scheme) with a stitched seam a few pixels in from
+   its edge: a dashed line in a thread a shade darker (lighter on leather). The seam is an
+   outline, drawn inside the card and over nothing it holds. */
+[data-empty-tortilla-component-name='card'] {
+  outline: 1px dashed light-dark(#bcaa8c, #7c6955);
+  outline-offset: -6px;
+  background-image: linear-gradient(
+    light-dark(rgb(255 255 255 / 0.5), rgb(255 255 255 / 0.03)),
+    rgb(255 255 255 / 0) 40%
+  );
+}

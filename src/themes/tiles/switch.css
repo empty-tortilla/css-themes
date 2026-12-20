@@ -1,0 +1,19 @@
+/* The toggle switch: a frame fifty pixels by nineteen, filled with cobalt from two pixels in
+   when it is on, and a block twelve pixels wide for a thumb, as tall as the frame and laid
+   over its edge, at the start for off and the end for on. */
+[data-empty-tortilla-component-name='switch'] {
+  > [data-part='track'] > [data-empty-tortilla-component-name='toggle'] {
+    --_et-thumb-width: 0.75rem;
+    --_et-travel: calc(var(--et-switch-width) - var(--_et-thumb-width));
+
+    padding: 2px;
+    background-clip: content-box;
+  }
+
+  [data-part='thumb'] {
+    inset-block: -2px;
+    inset-inline-start: -2px;
+    inline-size: var(--_et-thumb-width);
+    aspect-ratio: auto;
+  }
+}

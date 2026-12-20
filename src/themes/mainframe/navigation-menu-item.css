@@ -1,0 +1,18 @@
+/* In a row, a title held open while its panel floats under it takes the selected row's
+   grey, not the pressed fill of the default button: that one is dark here, under text that
+   stays the page's. */
+[data-empty-tortilla-component-name='navigation-menu'][data-orientation='horizontal']
+  > [data-part='list']
+  > empty-tortilla-navigation-menu-item
+  > [data-empty-tortilla-component-name='navigation-menu-item'] {
+  > empty-tortilla-collapsible
+    > [data-empty-tortilla-component-name='collapsible']
+    > [data-part='heading']
+    > [data-part='trigger'] {
+    &[aria-expanded='true'],
+    &[aria-expanded='true']:hover {
+      background: var(--et-item-selected-bg);
+      color: var(--et-item-selected-fg);
+    }
+  }
+}

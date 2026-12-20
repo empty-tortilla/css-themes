@@ -1,0 +1,21 @@
+/* A ghost split button keeps an edge, as a ghost button does (button.css): a line of ink
+   under both halves, the accent's under the pointer. */
+[data-empty-tortilla-component-name='split-button'][data-variant='ghost']
+  :is(
+    [data-empty-tortilla-component-name='button'],
+    [data-empty-tortilla-component-name='dropdown-menu']
+      > empty-tortilla-popover
+      > [data-empty-tortilla-component-name='popover']
+      > [data-part='trigger']
+      > [data-part='trigger-button']
+  ) {
+  border-radius: 0;
+  border-block-end-color: var(--et-theme-ink);
+
+  &:hover:not(:disabled) {
+    border-block-end-color: var(--et-accent);
+  }
+  &:disabled {
+    border-block-end-color: var(--et-fg-disabled);
+  }
+}

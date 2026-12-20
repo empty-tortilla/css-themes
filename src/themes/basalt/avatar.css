@@ -1,0 +1,12 @@
+/* An avatar is a tile of the dock: a grey square in a black frame, raised, with the picture
+   or the initials inside the bevel. The bevel is laid over the picture, which would
+   otherwise cover it. */
+[data-empty-tortilla-component-name='avatar'] {
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    box-shadow: var(--et-theme-raised);
+    pointer-events: none;
+  }
+}

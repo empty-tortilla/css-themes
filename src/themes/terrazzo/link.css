@@ -1,0 +1,10 @@
+/* A link is underlined with a squiggle; pointed at, it sits on a yellow swipe. */
+[data-empty-tortilla-component-name='link']:any-link {
+  text-decoration-style: wavy;
+  text-decoration-skip-ink: none;
+
+  &:hover {
+    background: var(--et-theme-yellow-tint);
+    text-decoration-thickness: var(--et-link-underline-thickness);
+  }
+}

@@ -1,0 +1,50 @@
+/* The section bar: the tabs set in capitals between two rules the width of the page, and the
+   section you are in set bold, with a thick rule over it (the indicator, moved from under the
+   tab to over it). */
+[data-empty-tortilla-component-name='tabs'] {
+  > [data-part='list'] [data-part='tab'] {
+    font-size: calc(var(--et-control-font-size) * 0.9);
+    &[data-state='selected'] {
+      font-weight: var(--et-weight-bold);
+    }
+    &[data-state='selected']::after {
+      inset-block: 0 auto;
+    }
+  }
+  @supports (anchor-name: --et-tab-selected) and (anchor-scope: --et-tab-selected) {
+    > [data-part='list']:not([aria-orientation='vertical']) > [data-part='indicator'] {
+      inset-block: 0 auto;
+    }
+  }
+  /* The overflow menu's "more", when it holds the selected section. */
+  > [data-part='list']
+    [data-empty-tortilla-component-name='overflow-list']
+    [data-part='more']
+    > empty-tortilla-popover
+    > [data-empty-tortilla-component-name='popover']
+    > [data-part='trigger']
+    > [data-part='trigger-button'] {
+    font-size: calc(var(--et-control-font-size) * 0.9);
+    &[data-selected='true'] {
+      font-weight: var(--et-weight-bold);
+    }
+    &[data-selected='true']::before {
+      inset-block: 0 auto;
+    }
+  }
+  /* Down the side of the page the rules are over and under the list, and the thick one runs
+     down the side the sections face. */
+  > [data-part='list'][aria-orientation='vertical'] {
+    &::before {
+      content: none;
+    }
+    [data-part='tab'][data-state='selected']::after {
+      inset-inline: 0 auto;
+    }
+  }
+  @supports (anchor-name: --et-tab-selected) and (anchor-scope: --et-tab-selected) {
+    > [data-part='list'][aria-orientation='vertical'] > [data-part='indicator'] {
+      inset-inline: 0 auto;
+    }
+  }
+}

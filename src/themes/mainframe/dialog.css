@@ -1,0 +1,72 @@
+/* A modal, squared off. The close button is a 48-pixel square in the panel's corner, flush
+   with both edges. The actions are not buttons in a row but the panel's floor: they run edge
+   to edge along the bottom, share it in equal parts (one alone takes the end half), stand 64
+   pixels tall with their labels at the top start, and stay in view while the content scrolls
+   above them. Alert dialogs and sheets are this dialog, so they follow. */
+/* With actions, the panel has no padding under them: they are its bottom edge. */
+[data-empty-tortilla-component-name='dialog']
+  > [data-part='overlay']
+  > [data-part='panel']:has(
+    > empty-tortilla-focus-trap
+      > [data-empty-tortilla-component-name='focus-trap']
+      > [data-part='footer']:not(:empty)
+  ) {
+  padding-block-end: 0;
+}
+
+[data-empty-tortilla-component-name='dialog']
+  > [data-part='overlay']
+  > [data-part='panel']
+  > empty-tortilla-focus-trap
+  > [data-empty-tortilla-component-name='focus-trap'] {
+  > [data-part='header'] {
+    > [data-part='close-button'] {
+      --et-icon-button-size: 3rem;
+
+      margin-block: calc(var(--et-modal-padding) * -1)
+        calc(var(--et-title-font-size) * var(--et-leading-tight) + var(--et-modal-padding) - 3rem);
+      margin-inline: auto calc(var(--et-modal-padding) * -1);
+
+      &:focus-visible {
+        outline-offset: calc(var(--et-ring-width) * -1);
+      }
+    }
+  }
+  > [data-part='header'] + [data-part='description'] {
+    margin-block-start: calc(var(--et-space-2) * -1);
+  }
+
+  > [data-part='footer'] {
+    position: sticky;
+    inset-block-end: 0;
+    z-index: 1;
+    flex-wrap: nowrap;
+    gap: 0;
+    margin-inline: calc(var(--et-modal-padding) * -1);
+    margin-block: var(--et-space-10) 0;
+    background: var(--et-modal-bg);
+
+    > empty-tortilla-button {
+      flex: 0 1 50%;
+      min-inline-size: 0;
+    }
+    > empty-tortilla-button > [data-empty-tortilla-component-name='button'] {
+      align-items: flex-start;
+      min-block-size: 4rem;
+      padding-block: 0.875rem;
+      font-size: var(--et-text-sm);
+      white-space: normal;
+    }
+  }
+}
+
+/* In a drawer the actions are the floor of the window's edge, however little is above them:
+   sticky, and asked to stand further down than the panel is tall, as a sheet's are. */
+[data-empty-tortilla-component-name='dialog']
+  > [data-part='overlay']
+  > [data-part='panel'][data-side]
+  > empty-tortilla-focus-trap
+  > [data-empty-tortilla-component-name='focus-trap']
+  > [data-part='footer'] {
+  inset-block-start: 100vh;
+}

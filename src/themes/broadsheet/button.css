@@ -1,0 +1,5 @@
+/* Capitals take more room than the lower case they replace: a button's are set a step
+   smaller than the control's text, so they read as small capitals beside it. */
+[data-empty-tortilla-component-name='button'] {
+  font-size: calc(var(--et-control-font-size) * 0.88);
+}

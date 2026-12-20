@@ -1,0 +1,6 @@
+/* A floating panel is a small window beside the work, not a modal: the two-pixel frame of
+   what floats, not the modal's five, and a title the size of the text. */
+[data-empty-tortilla-component-name='floating-panel'] {
+  --et-modal-border: 2px solid var(--et-fg);
+  --et-title-font-size: var(--et-text-md);
+}

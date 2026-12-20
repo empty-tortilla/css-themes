@@ -1,0 +1,28 @@
+/* Resizable group: panels side by side (or stacked, `orientation="vertical"`) with a handle
+   between each pair to drag. The component lays itself out with inline styles: the <div> it
+   renders is a flex row or column that fills the tag, and it writes each panel's share on
+   the panel.
+
+   A layout component, so there is very little here, and nothing drawn: no frame, no fill.
+   The group is as often a whole window (a sidebar and the page) as a box in a page, and
+   often sits in a card that has a frame already; the handles (resizable-handle.css) rule
+   the panels off from one another.
+
+   - The tag fills the height it is given. The group needs a height from somewhere to share
+     out when it is vertical: its container's, or one set on the tag.
+   - While a handle is dragged the whole group shows the resize cursor: the pointer runs
+     ahead of the handle and back, and the cursor would flicker over the panels. */
+empty-tortilla-resizable-group {
+  block-size: 100%;
+  min-inline-size: 0;
+}
+
+[data-empty-tortilla-component-name='resizable-group'] {
+  &:has(> empty-tortilla-resizable-handle > [data-state='dragging']) {
+    cursor: col-resize;
+
+    &[data-orientation='vertical'] {
+      cursor: row-resize;
+    }
+  }
+}

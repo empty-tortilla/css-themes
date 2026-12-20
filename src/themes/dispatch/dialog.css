@@ -1,0 +1,33 @@
+/* A modal leads with its title, set as a heading: big, heavy and tight. The close button is a
+   grey disc at the end of it. Sheets and alert dialogs are dialogs, so they have the same. */
+[data-empty-tortilla-component-name='dialog']
+  > [data-part='overlay']
+  > [data-part='panel']
+  > empty-tortilla-focus-trap
+  > [data-empty-tortilla-component-name='focus-trap'] {
+  > [data-part='header'] {
+    --et-title-font-size: var(--et-text-3xl);
+    --et-icon-button-size: 2.5rem;
+
+    margin-block-end: var(--et-space-5);
+
+    > [data-part='title'] {
+      letter-spacing: -0.025em;
+    }
+    > [data-part='close-button'] {
+      margin-inline-end: 0;
+      background: var(--et-muted);
+
+      &:hover {
+        background: var(--et-emphasis);
+      }
+    }
+  }
+  > [data-part='header'] + [data-part='description'] {
+    margin-block-start: calc(var(--et-space-2) * -1);
+  }
+  > [data-part='footer'] {
+    gap: var(--et-space-3);
+    margin-block-start: var(--et-space-8);
+  }
+}

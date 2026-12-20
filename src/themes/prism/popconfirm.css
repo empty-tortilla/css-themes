@@ -1,0 +1,15 @@
+/* The question is a heading ruled off from what follows by a hairline, as a dialog's is. */
+[data-empty-tortilla-component-name='popconfirm']
+  > empty-tortilla-popover
+  > [data-empty-tortilla-component-name='popover']
+  > [data-part='panel']
+  > [data-part='prompt'] {
+  > [data-part='heading'] {
+    padding-block-end: var(--et-space-3);
+    border-block-end: var(--et-border-width) var(--et-border-style) var(--et-line);
+    font-size: var(--et-text-md);
+  }
+  > [data-part='description'] {
+    margin-block-start: var(--et-space-3);
+  }
+}

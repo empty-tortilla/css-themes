@@ -1,0 +1,24 @@
+/* An alert dialog with a tone stands its mark (a diamond in the tone's colour, since every
+   round thing here is one) where a dialog has its sunburst: on the centre line, over the
+   title. The disc and the mark cut into it are both the header's first item, so in a column
+   they stand together. */
+[data-empty-tortilla-component-name='alert-dialog'][data-tone]
+  > empty-tortilla-dialog
+  > [data-empty-tortilla-component-name='dialog']
+  > [data-part='overlay']
+  > [data-part='panel']
+  > empty-tortilla-focus-trap
+  > [data-empty-tortilla-component-name='focus-trap']
+  > [data-part='header'] {
+  --_et-size: 2.25rem;
+
+  flex-direction: column;
+  align-items: center;
+  gap: var(--et-space-2);
+  padding-block-start: 0.5rem;
+  background: none;
+
+  > [data-part='title'] {
+    align-self: stretch;
+  }
+}

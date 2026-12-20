@@ -1,0 +1,13 @@
+/* A bar's label is a sign, like a field's: in the mono (its size, case and spacing are the
+   label's properties). */
+[data-empty-tortilla-component-name='progress'] > [data-part='label'] {
+  font-family: var(--et-font-mono);
+}
+
+/* A bar that is filling is a lit tube: the fill glows in its own tone. Nothing glows at zero,
+   and a bar with no value yet (its fill crosses the track and is clipped) is left as it is. */
+[data-empty-tortilla-component-name='progress']
+  > [data-part='track']:not([data-percent='0'])
+  > [data-part='bar']:not([data-state='indeterminate']) {
+  box-shadow: 0 0 6px color-mix(in srgb, var(--_et-fill) 55%, var(--et-theme-haze));
+}

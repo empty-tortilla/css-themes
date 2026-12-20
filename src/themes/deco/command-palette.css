@@ -1,0 +1,21 @@
+/* The search box keeps clear of the palette's double frame (its padding is set with the
+   theme's properties), and so does the list: the panel keeps a strip at its foot below the
+   inner gold line, so rows scroll away a little above that line, not across it. The magnifying
+   glass, and the ring that turns while commands load, stay round: a glyph and a ring, not
+   corners to cut. */
+[data-empty-tortilla-component-name='command-palette']
+  > empty-tortilla-dialog
+  > [data-empty-tortilla-component-name='dialog']
+  > [data-part='overlay']
+  > [data-part='panel'] {
+  padding-block-end: 0.625rem;
+
+  > empty-tortilla-focus-trap > [data-empty-tortilla-component-name='focus-trap'] > div {
+    > [data-part='input-wrapper']::before {
+      corner-shape: round;
+    }
+    [data-part='loading']::before {
+      corner-shape: round;
+    }
+  }
+}

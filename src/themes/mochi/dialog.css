@@ -1,0 +1,11 @@
+/* A dialog pops in like a sticker slapped down: from smaller, past its size and back. Drawers
+   slide as they always do. */
+[data-empty-tortilla-component-name='dialog'] {
+  > [data-part='panel']:not([data-side]) {
+    --_et-from-scale: 0.86;
+
+    &[data-state='open'] {
+      animation-timing-function: var(--et-ease-spring);
+    }
+  }
+}

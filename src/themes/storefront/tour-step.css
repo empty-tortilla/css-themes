@@ -1,0 +1,17 @@
+/* A step's title sits in the grey strip a dialog's title does, across the top of the tour's
+   card, less the pixel of bevel the card draws inside itself. */
+[data-empty-tortilla-component-name='tour-step'] > [data-part='title'] {
+  --_et-reach: calc(1px - var(--et-tour-padding, var(--et-space-4)));
+
+  margin: var(--_et-reach) var(--_et-reach) var(--et-space-3);
+  padding: var(--et-space-3) calc(var(--et-tour-padding, var(--et-space-4)) - 1px);
+  border-block-end: var(--et-border-width) solid var(--et-line);
+  border-start-start-radius: calc(var(--et-popup-radius) - 1px);
+  border-start-end-radius: calc(var(--et-popup-radius) - 1px);
+  background: var(--et-theme-band-neutral);
+  font-size: var(--et-text-md);
+
+  & + [data-part='description'] {
+    margin-block-start: 0;
+  }
+}

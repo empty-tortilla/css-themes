@@ -1,0 +1,26 @@
+/* A card is a pane of dark glass with one pink tube down its starting edge: a real border,
+   so forced colours keep it, with its glow thrown inwards across the glass. The title is
+   in italic capitals, and blooms. */
+[data-empty-tortilla-component-name='card'] {
+  border-inline-start: 2px solid var(--et-theme-pink);
+  box-shadow:
+    var(--et-card-shadow),
+    inset 10px 0 14px -12px light-dark(transparent, rgb(255 46 151 / 0.8));
+
+  &:dir(rtl) {
+    box-shadow:
+      var(--et-card-shadow),
+      inset -10px 0 14px -12px light-dark(transparent, rgb(255 46 151 / 0.8));
+  }
+
+  > [data-part='header'] {
+    font-style: italic;
+    text-shadow: var(--et-theme-bloom);
+
+    /* Its description is the card's own text, not part of the title. */
+    p {
+      font-style: normal;
+      text-shadow: none;
+    }
+  }
+}

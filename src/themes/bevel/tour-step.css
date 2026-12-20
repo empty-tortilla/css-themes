@@ -1,0 +1,18 @@
+/* A step of a tour is a small window: its title is the title bar, navy across the top of
+   the card inside its edge, as a dialog's is (dialog.css). The tour's card holds one step at
+   a time, the step first: the bar reaches out over the card's padding (`--et-tour-padding`,
+   set in theme.css) to the edge. */
+[data-empty-tortilla-component-name='tour-step'] {
+  > [data-part='title']:first-child {
+    margin: calc(3px - var(--et-tour-padding, var(--et-space-4)))
+      calc(3px - var(--et-tour-padding, var(--et-space-4))) var(--et-space-3);
+    padding: 0.1875rem 0.25rem;
+    background: var(--et-theme-title);
+    color: var(--et-theme-on-select);
+    font-size: var(--et-text-sm);
+    font-weight: var(--et-weight-bold);
+  }
+  > [data-part='title']:first-child + [data-part='description'] {
+    margin-block-start: 0;
+  }
+}

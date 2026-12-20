@@ -1,0 +1,13 @@
+/* A statistic is a card: the same pink tube down its starting edge (none inside a card,
+   where the card has it). The figure is a scoreboard's: italic, and it blooms. */
+[data-empty-tortilla-component-name='statistic'] {
+  border-inline-start: 2px solid var(--et-theme-pink);
+
+  :where([data-empty-tortilla-component-name='card']) & {
+    border: 0;
+  }
+  > [data-part='value'] {
+    font-style: italic;
+    text-shadow: var(--et-theme-bloom);
+  }
+}

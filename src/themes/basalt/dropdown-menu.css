@@ -1,0 +1,8 @@
+/* The panel is the menu's frame here (the menu inside it draws none): the black strip is
+   its top edge. A context menu and a menubar's menus open this same panel. */
+[data-empty-tortilla-component-name='dropdown-menu']
+  > empty-tortilla-popover
+  > [data-empty-tortilla-component-name='popover']
+  > [data-part='panel'] {
+  border-block-start-width: 0.5rem;
+}

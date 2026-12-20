@@ -1,0 +1,131 @@
+<section class="demo-section">
+  <h2 class="demo-title">Toolbar, and what can be typed</h2>
+  <empty-tortilla-rich-text
+    class="demo-medium"
+    label="Friday's specials"
+    helper-text="Select some text and press a button, or type @ to mention someone."
+    empty-text="Nobody by that name"
+    options='[
+      {"value":"lupe","label":"Lupe Ortiz","description":"Owner"},
+      {"value":"chuy","label":"Chuy Ramos","description":"Kitchen lead"},
+      {"value":"marisol","label":"Marisol Vega","description":"Floor lead"},
+      {"value":"beto","label":"Beto Luna","description":"Rider"},
+      {"value":"ines","label":"Inés Mora","description":"On leave","disabled":true}
+    ]'
+    value='<h2>Friday specials</h2><p>Two things change this week, <span data-part="mention" data-trigger="@" data-value="chuy" contenteditable="false">@Chuy Ramos</span>: the <strong>barbacoa</strong> goes on at noon, and the <em>salsa macha</em> is back. The recipe is in <a href="#recipes">the kitchen book</a>.</p><ul><li>Barbacoa, by the half kilo</li><li>Tacos de lengua, <s>three</s> four to an order</li></ul><blockquote>Corn first, everything else after.</blockquote><p>On the till the code is <code>BARBA-500</code>.</p>'
+  >
+    <button slot="toolbar" data-command="bold" aria-label="Bold">
+      <empty-tortilla-icon icon="lucide:bold" size="16" aria-hidden="true"></empty-tortilla-icon>
+    </button>
+    <button slot="toolbar" data-command="italic" aria-label="Italic">
+      <empty-tortilla-icon icon="lucide:italic" size="16" aria-hidden="true"></empty-tortilla-icon>
+    </button>
+    <button slot="toolbar" data-command="strikeThrough" aria-label="Strikethrough">
+      <empty-tortilla-icon
+        icon="lucide:strikethrough"
+        size="16"
+        aria-hidden="true"
+      ></empty-tortilla-icon>
+    </button>
+    <span slot="toolbar" role="separator" aria-orientation="vertical"></span>
+    <button slot="toolbar" data-command="formatBlock" data-value="h2" aria-label="Heading">
+      H2
+    </button>
+    <button slot="toolbar" data-command="insertUnorderedList" aria-label="Bulleted list">
+      <empty-tortilla-icon icon="lucide:list" size="16" aria-hidden="true"></empty-tortilla-icon>
+    </button>
+    <button slot="toolbar" data-command="insertOrderedList" aria-label="Numbered list">
+      <empty-tortilla-icon
+        icon="lucide:list-ordered"
+        size="16"
+        aria-hidden="true"
+      ></empty-tortilla-icon>
+    </button>
+    <button slot="toolbar" data-command="formatBlock" data-value="blockquote" aria-label="Quote">
+      <empty-tortilla-icon
+        icon="lucide:text-quote"
+        size="16"
+        aria-hidden="true"
+      ></empty-tortilla-icon>
+    </button>
+    <span slot="toolbar" role="separator" aria-orientation="vertical"></span>
+    <button slot="toolbar" data-command="undo">Undo</button>
+    <button slot="toolbar" data-command="redo">Redo</button>
+  </empty-tortilla-rich-text>
+</section>
+
+<section class="demo-section demo-room">
+  <h2 class="demo-title">
+    No toolbar, a placeholder, and a list at the caret (click in and type @)
+  </h2>
+  <empty-tortilla-rich-text
+    id="demo-rich-text-comment"
+    class="demo-medium"
+    label="Comment"
+    placeholder="Write a comment, @ to mention…"
+    empty-text="Nobody by that name"
+    options='[
+      {"value":"lupe","label":"Lupe Ortiz","description":"Owner"},
+      {"value":"chuy","label":"Chuy Ramos","description":"Kitchen lead"},
+      {"value":"marisol","label":"Marisol Vega","description":"Floor lead"},
+      {"value":"beto","label":"Beto Luna","description":"Rider"},
+      {"value":"ines","label":"Inés Mora","description":"On leave","disabled":true}
+    ]'
+  ></empty-tortilla-rich-text>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">States</h2>
+  <div class="demo-grid">
+    <empty-tortilla-rich-text
+      label="Invalid"
+      required
+      invalid
+      error-text="Say what went wrong with the order."
+      placeholder="What happened?"
+    >
+      <button slot="toolbar" data-command="bold" aria-label="Bold">
+        <empty-tortilla-icon icon="lucide:bold" size="16" aria-hidden="true"></empty-tortilla-icon>
+      </button>
+      <button slot="toolbar" data-command="italic" aria-label="Italic">
+        <empty-tortilla-icon
+          icon="lucide:italic"
+          size="16"
+          aria-hidden="true"
+        ></empty-tortilla-icon>
+      </button>
+    </empty-tortilla-rich-text>
+    <empty-tortilla-rich-text
+      label="Read-only"
+      readonly
+      value='<p>Sent to <span data-part="mention" data-trigger="@" data-value="beto" contenteditable="false">@Beto Luna</span> at <strong>19:58</strong>.</p>'
+    >
+      <button slot="toolbar" data-command="bold" aria-label="Bold">
+        <empty-tortilla-icon icon="lucide:bold" size="16" aria-hidden="true"></empty-tortilla-icon>
+      </button>
+      <button slot="toolbar" data-command="italic" aria-label="Italic">
+        <empty-tortilla-icon
+          icon="lucide:italic"
+          size="16"
+          aria-hidden="true"
+        ></empty-tortilla-icon>
+      </button>
+    </empty-tortilla-rich-text>
+    <empty-tortilla-rich-text
+      label="Disabled"
+      disabled
+      value="<p>The kitchen is <em>closed</em>.</p>"
+    >
+      <button slot="toolbar" data-command="bold" aria-label="Bold">
+        <empty-tortilla-icon icon="lucide:bold" size="16" aria-hidden="true"></empty-tortilla-icon>
+      </button>
+      <button slot="toolbar" data-command="italic" aria-label="Italic">
+        <empty-tortilla-icon
+          icon="lucide:italic"
+          size="16"
+          aria-hidden="true"
+        ></empty-tortilla-icon>
+      </button>
+    </empty-tortilla-rich-text>
+  </div>
+</section>

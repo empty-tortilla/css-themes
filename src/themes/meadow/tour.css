@@ -1,0 +1,19 @@
+/* A step of a tour is a small window: the face in a blue frame, its title a title bar
+   (tour-step.css). With no title, the top of the frame is still there. */
+[data-empty-tortilla-component-name='tour']
+  > empty-tortilla-popover
+  > [data-empty-tortilla-component-name='popover']
+  > [data-part='panel']
+  > div
+  > [data-part='step-panel'] {
+  border: 0;
+  border-radius: 6px 6px 0 0;
+  background:
+    var(--et-theme-title) top / 100% 0.375rem no-repeat,
+    var(--et-theme-face);
+  box-shadow: var(--et-theme-frame), var(--et-theme-drop);
+
+  @media (forced-colors: active) {
+    border: 1px solid CanvasText;
+  }
+}

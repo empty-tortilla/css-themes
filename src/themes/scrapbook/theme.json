@@ -1,0 +1,9 @@
+{
+  "name": "Scrapbook",
+  "summary": "White and roomy: red pill buttons, grey pills for the rest, fields rounded to sixteen pixels with the label inside, black pill tooltips, a blue focus halo.",
+  "inspiredBy": "An image-pinning service's design system",
+  "group": "Design systems",
+  "tags": ["round", "roomy", "red", "pills"],
+  "fonts": [],
+  "order": 113
+}

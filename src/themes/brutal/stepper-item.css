@@ -1,0 +1,9 @@
+/* The step the reader is on stands off the page on its shadow, its number in ink, as an
+   unchecked box does (checkbox.css); a step behind is yellow and pressed flat. */
+[data-empty-tortilla-component-name='stepper-item']
+  > [data-part='item'][data-state='active']
+  > [data-part='indicator'] {
+  box-shadow: var(--et-theme-hard-sm);
+  color: var(--et-fg);
+  font-weight: var(--et-weight-bold);
+}

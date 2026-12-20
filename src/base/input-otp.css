@@ -1,0 +1,96 @@
+/* Input OTP: a one-time code, one character to a box. The boxes sit in a `group` that is
+   always laid out left to right (the component writes `dir="ltr"` on it: a code reads the
+   same way in every language); each box is an `<input data-part="input">` with its position
+   in `data-index` and the control's state in `data-state` (`default`, `invalid`, `readonly`,
+   `disabled`).
+
+   The label, the helper and the error text are drawn by the field the component renders
+   itself through. What is here is the row and the box: each one a small field box, square,
+   as tall as any other field, so a theme that redraws its fields (underlined, filled,
+   bevelled) redraws the code with them.
+
+   There is no separator part: a page that wants its code in two halves widens one gap from
+   `data-index` (`[data-index='2'] { margin-inline-end: … }`). */
+empty-tortilla-input-otp {
+  display: block;
+  min-inline-size: 0;
+}
+
+[data-empty-tortilla-component-name='input-otp'] {
+  min-inline-size: 0;
+
+  [data-part='group'] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--et-input-otp-gap, var(--et-space-2));
+  }
+
+  [data-part='group'] > [data-part='input'] {
+    flex: none;
+    inline-size: var(--et-input-otp-cell-size, var(--et-field-height));
+    block-size: var(--et-input-otp-cell-size, var(--et-field-height));
+    margin: 0;
+    padding: 0;
+    border-width: var(--et-field-border-width);
+    border-style: var(--et-field-border-style);
+    border-color: var(--et-field-border-color);
+    border-radius: var(--et-field-radius);
+    background: var(--et-field-bg);
+    box-shadow: var(--et-field-shadow);
+    color: var(--et-field-fg);
+    caret-color: var(--et-accent);
+    font: inherit;
+    font-size: var(--et-input-otp-font-size, calc(var(--et-control-font-size) * 1.25));
+    font-weight: var(--et-input-otp-font-weight, var(--et-weight-bold));
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    text-align: center;
+    transition:
+      background-color var(--et-duration-fast) var(--et-ease),
+      border-color var(--et-duration-fast) var(--et-ease),
+      box-shadow var(--et-duration-fast) var(--et-ease);
+
+    /* The mark of an empty box (a "○" unless the page says otherwise): quieter and lighter
+       than a character, so the eye counts what is typed. */
+    &::placeholder {
+      color: var(--et-input-otp-placeholder, var(--et-line-strong));
+      font-weight: var(--et-weight-normal);
+      opacity: 1;
+    }
+    /* A box that holds a character. The same box by default; a theme marks it here. */
+    &:not(:placeholder-shown) {
+      border-color: var(--et-input-otp-filled-border-color, var(--et-field-border-color));
+      background: var(--et-input-otp-filled-bg, var(--et-field-bg));
+    }
+    &[data-state='default']:hover,
+    &[data-state='invalid']:hover {
+      border-color: var(--et-field-hover-border-color);
+      background: var(--et-field-hover-bg);
+    }
+    /* A box is its own field: it wears the ring itself. */
+    &:focus,
+    &[data-state='default']:focus:hover {
+      border-color: var(--et-field-focus-border-color);
+      background: var(--et-field-focus-bg);
+      box-shadow: var(--et-field-focus-shadow);
+      outline: var(--et-field-focus-outline);
+      outline-offset: var(--et-field-focus-outline-offset);
+    }
+    &[data-state='invalid'],
+    &[data-state='invalid']:hover {
+      border-color: var(--et-field-invalid-border-color);
+    }
+    /* Invalid and focused: both at once (`--et-field-invalid-focus-*`, text-field.css). */
+    &[data-state='invalid']:focus {
+      border-color: var(--et-field-invalid-focus-border-color);
+      box-shadow: var(--et-field-invalid-focus-shadow);
+    }
+    &[data-state='readonly'] {
+      background: var(--et-field-readonly-bg);
+    }
+    &[data-state='disabled'] {
+      opacity: var(--et-disabled-opacity);
+      cursor: not-allowed;
+    }
+  }
+}

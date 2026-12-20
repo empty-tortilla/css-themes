@@ -1,0 +1,13 @@
+/* Code is the buffer: the page's colour, the gutter in the well's with its numbers set to
+   the right, and the bar of actions over it a strip of the well's colour, as a file's tab
+   strip is. The line under the pointer is the current line. */
+[data-empty-tortilla-component-name='code-block'] {
+  > [data-part='actions'] {
+    border-block-end-color: var(--et-line-strong);
+    background: var(--et-subtle);
+  }
+  > [data-part='pre'] > [data-part='line-numbers'] {
+    background: var(--et-subtle);
+    text-align: end;
+  }
+}

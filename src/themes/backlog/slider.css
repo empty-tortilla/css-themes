@@ -1,0 +1,4 @@
+/* A range is set in the blue of what is chosen; a progress bar keeps the neutral fill. */
+[data-empty-tortilla-component-name='slider'] {
+  --et-fill-bg: var(--et-accent);
+}

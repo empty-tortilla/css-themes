@@ -1,0 +1,43 @@
+/* A progress fill is the sunset (or the tone's neon), with light stripes across it that
+   keep driving forward while it fills, and a glow along it. Under reduced motion the
+   stripes stand still. By day the sunset starts as pale as the track, so the fill's end is
+   drawn with a line (`--et-theme-sun-edge`, nothing at night). */
+[data-empty-tortilla-component-name='progress'] {
+  /* No tone: the sunset. A tone (set on the tag, more specific) keeps its neon. */
+  --_et-fill: var(--et-theme-sunset-fill);
+
+  > [data-part='track'] > [data-part='bar'][data-state='determinate'],
+  > [data-part='track'] > [data-part='bar'][data-state='indeterminate']::before {
+    background:
+      linear-gradient(
+          135deg,
+          var(--et-theme-stripe) 25%,
+          transparent 25% 50%,
+          var(--et-theme-stripe) 50% 75%,
+          transparent 75%
+        )
+        0 0 / 1rem 1rem,
+      var(--_et-fill);
+    /* From the outer edge, so the end line does not start the gradient again. */
+    background-origin: border-box;
+    box-shadow: var(--et-theme-glow-pink);
+  }
+  > [data-part='track'] > [data-part='bar'][data-state='determinate'] {
+    border-inline-end: 2px solid var(--et-theme-sun-edge);
+    animation: et-progress-afterglow-drive 0.9s linear infinite;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
+  }
+  > [data-part='track'] > [data-part='bar'][data-state='indeterminate']::before {
+    border-inline: 2px solid var(--et-theme-sun-edge);
+  }
+  > [data-part='track'][data-percent='0'] > [data-part='bar'],
+  > [data-part='track'][data-percent='100'] > [data-part='bar'] {
+    border-inline-end-width: 0;
+  }
+  > [data-part='track'][data-percent='0'] > [data-part='bar'] {
+    box-shadow: none;
+  }
+}

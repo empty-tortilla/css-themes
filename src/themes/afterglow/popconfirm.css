@@ -1,0 +1,15 @@
+/* A question beside its control is a small window: the sunset along its top, and the
+   question in italic capitals that bloom. */
+[data-empty-tortilla-component-name='popconfirm']
+  > empty-tortilla-popover
+  > [data-empty-tortilla-component-name='popover']
+  > [data-part='panel'] {
+  background-image: var(--et-theme-sunset);
+  background-repeat: no-repeat;
+  background-size: 100% 3px;
+
+  > [data-part='prompt'] > [data-part='heading'] {
+    font-style: italic;
+    text-shadow: var(--et-theme-bloom);
+  }
+}

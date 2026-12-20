@@ -1,0 +1,13 @@
+/* The hex box says its state with its frame, as a text field's does: doubled when invalid,
+   dotted (a line of 50% grey) when read-only. */
+[data-empty-tortilla-component-name='color-picker']
+  [data-part='input-row']
+  > [data-part='hex-input'] {
+  &[aria-invalid='true'],
+  &[aria-invalid='true']:hover {
+    box-shadow: var(--et-theme-double);
+  }
+  &[readonly] {
+    border-style: dotted;
+  }
+}

@@ -1,0 +1,69 @@
+<section class="demo-section">
+  <h2 class="demo-title">Rows of a list: plain, selected, disabled</h2>
+  <div class="demo-row start">
+    <empty-tortilla-listbox class="demo-narrow" aria-label="Tortilla" value="corn">
+      <empty-tortilla-listbox-option value="corn" label="Corn"></empty-tortilla-listbox-option>
+      <empty-tortilla-listbox-option value="flour" label="Flour"></empty-tortilla-listbox-option>
+      <empty-tortilla-listbox-option
+        value="blue"
+        label="Blue corn (sold out)"
+        disabled
+      ></empty-tortilla-listbox-option>
+      <empty-tortilla-listbox-option
+        value="lettuce"
+        label="Lettuce wrap"
+      ></empty-tortilla-listbox-option>
+    </empty-tortilla-listbox>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">With content of your own in the row</h2>
+  <div class="demo-row start">
+    <empty-tortilla-listbox class="demo-medium" aria-label="Salsa" value="verde">
+      <empty-tortilla-listbox-option value="verde">
+        <empty-tortilla-icon icon="lucide:leaf" size="16"></empty-tortilla-icon>
+        Salsa verde
+        <empty-tortilla-badge label="Mild" data-tone="success"></empty-tortilla-badge>
+      </empty-tortilla-listbox-option>
+      <empty-tortilla-listbox-option value="roja">
+        <empty-tortilla-icon icon="lucide:flame" size="16"></empty-tortilla-icon>
+        Salsa roja
+        <empty-tortilla-badge label="Hot" data-tone="warning"></empty-tortilla-badge>
+      </empty-tortilla-listbox-option>
+      <empty-tortilla-listbox-option value="macha">
+        <empty-tortilla-icon icon="lucide:flame-kindling" size="16"></empty-tortilla-icon>
+        Salsa macha
+        <empty-tortilla-badge label="Fire" data-tone="danger"></empty-tortilla-badge>
+      </empty-tortilla-listbox-option>
+    </empty-tortilla-listbox>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Several at once: each selected row keeps its mark</h2>
+  <div class="demo-row start">
+    <empty-tortilla-listbox
+      id="demo-option-multiple"
+      class="demo-narrow"
+      aria-label="Toppings"
+      multiple
+    >
+      <empty-tortilla-listbox-option value="onion" label="Onion"></empty-tortilla-listbox-option>
+      <empty-tortilla-listbox-option
+        value="cilantro"
+        label="Cilantro"
+      ></empty-tortilla-listbox-option>
+      <empty-tortilla-listbox-option value="radish" label="Radish"></empty-tortilla-listbox-option>
+      <empty-tortilla-listbox-option
+        value="pineapple"
+        label="Grilled pineapple"
+      ></empty-tortilla-listbox-option>
+    </empty-tortilla-listbox>
+  </div>
+</section>
+<script type="module">
+  const list = document.getElementById('demo-option-multiple');
+  await customElements.whenDefined('empty-tortilla-listbox');
+  list.value = ['onion', 'cilantro'];
+</script>

@@ -1,0 +1,12 @@
+{
+  "name": "Broadsheet",
+  "summary": "Black ink on newsprint: display-serif headlines, serif text, labels in spaced capitals, a thick and a thin rule over each card, rules where boxes would be.",
+  "inspiredBy": "The printed newspaper",
+  "group": "Movements",
+  "tags": ["serif", "print", "editorial", "ruled"],
+  "fonts": [
+    "https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..900;1,8..60,300..900&display=swap"
+  ],
+  "fontNote": "Playfair Display and Source Serif 4, both under the SIL Open Font License.",
+  "order": 408
+}

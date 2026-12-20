@@ -1,0 +1,151 @@
+/* Progress: a `track` (the `role="progressbar"`) holding a `bar`, under an optional `label`.
+   The component writes the bar's width inline while it has a value, and publishes the value
+   on the track as `data-percent`; without a value the state is `indeterminate`, and the bar
+   becomes a window a short piece of fill keeps crossing.
+
+   With a label, the percentage is written at the end of its line, from `data-percent`. It is
+   a `::after` of the track, which is why neither the track nor a determinate bar clips.
+
+   On the tag:
+     data-tone="accent | success | warning | danger | info"   the fill's colour
+     data-size="sm | lg"                                      a thinner or a thicker track
+
+   The indeterminate fill's crossing is a loop of its own, not a transition: it is timed by
+   `--et-progress-duration` (1.6s) and eased by `--et-progress-ease` (the house ease), so a
+   theme with no motion or a stepped ease in its transitions still shows it moving. */
+empty-tortilla-progress {
+  display: block;
+  min-inline-size: 0;
+
+  &[data-tone='accent'] > [data-empty-tortilla-component-name='progress'] {
+    --_et-fill: var(--et-accent);
+  }
+  &[data-tone='success'] > [data-empty-tortilla-component-name='progress'] {
+    --_et-fill: var(--et-success);
+  }
+  &[data-tone='warning'] > [data-empty-tortilla-component-name='progress'] {
+    --_et-fill: var(--et-warning);
+  }
+  &[data-tone='danger'] > [data-empty-tortilla-component-name='progress'] {
+    --_et-fill: var(--et-danger);
+  }
+  &[data-tone='info'] > [data-empty-tortilla-component-name='progress'] {
+    --_et-fill: var(--et-info);
+  }
+  &[data-size='sm'] > [data-empty-tortilla-component-name='progress'] {
+    --_et-size: calc(var(--et-track-size) / 2);
+  }
+  &[data-size='lg'] > [data-empty-tortilla-component-name='progress'] {
+    --_et-size: calc(var(--et-track-size) * 1.5);
+  }
+}
+
+[data-empty-tortilla-component-name='progress'] {
+  /* What the tones and sizes above change. */
+  --_et-fill: var(--et-fill-bg);
+  --_et-size: var(--et-track-size);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--et-label-gap);
+  min-inline-size: 0;
+
+  > [data-part='label'] {
+    color: var(--et-label-fg);
+    font-family: var(--et-label-font, inherit);
+    font-size: var(--et-label-font-size);
+    font-weight: var(--et-label-font-weight);
+    line-height: var(--et-leading-tight);
+    letter-spacing: var(--et-label-tracking);
+    text-transform: var(--et-label-transform);
+  }
+  /* Room at the end of the label's line for the percentage. */
+  &[data-state='determinate'] > [data-part='label'] {
+    padding-inline-end: 5ch;
+  }
+
+  > [data-part='track'] {
+    position: relative;
+    block-size: var(--_et-size);
+    border: var(--et-track-border);
+    border-radius: var(--et-track-radius);
+    background: var(--et-track-bg);
+    /* Fills are all a bar is, and forced-colors mode drops fills: these edges are what it
+       keeps (the bar's is as thick as the bar). */
+    outline: var(--et-border-width) solid transparent;
+    outline-offset: calc(var(--et-border-width) * -1);
+  }
+  > [data-part='label'] + [data-part='track'][data-state='determinate']::after {
+    content: attr(data-percent) '%';
+    position: absolute;
+    inset-block-end: calc(100% + var(--et-label-gap));
+    inset-inline-end: 0;
+    color: var(--et-progress-value-fg, var(--et-fg-subtle));
+    font-size: var(--et-label-font-size);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--et-leading-tight);
+  }
+
+  > [data-part='track'] > [data-part='bar'] {
+    block-size: 100%;
+    border-radius: inherit;
+    background: var(--_et-fill);
+    outline: calc(var(--_et-size) / 2) solid transparent;
+    outline-offset: calc(var(--_et-size) / -2);
+    /* The component sets `width`. */
+    transition: width var(--et-duration-slow) var(--et-ease);
+  }
+  /* Nothing to draw at zero: the edge kept for forced colours would show as a dot. */
+  > [data-part='track'][data-percent='0'] > [data-part='bar'] {
+    outline: 0;
+  }
+
+  /* No value yet. The bar is as wide as the track and clips; the fill is its ::before, two
+     fifths of the track, crossing from the start to the end. */
+  > [data-part='track'] > [data-part='bar'][data-state='indeterminate'] {
+    overflow: hidden;
+    outline: 0;
+    background: none;
+
+    &::before {
+      content: '';
+      display: block;
+      inline-size: 40%;
+      block-size: 100%;
+      border-radius: inherit;
+      background: var(--_et-fill);
+      outline: calc(var(--_et-size) / 2) solid transparent;
+      outline-offset: calc(var(--_et-size) / -2);
+      /* A bar that stands still would read as a value (40%), so this is not timed by the
+         contract's durations, which reduced motion sets to nothing: it keeps its own time. */
+      animation: et-progress-slide var(--et-progress-duration, 1.6s)
+        var(--et-progress-ease, cubic-bezier(0.2, 0, 0, 1)) infinite;
+    }
+    &:dir(rtl)::before {
+      animation-name: et-progress-slide-rtl;
+    }
+    /* Reduced motion: still crossing, three times slower. */
+    @media (prefers-reduced-motion: reduce) {
+      &::before {
+        animation-duration: calc(var(--et-progress-duration, 1.6s) * 3);
+      }
+    }
+  }
+}
+
+@keyframes et-progress-slide {
+  from {
+    translate: -100% 0;
+  }
+  to {
+    translate: 250% 0;
+  }
+}
+@keyframes et-progress-slide-rtl {
+  from {
+    translate: 100% 0;
+  }
+  to {
+    translate: -250% 0;
+  }
+}

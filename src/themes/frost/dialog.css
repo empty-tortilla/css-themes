@@ -1,0 +1,25 @@
+/* A dialog is the largest pane, and light catches its top corner as it does a card's. A modal
+   one needs no blur of its own: the overlay has already put the page out of focus behind
+   it. One that leaves the page as it is blurs what it covers itself, and takes the tinted
+   pane a menu has, so that its words are never read over the page's; while a dialog opened
+   from inside it is open, it lets go of that blur, which would hold the second dialog's
+   overlay inside the first. */
+[data-empty-tortilla-component-name='dialog'] > [data-part='overlay'] > [data-part='panel'] {
+  --_et-light: radial-gradient(
+    100% 60% at 0% 0%,
+    light-dark(rgb(255 255 255 / 0.55), rgb(255 255 255 / 0.09)),
+    transparent 60%
+  );
+
+  background: var(--_et-light), var(--et-modal-bg);
+
+  &[data-modal='false'] {
+    background: var(--_et-light), var(--et-theme-pane);
+    backdrop-filter: var(--et-theme-blur);
+  }
+  &[data-modal='false']:has(
+      [data-empty-tortilla-component-name='dialog'] > [data-part='overlay']:not([hidden])
+    ) {
+    backdrop-filter: none;
+  }
+}

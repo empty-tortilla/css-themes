@@ -1,0 +1,12 @@
+/* Joined buttons stay joined: none hops out of the row when pointed at, and the primary one
+   wears no sparkle (it would sit on a joint). Pressed, they still squish. */
+[data-empty-tortilla-component-name='button-group'] {
+  empty-tortilla-button
+    > [data-empty-tortilla-component-name='button'][data-state='default']:hover {
+    animation: none;
+    translate: none;
+  }
+  empty-tortilla-button[data-variant] > [data-empty-tortilla-component-name='button']::after {
+    content: none;
+  }
+}

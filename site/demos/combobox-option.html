@@ -1,0 +1,76 @@
+<section class="demo-section demo-room tall">
+  <h2 class="demo-title">Options written as tags</h2>
+  <div class="demo-row start">
+    <empty-tortilla-combobox
+      id="demo-combobox-option-salsa"
+      class="demo-narrow"
+      label="Salsa"
+      placeholder="Search salsas"
+      value="macha"
+    >
+      <empty-tortilla-combobox-option
+        value="verde"
+        label="Salsa verde"
+      ></empty-tortilla-combobox-option>
+      <empty-tortilla-combobox-option
+        value="roja"
+        label="Salsa roja"
+      ></empty-tortilla-combobox-option>
+      <empty-tortilla-combobox-option
+        value="macha"
+        label="Salsa macha"
+      ></empty-tortilla-combobox-option>
+      <empty-tortilla-combobox-option
+        value="habanero"
+        label="Habanero"
+        disabled
+      ></empty-tortilla-combobox-option>
+      <empty-tortilla-combobox-option value="pico">Pico de gallo</empty-tortilla-combobox-option>
+    </empty-tortilla-combobox>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">In groups</h2>
+  <div class="demo-row start">
+    <empty-tortilla-combobox
+      class="demo-narrow"
+      label="Drink"
+      placeholder="Search drinks"
+      helper-text="Options that share a group are listed under its name."
+    >
+      <empty-tortilla-combobox-option
+        value="horchata"
+        label="Horchata"
+        group="Aguas frescas"
+      ></empty-tortilla-combobox-option>
+      <empty-tortilla-combobox-option
+        value="jamaica"
+        label="Jamaica"
+        group="Aguas frescas"
+      ></empty-tortilla-combobox-option>
+      <empty-tortilla-combobox-option
+        value="tamarindo"
+        label="Tamarindo"
+        group="Aguas frescas"
+      ></empty-tortilla-combobox-option>
+      <empty-tortilla-combobox-option
+        value="cola"
+        label="Mexican cola"
+        group="Bottles"
+      ></empty-tortilla-combobox-option>
+      <empty-tortilla-combobox-option
+        value="mineral"
+        label="Mineral water"
+        group="Bottles"
+      ></empty-tortilla-combobox-option>
+    </empty-tortilla-combobox>
+  </div>
+</section>
+<script type="module">
+  // Opened once its options are read, so the field shows the one that is picked.
+  const salsa = document.getElementById('demo-combobox-option-salsa');
+  await customElements.whenDefined('empty-tortilla-combobox');
+  await salsa.componentOnReady?.();
+  salsa.open = true;
+</script>

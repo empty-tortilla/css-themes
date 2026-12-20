@@ -1,0 +1,53 @@
+<section class="demo-section">
+  <h2 class="demo-title">
+    Read from the page's headings; the section in view is marked as the page scrolls
+  </h2>
+  <div class="demo-row start">
+    <empty-tortilla-table-of-contents
+      class="demo-narrow"
+      content="#demo-table-of-contents-article"
+      levels="3,4"
+      aria-labelledby="demo-table-of-contents-label"
+    >
+      <strong slot="label" id="demo-table-of-contents-label">On this page</strong>
+    </empty-tortilla-table-of-contents>
+    <article id="demo-table-of-contents-article" class="demo-stack demo-narrow">
+      <h3 style="margin: 0">Tacos al pastor</h3>
+      <p class="demo-text">Pork shoulder, marinated overnight and carved from the trompo.</p>
+      <h4 style="margin: 0">The marinade</h4>
+      <p class="demo-text">Guajillo and ancho chillies, achiote, vinegar and pineapple juice.</p>
+      <h4 style="margin: 0">On the trompo</h4>
+      <p class="demo-text">Stacked thin, with an onion below and a pineapple on top.</p>
+      <h3 style="margin: 0">Salsas</h3>
+      <p class="demo-text">Made every morning, before the doors open.</p>
+      <h4 style="margin: 0">Salsa verde</h4>
+      <p class="demo-text">Tomatillos, serranos, cilantro and a little raw onion.</p>
+      <h3 style="margin: 0">To serve</h3>
+      <p class="demo-text">Two tortillas each, onion, cilantro, and a wedge of lime.</p>
+    </article>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Entries given by the page, three levels deep, with the active one set</h2>
+  <empty-tortilla-table-of-contents
+    id="demo-table-of-contents-items"
+    class="demo-narrow"
+    manual-active
+    active-id="demo-toc-fryer"
+    aria-label="The kitchen handbook"
+  ></empty-tortilla-table-of-contents>
+</section>
+
+<script type="module">
+  document.getElementById('demo-table-of-contents-items').items = [
+    { id: 'demo-toc-opening', text: 'Opening the kitchen', level: 2 },
+    { id: 'demo-toc-stations', text: 'Stations', level: 2 },
+    { id: 'demo-toc-grill', text: 'The grill', level: 3 },
+    { id: 'demo-toc-fryer', text: 'The fryer', level: 3 },
+    { id: 'demo-toc-oil', text: 'Changing the oil', level: 4 },
+    { id: 'demo-toc-churros', text: 'Churros, and why they wait for the last minute', level: 4 },
+    { id: 'demo-toc-bar', text: 'The bar', level: 3 },
+    { id: 'demo-toc-closing', text: 'Closing down', level: 2 },
+  ];
+</script>

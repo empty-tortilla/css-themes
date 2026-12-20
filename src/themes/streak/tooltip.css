@@ -1,0 +1,12 @@
+/* A tooltip is a speech bubble: white, edged, on a shelf, with a tail. The tail is the
+   shared arrow (a square turned 45 degrees, half behind the bubble) drawn half as large
+   again, its edge thinned by as much, so it matches the bubble's two pixels and pokes out
+   from it as a tail does. */
+empty-tortilla-tooltip
+  > empty-tortilla-popover
+  > [data-empty-tortilla-component-name='popover']
+  > [data-part='panel']
+  > [data-part='arrow'] {
+  border-width: calc(2px / 1.6);
+  scale: 1.6;
+}

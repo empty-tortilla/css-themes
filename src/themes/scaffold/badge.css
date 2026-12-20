@@ -1,0 +1,11 @@
+/* A badge is small, bold and solid: the tone's fill with its text, and grey when it has no
+   tone. `data-variant="soft"` still asks for the tint, and ghost for the outline. */
+empty-tortilla-badge:not([data-variant]) > [data-empty-tortilla-component-name='badge'] {
+  --_et-bg: var(--_et-fill);
+  --_et-fg: var(--_et-on-fill);
+}
+
+[data-empty-tortilla-component-name='badge'] {
+  --_et-fill: var(--et-theme-secondary);
+  --_et-on-fill: var(--et-theme-on-secondary);
+}

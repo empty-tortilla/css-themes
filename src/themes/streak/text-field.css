@@ -1,0 +1,19 @@
+/* The field's ledge: the bottom border takes the ledge's colour, so with the shadow under it
+   the box stands on one thick, darker edge. Focused, edge and ledge are sky blue; invalid,
+   the ledge is red under the red edge. */
+[data-empty-tortilla-component-name='text-field'] [data-part='input-wrapper'] {
+  border-block-end-color: var(--et-theme-ledge);
+
+  &[data-state='default']:hover,
+  &[data-state='invalid']:hover {
+    border-block-end-color: var(--et-theme-ledge);
+  }
+  &:focus-within {
+    border-block-end-color: var(--et-theme-sky-ledge);
+  }
+  &[data-state='invalid'],
+  &[data-state='invalid']:hover {
+    border-block-end-color: var(--et-theme-red-ledge);
+    box-shadow: 0 var(--et-theme-lip) 0 var(--et-theme-red-ledge);
+  }
+}

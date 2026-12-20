@@ -1,0 +1,10 @@
+/* A dropzone is a tray pressed into the clay, ringed with dashes so it reads as a place to
+   drop things (a field here has no edge of its own). */
+[data-empty-tortilla-component-name='file-upload'] [data-part='dropzone'] {
+  border-color: var(--et-line-strong);
+  box-shadow: var(--et-theme-well);
+
+  &[data-state='default']:hover {
+    border-color: var(--et-accent);
+  }
+}

@@ -1,0 +1,26 @@
+/* The search box stands in a grey band ruled off from the results, as a dialog's title does
+   (dialog.css). The band is painted on the panel behind the box (the wrappers between them
+   draw no box), so the box keeps its own edge and ring. */
+[data-empty-tortilla-component-name='command-palette']
+  > empty-tortilla-dialog
+  > [data-empty-tortilla-component-name='dialog']
+  > [data-part='overlay']
+  > [data-part='panel'] {
+  --_et-band: calc(
+    var(--_et-inset) * 2 + var(--et-command-palette-input-height, var(--et-control-height-lg))
+  );
+
+  background-image: linear-gradient(
+    var(--et-theme-band) 0 var(--_et-band),
+    var(--et-line) var(--_et-band) calc(var(--_et-band) + 1px),
+    transparent calc(var(--_et-band) + 1px)
+  );
+  background-repeat: no-repeat;
+
+  > empty-tortilla-focus-trap
+    > [data-empty-tortilla-component-name='focus-trap']
+    > div
+    > [data-part='input-wrapper'] {
+    margin-block-end: calc(var(--_et-inset) + 1px);
+  }
+}

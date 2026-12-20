@@ -1,0 +1,18 @@
+/* The header is the black bar in both schemes; under the pointer a heading that sorts is
+   underlined, as words are everywhere here, rather than recoloured.
+
+   The bar is the header's alone: a footer (totals, a pager) is a grey block under the rows,
+   its words in the ink colour, so the pager's dark buttons stand out on it. */
+[data-empty-tortilla-component-name='data-table-primitive']
+  > [data-part='wrapper']
+  > [data-part='table'] {
+  > thead > tr > th > button:not([data-part]):hover {
+    text-decoration: underline 2px;
+    text-underline-offset: 0.25em;
+  }
+  > tfoot > tr > :is(td, th) {
+    border-block-start-color: transparent;
+    background: var(--et-muted);
+    color: var(--et-fg);
+  }
+}

@@ -1,0 +1,13 @@
+/* A card's header is a pale yellow band with a row of teal teeth biting down into the ink
+   line under it; the title is set in the display face. */
+[data-empty-tortilla-component-name='card'] > [data-part='header'] {
+  padding-block-end: calc(
+    var(--et-card-band-padding, calc(var(--et-card-padding) * 0.75)) + 0.5rem
+  );
+  border-start-start-radius: inherit;
+  border-start-end-radius: inherit;
+  background:
+    conic-gradient(from -45deg at 50% 100%, var(--et-theme-teal) 90deg, transparent 0) 0 100% /
+      0.75rem 0.375rem repeat-x,
+    var(--et-theme-band);
+}

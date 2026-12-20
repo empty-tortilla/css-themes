@@ -1,0 +1,22 @@
+/* A floating panel is a small window, as a chat window is: its bar is white under a
+   hairline, the title bold at the start (not centred, as a dialog's is: dialog.css), and
+   the close button a grey circle. */
+[data-empty-tortilla-component-name='floating-panel']
+  > empty-tortilla-dialog
+  > [data-empty-tortilla-component-name='dialog']
+  > [data-part='overlay']
+  > [data-part='panel']
+  > empty-tortilla-focus-trap
+  > [data-empty-tortilla-component-name='focus-trap']
+  > [data-part='header'] {
+  min-block-size: 3rem;
+  padding: var(--et-space-1) var(--et-space-2);
+
+  > [data-part='title'] {
+    font-size: var(--et-text-md);
+    text-align: start;
+  }
+  > [data-part='title']:has(+ [data-part='close-button']) {
+    padding-inline-start: var(--et-space-1);
+  }
+}

@@ -1,0 +1,8 @@
+/* Where the reader is, told by more than the accent: the entry's stretch of the rule is
+   three times as thick. It grows into the entry's padding, so the text does not move. */
+[data-empty-tortilla-component-name='table-of-contents'] [data-part='link'][data-state='active'] {
+  border-inline-start-width: calc(var(--_et-line) * 3);
+  padding-inline-start: calc(
+    var(--et-space-3) + var(--_et-depth) * var(--_et-indent) - var(--_et-line) * 2
+  );
+}

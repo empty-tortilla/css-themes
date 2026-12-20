@@ -1,0 +1,31 @@
+/* The built-in trigger is a button, and fills as one: the plain one grey with white words,
+   soft one blue, under the pointer and while its menu is open. */
+[data-empty-tortilla-component-name='dropdown-menu']:not([data-variant])
+  > empty-tortilla-popover
+  > [data-empty-tortilla-component-name='popover']
+  > [data-part='trigger']
+  > [data-part='trigger-button'] {
+  --_et-hover-bg: var(--et-theme-secondary);
+  --_et-hover-fg: var(--et-theme-on-secondary);
+  --_et-active-bg: var(--et-theme-secondary-hover);
+
+  &[data-state='open'] {
+    color: var(--et-theme-on-secondary);
+  }
+}
+
+[data-empty-tortilla-component-name='dropdown-menu'][data-variant='soft']
+  > empty-tortilla-popover
+  > [data-empty-tortilla-component-name='popover']
+  > [data-part='trigger']
+  > [data-part='trigger-button'] {
+  --_et-hover-bg: var(--et-accent);
+  --_et-hover-fg: var(--et-on-accent);
+  --_et-hover-border-color: var(--et-accent);
+  --_et-active-bg: var(--et-button-primary-active-bg);
+
+  &[data-state='open'] {
+    border-color: var(--et-accent);
+    color: var(--et-on-accent);
+  }
+}

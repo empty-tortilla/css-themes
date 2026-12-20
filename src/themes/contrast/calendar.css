@@ -1,0 +1,6 @@
+/* A day of the month before or after is set in italic: at 7:1 like the others, its slant is
+   what tells it from the month on view. */
+[data-empty-tortilla-component-name='calendar']
+  [data-part='day-button'][data-outside-month='true'] {
+  font-style: italic;
+}

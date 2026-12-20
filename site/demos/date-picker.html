@@ -1,0 +1,121 @@
+<section class="demo-section demo-room tall" style="min-block-size: 35rem">
+  <h2 class="demo-title">Open</h2>
+  <div class="demo-row start">
+    <empty-tortilla-date-picker
+      class="demo-narrow"
+      label="Pickup day"
+      value="2026-03-18"
+      default-open
+    >
+      <empty-tortilla-icon slot="icon" icon="lucide:calendar" size="16"></empty-tortilla-icon>
+    </empty-tortilla-date-picker>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Typed, segmented, a range</h2>
+  <div class="demo-grid">
+    <empty-tortilla-date-picker
+      label="Delivery"
+      placeholder="Pick a date"
+      helper-text="Orders open thirty days ahead."
+    ></empty-tortilla-date-picker>
+    <empty-tortilla-date-picker
+      label="Birthday"
+      input-mode="segmented"
+      value="1994-09-16"
+      helper-text="Each part is typed or stepped on its own."
+    ></empty-tortilla-date-picker>
+    <empty-tortilla-date-picker
+      label="Holiday closure"
+      range
+      number-of-months="2"
+      value="2026-12-24/2027-01-04"
+      helper-text="Two months, side by side when there is room."
+    >
+      <empty-tortilla-icon slot="icon" icon="lucide:calendar-range" size="16"></empty-tortilla-icon>
+    </empty-tortilla-date-picker>
+    <empty-tortilla-date-picker label="Staff leave" input-mode="segmented" range>
+      <empty-tortilla-icon slot="icon" icon="lucide:calendar-range" size="16"></empty-tortilla-icon>
+    </empty-tortilla-date-picker>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">States</h2>
+  <div class="demo-grid">
+    <empty-tortilla-date-picker
+      label="Invalid"
+      value="2026-01-01"
+      invalid
+      error-text="We are closed on New Year's Day."
+    ></empty-tortilla-date-picker>
+    <empty-tortilla-date-picker
+      label="Read-only"
+      value="2026-05-05"
+      readonly
+    ></empty-tortilla-date-picker>
+    <empty-tortilla-date-picker
+      label="Disabled"
+      value="2026-05-05"
+      disabled
+    ></empty-tortilla-date-picker>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Sizes</h2>
+  <div class="demo-grid">
+    <empty-tortilla-date-picker
+      data-size="sm"
+      label="Small"
+      value="2026-05-05"
+    ></empty-tortilla-date-picker>
+    <empty-tortilla-date-picker label="Medium" value="2026-05-05"></empty-tortilla-date-picker>
+    <empty-tortilla-date-picker
+      data-size="lg"
+      label="Large"
+      value="2026-05-05"
+    ></empty-tortilla-date-picker>
+  </div>
+</section>
+
+<section class="demo-section demo-room tall" style="min-block-size: 38rem">
+  <h2 class="demo-title">Date and time, with a footer</h2>
+  <div class="demo-row start">
+    <empty-tortilla-date-picker
+      id="demo-date-picker-time"
+      class="demo-narrow"
+      label="Catering starts"
+      show-time
+      view-selector
+      hour-cycle="24"
+      minute-step="5"
+      value="2026-03-18T14:30"
+    >
+      <empty-tortilla-icon slot="icon" icon="lucide:calendar-clock" size="16"></empty-tortilla-icon>
+      <empty-tortilla-button
+        slot="footer"
+        data-variant="ghost"
+        data-size="sm"
+        label="Clear"
+      ></empty-tortilla-button>
+      <empty-tortilla-button
+        slot="footer"
+        data-variant="primary"
+        data-size="sm"
+        label="Done"
+      ></empty-tortilla-button>
+    </empty-tortilla-date-picker>
+  </div>
+</section>
+<script type="module">
+  // Opened once it is on the page, so the time columns scroll to the time that is set.
+  const picker = document.getElementById('demo-date-picker-time');
+  await customElements.whenDefined('empty-tortilla-date-picker');
+  await picker.componentOnReady?.();
+  picker.open = true;
+  const [clear, done] = picker.querySelectorAll('[slot="footer"]');
+  clear.addEventListener('click', () => (picker.value = null));
+  done.addEventListener('click', () => (picker.open = false));
+</script>

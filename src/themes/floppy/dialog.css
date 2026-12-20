@@ -1,0 +1,86 @@
+/* A dialog is a window. Its header is the drag bar across the top, inside the window's edge:
+   lines in the bar's pen, the title on a patch of plain bar, the close box at the start (a
+   raised square with a dot in it) and the stacking box at the end (two overlapping squares,
+   drawn: there is nothing behind it to send this window to). Alert dialogs, sheets
+   and floating panels are this component, so they get the same bar. */
+[data-empty-tortilla-component-name='dialog']
+  > [data-part='overlay']
+  > [data-part='panel']
+  > empty-tortilla-focus-trap
+  > [data-empty-tortilla-component-name='focus-trap'] {
+  > [data-part='header'] {
+    /* The boxes' size, and the pen their lines are drawn in. */
+    --_et-box-w: 1.5rem;
+    --_et-box-h: 1.25rem;
+    --_et-line: var(--et-theme-bar-fg);
+
+    align-items: center;
+    gap: var(--et-space-2);
+    min-block-size: calc(var(--_et-box-h) + 0.5rem);
+    /* Out to the window's edge, less the edge: two pixels at the top, one at the sides. */
+    margin: calc(2px - var(--et-modal-padding)) calc(1px - var(--et-modal-padding))
+      var(--et-space-4);
+    padding: 0.25rem 0;
+    background: var(--et-theme-bar);
+    color: var(--et-theme-bar-fg);
+
+    > [data-part='title'] {
+      flex: 0 1 auto;
+      padding-inline: var(--et-space-2);
+      background: var(--et-theme-bar-fill);
+    }
+
+    > [data-part='close-button'] {
+      order: -1;
+      inline-size: var(--_et-box-w);
+      block-size: var(--_et-box-h);
+      margin: 0;
+      background: var(--et-theme-bar-fill);
+      box-shadow: var(--et-theme-raised);
+      color: var(--_et-line);
+
+      &:hover {
+        background: var(--et-theme-bar-fill);
+        color: var(--_et-line);
+      }
+      &:active {
+        background: var(--et-theme-select);
+        box-shadow: var(--et-theme-pressed);
+        color: var(--et-theme-on-select);
+      }
+      /* The close box's mark: a small square, outlined, with a dot in it. */
+      > slot-fb:not([hidden]) {
+        inline-size: 0.5625rem;
+        block-size: 0.75rem;
+        background:
+          linear-gradient(currentColor, currentColor) 50% 50% / 3px 4px no-repeat,
+          linear-gradient(var(--et-theme-paper), var(--et-theme-paper)) 50% 50% / 7px 8px no-repeat,
+          currentColor;
+        clip-path: none;
+      }
+    }
+
+    /* The stacking box: the square behind outlined, the square in front filled with white. */
+    &::after {
+      content: '';
+      flex: none;
+      inline-size: var(--_et-box-w);
+      block-size: var(--_et-box-h);
+      margin-inline-start: auto;
+      background:
+        linear-gradient(#ffffff, #ffffff) right 5px bottom 5px / 7px 5px no-repeat,
+        linear-gradient(var(--_et-line), var(--_et-line)) right 4px bottom 3px / 9px 9px no-repeat,
+        linear-gradient(var(--et-theme-bar-fill), var(--et-theme-bar-fill)) left 5px top 5px / 7px
+          5px no-repeat,
+        linear-gradient(var(--_et-line), var(--_et-line)) left 4px top 3px / 9px 9px no-repeat,
+        var(--et-theme-bar-fill);
+      box-shadow: var(--et-theme-raised);
+      pointer-events: none;
+    }
+  }
+
+  /* Under a drag bar the description is the window's first line, not the title's second. */
+  > [data-part='header'] + [data-part='description'] {
+    margin-block-start: 0;
+  }
+}

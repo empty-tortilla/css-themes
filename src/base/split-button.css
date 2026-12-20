@@ -1,0 +1,264 @@
+/* Split button: an action, and beside it a caret that opens a menu of related ones. It is
+   three components the library composes, each with its own stylesheet:
+
+     empty-tortilla-split-button
+       empty-tortilla-button-group[…component-name="split-button"]   the outer element
+         [button-group]                    role="group"
+           [data-part="action"]
+             empty-tortilla-button         the action (button.css)
+           [data-part="menu"]
+             empty-tortilla-dropdown-menu  the caret, its panel and the menu (dropdown-menu.css);
+                                           the caret is its `trigger-button`, rendered empty, or
+                                           whatever the page slots as `trigger`
+
+   Here is only what the pairing adds: the two halves are one control (their borders overlap,
+   the corners that meet are square, both are as tall as the taller), and one `data-variant`
+   on the tag dresses both.
+
+   On the tag:
+     data-variant="primary | soft | ghost | danger"   as on a button (none: the secondary one)
+     data-size="sm | lg" */
+empty-tortilla-split-button {
+  display: inline-block;
+  max-inline-size: 100%;
+  vertical-align: middle;
+
+  /* Neither half carries the tag's `data-variant`: the private values that button.css and
+     dropdown-menu.css read are set from here, on the action and on the caret alike. The
+     caret is named by the whole path dropdown-menu.css names it by, so these win over the
+     values it starts from.
+
+     A disabled half takes them with less weight (the second and third selectors, `:where`):
+     just enough to win over the values it starts from, so a theme's look for a disabled
+     button, or a disabled menu button, wins over the variant's colours, as it does on a
+     button alone. */
+  &[data-variant='primary']
+    :is(
+      [data-empty-tortilla-component-name='button']:where(:not([data-state='disabled'])),
+      [data-empty-tortilla-component-name='dropdown-menu']
+        > empty-tortilla-popover
+        > [data-empty-tortilla-component-name='popover']
+        > [data-part='trigger']
+        > [data-part='trigger-button']:where(:not(:disabled))
+    ),
+  &[data-variant='primary']
+    :where([data-empty-tortilla-component-name='button'][data-state='disabled']),
+  &:where([data-variant='primary'])
+    [data-empty-tortilla-component-name='dropdown-menu']
+    > empty-tortilla-popover
+    > [data-empty-tortilla-component-name='popover']
+    > [data-part='trigger']
+    > [data-part='trigger-button']:where(:disabled) {
+    --_et-bg: var(--et-button-primary-bg);
+    --_et-fg: var(--et-button-primary-fg);
+    --_et-border-color: var(--et-button-primary-border-color);
+    --_et-shadow: var(--et-button-primary-shadow);
+    --_et-hover-bg: var(--et-button-primary-hover-bg);
+    --_et-hover-fg: var(--et-button-primary-hover-fg, var(--et-button-primary-fg));
+    --_et-hover-border-color: var(--et-button-primary-border-color);
+    --_et-hover-shadow: var(--et-button-primary-hover-shadow);
+    --_et-active-bg: var(--et-button-primary-active-bg);
+    --_et-active-fg: var(--et-button-primary-active-fg, var(--_et-hover-fg));
+    --_et-active-shadow: var(--et-button-primary-active-shadow);
+  }
+  &[data-variant='danger']
+    :is(
+      [data-empty-tortilla-component-name='button']:where(:not([data-state='disabled'])),
+      [data-empty-tortilla-component-name='dropdown-menu']
+        > empty-tortilla-popover
+        > [data-empty-tortilla-component-name='popover']
+        > [data-part='trigger']
+        > [data-part='trigger-button']:where(:not(:disabled))
+    ),
+  &[data-variant='danger']
+    :where([data-empty-tortilla-component-name='button'][data-state='disabled']),
+  &:where([data-variant='danger'])
+    [data-empty-tortilla-component-name='dropdown-menu']
+    > empty-tortilla-popover
+    > [data-empty-tortilla-component-name='popover']
+    > [data-part='trigger']
+    > [data-part='trigger-button']:where(:disabled) {
+    --_et-bg: var(--et-button-danger-bg);
+    --_et-fg: var(--et-button-danger-fg);
+    --_et-border-color: var(--et-button-danger-border-color);
+    --_et-shadow: var(--et-button-danger-shadow);
+    --_et-hover-bg: var(--et-button-danger-hover-bg);
+    --_et-hover-fg: var(--et-button-danger-hover-fg, var(--et-button-danger-fg));
+    --_et-hover-border-color: var(--et-button-danger-border-color);
+    --_et-hover-shadow: var(--et-button-danger-hover-shadow);
+    --_et-active-bg: var(--et-button-danger-hover-bg);
+    --_et-active-fg: var(--_et-hover-fg);
+    --_et-active-shadow: var(--et-button-danger-active-shadow);
+  }
+  &[data-variant='soft']
+    :is(
+      [data-empty-tortilla-component-name='button']:where(:not([data-state='disabled'])),
+      [data-empty-tortilla-component-name='dropdown-menu']
+        > empty-tortilla-popover
+        > [data-empty-tortilla-component-name='popover']
+        > [data-part='trigger']
+        > [data-part='trigger-button']:where(:not(:disabled))
+    ),
+  &[data-variant='soft']
+    :where([data-empty-tortilla-component-name='button'][data-state='disabled']),
+  &:where([data-variant='soft'])
+    [data-empty-tortilla-component-name='dropdown-menu']
+    > empty-tortilla-popover
+    > [data-empty-tortilla-component-name='popover']
+    > [data-part='trigger']
+    > [data-part='trigger-button']:where(:disabled) {
+    --_et-bg: var(--et-button-soft-bg);
+    --_et-fg: var(--et-button-soft-fg);
+    --_et-border-color: var(--et-button-soft-border-color);
+    --_et-hover-bg: var(--et-button-soft-hover-bg);
+    --_et-hover-fg: var(--et-button-soft-hover-fg, var(--et-button-soft-fg));
+    --_et-hover-border-color: var(--et-button-soft-border-color);
+    --_et-active-bg: var(--et-button-soft-hover-bg);
+    --_et-active-fg: var(--_et-hover-fg);
+  }
+  /* Soft's shadows: on the action with no more weight than the button's own (button.css),
+     so a theme's rule for a state (a glow on focus) still reaches them. */
+  &:where([data-variant='soft']) button[data-empty-tortilla-component-name='button'],
+  &:where([data-variant='soft'])
+    [data-empty-tortilla-component-name='dropdown-menu']
+    > empty-tortilla-popover
+    > [data-empty-tortilla-component-name='popover']
+    > [data-part='trigger']
+    > [data-part='trigger-button'] {
+    --_et-shadow: var(--et-button-soft-shadow);
+    --_et-hover-shadow: var(--et-button-soft-hover-shadow);
+    --_et-active-shadow: var(--et-button-soft-active-shadow);
+  }
+  &[data-variant='ghost']
+    :is(
+      [data-empty-tortilla-component-name='button']:where(:not([data-state='disabled'])),
+      [data-empty-tortilla-component-name='dropdown-menu']
+        > empty-tortilla-popover
+        > [data-empty-tortilla-component-name='popover']
+        > [data-part='trigger']
+        > [data-part='trigger-button']:where(:not(:disabled))
+    ),
+  &[data-variant='ghost']
+    :where([data-empty-tortilla-component-name='button'][data-state='disabled']),
+  &:where([data-variant='ghost'])
+    [data-empty-tortilla-component-name='dropdown-menu']
+    > empty-tortilla-popover
+    > [data-empty-tortilla-component-name='popover']
+    > [data-part='trigger']
+    > [data-part='trigger-button']:where(:disabled) {
+    --_et-bg: transparent;
+    --_et-fg: var(--et-button-ghost-fg);
+    --_et-border-color: transparent;
+    --_et-shadow: none;
+    --_et-hover-bg: var(--et-button-ghost-hover-bg);
+    --_et-hover-fg: var(--et-button-ghost-hover-fg, var(--et-button-ghost-fg));
+    --_et-hover-border-color: transparent;
+    --_et-hover-shadow: none;
+    --_et-active-bg: var(--et-button-active-bg);
+    --_et-active-fg: var(--et-button-active-fg, var(--_et-hover-fg));
+    --_et-active-shadow: none;
+    /* Disabled, it keeps no plate and no edge, whatever a theme gives a disabled button. */
+    --_et-disabled-bg: transparent;
+    --_et-disabled-border-color: transparent;
+    --_et-disabled-shadow: none;
+  }
+}
+
+[data-empty-tortilla-component-name='split-button'] {
+  display: block;
+
+  > [data-empty-tortilla-component-name='button-group'] {
+    display: flex;
+    align-items: stretch;
+
+    /* Given a width, the action takes it and the caret keeps its own. */
+    > [data-part='action'] {
+      display: flex;
+      flex: 1 1 auto;
+      min-inline-size: 0;
+
+      > empty-tortilla-button {
+        display: flex;
+        flex: 1 1 auto;
+        min-inline-size: 0;
+      }
+    }
+    /* The caret's border lies over the action's: one line between them, not two. */
+    > [data-part='menu'] {
+      display: flex;
+      flex: none;
+      margin-inline-start: calc(var(--et-button-border-width) * -1);
+
+      /* Boxes that stretch, all the way down to the caret: it is as tall as the action
+         even when the action holds something taller than a line of text. */
+      > empty-tortilla-dropdown-menu,
+      > empty-tortilla-dropdown-menu > empty-tortilla-popover {
+        display: flex;
+      }
+    }
+  }
+
+  /* The action: the corners that meet the caret are square. Borders overlap, so the half
+     under the pointer, and above it the half with the keyboard's focus, comes forward: its
+     whole border and its ring show. */
+  [data-part='action'] [data-empty-tortilla-component-name='button'] {
+    position: relative;
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
+
+    &:hover {
+      z-index: 1;
+    }
+    &:focus-visible {
+      z-index: 2;
+    }
+  }
+
+  /* The caret: the built-in button, or a button the page slots as `trigger`. It is raised
+     itself and never its wrappers, or the open menu would be held at that level. */
+  [data-part='menu']
+    [data-empty-tortilla-component-name='dropdown-menu']
+    > empty-tortilla-popover
+    > [data-empty-tortilla-component-name='popover'] {
+    display: flex;
+
+    > [data-part='trigger'] {
+      display: flex;
+
+      > [data-part='trigger-button'],
+      [data-empty-tortilla-component-name='button'] {
+        position: relative;
+        border-start-start-radius: 0;
+        border-end-start-radius: 0;
+
+        &:hover {
+          z-index: 1;
+        }
+        &:focus-visible {
+          z-index: 2;
+        }
+      }
+    }
+  }
+}
+
+/* The joint is the one border the halves share. A variant's border is usually transparent,
+   which would leave two fills with nothing between them: the joint takes a share of the
+   label's colour, mixed into the variant's border colour, so a theme that does draw that
+   border keeps it nearly as it is. Under the pointer too, where the caret's own rules paint
+   its whole border again. */
+empty-tortilla-split-button[data-variant]
+  > [data-empty-tortilla-component-name='split-button']
+  [data-part='menu']
+  [data-empty-tortilla-component-name='dropdown-menu']
+  > empty-tortilla-popover
+  > [data-empty-tortilla-component-name='popover']
+  > [data-part='trigger'] {
+  > [data-part='trigger-button'],
+  [data-empty-tortilla-component-name='button'] {
+    &,
+    &:hover:not(:disabled) {
+      border-inline-start-color: color-mix(in srgb, currentColor 30%, var(--_et-border-color));
+    }
+  }
+}

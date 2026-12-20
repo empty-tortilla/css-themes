@@ -1,0 +1,27 @@
+/* Progress is a row of cells: the track is drawn as empty cells, and the fill is cut into the
+   same cells, so the value is counted off a cell at a time. The percentage is in the
+   machine's type. */
+[data-empty-tortilla-component-name='progress'] {
+  --_et-cell: 0.5rem;
+  --_et-gap: 0.1875rem;
+
+  > [data-part='track'] {
+    background: repeating-linear-gradient(
+      90deg,
+      var(--et-track-bg) 0 var(--_et-cell),
+      transparent var(--_et-cell) calc(var(--_et-cell) + var(--_et-gap))
+    );
+  }
+  /* The bar is cut, not what moves in it: the crossing piece lights the cells it passes. */
+  > [data-part='track'] > [data-part='bar'] {
+    mask: repeating-linear-gradient(
+      90deg,
+      #000 0 var(--_et-cell),
+      transparent var(--_et-cell) calc(var(--_et-cell) + var(--_et-gap))
+    );
+  }
+
+  > [data-part='label'] + [data-part='track'][data-state='determinate']::after {
+    font-family: var(--et-font-mono);
+  }
+}

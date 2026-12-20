@@ -1,0 +1,18 @@
+/* A popconfirm asks as an alert does: its question and its words centred, and its answers
+   side by side under them, sharing the width between them. */
+[data-empty-tortilla-component-name='popconfirm']
+  > empty-tortilla-popover
+  > [data-empty-tortilla-component-name='popover']
+  > [data-part='panel']
+  > [data-part='prompt'] {
+  text-align: center;
+
+  > [data-part='actions'] {
+    flex-wrap: nowrap;
+    justify-content: stretch;
+
+    > * {
+      flex: 1 0 auto;
+    }
+  }
+}

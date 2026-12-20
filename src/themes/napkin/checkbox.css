@@ -1,0 +1,20 @@
+/* Checked, the box is highlighted and ticked in one quick stroke that runs out past its top
+   corner, as a tick made in a hurry does. The mark is set off to the upper end; it is still
+   the box's own ::before, so it scales in and out as the shared sheet has it. */
+[data-empty-tortilla-component-name='checkbox'] [data-part='input'] {
+  &::before {
+    translate: 22% -24%;
+  }
+  &:dir(rtl)::before {
+    translate: -22% -24%;
+    scale: -1 1;
+  }
+  &:dir(rtl):not(:checked, :indeterminate)::before {
+    scale: 0;
+  }
+  /* Mixed is a dash across the box, not a tick: it stays in the middle. */
+  &:indeterminate::before {
+    translate: none;
+    inline-size: calc(var(--et-check-size) * 0.6);
+  }
+}

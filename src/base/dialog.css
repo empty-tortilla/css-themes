@@ -1,0 +1,350 @@
+/* Dialog: a panel over the page and the scrim behind it. The one modal shell: a sheet, an
+   alert dialog, a command palette and a floating panel are this component with other props,
+   so what is drawn here is what they start from.
+
+     [dialog]                          no box (`display: contents`)
+       [data-part="trigger-wrapper"]   no box; what the page slots as `trigger`
+       [data-part="overlay"]           the scrim, `hidden` while closed
+         [data-part="panel"]           role="dialog" or "alertdialog"; the modal panel
+           focus-trap                  no box, twice (its tag and its element)
+             [data-part="header"]      `header-start` slot, title, close-button
+             [data-part="description"]
+             the body                  the page's content, and the one part that scrolls: a
+                                       `div` with no `data-part`, or [data-part="body"]
+                                       where the page gave it a class (`body-class`)
+             [data-part="footer"]      the page's actions; always rendered
+
+   On the overlay and the panel: `data-state="open | closing | closed"`, `data-modal="false"`
+   for a dialog that leaves the page usable, and on the panel `data-side="top | right |
+   bottom | left"` for a drawer.
+
+   The parts are reached with child combinators, through the trap: a card or an alert in the
+   body has a header, a title and a footer of its own. A component that composes a dialog
+   changes it through the `--et-modal-*` properties and the `--et-dialog-*` ones below, set
+   on its own root, before it writes these selectors again. */
+empty-tortilla-dialog {
+  /* The trigger stands in the page as if nothing were around it; the rest is out of flow. */
+  display: contents;
+}
+
+[data-empty-tortilla-component-name='dialog'] > [data-part='overlay'] {
+  position: fixed;
+  inset: 0;
+  z-index: var(--et-z-overlay);
+  display: grid;
+  /* One cell the size of the window less the gutter: what the panel's `100%` means. */
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  padding: var(--et-dialog-gutter, var(--et-space-4));
+  overflow: hidden;
+  background: var(--et-overlay);
+  backdrop-filter: var(--et-overlay-backdrop);
+
+  &[hidden] {
+    display: none;
+  }
+  &[data-state='open'] {
+    animation: et-dialog-scrim-in var(--et-duration-slow) var(--et-ease-out);
+  }
+  /* The component keeps the dialog on the page until these have run. */
+  &[data-state='closing'] {
+    animation: et-dialog-scrim-out var(--et-duration) var(--et-ease) forwards;
+  }
+  /* Not modal: nothing is dimmed, and the component lets the pointer through. */
+  &[data-modal='false'] {
+    background: transparent;
+    backdrop-filter: none;
+  }
+
+  > [data-part='panel'] {
+    /* Where it comes from as it opens, and goes back to as it closes. */
+    --_et-from-opacity: 0;
+    --_et-from-translate: 0 var(--et-space-2);
+    --_et-from-scale: 0.98;
+
+    position: relative;
+    z-index: var(--et-z-modal);
+    /* A column: the header and the actions keep their height and their place, and what the
+       page put between them takes the room that is left and scrolls in it. So a scrollbar
+       starts under the header and stops above the actions, inside the panel's edge, and
+       never runs beside a title bar or into a rounded corner. What leaves the panel is cut
+       off with its corners. */
+    display: flex;
+    flex-direction: column;
+    inline-size: min(var(--et-modal-width), 100%);
+    max-block-size: 100%;
+    padding: var(--et-modal-padding);
+    overflow: hidden;
+    border: var(--et-modal-border);
+    border-radius: var(--et-modal-radius);
+    /* It takes focus itself when nothing inside can: a ring would frame the whole panel.
+       Forced-colors mode still shows this one. */
+    outline: var(--et-ring-width) solid transparent;
+    outline-offset: calc(var(--et-ring-width) * -1);
+    background: var(--et-modal-bg);
+    box-shadow: var(--et-modal-shadow);
+    /* What shows through a see-through panel, blurred or not: `--et-modal-backdrop`. */
+    backdrop-filter: var(--et-modal-backdrop);
+    color: var(--et-modal-fg);
+    font-size: var(--et-font-size);
+    line-height: var(--et-leading);
+
+    &[data-state='open'] {
+      animation: et-dialog-in var(--et-duration-slow) var(--et-ease-out);
+    }
+    &[data-state='closing'] {
+      animation: et-dialog-out var(--et-duration) var(--et-ease) forwards;
+    }
+    /* A question to answer reads better narrow. */
+    &[role='alertdialog'] {
+      inline-size: min(var(--et-dialog-alert-width, 24rem), 100%);
+    }
+    /* Not modal: out of the way of the page the reader is still working in. */
+    &[data-modal='false'] {
+      place-self: end;
+    }
+
+    /* Drawers. `data-side` names a physical edge (the component resolves `start` and `end`
+       itself), so the insets, borders and corners here are physical on purpose. A drawer
+       touches its edge of the window: the corners and the border are for the other sides. */
+    &[data-side] {
+      --_et-from-opacity: 1;
+      --_et-from-scale: 1;
+
+      position: absolute;
+      place-self: auto;
+      border: 0;
+    }
+    &[data-side='left'],
+    &[data-side='right'] {
+      top: 0;
+      bottom: 0;
+      inline-size: min(var(--et-dialog-drawer-width, 24rem), calc(100% - var(--et-space-10)));
+      max-block-size: none;
+    }
+    &[data-side='left'] {
+      --_et-from-translate: -100% 0;
+
+      left: 0;
+      border-right: var(--et-modal-border);
+      border-radius: 0 var(--et-modal-radius) var(--et-modal-radius) 0;
+    }
+    &[data-side='right'] {
+      --_et-from-translate: 100% 0;
+
+      right: 0;
+      border-left: var(--et-modal-border);
+      border-radius: var(--et-modal-radius) 0 0 var(--et-modal-radius);
+    }
+    &[data-side='top'],
+    &[data-side='bottom'] {
+      right: 0;
+      left: 0;
+      inline-size: auto;
+      max-block-size: var(--et-dialog-drawer-height, 85%);
+    }
+    &[data-side='top'] {
+      --_et-from-translate: 0 -100%;
+
+      top: 0;
+      border-bottom: var(--et-modal-border);
+      border-radius: 0 0 var(--et-modal-radius) var(--et-modal-radius);
+    }
+    &[data-side='bottom'] {
+      --_et-from-translate: 0 100%;
+
+      bottom: 0;
+      border-top: var(--et-modal-border);
+      border-radius: var(--et-modal-radius) var(--et-modal-radius) 0 0;
+      box-shadow: var(--et-shadow-up);
+    }
+
+    /* The parts, through the trap that draws no box. */
+    > empty-tortilla-focus-trap > [data-empty-tortilla-component-name='focus-trap'] {
+      > [data-part='header'],
+      > [data-part='description'],
+      > [data-part='footer'] {
+        flex: none;
+      }
+
+      /* The body. The library gives it no box (`display: contents`, written on the element)
+         unless the page names a class for it, and a part with no box cannot scroll: this is
+         one of the few `!important` in the package, and it only undoes that.
+
+         It reaches the panel's inner edge on either side, which is where its scrollbar then
+         stands, and keeps the text where the panel's padding had it. A theme that draws a
+         frame inside that edge says how deep with `--et-modal-inset`, and the bar stops
+         short of it; one whose panel is padded by something else than `--et-modal-padding`
+         names the whole distance with `--et-dialog-gutter`. Up and down it has the room of a
+         focus ring, so the ring of a field at its very top is not cut off. */
+      > div:not([data-part]) {
+        display: block !important;
+      }
+      > div:not([data-part]),
+      > [data-part='body'] {
+        --_et-gutter: var(
+          --et-dialog-gutter,
+          calc(var(--et-modal-padding) - var(--et-modal-inset))
+        );
+        --_et-ring-room: calc(var(--et-ring-width) + var(--et-ring-offset));
+
+        flex: 1 1 auto;
+        min-block-size: 0;
+        margin: calc(var(--_et-ring-room) * -1) calc(var(--_et-gutter) * -1);
+        padding: var(--_et-ring-room) var(--_et-gutter);
+        overflow: auto;
+        overscroll-behavior: contain;
+
+        /* The gaps around it are the header's and the footer's: a paragraph at either end
+           of the page's content adds none of its own, as when its margins collapsed. */
+        > :where(:first-child) {
+          margin-block-start: 0;
+        }
+        > :where(:last-child) {
+          margin-block-end: 0;
+        }
+      }
+
+      > [data-part='header'] {
+        display: flex;
+        align-items: flex-start;
+        gap: var(--et-space-3);
+        margin-block-end: var(--et-space-4);
+
+        > [data-part='title'] {
+          flex: 1;
+          min-inline-size: 0;
+          margin: 0;
+          color: inherit;
+          font-family: var(--et-title-font);
+          font-size: var(--et-title-font-size);
+          font-weight: var(--et-title-font-weight);
+          line-height: var(--et-leading-tight);
+          letter-spacing: var(--et-title-tracking);
+          text-transform: var(--et-title-transform);
+          overflow-wrap: anywhere;
+        }
+
+        /* An icon button on the title's first line. Its block margins take back what it is
+           taller than that line by, so it never makes the header taller; at the end it
+           stands a little into the padding, its mark in line with the content's edge. */
+        > [data-part='close-button'] {
+          display: inline-grid;
+          place-items: center;
+          flex: none;
+          inline-size: var(--et-icon-button-size);
+          block-size: var(--et-icon-button-size);
+          margin: 0;
+          margin-block: calc(
+            (var(--et-title-font-size) * var(--et-leading-tight) - var(--et-icon-button-size)) / 2
+          );
+          margin-inline: auto calc(var(--et-space-2) * -1);
+          padding: 0;
+          border: var(--et-icon-button-border);
+          border-radius: var(--et-icon-button-radius);
+          background: var(--et-icon-button-bg);
+          box-shadow: var(--et-icon-button-shadow);
+          color: var(--et-icon-button-fg);
+          font: inherit;
+          line-height: 1;
+          cursor: pointer;
+          transition:
+            background-color var(--et-duration-fast) var(--et-ease),
+            color var(--et-duration-fast) var(--et-ease);
+
+          &:hover {
+            background: var(--et-icon-button-hover-bg);
+            color: var(--et-icon-button-hover-fg);
+          }
+          &:active {
+            background: var(--et-icon-button-active-bg);
+            box-shadow: var(--et-icon-button-active-shadow);
+          }
+          /* With no `close-icon` slotted the component writes a "✕" character, whose weight
+             changes with the font: its box is cut into the mark instead. */
+          > slot-fb:not([hidden]) {
+            display: block;
+            inline-size: calc(var(--et-icon-button-size) * 0.375);
+            block-size: calc(var(--et-icon-button-size) * 0.375);
+            overflow: hidden;
+            background: currentColor;
+            clip-path: polygon(
+              0 8%,
+              8% 0,
+              50% 42%,
+              92% 0,
+              100% 8%,
+              58% 50%,
+              100% 92%,
+              92% 100%,
+              50% 58%,
+              8% 100%,
+              0 92%,
+              42% 50%
+            );
+            font-size: 0;
+
+            /* Forced colours drop fills: the cross keeps one, in the button's text colour. */
+            @media (forced-colors: active) {
+              background: ButtonText;
+              forced-color-adjust: none;
+            }
+          }
+        }
+      }
+
+      > [data-part='description'] {
+        margin: 0 0 var(--et-space-4);
+        color: var(--et-description-fg);
+        font-size: var(--et-description-font-size);
+        line-height: var(--et-leading);
+      }
+      /* Under a header the description is the title's second line. */
+      > [data-part='header'] + [data-part='description'] {
+        margin-block-start: calc(var(--et-space-3) * -1);
+      }
+
+      /* The actions, at the end of the line; the one that confirms comes last. */
+      > [data-part='footer'] {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: var(--et-space-2);
+        margin-block-start: var(--et-space-6);
+
+        &:empty {
+          display: none;
+        }
+      }
+    }
+  }
+}
+
+@keyframes et-dialog-scrim-in {
+  from {
+    background-color: transparent;
+    backdrop-filter: none;
+  }
+}
+@keyframes et-dialog-scrim-out {
+  to {
+    background-color: transparent;
+    backdrop-filter: none;
+  }
+}
+/* `--_et-from-*` are the panel's: a centred dialog rises a little, a drawer slides from its
+   edge. */
+@keyframes et-dialog-in {
+  from {
+    opacity: var(--_et-from-opacity);
+    translate: var(--_et-from-translate);
+    scale: var(--_et-from-scale);
+  }
+}
+@keyframes et-dialog-out {
+  to {
+    opacity: var(--_et-from-opacity);
+    translate: var(--_et-from-translate);
+    scale: var(--_et-from-scale);
+  }
+}

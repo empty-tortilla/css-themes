@@ -1,0 +1,12 @@
+/* The palette is a window with no title: a bare drag bar across its top, above the field. */
+[data-empty-tortilla-component-name='command-palette']
+  > empty-tortilla-dialog
+  > [data-empty-tortilla-component-name='dialog']
+  > [data-part='overlay']
+  > [data-part='panel']::before {
+  content: '';
+  flex: none;
+  block-size: 1.5rem;
+  margin: 2px 1px 0;
+  background: var(--et-theme-bar);
+}

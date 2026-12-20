@@ -1,0 +1,1050 @@
+/* @empty-tortilla/css-themes: the foundation every theme stands on.
+
+   This file is the contract. It names every custom property the component stylesheets read
+   (`--et-*`), gives each a default, and holds the few rules that are not about one component:
+   the page's own background and text, the focus ring nothing is ever without, and motion.
+
+   The defaults are the house theme ("tortilla"): the palette of empty-tortilla.com. Every other
+   theme is a `theme.css` that sets some of these properties again, plus rules of its own for
+   the components it wants to look unlike anybody else's.
+
+   Colours are `light-dark()` pairs, so a theme follows the page's `color-scheme`, and a
+   switch only has to set `data-et-scheme` (or `color-scheme`) on the root: `auto` tracks the
+   operating system, `light` and `dark` pin one.
+
+   Contrast, checked by `pnpm audit:contrast` for every theme in both schemes:
+   - `fg`, `fg-muted`, `fg-subtle` meet 4.5:1 on `bg`, `surface`, `subtle` and `muted`;
+   - `fg` and `fg-muted` meet 4.5:1 on `emphasis`;
+   - every `on-*` meets 4.5:1 on its fill, every `*-fg` on `bg`, `surface` and its `*-soft`;
+   - fills, `ring` and `line-strong` (the edge of a control) meet 3:1 on `bg` and `surface`.
+
+   Where the properties are set. Many are written in terms of others (`--et-button-primary-bg`
+   is `var(--et-accent)`), and a `var()` is worked out on the element that declares it: set
+   `--et-accent` on a <section> and the buttons inside would keep the root's. So the whole list
+   is declared again on any element that carries `data-et-scope`, and there a change to one
+   property reaches everything written in terms of it. The selector has no specificity
+   (`:where`): a `:root { --et-accent: … }` of yours wins wherever it is imported. */
+:where(:root, [data-et-scope]) {
+  /* ── Colour ─────────────────────────────────────────────────────────────────────────── */
+
+  /* Surfaces, back to front. */
+  --et-bg: light-dark(#f3f2ec, #151916); /* the page */
+  --et-surface: light-dark(#ffffff, #1e241f); /* cards, inputs, popups */
+  --et-subtle: light-dark(#f8f7f2, #232a24); /* wells, table headers, code */
+  --et-muted: light-dark(#e8e5da, #2b332c); /* hover, tracks, chips, skeletons */
+  --et-emphasis: light-dark(#dad6c7, #3a433b); /* pressed, neutral selection */
+
+  /* Text. `fg-disabled` is for disabled controls only. */
+  --et-fg: light-dark(#1e241f, #edebe3);
+  --et-fg-muted: light-dark(#474e46, #c9ccc1);
+  --et-fg-subtle: light-dark(#5d645c, #a9ada2);
+  --et-fg-disabled: light-dark(#9a9d92, #6b726a);
+
+  /* Borders: `line` separates, `line-strong` is the 3:1 edge of a control. */
+  --et-line: light-dark(#d5d3c9, #3c443d);
+  --et-line-strong: light-dark(#85887c, #727a70);
+
+  /* Accent: a fill with its text, a text colour for neutral surfaces, a tint. */
+  --et-accent: light-dark(#2f6a4c, #86cba4);
+  --et-accent-hover: light-dark(#234f39, #a9dcc0);
+  --et-on-accent: light-dark(#ffffff, #10241a);
+  --et-accent-fg: light-dark(#2a6046, #96d4b0);
+  --et-accent-soft: light-dark(#e2efe8, #213a2d);
+  --et-ring: var(--et-accent);
+
+  /* Status colours, the same five roles each. */
+  --et-danger: light-dark(#b3261e, #ff8a7a);
+  --et-danger-hover: light-dark(#8f1d17, #ffa99c);
+  --et-on-danger: light-dark(#ffffff, #2a0c08);
+  --et-danger-fg: light-dark(#a1221b, #ffa093);
+  --et-danger-soft: light-dark(#fbe9e7, #45201b);
+
+  --et-success: light-dark(#1f7a3d, #6fd08c);
+  --et-success-hover: light-dark(#17602f, #92dea8);
+  --et-on-success: light-dark(#ffffff, #0b2413);
+  --et-success-fg: light-dark(#1b6b36, #85d89e);
+  --et-success-soft: light-dark(#e4f3e8, #1a3a24);
+
+  --et-warning: light-dark(#8a6a00, #e9b824);
+  --et-warning-hover: light-dark(#6e5500, #f0c94a);
+  --et-on-warning: light-dark(#ffffff, #2a2000);
+  --et-warning-fg: light-dark(#775b00, #f0c94a);
+  --et-warning-soft: light-dark(#fbefc2, #3d3312);
+
+  --et-info: light-dark(#1d5f8a, #7cc0ea);
+  --et-info-hover: light-dark(#164a6c, #a0d2f1);
+  --et-on-info: light-dark(#ffffff, #08202f);
+  --et-info-fg: light-dark(#1a5479, #96cdf0);
+  --et-info-soft: light-dark(#e3f0f8, #173446);
+
+  /* Hover for the inverse fill (`fg` used as a background, as on a tooltip). */
+  --et-fg-hover: light-dark(#363d37, #d6d4cb);
+
+  /* Search hit / highlighter, behind `fg` text. */
+  --et-highlight: light-dark(#fbe38a, #6b5410);
+
+  /* Categories: chart series, tags by kind, avatars by person. Fills that meet 3:1 on the
+     surfaces; put text beside them, or on a tint mixed with `surface`. */
+  --et-cat-1: light-dark(#2f6a4c, #86cba4);
+  --et-cat-2: light-dark(#8a6a00, #e9b824);
+  --et-cat-3: light-dark(#b3261e, #ff8a7a);
+  --et-cat-4: light-dark(#1d5f8a, #7cc0ea);
+  --et-cat-5: light-dark(#7a4a9e, #c4a3e6);
+  --et-cat-6: light-dark(#a3521a, #f0a36b);
+  --et-cat-7: light-dark(#0f7373, #5fcfcf);
+  --et-cat-8: light-dark(#a02d68, #f08bbd);
+
+  /* Over a photograph or video: the same in both schemes on purpose, because the media is. */
+  --et-on-media: #ffffff;
+  --et-scrim: rgb(0 0 0 / 0.55);
+
+  /* Behind a modal. */
+  --et-overlay: light-dark(rgb(30 36 31 / 0.45), rgb(0 0 0 / 0.65));
+  --et-overlay-backdrop: none; /* a backdrop-filter, e.g. blur(4px) */
+
+  /* ── Elevation ──────────────────────────────────────────────────────────────────────── */
+  --et-shadow-color: light-dark(rgb(30 36 31 / 0.1), rgb(0 0 0 / 0.45));
+  --et-shadow-sm: 0 1px 2px var(--et-shadow-color); /* controls, cards */
+  --et-shadow: 0 4px 12px var(--et-shadow-color), 0 1px 3px var(--et-shadow-color); /* popups */
+  --et-shadow-up: 0 -8px 24px var(--et-shadow-color); /* a bottom sheet */
+  --et-shadow-lg:
+    0 20px 40px var(--et-shadow-color), 0 4px 12px var(--et-shadow-color); /* dialogs */
+
+  /* ── Shape ──────────────────────────────────────────────────────────────────────────── */
+  --et-radius-sm: 4px; /* small marks: checkboxes, kbd, list rows */
+  --et-radius: 8px; /* controls */
+  --et-radius-lg: 10px; /* cards, popups */
+  --et-radius-xl: 16px; /* dialogs */
+  --et-radius-full: 9999px; /* pills */
+  --et-border-width: 1px;
+  --et-border-style: solid;
+
+  /* ── Type ───────────────────────────────────────────────────────────────────────────── */
+  --et-font: 'Bricolage Grotesque', system-ui, sans-serif;
+  --et-font-heading: var(--et-font);
+  --et-font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --et-text-xs: 0.75rem;
+  --et-text-sm: 0.875rem;
+  --et-text-md: 1rem;
+  --et-text-lg: 1.125rem;
+  --et-text-xl: 1.25rem;
+  --et-text-2xl: 1.5rem;
+  --et-text-3xl: 1.875rem;
+  --et-text-4xl: 2.25rem;
+  --et-font-size: var(--et-text-sm); /* what a control, and most components, are set in */
+  --et-page-font-size: var(--et-text-md); /* the page's own text */
+  --et-leading: 1.45;
+  --et-leading-tight: 1.2;
+  --et-weight-normal: 400;
+  --et-weight-medium: 500;
+  --et-weight-bold: 600;
+  --et-tracking: normal;
+  /* Titles: of a dialog, a card, an empty state, an alert. */
+  --et-heading-weight: 700;
+  --et-heading-tracking: -0.01em;
+  --et-heading-transform: none;
+
+  /* ── Space ──────────────────────────────────────────────────────────────────────────── */
+  --et-space-1: 0.25rem;
+  --et-space-2: 0.5rem;
+  --et-space-3: 0.75rem;
+  --et-space-4: 1rem;
+  --et-space-5: 1.25rem;
+  --et-space-6: 1.5rem;
+  --et-space-8: 2rem;
+  --et-space-10: 2.5rem;
+  --et-space-12: 3rem;
+
+  /* ── Motion ─────────────────────────────────────────────────────────────────────────── */
+  --et-duration-fast: 100ms; /* hover, press */
+  --et-duration: 160ms; /* popups, toggles */
+  --et-duration-slow: 280ms; /* dialogs, sheets, thumbs that travel */
+  --et-ease: cubic-bezier(0.2, 0, 0, 1);
+  --et-ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --et-ease-spring: cubic-bezier(0.3, 1.5, 0.6, 1);
+
+  /* ── Focus ──────────────────────────────────────────────────────────────────────────── */
+  --et-ring-width: 2px;
+  --et-ring-style: solid;
+  --et-ring-offset: 2px;
+
+  --et-disabled-opacity: 0.5;
+
+  /* ── Layers ─────────────────────────────────────────────────────────────────────────── */
+  --et-z-sticky: 100; /* affix, sticky headers, a fab */
+  --et-z-overlay: 1000; /* the scrim behind a modal */
+  --et-z-modal: 1010; /* dialogs, sheets, floating panels */
+  --et-z-popup: 1100; /* menus, selects, popovers: above a modal, they open from inside one */
+  --et-z-toast: 1200;
+  --et-z-tooltip: 1300;
+
+  /* ── Families ───────────────────────────────────────────────────────────────────────────
+     Components that are the same kind of thing read the same properties, so a theme changes
+     every one of them in one place. */
+
+  /* Controls: anything pressed or typed into shares a height, a padding and a corner. */
+  --et-control-height-sm: 1.75rem;
+  --et-control-height: 2.25rem;
+  --et-control-height-lg: 2.75rem;
+  --et-control-padding-sm: 0.5rem;
+  --et-control-padding: 0.75rem;
+  --et-control-padding-lg: 1rem;
+  /* A field and a tab take the control's steps, until a theme gives them their own. */
+  --et-field-height-sm: var(--et-control-height-sm);
+  --et-field-height-lg: var(--et-control-height-lg);
+  --et-field-padding-sm: var(--et-control-padding-sm);
+  --et-field-padding-lg: var(--et-control-padding-lg);
+  --et-tab-height-sm: var(--et-control-height-sm);
+  --et-tab-height-lg: var(--et-control-height-lg);
+  --et-control-gap: 0.5rem;
+  --et-control-radius: var(--et-radius);
+  --et-control-font-size: var(--et-font-size);
+  --et-control-font-weight: var(--et-weight-medium);
+
+  /* Button. The plain one is the quiet, secondary button; `data-variant` on the tag picks
+     another: primary, soft, ghost, danger. `*-bg` is a `background`, so it may be a gradient. */
+  --et-button-bg: var(--et-surface);
+  --et-button-fg: var(--et-fg);
+  --et-button-border-width: var(--et-border-width);
+  --et-button-border-style: var(--et-border-style);
+  --et-button-border-color: var(--et-line-strong);
+  --et-button-radius: var(--et-control-radius);
+  --et-button-shadow: none;
+  --et-button-font-weight: var(--et-control-font-weight);
+  --et-button-transform: none; /* text-transform */
+  --et-button-tracking: var(--et-tracking);
+  --et-button-hover-bg: var(--et-muted);
+  --et-button-hover-fg: var(--et-button-fg);
+  --et-button-hover-border-color: var(--et-button-border-color);
+  --et-button-hover-shadow: var(--et-button-shadow);
+  --et-button-hover-translate: 0 0;
+  --et-button-active-bg: var(--et-emphasis);
+  --et-button-active-shadow: var(--et-button-shadow);
+  --et-button-active-translate: 0 0;
+  --et-button-active-scale: 1; /* a button that shrinks as it is pressed: 0.97 */
+  --et-button-primary-bg: var(--et-accent);
+  --et-button-primary-fg: var(--et-on-accent);
+  --et-button-primary-border-color: transparent;
+  --et-button-primary-shadow: var(--et-button-shadow);
+  --et-button-primary-hover-bg: var(--et-accent-hover);
+  --et-button-primary-hover-shadow: var(--et-button-primary-shadow);
+  --et-button-primary-active-bg: var(--et-accent-hover);
+  --et-button-primary-active-shadow: var(--et-button-active-shadow);
+  --et-button-danger-bg: var(--et-danger);
+  --et-button-danger-fg: var(--et-on-danger);
+  --et-button-danger-border-color: transparent;
+  --et-button-danger-hover-bg: var(--et-danger-hover);
+  --et-button-danger-shadow: var(--et-button-primary-shadow);
+  --et-button-danger-hover-shadow: var(--et-button-primary-hover-shadow);
+  --et-button-danger-active-shadow: var(--et-button-primary-active-shadow);
+  --et-button-soft-bg: var(--et-accent-soft);
+  --et-button-soft-fg: var(--et-accent-fg);
+  --et-button-soft-border-color: transparent;
+  --et-button-soft-hover-bg: color-mix(in srgb, var(--et-accent-soft), var(--et-accent) 14%);
+  --et-button-soft-shadow: var(--et-button-shadow);
+  --et-button-soft-hover-shadow: var(--et-button-hover-shadow);
+  --et-button-soft-active-shadow: var(--et-button-active-shadow);
+  --et-button-ghost-fg: var(--et-fg);
+  --et-button-ghost-hover-bg: var(--et-muted);
+  /* Not here, as their default is the value of the button they are on: read with a fallback
+     where they are used (button.css lists them): -active-fg, the variants' -hover-fg,
+     -primary-active-fg, -focus-shadow, -font, -disabled-bg, -disabled-fg,
+     -disabled-border-color, -disabled-shadow, -disabled-opacity. */
+
+  /* Icon button: the small square buttons inside other components (close, previous and
+     next, clear, steppers). Quiet until hovered. */
+  --et-icon-button-size: 2rem;
+  --et-icon-button-bg: transparent;
+  --et-icon-button-fg: var(--et-fg-muted);
+  --et-icon-button-border: 0 solid transparent;
+  --et-icon-button-radius: var(--et-control-radius);
+  --et-icon-button-shadow: none;
+  --et-icon-button-hover-bg: var(--et-muted);
+  --et-icon-button-hover-fg: var(--et-fg);
+  --et-icon-button-active-bg: var(--et-emphasis);
+  --et-icon-button-active-shadow: var(--et-icon-button-shadow);
+
+  /* Toggle: a pressed button, alone or in a toggle group. Unpressed it is a button. */
+  --et-toggle-on-bg: var(--et-accent-soft);
+  --et-toggle-on-fg: var(--et-accent-fg);
+  --et-toggle-on-border-color: var(--et-accent);
+  --et-toggle-on-shadow: var(--et-button-shadow);
+  --et-toggle-on-hover-bg: color-mix(in srgb, var(--et-toggle-on-bg), var(--et-toggle-on-fg) 10%);
+  --et-toggle-on-translate: 0 0; /* a pressed-in toggle: "1px 1px" */
+
+  /* Field: the box anything typed or picked sits in. `border-width` may be a shorthand
+     ("0 0 2px" draws an underlined field). */
+  --et-field-height: var(--et-control-height);
+  --et-field-padding: var(--et-control-padding);
+  --et-field-bg: var(--et-surface);
+  --et-field-fg: var(--et-fg);
+  --et-field-border-width: var(--et-border-width);
+  --et-field-border-style: var(--et-border-style);
+  --et-field-border-color: var(--et-line-strong);
+  --et-field-radius: var(--et-control-radius);
+  --et-field-shadow: none;
+  --et-field-placeholder: var(--et-fg-subtle);
+  --et-field-hover-bg: var(--et-field-bg);
+  --et-field-hover-border-color: var(--et-fg-subtle);
+  --et-field-focus-bg: var(--et-field-bg);
+  --et-field-focus-border-color: var(--et-accent);
+  --et-field-focus-shadow: var(--et-field-shadow);
+  /* The ring a focused field wears. A theme that draws focus in the border or a shadow
+     instead keeps a transparent outline here (forced-colors mode still shows it). */
+  --et-field-focus-outline: var(--et-ring-width) var(--et-ring-style) var(--et-ring);
+  --et-field-focus-outline-offset: var(--et-ring-offset);
+  --et-field-invalid-border-color: var(--et-danger);
+  /* Invalid and focused at once. The house edge says invalid and its ring says focus; a theme
+     that shows focus in the edge or a shadow says here how a focused invalid field looks. */
+  --et-field-invalid-focus-border-color: var(--et-field-invalid-border-color);
+  --et-field-invalid-focus-shadow: var(--et-field-focus-shadow);
+  --et-field-readonly-bg: var(--et-subtle);
+  --et-field-adornment-fg: var(--et-fg-subtle); /* prefixes, suffixes, chevrons, icons */
+
+  /* Label, helper and error text around a control. */
+  --et-label-fg: var(--et-fg);
+  --et-label-font-size: var(--et-text-sm);
+  --et-label-font-weight: var(--et-weight-medium);
+  --et-label-transform: none;
+  --et-label-tracking: var(--et-tracking);
+  --et-label-gap: 0.375rem; /* between the label, the control and the helper */
+  --et-helper-fg: var(--et-fg-subtle);
+  --et-helper-font-size: var(--et-text-xs);
+  --et-error-fg: var(--et-danger-fg);
+  --et-required-fg: var(--et-danger-fg);
+  /* The text beside a checkbox, a radio or a switch takes these unless `--et-choice-label-*`
+     says otherwise (checkbox.css). `--et-label-font`, unset, leaves labels in the page's face. */
+
+  /* Check: the box of a checkbox and the circle of a radio. `mark` is a clip-path. */
+  --et-check-size: 1.125rem;
+  --et-check-radius: var(--et-radius-sm);
+  --et-check-bg: var(--et-surface);
+  --et-check-border-width: 1.5px;
+  --et-check-border-color: var(--et-line-strong);
+  --et-check-shadow: none;
+  --et-check-focus-shadow: var(--et-check-shadow); /* with the keyboard on it */
+  --et-check-hover-border-color: var(--et-fg-subtle);
+  --et-check-checked-bg: var(--et-accent);
+  --et-check-checked-border-color: var(--et-accent);
+  --et-check-checked-fg: var(--et-on-accent);
+  --et-check-mark: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+  --et-check-mark-scale: 0.62; /* the mark's size, as a share of the box */
+  --et-radio-dot-size: 44%;
+
+  /* Switch. */
+  --et-switch-width: 2.5rem;
+  --et-switch-height: 1.5rem;
+  --et-switch-padding: 0.1875rem;
+  --et-switch-radius: var(--et-radius-full);
+  --et-switch-bg: var(--et-line-strong);
+  --et-switch-border: 0 solid transparent;
+  --et-switch-shadow: none;
+  --et-switch-focus-shadow: var(--et-switch-shadow); /* with the keyboard on it */
+  --et-switch-checked-bg: var(--et-accent);
+  --et-switch-checked-border-color: transparent;
+  --et-switch-thumb-bg: #ffffff;
+  --et-switch-thumb-checked-bg: var(--et-on-accent);
+  --et-switch-thumb-radius: var(--et-radius-full);
+  --et-switch-thumb-shadow: 0 1px 3px rgb(0 0 0 / 0.3);
+
+  /* Track and fill: progress, meter, slider. Thumb: the slider's, and a knob's. */
+  --et-track-size: 0.5rem;
+  --et-track-bg: var(--et-muted);
+  --et-track-border: 0 solid transparent;
+  --et-track-radius: var(--et-radius-full);
+  --et-fill-bg: var(--et-accent);
+  --et-thumb-size: 1.25rem;
+  --et-thumb-bg: var(--et-surface);
+  --et-thumb-border: 2px solid var(--et-accent);
+  --et-thumb-radius: var(--et-radius-full);
+  --et-thumb-shadow: var(--et-shadow-sm);
+
+  /* Card: a container that sits on the page. Also figures, statistics, panes. */
+  --et-card-bg: var(--et-surface);
+  --et-card-fg: var(--et-fg);
+  --et-card-border: var(--et-border-width) var(--et-border-style) var(--et-line);
+  --et-card-radius: var(--et-radius-lg);
+  --et-card-shadow: var(--et-shadow-sm);
+  --et-card-padding: var(--et-space-4);
+
+  /* Popup: a panel that floats beside what opened it (menus, selects, popovers, pickers). */
+  --et-popup-bg: var(--et-surface);
+  --et-popup-fg: var(--et-fg);
+  --et-popup-border: var(--et-border-width) var(--et-border-style) var(--et-line);
+  --et-popup-radius: var(--et-radius-lg);
+  --et-popup-shadow: var(--et-shadow);
+  /* One length, never two: other stylesheets add the padding to sizes inside calc(). */
+  --et-popup-padding: 0.25rem;
+  --et-popup-backdrop: none; /* a backdrop-filter */
+
+  /* Item: a row in a list a popup holds (options, menu items, commands, tree rows). */
+  --et-item-height: 2rem;
+  --et-item-padding: 0.625rem;
+  --et-item-gap: 0.5rem;
+  --et-item-radius: var(--et-radius-sm);
+  --et-item-fg: var(--et-fg);
+  --et-item-font-size: var(--et-font-size);
+  --et-item-hover-bg: var(--et-muted);
+  --et-item-hover-fg: var(--et-fg);
+  --et-item-active-bg: var(--et-muted); /* the keyboard's cursor */
+  --et-item-active-fg: var(--et-fg);
+  --et-item-selected-bg: transparent;
+  --et-item-selected-fg: var(--et-accent-fg);
+  --et-item-selected-font-weight: var(--et-weight-medium);
+  /* A selected row under the pointer or the keyboard's cursor. A theme that fills its
+     selected rows (`selected-bg`) sets this to a fill its `selected-fg` still reads on. */
+  --et-item-selected-active-bg: var(--et-item-active-bg);
+  --et-item-selected-active-fg: var(--et-item-selected-fg);
+  --et-item-check-size: 0.75rem; /* the mark at the end of a selected row; 0 for none */
+  --et-item-check-mark: var(--et-check-mark); /* its clip-path (a box keeps the check's) */
+  --et-item-disabled-fg: var(--et-fg-disabled);
+  --et-item-spacing: 1px; /* between two rows of a list */
+  /* A row's edge: the same width in every state, so a change of state moves nothing. */
+  --et-item-border-width: 0px;
+  --et-item-border-color: transparent;
+  --et-item-active-border-color: var(--et-item-border-color); /* pointer or keyboard */
+  --et-item-selected-border-color: var(--et-item-border-color);
+  /* What is drawn on a filled row (hovered, the keyboard's, selected): the quieter text and
+     marks (a description, a twisty, a branch arrow), the ring a focused row wears inside
+     itself, and the edge of a box at its start. A theme whose rows fill with a strong colour
+     sets them to `currentColor`, the row's own text colour, so nothing is lost in the fill.
+     Unset (`initial`), each keeps what it is drawn in elsewhere: `fg-subtle`, `ring`, and the
+     check's edge for the state the box is in. */
+  --et-item-filled-subtle-fg: initial;
+  --et-item-ring: initial;
+  --et-item-check-border-color: initial;
+  /* A list that stands on the page (a listbox, a transfer's panes); in a popup the popup is
+     the box. */
+  --et-listbox-border: var(--et-border-width) var(--et-border-style) var(--et-line-strong);
+  --et-group-label-fg: var(--et-fg-subtle); /* the heading of a group of items */
+  --et-group-label-font-size: var(--et-text-xs);
+  --et-group-label-transform: none;
+  --et-group-label-tracking: var(--et-tracking);
+
+  /* Modal: dialogs, alert dialogs, sheets, the command palette, floating panels. */
+  --et-modal-bg: var(--et-surface);
+  --et-modal-fg: var(--et-fg);
+  --et-modal-border: var(--et-border-width) var(--et-border-style) var(--et-line);
+  --et-modal-radius: var(--et-radius-xl);
+  --et-modal-shadow: var(--et-shadow-lg);
+  --et-modal-padding: var(--et-space-6);
+  --et-modal-width: 28rem;
+  --et-modal-backdrop: none; /* the panel's backdrop-filter, e.g. blur(16px) */
+  --et-modal-inset: 0px; /* how deep a frame drawn inside the panel's edge is (inset shadows):
+                            what scrolls in the panel keeps its bar off it */
+  --et-popup-inset: 0px; /* the same, for a popup: what fills the popup keeps off its frame */
+
+  /* Title and description: of a modal, a card, an alert, a toast, an empty state. */
+  --et-title-font: var(--et-font-heading);
+  --et-title-font-size: var(--et-text-lg);
+  --et-title-font-weight: var(--et-heading-weight);
+  --et-title-tracking: var(--et-heading-tracking);
+  --et-title-transform: var(--et-heading-transform);
+  --et-description-fg: var(--et-fg-muted);
+  --et-description-font-size: var(--et-text-sm);
+
+  /* Tooltip. */
+  --et-tooltip-bg: var(--et-fg);
+  --et-tooltip-fg: var(--et-bg);
+  --et-tooltip-border: 0 solid transparent;
+  --et-tooltip-radius: var(--et-radius);
+  --et-tooltip-shadow: var(--et-shadow);
+  --et-tooltip-padding: 0.375rem 0.625rem;
+  --et-tooltip-font-size: var(--et-text-xs);
+
+  /* Badge and chip. */
+  --et-badge-bg: var(--et-muted);
+  --et-badge-fg: var(--et-fg);
+  --et-badge-border: 0 solid transparent;
+  --et-badge-radius: var(--et-radius-full);
+  --et-badge-padding: 0.125rem 0.5rem;
+  --et-badge-font-size: var(--et-text-xs);
+  --et-badge-font-weight: var(--et-weight-medium);
+  --et-badge-transform: none;
+  --et-badge-tracking: var(--et-tracking);
+  --et-chip-height: 1.75rem;
+  --et-chip-bg: var(--et-muted);
+  --et-chip-fg: var(--et-fg);
+  --et-chip-border: var(--et-border-width) var(--et-border-style) transparent;
+  --et-chip-radius: var(--et-radius-full);
+  --et-chip-font-size: var(--et-text-sm);
+
+  /* Tabs. An underlined row by default; a theme makes pills or boxes of it by giving the
+     list a background and the selected tab a fill, and the indicator a size of 0. */
+  --et-tabs-gap: 0.25rem;
+  --et-tabs-list-bg: transparent;
+  --et-tabs-list-padding: 0;
+  --et-tabs-list-radius: 0;
+  --et-tabs-list-border-width: 0 0 var(--et-border-width);
+  --et-tabs-list-border-color: var(--et-line);
+  --et-tab-height: var(--et-control-height);
+  --et-tab-padding: 0.75rem;
+  --et-tab-radius: var(--et-radius-sm);
+  --et-tab-fg: var(--et-fg-muted);
+  --et-tab-font-weight: var(--et-weight-medium);
+  --et-tab-transform: none;
+  --et-tab-tracking: var(--et-tracking);
+  --et-tab-font: var(--et-font); /* font-family */
+  --et-tab-hover-bg: transparent;
+  --et-tab-hover-fg: var(--et-fg);
+  --et-tab-selected-bg: transparent;
+  --et-tab-selected-fg: var(--et-fg);
+  --et-tab-selected-shadow: none;
+  --et-tab-indicator-size: 2px;
+  --et-tab-indicator-bg: var(--et-accent);
+  --et-tab-indicator-radius: 0;
+
+  /* Table. */
+  --et-table-bg: var(--et-surface);
+  --et-table-border-color: var(--et-line);
+  --et-table-radius: var(--et-radius-lg);
+  --et-table-cell-padding: 0.625rem 0.75rem;
+  --et-table-header-bg: var(--et-subtle);
+  --et-table-header-fg: var(--et-fg-muted);
+  --et-table-header-font-size: var(--et-text-xs);
+  --et-table-header-font-weight: var(--et-weight-bold);
+  --et-table-header-transform: none;
+  --et-table-header-tracking: var(--et-tracking);
+  --et-table-header-font: var(--et-font); /* font-family */
+  --et-table-header-active-fg: var(--et-fg); /* a sorted column's heading, one under the pointer */
+  --et-table-row-hover-bg: var(--et-subtle);
+  --et-table-row-selected-bg: var(--et-accent-soft);
+  --et-table-stripe-bg: transparent;
+
+  /* Calendar days, and the cells of a time column. */
+  --et-day-size: 2.25rem;
+  --et-day-radius: var(--et-radius);
+  --et-day-hover-bg: var(--et-muted);
+  --et-day-today-fg: var(--et-accent-fg);
+  --et-day-today-border-color: var(--et-accent);
+  --et-day-selected-bg: var(--et-accent);
+  --et-day-selected-fg: var(--et-on-accent);
+  --et-day-range-bg: var(--et-accent-soft);
+  --et-day-outside-fg: var(--et-fg-disabled);
+
+  /* Smaller things. */
+  --et-link-fg: var(--et-accent-fg);
+  --et-link-hover-fg: var(--et-accent-hover);
+  --et-link-decoration: underline;
+  --et-link-hover-decoration: underline;
+  --et-link-underline-offset: 0.18em;
+  --et-link-underline-thickness: 1px;
+  --et-link-font-weight: inherit;
+
+  --et-separator-color: var(--et-line);
+  --et-separator-size: var(--et-border-width);
+  --et-separator-style: var(--et-border-style);
+
+  --et-avatar-size: 2.5rem;
+  --et-avatar-radius: var(--et-radius-full);
+  --et-avatar-bg: var(--et-muted);
+  --et-avatar-fg: var(--et-fg-muted);
+  --et-avatar-border: 0 solid transparent;
+  --et-avatar-font-weight: var(--et-weight-bold);
+
+  --et-kbd-bg: var(--et-subtle);
+  --et-kbd-fg: var(--et-fg-muted);
+  --et-kbd-border: var(--et-border-width) var(--et-border-style) var(--et-line);
+  --et-kbd-radius: var(--et-radius-sm);
+  --et-kbd-shadow: 0 1px 0 var(--et-line-strong);
+
+  --et-code-bg: var(--et-subtle);
+  --et-code-fg: var(--et-fg);
+  --et-code-border: var(--et-border-width) var(--et-border-style) var(--et-line);
+  --et-code-radius: var(--et-radius-lg);
+
+  --et-skeleton-bg: var(--et-muted);
+  --et-skeleton-shine: color-mix(in srgb, var(--et-surface) 70%, transparent);
+  --et-skeleton-radius: var(--et-radius-sm);
+
+  --et-spinner-size: 1.25rem;
+  --et-spinner-color: var(--et-accent);
+  --et-spinner-track: var(--et-muted);
+  --et-spinner-thickness: 2px;
+  --et-spinner-duration: 0.8s; /* one turn; kept turning, slower, under reduced motion */
+
+  --et-alert-bg: var(--et-surface);
+  --et-alert-border-width: var(--et-border-width);
+  --et-alert-radius: var(--et-radius-lg);
+  --et-alert-padding: var(--et-space-3) var(--et-space-4);
+  --et-alert-stripe: 0px; /* a bar in the tone's colour down the starting edge */
+  --et-alert-shadow: none;
+
+  /* Scrollbars: of what scrolls inside a component, and of a page that asked for the theme's
+     look (`data-et-page`). Never of anything else. Where a browser lets a bar be drawn
+     piece by piece it is: a thumb in a track, and an arrow at each end in a theme that gives
+     the arrows a size. Elsewhere only the two colours and `--et-scrollbar-width` are used,
+     so `--et-scrollbar-thumb` and `--et-scrollbar-track` are colours and nothing more; what
+     is drawn over them has properties of its own. `-x` is the bar that lies down, for a
+     picture that has a direction; it is the upright bar's unless a theme says otherwise. */
+  --et-scrollbar-size: 0.625rem; /* how thick the bar is */
+  --et-scrollbar-width: thin; /* `auto` in a theme with a thick bar */
+  --et-scrollbar-inset: 2px; /* what the thumb keeps clear of the bar's sides and ends */
+  --et-scrollbar-radius: var(--et-radius-full); /* the thumb's */
+  --et-scrollbar-thumb: var(--et-line-strong);
+  --et-scrollbar-thumb-hover: var(--et-fg-subtle);
+  --et-scrollbar-thumb-active: var(--et-scrollbar-thumb-hover);
+  --et-scrollbar-thumb-image: none; /* over the colour: a gloss, a grip */
+  --et-scrollbar-thumb-image-x: var(--et-scrollbar-thumb-image);
+  --et-scrollbar-thumb-shadow: none; /* inset shadows: an edge, a bevel */
+  --et-scrollbar-thumb-shadow-active: var(--et-scrollbar-thumb-shadow);
+  --et-scrollbar-track: transparent;
+  --et-scrollbar-track-image: none; /* over the colour: a dither, a groove */
+  --et-scrollbar-track-image-x: var(--et-scrollbar-track-image);
+  --et-scrollbar-track-shadow: none;
+  --et-scrollbar-track-radius: 0px;
+  --et-scrollbar-button-size: 0px; /* the arrows at either end of the bar: 0 for none */
+  --et-scrollbar-button-bg: var(--et-scrollbar-track); /* a colour, or layers ending in one */
+  --et-scrollbar-button-bg-active: var(--et-scrollbar-button-bg);
+  --et-scrollbar-button-shadow: none;
+  --et-scrollbar-button-shadow-active: var(--et-scrollbar-button-shadow);
+  --et-scrollbar-arrow: var(--et-fg-muted);
+  --et-scrollbar-arrow-active: var(--et-scrollbar-arrow);
+  --et-scrollbar-arrow-size: 0.5rem; /* across its base; it is half as deep */
+  --et-scrollbar-corner: var(--et-scrollbar-track); /* where two bars meet */
+  /* The radius of the corners a bar runs into: its own box's, or those of the round frame
+     the box fills. The bar stops short of them. A component names its own; a page sets it
+     on a round frame of its own that holds something that scrolls. */
+  --et-scrollbar-round: 0px;
+  /* `--et-scrollbar-margin` is not set here: a theme that sets it gives every bar that much
+     room at either end, in place of what the corners would ask for. */
+}
+
+/* ── What is the library's ────────────────────────────────────────────────────────────────
+   Nothing in the package reaches an element that is not the library's own: every rule finds
+   its elements by the name on what a component renders, by a part inside it, by a tag, or by
+   an attribute of the package's (`data-et-…`). So a theme changes nothing of a page it is
+   added to, or of another library on it, but the components.
+
+   A tag can only be named: there is no selector for every tag that starts with
+   `empty-tortilla-`. What holds for all of them is written once, on this list, with what a
+   component renders and everything inside that. `pnpm build` refuses a list that is not the
+   components'. */
+:where(
+  empty-tortilla-accordion,
+  empty-tortilla-accordion-item,
+  empty-tortilla-action-bar,
+  empty-tortilla-affix,
+  empty-tortilla-alert,
+  empty-tortilla-alert-dialog,
+  empty-tortilla-aspect-ratio,
+  empty-tortilla-autocomplete,
+  empty-tortilla-avatar,
+  empty-tortilla-avatar-group,
+  empty-tortilla-background-image,
+  empty-tortilla-badge,
+  empty-tortilla-bleed,
+  empty-tortilla-block-ui,
+  empty-tortilla-breadcrumb,
+  empty-tortilla-breadcrumb-item,
+  empty-tortilla-button,
+  empty-tortilla-button-group,
+  empty-tortilla-calendar,
+  empty-tortilla-card,
+  empty-tortilla-carousel,
+  empty-tortilla-carousel-slide,
+  empty-tortilla-cascader,
+  empty-tortilla-cascader-option,
+  empty-tortilla-chat-composer,
+  empty-tortilla-chat-scroller,
+  empty-tortilla-checkbox,
+  empty-tortilla-checkbox-group,
+  empty-tortilla-chip,
+  empty-tortilla-code-block,
+  empty-tortilla-collapsible,
+  empty-tortilla-color-picker,
+  empty-tortilla-combobox,
+  empty-tortilla-combobox-option,
+  empty-tortilla-command-palette,
+  empty-tortilla-command-palette-group,
+  empty-tortilla-command-palette-item,
+  empty-tortilla-context-menu,
+  empty-tortilla-copy-button,
+  empty-tortilla-data-table,
+  empty-tortilla-data-table-column,
+  empty-tortilla-data-table-primitive,
+  empty-tortilla-date-picker,
+  empty-tortilla-date-time-picker,
+  empty-tortilla-descriptions,
+  empty-tortilla-dialog,
+  empty-tortilla-dropdown-menu,
+  empty-tortilla-editable,
+  empty-tortilla-empty-state,
+  empty-tortilla-fab,
+  empty-tortilla-field,
+  empty-tortilla-fieldset,
+  empty-tortilla-figure,
+  empty-tortilla-file-upload,
+  empty-tortilla-floating-panel,
+  empty-tortilla-focus-trap,
+  empty-tortilla-form,
+  empty-tortilla-icon,
+  empty-tortilla-image,
+  empty-tortilla-image-cropper,
+  empty-tortilla-infinite-scroll,
+  empty-tortilla-input-group,
+  empty-tortilla-input-mask,
+  empty-tortilla-input-otp,
+  empty-tortilla-kbd,
+  empty-tortilla-knob,
+  empty-tortilla-label,
+  empty-tortilla-link,
+  empty-tortilla-listbox,
+  empty-tortilla-listbox-option,
+  empty-tortilla-mark,
+  empty-tortilla-marquee,
+  empty-tortilla-masonry,
+  empty-tortilla-mention,
+  empty-tortilla-menu,
+  empty-tortilla-menu-item,
+  empty-tortilla-menubar,
+  empty-tortilla-menubar-menu,
+  empty-tortilla-meter,
+  empty-tortilla-navigation-menu,
+  empty-tortilla-navigation-menu-item,
+  empty-tortilla-number-field,
+  empty-tortilla-overflow-list,
+  empty-tortilla-pagination,
+  empty-tortilla-password-input,
+  empty-tortilla-popconfirm,
+  empty-tortilla-popover,
+  empty-tortilla-progress,
+  empty-tortilla-pull-to-refresh,
+  empty-tortilla-radio,
+  empty-tortilla-radio-group,
+  empty-tortilla-rating,
+  empty-tortilla-relative-time,
+  empty-tortilla-reorder,
+  empty-tortilla-reorder-item,
+  empty-tortilla-resizable-group,
+  empty-tortilla-resizable-handle,
+  empty-tortilla-resizable-panel,
+  empty-tortilla-rich-text,
+  empty-tortilla-rolling-number,
+  empty-tortilla-scheduler,
+  empty-tortilla-scroll-area,
+  empty-tortilla-select,
+  empty-tortilla-separator,
+  empty-tortilla-sheet,
+  empty-tortilla-sidebar,
+  empty-tortilla-signature-pad,
+  empty-tortilla-skeleton,
+  empty-tortilla-skip-nav,
+  empty-tortilla-slider,
+  empty-tortilla-spinner,
+  empty-tortilla-split-button,
+  empty-tortilla-spoiler,
+  empty-tortilla-statistic,
+  empty-tortilla-status,
+  empty-tortilla-stepper,
+  empty-tortilla-stepper-item,
+  empty-tortilla-stopwatch,
+  empty-tortilla-switch,
+  empty-tortilla-tab-panel,
+  empty-tortilla-table-of-contents,
+  empty-tortilla-tabs,
+  empty-tortilla-tag-input,
+  empty-tortilla-text,
+  empty-tortilla-text-field,
+  empty-tortilla-textarea,
+  empty-tortilla-time-picker,
+  empty-tortilla-timeline,
+  empty-tortilla-timeline-item,
+  empty-tortilla-timer,
+  empty-tortilla-toast,
+  empty-tortilla-toast-provider,
+  empty-tortilla-toggle,
+  empty-tortilla-toggle-group,
+  empty-tortilla-toggle-group-item,
+  empty-tortilla-toolbar,
+  empty-tortilla-tooltip,
+  empty-tortilla-tour,
+  empty-tortilla-tour-step,
+  empty-tortilla-transfer,
+  empty-tortilla-tree,
+  empty-tortilla-tree-item,
+  empty-tortilla-watermark,
+  [data-empty-tortilla-component-name],
+  [data-empty-tortilla-component-name] *
+) {
+  /* Sizes. `data-size` on a component's tag makes its controls small or large: the family
+     properties are set again for that subtree. (They have to be: a property that was
+     computed on the root from another one does not follow a later change to that other
+     one.) */
+  :where(&[data-size='sm']) {
+    --et-control-height: var(--et-control-height-sm);
+    --et-control-padding: var(--et-control-padding-sm);
+    --et-control-font-size: var(--et-text-xs);
+    --et-field-height: var(--et-field-height-sm);
+    --et-field-padding: var(--et-field-padding-sm);
+    --et-tab-height: var(--et-tab-height-sm);
+    --et-icon-button-size: 1.5rem;
+  }
+  :where(&[data-size='lg']) {
+    --et-control-height: var(--et-control-height-lg);
+    --et-control-padding: var(--et-control-padding-lg);
+    --et-control-font-size: var(--et-text-md);
+    --et-field-height: var(--et-field-height-lg);
+    --et-field-padding: var(--et-field-padding-lg);
+    --et-tab-height: var(--et-tab-height-lg);
+    --et-icon-button-size: 2.5rem;
+  }
+
+  /* `hidden` means hidden, on a component's tag, on what it renders and on what is slotted
+     into it. A stylesheet gives many of these a `display` of its own, here and in every
+     theme; none of them may bring a hidden element back. (`until-found` is the one value of
+     the attribute that is not `display: none`.) */
+  &[hidden]:not([hidden='until-found']) {
+    display: none !important;
+  }
+
+  /* `disableAnimations` marks the element it would have animated. */
+  :where(&[data-no-animation]),
+  :where(&[data-no-animation]) :where(*) {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+/* The same sizes for several components at once: `data-et-size` on anything around them. */
+:where([data-et-size='sm']) {
+  --et-control-height: var(--et-control-height-sm);
+  --et-control-padding: var(--et-control-padding-sm);
+  --et-control-font-size: var(--et-text-xs);
+  --et-field-height: var(--et-field-height-sm);
+  --et-field-padding: var(--et-field-padding-sm);
+  --et-tab-height: var(--et-tab-height-sm);
+  --et-icon-button-size: 1.5rem;
+}
+:where([data-et-size='lg']) {
+  --et-control-height: var(--et-control-height-lg);
+  --et-control-padding: var(--et-control-padding-lg);
+  --et-control-font-size: var(--et-text-md);
+  --et-field-height: var(--et-field-height-lg);
+  --et-field-padding: var(--et-field-padding-lg);
+  --et-tab-height: var(--et-tab-height-lg);
+  --et-icon-button-size: 2.5rem;
+}
+
+/* The colour scheme. Colours are `light-dark()` pairs, so a component follows the
+   `color-scheme` of where it is, which is the page's: light, unless the page says otherwise.
+   The package never sets it on an element by itself. An attribute of its own does:
+   `data-et-scheme="auto"` on `<html>` follows the operating system, `"light"` and `"dark"`
+   pin one. On an element that also carries `data-et-scope`, that part of the page alone.
+
+   It is `color-scheme` and nothing more, and setting `color-scheme` yourself does the same.
+   But a build that rewrites `light-dark()` for older browsers (Vite's does, out of the box)
+   only follows a `color-scheme` it finds in the stylesheets it rewrites, and needs one on
+   the root, where the properties above are worked out: in such a build the attribute on
+   `<html>` is not optional. None of the three has any specificity, so a `color-scheme` of
+   yours wins over them. */
+
+/* What such a build gets when nothing was said at all: light, as a browser gives a page that
+   says nothing. The most used of those tools keeps its answer in two properties of its own,
+   and without them every colour it rewrote is no colour at all. These two are that answer
+   for light. They are inert in a stylesheet that was not rewritten, they are no property a
+   page reads, and any `color-scheme` the tool finds, the three below included, sets them
+   again. (`pnpm test:consumers` builds without the attribute, to see that the names are
+   still the tool's.) */
+:where(:root) {
+  --lightningcss-light: initial;
+  --lightningcss-dark: ;
+}
+:where([data-et-scheme='auto']) {
+  color-scheme: light dark;
+}
+:where([data-et-scheme='light']) {
+  color-scheme: light;
+}
+:where([data-et-scheme='dark']) {
+  color-scheme: dark;
+}
+
+/* Motion the reader asked not to see: every transition and animation in the component
+   stylesheets is timed by these three, so this is the one switch. A stylesheet that must keep
+   moving to mean anything (a spinner) says so itself. */
+@media (prefers-reduced-motion: reduce) {
+  /* With specificity, unlike the list above: no theme's timing outlasts the reader's wish. */
+  :root,
+  [data-et-scope] {
+    --et-duration-fast: 0.01ms;
+    --et-duration: 0.01ms;
+    --et-duration-slow: 0.01ms;
+  }
+}
+
+/* ── The page, where it is asked for ──────────────────────────────────────────────────────
+   A theme is a page's look as much as a button's: its ground, its text, its type. That look
+   is behind an attribute, `data-et-page` on `<body>`, so a theme added to a page that has a
+   look of its own leaves it alone. Zero specificity (`:where`), so any rule of yours for the
+   same element wins. */
+:where([data-et-page]) {
+  background: var(--et-bg);
+  color: var(--et-fg);
+  font-family: var(--et-font);
+  font-size: var(--et-page-font-size);
+  line-height: var(--et-leading);
+  letter-spacing: var(--et-tracking);
+}
+
+/* ── Scrollbars ───────────────────────────────────────────────────────────────────────────
+   What scrolls inside a component has the theme's scrollbar, and so has a page that asked
+   for the theme's look: what scrolls in it, and its own window (the root of a page whose
+   `<body>` carries `data-et-page`). Nothing else on a page is given one.
+
+   Three ways, and never two at once:
+   · with a mouse, where a browser has the `::-webkit-scrollbar` pieces, the bar is drawn
+     from the properties: thumb, track, arrows;
+   · where it has not, the two standard properties give a bar in the theme's two colours.
+     They are kept from the first case: a browser that has both lets them switch the
+     pieces off;
+   · under a finger the system's own bar, which takes no room and goes away, is only
+     coloured;
+   and in forced colours it is left alone altogether: the colours a drawn bar is made of
+   would all be forced into one.
+
+   `width` and `height` here are a bar's thickness and a button's length on whichever axis
+   the bar lies: not directions of the page. */
+:where(
+  :root:has(> [data-et-page]),
+  [data-et-page],
+  [data-et-page] *,
+  [data-empty-tortilla-component-name],
+  [data-empty-tortilla-component-name] *
+) {
+  @supports not selector(::-webkit-scrollbar) {
+    scrollbar-color: var(--et-scrollbar-thumb) var(--et-scrollbar-track);
+    scrollbar-width: var(--et-scrollbar-width);
+  }
+  @media (pointer: coarse) {
+    scrollbar-color: var(--et-scrollbar-thumb) var(--et-scrollbar-track);
+  }
+
+  @media (forced-colors: none) and (pointer: fine) {
+    &::-webkit-scrollbar {
+      width: var(--et-scrollbar-size);
+      height: var(--et-scrollbar-size);
+    }
+
+    /* The track ends before a round corner would cut the thumb: about where the corner's
+       curve comes within the thumb's own distance from the edge, and never by much. Across
+       the bar a margin does nothing. A theme whose corners are not one radius each (a
+       wobble, one big corner out of four) cannot have that worked out, and says how far
+       every bar stops short itself: `--et-scrollbar-margin`, which nothing else sets. */
+    &::-webkit-scrollbar-track {
+      margin: var(
+        --et-scrollbar-margin,
+        clamp(0px, calc(var(--et-scrollbar-round) * 0.6 - 3px), 1.25rem)
+      );
+      border-radius: var(--et-scrollbar-track-radius);
+      background: var(--et-scrollbar-track-image), var(--et-scrollbar-track);
+      box-shadow: var(--et-scrollbar-track-shadow);
+    }
+    &::-webkit-scrollbar-track:horizontal {
+      background: var(--et-scrollbar-track-image-x), var(--et-scrollbar-track);
+    }
+
+    /* The thumb is drawn inside a clear border, which is the room it keeps from the bar's
+       sides and ends; its shadows are inset ones, so they stay inside that room too. */
+    &::-webkit-scrollbar-thumb {
+      min-width: 1.5rem;
+      min-height: 1.5rem;
+      border: var(--et-scrollbar-inset) solid transparent;
+      border-radius: var(--et-scrollbar-radius);
+      background: var(--et-scrollbar-thumb-image), var(--et-scrollbar-thumb);
+      background-clip: padding-box;
+      box-shadow: var(--et-scrollbar-thumb-shadow);
+    }
+    &::-webkit-scrollbar-thumb:horizontal {
+      background: var(--et-scrollbar-thumb-image-x), var(--et-scrollbar-thumb);
+      background-clip: padding-box;
+    }
+    &::-webkit-scrollbar-thumb:hover {
+      background-color: var(--et-scrollbar-thumb-hover);
+    }
+    &::-webkit-scrollbar-thumb:active {
+      background-color: var(--et-scrollbar-thumb-active);
+      box-shadow: var(--et-scrollbar-thumb-shadow-active);
+    }
+
+    /* The arrows: one at each end, and none of the doubled ones. Each is a triangle with a
+       right angle at its point, so it is half as deep as it is wide. */
+    &::-webkit-scrollbar-button {
+      display: none;
+    }
+    &::-webkit-scrollbar-button:single-button {
+      display: block;
+      width: var(--et-scrollbar-button-size);
+      height: var(--et-scrollbar-button-size);
+      background: var(--et-scrollbar-button-bg);
+      box-shadow: var(--et-scrollbar-button-shadow);
+    }
+    /* Pressed: the directions below draw themselves again from these. */
+    &::-webkit-scrollbar-button:single-button:active {
+      --et-scrollbar-arrow: var(--et-scrollbar-arrow-active);
+      --et-scrollbar-button-bg: var(--et-scrollbar-button-bg-active);
+
+      box-shadow: var(--et-scrollbar-button-shadow-active);
+    }
+    &::-webkit-scrollbar-button:single-button:vertical:decrement {
+      background:
+        conic-gradient(from 135deg at 50% 0, var(--et-scrollbar-arrow) 0 90deg, transparent 0)
+          center / var(--et-scrollbar-arrow-size) calc(var(--et-scrollbar-arrow-size) / 2) no-repeat,
+        var(--et-scrollbar-button-bg);
+    }
+    &::-webkit-scrollbar-button:single-button:vertical:increment {
+      background:
+        conic-gradient(from -45deg at 50% 100%, var(--et-scrollbar-arrow) 0 90deg, transparent 0)
+          center / var(--et-scrollbar-arrow-size) calc(var(--et-scrollbar-arrow-size) / 2) no-repeat,
+        var(--et-scrollbar-button-bg);
+    }
+    &::-webkit-scrollbar-button:single-button:horizontal:decrement {
+      background:
+        conic-gradient(from 45deg at 0 50%, var(--et-scrollbar-arrow) 0 90deg, transparent 0)
+          center / calc(var(--et-scrollbar-arrow-size) / 2) var(--et-scrollbar-arrow-size) no-repeat,
+        var(--et-scrollbar-button-bg);
+    }
+    &::-webkit-scrollbar-button:single-button:horizontal:increment {
+      background:
+        conic-gradient(from 225deg at 100% 50%, var(--et-scrollbar-arrow) 0 90deg, transparent 0)
+          center / calc(var(--et-scrollbar-arrow-size) / 2) var(--et-scrollbar-arrow-size) no-repeat,
+        var(--et-scrollbar-button-bg);
+    }
+    &::-webkit-scrollbar-corner {
+      background: var(--et-scrollbar-corner);
+    }
+  }
+}
+
+/* A multiline field scrolls inside the field's corners, in whichever component it is. */
+:where([data-empty-tortilla-component-name] textarea) {
+  --et-scrollbar-round: var(--et-field-radius);
+}
+
+/* ── Every component ──────────────────────────────────────────────────────────────────────
+   Zero specificity again: a component's own stylesheet, and yours, always win. */
+:where([data-empty-tortilla-component-name]),
+:where([data-empty-tortilla-component-name]) :where([data-part]),
+:where([data-empty-tortilla-component-name])::before,
+:where([data-empty-tortilla-component-name])::after,
+:where([data-empty-tortilla-component-name]) :where([data-part])::before,
+:where([data-empty-tortilla-component-name]) :where([data-part])::after {
+  box-sizing: border-box;
+}
+
+/* Nothing focusable is ever without a ring: a real outline, which forced-colors mode keeps. */
+:where([data-empty-tortilla-component-name]):focus-visible,
+:where([data-empty-tortilla-component-name]) :focus-visible {
+  outline: var(--et-ring-width) var(--et-ring-style) var(--et-ring);
+  outline-offset: var(--et-ring-offset);
+}
+
+/* Text only a screen reader gets. Components hide their own; this is for what you slot in. */
+:where(.et-visually-hidden) {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

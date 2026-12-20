@@ -1,0 +1,83 @@
+/* Menubar menu: one title in a menubar and the menu it opens. It is a dropdown menu whose
+   trigger is the title: the popover, the panel, the menu and its rows all keep their own
+   stylesheets (dropdown-menu.css, menu.css, menu-item.css), so an open menu here is the one a
+   dropdown menu shows.
+
+     empty-tortilla-menubar-menu[data-state="open | closed"]
+       [menubar-menu]                     role="presentation", data-state
+         empty-tortilla-dropdown-menu
+           popover
+             [data-part="trigger"]
+               button[data-part="trigger-button"]   role="menuitem", `aria-expanded`,
+                                                    `disabled` with the menu
+             [data-part="panel"] > menu, holding the page's menu items
+
+   The button carries the part name of the dropdown menu's own trigger, so dropdown-menu.css
+   already makes a button of it. What a title in a bar does differently is said here, by the
+   whole path that stylesheet names the button by, under this root: these win over it.
+
+   A title is a ghost button, unless a theme says otherwise:
+     --et-menubar-trigger-fg         its text (default: the ghost button's)
+     --et-menubar-trigger-hover-bg   its fill under the pointer (the ghost button's)
+     --et-menubar-trigger-hover-fg   its text there (default: --et-menubar-trigger-fg, else
+                                     the ghost button's hover text)
+     --et-menubar-trigger-open-bg    its fill while its menu is open (the pressed button's)
+     --et-menubar-trigger-open-fg    its text then (default: --et-menubar-trigger-fg, else the
+                                     pressed button's text) */
+empty-tortilla-menubar-menu {
+  display: block;
+}
+
+[data-empty-tortilla-component-name='menubar-menu'] {
+  /* The dropdown and the popover are inline boxes: as flex boxes they are exactly as tall as
+     the title, with no line of text around it to make the bar taller. */
+  display: flex;
+
+  > [data-empty-tortilla-component-name='dropdown-menu'],
+  > [data-empty-tortilla-component-name='dropdown-menu'] > empty-tortilla-popover {
+    display: flex;
+  }
+
+  > [data-empty-tortilla-component-name='dropdown-menu']
+    > empty-tortilla-popover
+    > [data-empty-tortilla-component-name='popover']
+    > [data-part='trigger']
+    > [data-part='trigger-button'] {
+    /* The quiet button: no box until it is pointed at, and held down while its menu is open
+       (the values dropdown-menu.css draws its trigger from). */
+    --_et-bg: transparent;
+    --_et-fg: var(--et-menubar-trigger-fg, var(--et-button-ghost-fg));
+    --_et-border-color: transparent;
+    --_et-shadow: none;
+    --_et-hover-bg: var(--et-menubar-trigger-hover-bg, var(--et-button-ghost-hover-bg));
+    --_et-hover-fg: var(
+      --et-menubar-trigger-hover-fg,
+      var(--et-menubar-trigger-fg, var(--et-button-ghost-hover-fg, var(--et-button-ghost-fg)))
+    );
+    --_et-hover-border-color: transparent;
+    --_et-hover-shadow: none;
+    --_et-active-bg: var(--et-menubar-trigger-open-bg, var(--et-button-active-bg));
+    --_et-active-fg: var(
+      --et-menubar-trigger-open-fg,
+      var(--et-menubar-trigger-fg, var(--et-button-active-fg, var(--_et-hover-fg)))
+    );
+    --_et-active-shadow: none;
+    --_et-disabled-bg: transparent;
+    --_et-disabled-border-color: transparent;
+    --_et-disabled-shadow: none;
+
+    /* A title in a bar of titles: every one of them opens, so none says so with a chevron. */
+    &::after {
+      content: none;
+    }
+    /* The dropdown menu marks its own button open; this one is told by the popover. */
+    &[aria-expanded='true'] {
+      background: var(--_et-active-bg);
+      color: var(--_et-active-fg);
+    }
+    /* The next title is a hair away: the ring is pulled inside. */
+    &:focus-visible {
+      outline-offset: calc(var(--et-ring-width) * -1);
+    }
+  }
+}

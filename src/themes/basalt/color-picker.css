@@ -1,0 +1,11 @@
+/* The hue and opacity strips are sliders whose track is the ramp the strip paints: the slot
+   that every other slider is cut into (slider.css) is taken back off them. */
+[data-empty-tortilla-component-name='color-picker']
+  :is([data-part='hue-slider'], [data-part='alpha-slider'])
+  > empty-tortilla-slider
+  > [data-empty-tortilla-component-name='slider']
+  > [data-part='control']
+  > [data-part='track']::before {
+  background: var(--et-track-bg);
+  box-shadow: none;
+}

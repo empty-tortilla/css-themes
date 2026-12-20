@@ -1,0 +1,12 @@
+/* On and off are told by where the block is and what fills the box: the thumb is half the
+   track, a grey block at the start, or a paper block at the end of a box full of ink. It
+   travels its own width. */
+[data-empty-tortilla-component-name='switch'] {
+  > [data-part='track'] > [data-empty-tortilla-component-name='toggle'] {
+    --_et-travel: 100%;
+  }
+  [data-part='thumb'] {
+    aspect-ratio: auto;
+    inline-size: calc(50% - var(--et-switch-padding));
+  }
+}

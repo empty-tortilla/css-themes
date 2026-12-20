@@ -1,0 +1,233 @@
+/* Knob: a round dial for a number, turned with the pointer or the arrow keys. A `header`
+   (the label and, with `showOutput`, the `output`), then the `dial`: one `role="slider"` and
+   one Tab stop, holding a `track`, an `indicator`, and whatever the page slots in its centre
+   (a readout, a glyph).
+
+   It is drawn as a slider bent round: the track is a ring (`--et-track-*`), filled
+   (`--et-fill-bg`) from where the range starts to the value, and the indicator carries a
+   thumb (`--et-thumb-*`) round it. The component writes the value's angle on the dial as
+   `--empty-tortilla-knob-angle` (clockwise from twelve o'clock) and nothing else, so where
+   the range starts and how far it sweeps are properties here:
+
+     --et-knob-start-angle   -135deg   the component's default `start-angle`
+     --et-knob-sweep          270deg   the component's default `sweep`
+
+   A page that changes those two props sets the two properties to match (a full turn:
+   `--et-knob-start-angle: 0deg; --et-knob-sweep: 360deg`).
+
+     --et-knob-size          the dial's width and height
+     --et-knob-track-size    the ring's thickness
+     --et-knob-thumb-size    the thumb's width and height
+     --et-knob-fill-bg       a fill that is not one colour (any `background`: a gradient):
+                             laid over the arc, which is `--et-fill-bg` underneath; the
+                             round end where the range starts stays `--et-fill-bg`, so give
+                             that the gradient's first colour. Unset: nothing is laid. */
+empty-tortilla-knob {
+  display: inline-block;
+  max-inline-size: 100%;
+  vertical-align: middle;
+}
+
+[data-empty-tortilla-component-name='knob'] {
+  --_et-size: var(--et-knob-size, 4rem);
+  --_et-track: var(--et-knob-track-size, var(--et-track-size));
+  --_et-thumb: var(--et-knob-thumb-size, calc(var(--et-thumb-size) * 0.8));
+  --_et-start: var(--et-knob-start-angle, -135deg);
+  --_et-sweep: var(--et-knob-sweep, 270deg);
+  /* A thumb wider than the ring hangs over both of its edges: the ring moves in by that
+     much, so the thumb never leaves the dial's box (the focus ring goes round that box). */
+  --_et-inset: max(0px, calc((var(--_et-thumb) - var(--_et-track)) / 2));
+
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--et-label-gap);
+  max-inline-size: 100%;
+
+  > [data-part='header'] {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: var(--et-space-2);
+    max-inline-size: 100%;
+
+    /* No label, no required marker and no output: it takes no line, and no gap. */
+    &:not(
+      :has(
+        > [data-part='output'],
+        [data-empty-tortilla-component-name='label'] > :not([data-part='start'], [data-part='end'])
+      )
+    ) {
+      display: none;
+    }
+    /* A click on the label focuses the dial. */
+    [data-empty-tortilla-component-name='label'] {
+      cursor: default;
+    }
+    > [data-part='output'] {
+      color: var(--et-fg-muted);
+      font-size: var(--et-label-font-size);
+      font-variant-numeric: tabular-nums;
+      line-height: var(--et-leading-tight);
+    }
+  }
+
+  > [data-part='dial'] {
+    position: relative;
+    display: grid;
+    flex: none;
+    place-items: center;
+    inline-size: var(--_et-size);
+    block-size: var(--_et-size);
+    /* A dial turns: it is a circle whatever the theme's corners are. */
+    border-radius: 50%;
+    color: var(--et-fg);
+    font-size: var(--et-font-size);
+    font-weight: var(--et-weight-bold);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    cursor: grab;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+
+    &[data-dragging='true'] {
+      cursor: grabbing;
+    }
+    &[data-state='readonly'] {
+      cursor: default;
+    }
+    &[data-state='disabled'] {
+      opacity: var(--et-disabled-opacity);
+      cursor: not-allowed;
+    }
+
+    /* What the page slots in the centre, inside the ring. */
+    > :not([data-part]) {
+      position: relative;
+      display: grid;
+      place-items: center;
+      max-inline-size: calc(100% - (var(--_et-inset) + var(--_et-track)) * 2);
+      overflow: hidden;
+      text-align: center;
+    }
+  }
+
+  /* The ring: a conic gradient (the fill up to the value's angle, the track up to the end of
+     the sweep, nothing after) with its middle masked away. A mask reads only how opaque the
+     gradient is: `currentColor` stands for "all of it". */
+  [data-part='dial'] > [data-part='track'] {
+    position: absolute;
+    inset: var(--_et-inset);
+    border-radius: inherit;
+    background: conic-gradient(
+      from var(--_et-start),
+      var(--et-fill-bg) calc(var(--empty-tortilla-knob-angle, var(--_et-start)) - var(--_et-start)),
+      var(--et-track-bg) 0 var(--_et-sweep),
+      transparent 0
+    );
+    mask-image: radial-gradient(
+      farthest-side,
+      transparent calc(100% - var(--_et-track) - 0.5px),
+      currentColor calc(100% - var(--_et-track))
+    );
+
+    /* The two ends of the arc, shaped by the track's corner: the far end first, in the
+       track's colour, then the near end over it in the fill's (on a full turn they are the
+       same place). Each is a small box at twelve o'clock, turned round the dial's centre. */
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline-start: calc(50% - var(--_et-track) / 2);
+      inline-size: var(--_et-track);
+      block-size: var(--_et-track);
+      border-radius: var(--et-track-radius);
+      transform-origin: 50% calc(var(--_et-size) / 2 - var(--_et-inset));
+    }
+    &::before {
+      background: var(--et-track-bg);
+      rotate: calc(var(--_et-start) + var(--_et-sweep));
+    }
+    &::after {
+      background: var(--et-fill-bg);
+      rotate: var(--_et-start);
+    }
+    /* Forced colours drop fills: the ring is drawn as an edge instead, and the thumb alone
+       says where the value is. */
+    @media (forced-colors: active) {
+      border: var(--_et-track) solid CanvasText;
+      background: none;
+      mask-image: none;
+
+      &::before,
+      &::after {
+        display: none;
+      }
+    }
+  }
+
+  /* The indicator turns to the value's angle; the thumb at its top is turned back by as
+     much, so its shadow keeps falling downwards and a square thumb stays upright. */
+  [data-part='dial'] > [data-part='indicator'] {
+    position: absolute;
+    inset: 0;
+    rotate: var(--empty-tortilla-knob-angle, var(--_et-start));
+    pointer-events: none;
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset-block-start: calc(var(--_et-inset) + (var(--_et-track) - var(--_et-thumb)) / 2);
+      inset-inline-start: calc(50% - var(--_et-thumb) / 2);
+      inline-size: var(--_et-thumb);
+      block-size: var(--_et-thumb);
+      border: var(--et-thumb-border);
+      border-radius: var(--et-thumb-radius);
+      background: var(--et-thumb-bg);
+      box-shadow: var(--et-thumb-shadow);
+      rotate: calc(var(--empty-tortilla-knob-angle, var(--_et-start)) * -1);
+      transition: scale var(--et-duration-fast) var(--et-ease);
+    }
+  }
+  [data-part='dial'][data-dragging='true'] > [data-part='indicator']::before {
+    scale: 1.1;
+  }
+  /* `--et-knob-fill-bg`: the ring's box, under the thumb, turned back by as much as the
+     indicator turns (so the fill stands still), and cut by two masks laid one on the other
+     to the arc from where the range starts to the value. A conic gradient can only hold
+     colours; a mask lets the fill be any background. */
+  [data-part='dial'] > [data-part='indicator']::after {
+    content: '';
+    position: absolute;
+    inset: var(--_et-inset);
+    z-index: -1;
+    border-radius: 50%;
+    background: var(--et-knob-fill-bg, none);
+    mask-image:
+      conic-gradient(
+        from var(--_et-start),
+        currentColor calc(var(--empty-tortilla-knob-angle, var(--_et-start)) - var(--_et-start)),
+        transparent 0
+      ),
+      radial-gradient(
+        farthest-side,
+        transparent calc(100% - var(--_et-track) - 0.5px),
+        currentColor calc(100% - var(--_et-track))
+      );
+    mask-composite: intersect;
+    rotate: calc(var(--empty-tortilla-knob-angle, var(--_et-start)) * -1);
+
+    @media (forced-colors: active) {
+      display: none;
+    }
+  }
+
+  /* The knob does not tell its label it is disabled: the header follows the dial. */
+  &[data-state='disabled'] > [data-part='header'] {
+    [data-empty-tortilla-component-name='label'],
+    [data-part='output'] {
+      color: var(--et-fg-disabled);
+    }
+  }
+}

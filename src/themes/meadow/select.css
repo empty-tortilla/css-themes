@@ -1,0 +1,57 @@
+/* The drop-down button: a small pale-blue pillow at the end of the field, inside its line,
+   with the arrow on it. On the native select it is the wrapper's ::before, under the
+   chevron the wrapper already draws; on the custom one it is the chevron itself, which
+   stays the right way up while the list is open, as the button did. */
+[data-empty-tortilla-component-name='select'] {
+  [data-part='select-wrapper'] {
+    &::before {
+      content: '';
+      position: absolute;
+      inset-block: 1px;
+      inset-inline-end: 1px;
+      inline-size: var(--et-theme-drop-button);
+      border: 1px solid var(--et-theme-drop-edge);
+      border-radius: 2px;
+      background: var(--et-theme-drop-face);
+      pointer-events: none;
+    }
+    &::after {
+      inset-inline-end: calc(1px + (var(--et-theme-drop-button) - var(--_et-chevron) * 0.375) / 2);
+      border-color: var(--et-theme-drop-arrow);
+    }
+    &[data-state='default']:hover::before,
+    &[data-state='focused']:hover::before {
+      background: var(--et-theme-drop-face-hover);
+    }
+  }
+  [data-part='select-wrapper']:has(
+      > [data-part='select'][size]:not([size='0'], [size='1'])
+    )::before {
+    content: none;
+  }
+
+  [data-part='trigger-button'] {
+    padding-inline-end: 1px;
+
+    > [data-part='chevron'] {
+      align-self: stretch;
+      inline-size: var(--et-theme-drop-button);
+      block-size: auto;
+      margin-block: 1px;
+      padding: 0;
+      border: 1px solid var(--et-theme-drop-edge);
+      border-radius: 2px;
+      background: var(--et-theme-drop-face);
+      color: var(--et-theme-drop-arrow);
+
+      &[data-open='true'] {
+        rotate: none;
+        background: var(--et-theme-drop-face-pressed);
+      }
+    }
+    &[data-state='default']:hover > [data-part='chevron'],
+    &[data-state='focused']:hover > [data-part='chevron'] {
+      background: var(--et-theme-drop-face-hover);
+    }
+  }
+}

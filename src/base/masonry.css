@@ -1,0 +1,8 @@
+/* Masonry: a grid that packs items of unequal height without holes. The component sets the
+   whole grid itself, inline (`display`, the columns, the row unit, the gap, each item's
+   span), and the items are the page's own elements: there is nothing to draw. The tag only
+   has to be a block, so the grid has a width to measure its columns against. */
+empty-tortilla-masonry {
+  display: block;
+  min-inline-size: 0;
+}

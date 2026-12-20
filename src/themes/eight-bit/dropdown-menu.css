@@ -1,0 +1,30 @@
+/* The built-in trigger is a button: its label in the pixel face, and pressed (or held down
+   while its menu is open) it drops onto its ledge as a button does. A ghost one is framed
+   under the pointer, as a ghost button is. */
+[data-empty-tortilla-component-name='dropdown-menu'] {
+  > empty-tortilla-popover > [data-empty-tortilla-component-name='popover'] {
+    > [data-part='trigger'] > [data-part='trigger-button'] {
+      font-family: var(--et-theme-pixel);
+      font-size: calc(var(--et-control-font-size) * 0.75);
+      line-height: 1;
+
+      &:active:not(:disabled),
+      &[data-state='open'] {
+        translate: var(--et-button-active-translate);
+      }
+    }
+  }
+  &[data-variant='ghost']
+    > empty-tortilla-popover
+    > [data-empty-tortilla-component-name='popover']
+    > [data-part='trigger']
+    > [data-part='trigger-button'] {
+    --_et-hover-shadow: var(--et-theme-frame);
+    --_et-active-shadow: var(--et-theme-shade-in), var(--et-theme-frame);
+
+    &:active:not(:disabled),
+    &[data-state='open'] {
+      translate: none;
+    }
+  }
+}

@@ -1,0 +1,8 @@
+/* The words beside a switch say what it turns on: they keep the text's own face and case. */
+[data-empty-tortilla-component-name='switch'] {
+  > empty-tortilla-label > [data-empty-tortilla-component-name='label'] {
+    font-family: var(--et-font);
+    letter-spacing: var(--et-tracking);
+    text-transform: none;
+  }
+}

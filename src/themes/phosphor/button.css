@@ -1,0 +1,53 @@
+/* A button is its label between brackets, typed: [ SAVE ]. The brackets are the button's own
+   ::before and ::after, text a screen reader is told to skip; a soft button is in angle
+   brackets, a ghost one in none. Under the keyboard's focus a button is shown in inverse
+   video, the cursor's block, as it is when pointed at. */
+[data-empty-tortilla-component-name='button'] {
+  &::before {
+    content: '[' / '';
+  }
+  &::after {
+    content: ']' / '';
+  }
+  &::before,
+  &::after {
+    flex: none;
+    font-weight: var(--et-weight-normal);
+  }
+  &[data-state='default']:focus-visible {
+    border-color: var(--_et-hover-border-color);
+    background: var(--_et-hover-bg);
+    box-shadow: var(--_et-hover-shadow);
+    color: var(--_et-hover-fg);
+  }
+  /* Disabled, the label is dim and the brackets are gone: nothing to press. */
+  &[data-state='disabled']::before,
+  &[data-state='disabled']::after {
+    visibility: hidden;
+  }
+}
+
+empty-tortilla-button {
+  &[data-variant='danger'] > [data-empty-tortilla-component-name='button'] {
+    --_et-shadow: 0 0 0.625rem light-dark(transparent, rgb(255 80 80 / 0.25));
+    --_et-hover-shadow: 0 0 1rem light-dark(transparent, rgb(255 80 80 / 0.45));
+    text-shadow: none;
+  }
+  &[data-variant='primary'] > [data-empty-tortilla-component-name='button'] {
+    text-shadow: none;
+  }
+  &[data-variant='soft'] > [data-empty-tortilla-component-name='button'] {
+    &::before {
+      content: '<' / '';
+    }
+    &::after {
+      content: '>' / '';
+    }
+  }
+  &[data-variant='ghost'] > [data-empty-tortilla-component-name='button'] {
+    &::before,
+    &::after {
+      content: none;
+    }
+  }
+}

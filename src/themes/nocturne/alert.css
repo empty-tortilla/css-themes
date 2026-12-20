@@ -1,0 +1,5 @@
+/* An alert is a tint of its tone edged in that tone, softened: the colour is in the icon and
+   the line, not shouted by the whole box. */
+[data-empty-tortilla-component-name='alert'] {
+  border-color: color-mix(in srgb, var(--_et-tone) 55%, transparent);
+}

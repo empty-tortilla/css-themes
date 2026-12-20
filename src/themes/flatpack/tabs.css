@@ -1,0 +1,11 @@
+/* In a row the tabs are bold words set well apart, each as wide as its word, so the bar under
+   the selected one is the word's length. In a column they stand close, one under the other,
+   with room between the words and the bar on their side. */
+[data-empty-tortilla-component-name='tabs'] > [data-part='list'][aria-orientation='vertical'] {
+  gap: 0px;
+
+  [data-part='tab'] {
+    min-block-size: 2.5rem;
+    padding-inline: 0 var(--et-space-6);
+  }
+}

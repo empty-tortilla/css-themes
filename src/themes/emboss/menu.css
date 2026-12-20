@@ -1,0 +1,11 @@
+/* A menu on the page stands out of it as a card does. Inside a panel that floats, the panel
+   is the box. */
+[data-empty-tortilla-component-name='menu'] {
+  box-shadow: var(--et-theme-raised);
+}
+[data-empty-tortilla-component-name='popover']
+  > [data-part='panel']
+  > empty-tortilla-menu
+  > [data-empty-tortilla-component-name='menu'] {
+  box-shadow: none;
+}

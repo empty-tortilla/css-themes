@@ -1,0 +1,12 @@
+/* A field is a grey pill; a textarea is the same grey with 18px corners, since a pill around
+   several lines of text would be a stadium. Wrong, the field's edge doubles (its border, and
+   as much again in an inset shadow), as thin red on grey was hard to see; a field set in a
+   box that draws no border of its own (a chat composer's) stays without. */
+[data-empty-tortilla-component-name='text-field'] {
+  [data-part='input-wrapper']:has(> textarea) {
+    border-radius: 18px;
+  }
+  [data-part='input-wrapper'][data-state='invalid'] {
+    box-shadow: inset 0 0 0 var(--et-field-border-width) var(--et-field-invalid-border-color);
+  }
+}

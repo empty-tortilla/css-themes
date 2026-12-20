@@ -1,0 +1,15 @@
+/* A row of the sidebar's list: the current one under the pointer or the keyboard takes the
+   fill's text colour (the shared rule fills it and keeps the accent's text, which would
+   vanish on it), and a focused row's ring, drawn in that colour (`--et-item-ring`), is set
+   in from its edge (see menu-item.css). */
+[data-empty-tortilla-component-name='sidebar'] > [data-part='content'] {
+  & a:not([data-empty-tortilla-component-name], & [data-empty-tortilla-component-name] *) {
+    &:focus-visible {
+      outline-offset: calc(var(--et-ring-width) * -2);
+    }
+    &[aria-current]:not([aria-current='false']):hover,
+    &[aria-current]:not([aria-current='false']):focus-visible {
+      color: var(--et-item-selected-active-fg);
+    }
+  }
+}

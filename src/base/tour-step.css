@@ -1,0 +1,42 @@
+/* Tour step: what one step of a tour says. The tour keeps its steps in its card and shows
+   one at a time (the others are `hidden`), so the card, the progress and the buttons are
+   tour.css's; here is the text.
+
+     empty-tortilla-tour-step
+       [tour-step]                  data-state="active | inactive"; `hidden` unless active
+         [data-part="title"]        `heading`, or the `title` slot; only with either
+         [data-part="description"]  `description`, or its slot; only with either
+         …anything else the page puts in the step: a picture, a form, a link… */
+empty-tortilla-tour-step {
+  display: block;
+  min-inline-size: 0;
+}
+
+[data-empty-tortilla-component-name='tour-step'] {
+  > [data-part='title'] {
+    margin: 0;
+    color: inherit;
+    font-family: var(--et-title-font);
+    font-size: var(--et-title-font-size);
+    font-weight: var(--et-title-font-weight);
+    line-height: var(--et-leading-tight);
+    letter-spacing: var(--et-title-tracking);
+    text-transform: var(--et-title-transform);
+    overflow-wrap: anywhere;
+  }
+  > [data-part='description'] {
+    margin: 0;
+    color: var(--et-description-fg);
+    font-size: var(--et-description-font-size);
+    line-height: var(--et-leading);
+    overflow-wrap: anywhere;
+  }
+  /* The description is the title's second line; what the page adds comes a step further. */
+  > [data-part='title'] + [data-part='description'] {
+    margin-block-start: var(--et-space-1);
+  }
+  > [data-part='title']:not(:last-child, :has(+ [data-part='description'])),
+  > [data-part='description']:not(:last-child) {
+    margin-block-end: var(--et-space-3);
+  }
+}

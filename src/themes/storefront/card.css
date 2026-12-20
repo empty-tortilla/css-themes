@@ -1,0 +1,10 @@
+/* One open surface: no rules between the bands, so the header and the footer give up the
+   padding on the side they share with the body, and the title sits just over its content. */
+[data-empty-tortilla-component-name='card'] {
+  > [data-part='header'] {
+    padding-block: var(--et-card-padding) 0;
+  }
+  > [data-part='footer'] {
+    padding-block: 0 var(--et-card-padding);
+  }
+}

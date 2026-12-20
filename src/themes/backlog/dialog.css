@@ -1,0 +1,13 @@
+/* A modal's title is large and medium-weight, at the start of the header. Sheets and alert
+   dialogs are this component, and get the same; so does a tour's card (tour-step.css). */
+[data-empty-tortilla-component-name='dialog']
+  > [data-part='overlay']
+  > [data-part='panel']
+  > empty-tortilla-focus-trap
+  > [data-empty-tortilla-component-name='focus-trap']
+  > [data-part='header']
+  > [data-part='title'] {
+  font-size: var(--et-text-xl);
+  font-weight: var(--et-weight-medium);
+  line-height: 1.2;
+}

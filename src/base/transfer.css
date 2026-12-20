@@ -1,0 +1,419 @@
+/* Transfer: two lists and the buttons that move rows between them. What is in the second list
+   (the `target-pane`) is the value; the first (the `source-pane`) holds the rest.
+
+   A pane is a list on the page with a header on top: `source-header` / `target-header` hold
+   an optional `select-all` checkbox, the pane's label, its count, and in the target header the
+   `target-controls` (`move-up`, `move-down`) when the target keeps an order. The list is a
+   listbox of slotted listbox options: their stylesheets are theirs. Here a row is checked to
+   be moved, not chosen, so it starts with a box (in line with the select-all one) in place of
+   the tick at its end.
+
+   Between the panes, `controls`: `move-to-target`, `move-to-source`, and with `moveAll`
+   `move-all-to-target`, `move-all-to-source`. The component writes an arrow character in each
+   button; a chevron is drawn in its place, turned to where the rows will go. A button with
+   nothing to move is `aria-disabled` (or `disabled`, as all of them are when the transfer is).
+
+   Dragging (`dragToMove`): `data-drag-over` on the pane a row is over, and in an ordered
+   target on the row it would land before; `drag-preview` is the picture that follows the
+   pointer when several rows are dragged.
+
+   Narrow (under 30rem, measured on the transfer itself, not the window): the panes stack, the
+   buttons lie in a row between them, and their chevrons point down and up.
+
+   A pane is drawn as a listbox standing on the page is: `--et-listbox-border`.
+
+   Its own properties: `--et-transfer-height` (a list's height), `--et-transfer-gap`. */
+empty-tortilla-transfer {
+  display: block;
+  min-inline-size: 0;
+}
+
+[data-empty-tortilla-component-name='transfer'] {
+  /* A chevron: what is left of a square, pointing at the end of the line. And two of them. */
+  --_et-chevron: polygon(36% 12%, 74% 50%, 36% 88%, 26% 78%, 54% 50%, 26% 22%);
+  --_et-chevrons: polygon(
+    20% 12%,
+    58% 50%,
+    20% 88%,
+    10% 78%,
+    38% 50%,
+    10% 22%,
+    20% 12%,
+    54% 12%,
+    92% 50%,
+    54% 88%,
+    44% 78%,
+    72% 50%,
+    44% 22%,
+    54% 12%
+  );
+  /* A header is one row of the list it sits on, so its box lines up with the rows'. */
+  --_et-inset: calc(var(--et-popup-padding) + var(--et-item-padding));
+  /* What a button draws, and where it points: a turn from the end of the line. */
+  --_et-glyph: var(--_et-chevron);
+  --_et-turn: 0deg;
+
+  container: et-transfer / inline-size;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: var(--et-transfer-gap, var(--et-space-3));
+  min-inline-size: 0;
+
+  /* ── A pane ─────────────────────────────────────────────────────────────────────────── */
+  > [data-part='source-pane'],
+  > [data-part='target-pane'] {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-inline-size: 0;
+    border: var(--et-listbox-border);
+    border-radius: var(--et-popup-radius);
+    background: var(--et-popup-bg);
+    color: var(--et-popup-fg);
+    transition:
+      background-color var(--et-duration-fast) var(--et-ease),
+      border-color var(--et-duration-fast) var(--et-ease);
+
+    /* A dragged row is over it, and may be dropped. */
+    &[data-drag-over='true'] {
+      border-color: var(--et-accent);
+      background: color-mix(in srgb, var(--et-accent-soft) 50%, var(--et-popup-bg));
+      outline: var(--et-ring-width) dashed var(--et-accent);
+      outline-offset: calc(var(--et-ring-width) * -1 - var(--et-border-width));
+    }
+  }
+
+  [data-part='source-header'],
+  [data-part='target-header'] {
+    display: flex;
+    align-items: center;
+    gap: var(--et-item-gap);
+    min-block-size: calc(
+      var(--et-item-height) + var(--et-popup-padding) * 2 + var(--et-border-width)
+    );
+    padding: var(--et-popup-padding) var(--_et-inset);
+    border-block-end: var(--et-border-width) var(--et-border-style) var(--et-line);
+    font-size: var(--et-item-font-size);
+    line-height: var(--et-leading-tight);
+  }
+  [data-part='source-label'],
+  [data-part='target-label'] {
+    flex: 1;
+    min-inline-size: 0;
+    overflow: hidden;
+    font-weight: var(--et-weight-medium);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  /* How many rows the pane holds: a badge. */
+  [data-part='source-count'],
+  [data-part='target-count'] {
+    flex: none;
+    min-inline-size: 1.5rem;
+    padding: var(--et-badge-padding);
+    border: var(--et-badge-border);
+    border-radius: var(--et-badge-radius);
+    background: var(--et-badge-bg);
+    color: var(--et-badge-fg);
+    font-size: var(--et-badge-font-size);
+    font-weight: var(--et-badge-font-weight);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+  }
+
+  /* Select all: the checkbox, with its label out of sight. No gap is kept for it, and the box
+     is centred on the row. */
+  [data-part='select-all'] {
+    flex: none;
+
+    [data-empty-tortilla-component-name='checkbox'] [data-part='field'] {
+      align-items: center;
+      gap: 0;
+    }
+    [data-empty-tortilla-component-name='checkbox'] [data-part='input'] {
+      margin-block-start: 0;
+    }
+  }
+
+  /* ── A list ─────────────────────────────────────────────────────────────────────────────
+     The pane is its box. It keeps one height, so the two panes stay level as rows move. */
+  [data-part$='-pane'] > empty-tortilla-listbox {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-block-size: 0;
+  }
+  [data-part$='-pane'] > empty-tortilla-listbox > [data-empty-tortilla-component-name='listbox'] {
+    flex: 1 1 auto;
+    block-size: var(--et-transfer-height, 14rem);
+    max-block-size: none;
+    border: 0;
+    /* The pane's lower corners, so the ring and the scrollbar follow them. */
+    border-radius: 0;
+    border-end-start-radius: calc(var(--et-popup-radius) - var(--et-border-width));
+    border-end-end-radius: calc(var(--et-popup-radius) - var(--et-border-width));
+    background: transparent;
+
+    /* The list is the Tab stop: its ring goes inside the pane. */
+    &:focus-visible {
+      outline-offset: calc(var(--et-ring-width) * -1);
+    }
+  }
+
+  /* A row: a box to check at its start, drawn from the check's properties, with the listbox
+     option's own tick moved from the end of the row into it. On a filled row (the pointer's,
+     the keyboard's, a checked one) its edge takes the colour a theme with strong fills gives
+     it (`--et-item-check-border-color`), or a box of the accent would vanish into a row of
+     it. */
+  [data-empty-tortilla-component-name='listbox-option'] {
+    position: relative;
+
+    &::before {
+      content: '';
+      flex: none;
+      inline-size: var(--et-check-size);
+      block-size: var(--et-check-size);
+      border: var(--et-check-border-width) var(--et-border-style) var(--et-check-border-color);
+      border-radius: var(--et-check-radius);
+      background: var(--et-check-bg);
+      box-shadow: var(--et-check-shadow);
+      transition:
+        background-color var(--et-duration-fast) var(--et-ease),
+        border-color var(--et-duration-fast) var(--et-ease);
+    }
+    &[data-state~='active']::before {
+      border-color: var(--et-item-check-border-color, var(--et-check-border-color));
+    }
+    &:hover:not([aria-disabled='true'])::before {
+      border-color: var(--et-item-check-border-color, var(--et-check-hover-border-color));
+    }
+    &[aria-selected='true']::before,
+    &[aria-selected='true']:hover::before {
+      border-color: var(--et-item-check-border-color, var(--et-check-checked-border-color));
+      background: var(--et-check-checked-bg);
+    }
+    &[aria-disabled='true']::before {
+      opacity: var(--et-disabled-opacity);
+    }
+    &::after {
+      --_et-mark: calc(var(--et-check-size) * var(--et-check-mark-scale, 0.62));
+
+      position: absolute;
+      inset-block-start: calc(50% - var(--_et-mark) / 2);
+      inset-inline-start: calc(
+        var(--et-item-padding) + (var(--et-check-size) - var(--_et-mark)) / 2
+      );
+      inline-size: var(--_et-mark);
+      block-size: var(--_et-mark);
+      margin: 0;
+      background: var(--et-check-checked-fg);
+      clip-path: var(--et-check-mark);
+    }
+    /* Forced colours drop fills, and the fill is what says a row is checked: the system's
+       own selection colours are asked for by name. */
+    @media (forced-colors: active) {
+      &[aria-selected='true']::before {
+        border-color: Highlight;
+        background: Highlight;
+        forced-color-adjust: none;
+      }
+      &::after {
+        background: HighlightText;
+        forced-color-adjust: none;
+      }
+    }
+  }
+  /* A row that can be dragged. */
+  empty-tortilla-listbox-option[draggable='true']
+    > [data-empty-tortilla-component-name='listbox-option'] {
+    cursor: grab;
+  }
+  /* In an ordered target, the row a dragged one would land before: a line over it. */
+  empty-tortilla-listbox-option[data-drag-over='true']
+    > [data-empty-tortilla-component-name='listbox-option'] {
+    border-start-start-radius: 0;
+    border-start-end-radius: 0;
+    box-shadow: 0 calc(var(--et-ring-width) * -1) 0 0 var(--et-accent);
+  }
+
+  /* ── The buttons ────────────────────────────────────────────────────────────────────────
+     Between the panes, a column of square buttons. */
+  > [data-part='controls'] {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--et-space-2);
+  }
+  [data-part='target-controls'] {
+    display: flex;
+    flex: none;
+    gap: calc(var(--et-space-1) / 2);
+    /* Out to where a row's own edge is. */
+    margin-inline-end: calc(var(--et-item-padding) * -1);
+  }
+
+  [data-part='controls'] > button,
+  [data-part='target-controls'] > button {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--et-icon-button-size);
+    block-size: var(--et-icon-button-size);
+    margin: 0;
+    padding: 0;
+    border-width: var(--et-button-border-width);
+    border-style: var(--et-button-border-style);
+    border-color: var(--et-button-border-color);
+    border-radius: var(--et-button-radius);
+    background: var(--et-button-bg);
+    box-shadow: var(--et-button-shadow);
+    color: var(--et-button-fg);
+    /* The arrow the component writes is not shown; its name is the button's `aria-label`. */
+    font-size: 0;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      background-color var(--et-duration-fast) var(--et-ease),
+      border-color var(--et-duration-fast) var(--et-ease),
+      box-shadow var(--et-duration-fast) var(--et-ease),
+      color var(--et-duration-fast) var(--et-ease);
+
+    /* The chevron. Painted by a border as thick as the box, not a background, so it is still
+       there in forced-colors mode. */
+    &::before {
+      content: '';
+      flex: none;
+      inline-size: 1rem;
+      block-size: 1rem;
+      border-block-start: 1rem solid currentColor;
+      clip-path: var(--_et-glyph);
+      rotate: var(--_et-turn);
+    }
+
+    &:hover:not(:disabled, [aria-disabled='true']) {
+      border-color: var(--et-button-hover-border-color);
+      background: var(--et-button-hover-bg);
+      box-shadow: var(--et-button-hover-shadow);
+      color: var(--et-button-hover-fg);
+    }
+    &:active:not(:disabled, [aria-disabled='true']) {
+      background: var(--et-button-active-bg);
+      box-shadow: var(--et-button-active-shadow);
+      color: var(--et-button-active-fg, var(--et-button-hover-fg));
+    }
+    /* Nothing to move. */
+    &:disabled,
+    &[aria-disabled='true'] {
+      opacity: var(--et-disabled-opacity);
+      cursor: not-allowed;
+    }
+  }
+  [data-part='move-all-to-target'],
+  [data-part='move-all-to-source'] {
+    --_et-glyph: var(--_et-chevrons);
+  }
+  [data-part='move-to-target'],
+  [data-part='move-all-to-target'] {
+    &:dir(rtl) {
+      --_et-turn: 180deg;
+    }
+  }
+  [data-part='move-to-source'],
+  [data-part='move-all-to-source'] {
+    --_et-turn: 180deg;
+
+    &:dir(rtl) {
+      --_et-turn: 0deg;
+    }
+  }
+
+  /* In the target's header, to move the checked rows up and down: quieter, an icon button. */
+  [data-part='target-controls'] > button {
+    inline-size: calc(var(--et-item-height) - var(--et-space-1));
+    block-size: calc(var(--et-item-height) - var(--et-space-1));
+    border: var(--et-icon-button-border);
+    border-radius: var(--et-icon-button-radius);
+    background: var(--et-icon-button-bg);
+    box-shadow: var(--et-icon-button-shadow);
+    color: var(--et-icon-button-fg);
+
+    &:hover:not(:disabled, [aria-disabled='true']) {
+      background: var(--et-icon-button-hover-bg);
+      box-shadow: var(--et-icon-button-shadow);
+      color: var(--et-icon-button-hover-fg);
+    }
+    &:active:not(:disabled, [aria-disabled='true']) {
+      background: var(--et-icon-button-active-bg);
+      box-shadow: var(--et-icon-button-active-shadow);
+      color: var(--et-icon-button-hover-fg);
+    }
+    &[data-part='move-up'] {
+      --_et-turn: -90deg;
+    }
+    &[data-part='move-down'] {
+      --_et-turn: 90deg;
+    }
+  }
+
+  /* What follows the pointer when several rows are dragged: how many. */
+  > [data-part='drag-preview'] {
+    padding: var(--et-space-1) var(--et-space-3);
+    border-radius: var(--et-radius-full);
+    background: var(--et-accent);
+    color: var(--et-on-accent);
+    font-size: var(--et-text-sm);
+    font-weight: var(--et-weight-medium);
+    line-height: var(--et-leading-tight);
+    white-space: nowrap;
+  }
+
+  /* ── Disabled ───────────────────────────────────────────────────────────────────────────
+     The lists and the buttons fade themselves; the panes' edges and their headers follow. */
+  &[data-state='disabled'] {
+    > [data-part='source-pane'],
+    > [data-part='target-pane'] {
+      border-color: var(--et-line);
+    }
+    [data-part='source-header'],
+    [data-part='target-header'] {
+      color: var(--et-fg-disabled);
+    }
+    [data-part='source-count'],
+    [data-part='target-count'] {
+      opacity: var(--et-disabled-opacity);
+    }
+    [data-empty-tortilla-component-name='listbox-option'] {
+      cursor: not-allowed;
+    }
+  }
+
+  /* ── Narrow ─────────────────────────────────────────────────────────────────────────────
+     One pane over the other, the buttons in a row between them, pointing down and up. */
+  @container et-transfer (inline-size < 30rem) {
+    > [data-part='source-pane'],
+    > [data-part='target-pane'] {
+      flex-basis: 100%;
+    }
+    > [data-part='controls'] {
+      flex-basis: 100%;
+      flex-direction: row;
+    }
+    [data-part='move-to-target'],
+    [data-part='move-to-target']:dir(rtl),
+    [data-part='move-all-to-target'],
+    [data-part='move-all-to-target']:dir(rtl) {
+      --_et-turn: 90deg;
+    }
+    [data-part='move-to-source'],
+    [data-part='move-to-source']:dir(rtl),
+    [data-part='move-all-to-source'],
+    [data-part='move-all-to-source']:dir(rtl) {
+      --_et-turn: -90deg;
+    }
+  }
+}

@@ -1,0 +1,69 @@
+/* A dialog is a window: its header is the title bar, navy across the top inside the edge,
+   with the title in white and the close button a small grey button at its end. */
+[data-empty-tortilla-component-name='dialog']
+  > [data-part='overlay']
+  > [data-part='panel']
+  > empty-tortilla-focus-trap
+  > [data-empty-tortilla-component-name='focus-trap'] {
+  > [data-part='header'] {
+    align-items: center;
+    gap: var(--et-space-2);
+    /* Out to the window's edge, less the edge itself and a pixel of face. */
+    margin: calc(3px - var(--et-modal-padding)) calc(3px - var(--et-modal-padding))
+      var(--et-space-3);
+    padding: 0.125rem 0.125rem 0.125rem 0.25rem;
+    background: var(--et-theme-title);
+    color: var(--et-theme-on-select);
+
+    > [data-part='title'] {
+      font-size: var(--et-text-sm);
+      font-weight: var(--et-weight-bold);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    > [data-part='close-button'] {
+      inline-size: 1rem;
+      block-size: 0.875rem;
+      margin: 0;
+      background: var(--et-theme-face);
+      box-shadow: var(--et-theme-raised);
+      color: var(--et-fg);
+
+      &:active {
+        box-shadow: var(--et-theme-pressed);
+      }
+      > slot-fb:not([hidden]) {
+        inline-size: 0.5rem;
+        block-size: 0.4375rem;
+      }
+    }
+  }
+  /* Under a title bar the description is the window's first line, not the title's second. */
+  > [data-part='header'] + [data-part='description'] {
+    margin-block-start: 0;
+  }
+  > [data-part='footer'] {
+    margin-block-start: var(--et-space-4);
+  }
+}
+
+/* A window named by a label alone, with no heading to stand in its bar: the bar is drawn
+   anyway, and says the label (already the panel's name, so it is not read twice). */
+[data-empty-tortilla-component-name='dialog']
+  > [data-part='overlay']
+  > [data-part='panel'][aria-label]::before {
+  content: attr(aria-label) / '';
+  display: block;
+  margin: calc(3px - var(--et-modal-padding)) calc(3px - var(--et-modal-padding)) var(--et-space-3);
+  padding: 0.125rem 0.25rem;
+  overflow: hidden;
+  background: var(--et-theme-title);
+  color: var(--et-theme-on-select);
+  font-size: var(--et-text-sm);
+  font-weight: var(--et-weight-bold);
+  line-height: 1rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  pointer-events: none;
+}

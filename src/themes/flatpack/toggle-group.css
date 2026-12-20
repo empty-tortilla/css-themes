@@ -1,0 +1,7 @@
+/* A column of joined toggles cannot be one pill: its first and last keep round ends half a
+   control high, and the toggles between them are square. */
+[data-empty-tortilla-component-name='toggle-group'][aria-orientation='vertical'],
+empty-tortilla-toggle-group[orientation='vertical']
+  > [data-empty-tortilla-component-name='toggle-group'] {
+  --et-button-radius: calc(var(--et-control-height) / 2);
+}

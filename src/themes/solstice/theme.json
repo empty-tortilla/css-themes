@@ -1,0 +1,12 @@
+{
+  "name": "Solstice",
+  "summary": "A code editor in cream or deep teal: monospace throughout, a strip of boxed tabs, underlined fields on wells, status-bar badges, zebra listings.",
+  "inspiredBy": "The Solarized colour scheme",
+  "group": "Palettes",
+  "tags": ["monospace", "editor", "warm", "square"],
+  "fonts": [
+    "https://fonts.googleapis.com/css2?family=Source+Code+Pro:ital,wght@0,400..700;1,400..700&display=swap"
+  ],
+  "fontNote": "Source Code Pro, under the SIL Open Font License.",
+  "order": 301
+}

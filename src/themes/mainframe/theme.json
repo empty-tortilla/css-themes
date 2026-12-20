@@ -1,0 +1,12 @@
+{
+  "name": "Mainframe",
+  "summary": "Square everything on a pale grey page: grey fields ruled only underneath, buttons with the label pushed to the start, a blue 2px line under tabs.",
+  "inspiredBy": "An enterprise computing company's design system",
+  "group": "Design systems",
+  "tags": ["corporate", "square", "dense", "grey"],
+  "fonts": [
+    "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;600&family=IBM+Plex+Mono:wght@400;600&display=swap"
+  ],
+  "fontNote": "IBM Plex Sans and IBM Plex Mono, both under the SIL Open Font License.",
+  "order": 101
+}

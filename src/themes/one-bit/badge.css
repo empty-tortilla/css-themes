@@ -1,0 +1,64 @@
+/* Every tone is ink, so a tone is told by the badge's edge: a plain one is a single line, an
+   accent a heavy one, a success a double one, a warning dashed, a notice dotted, and danger
+   is inverted. With nothing in it, a badge is a dot whose shape says the tone. */
+empty-tortilla-badge {
+  &[data-tone='accent'] > [data-empty-tortilla-component-name='badge'] {
+    box-shadow: 0 0 0 1px var(--_et-edge);
+
+    &:empty {
+      box-shadow: none;
+      clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+    }
+  }
+  &[data-tone='success'] > [data-empty-tortilla-component-name='badge'] {
+    outline: 1px solid var(--_et-edge);
+    outline-offset: 1px;
+
+    &:empty {
+      outline: 0;
+      border-radius: 50%;
+    }
+  }
+  &[data-tone='warning'] > [data-empty-tortilla-component-name='badge'] {
+    border-style: dashed;
+
+    &:empty {
+      clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    }
+  }
+  &[data-tone='info'] > [data-empty-tortilla-component-name='badge'] {
+    border-style: dotted;
+
+    &:empty {
+      border-radius: 50%;
+      box-shadow: inset 0 0 0 2px var(--_et-edge);
+      background: transparent;
+    }
+  }
+  &[data-tone='danger']:not([data-variant='ghost']) > [data-empty-tortilla-component-name='badge'] {
+    --_et-bg: var(--_et-fill);
+    --_et-fg: var(--_et-on-fill);
+  }
+  /* The tone is in the edge, and a fill hides the edge: on a filled badge the tones keep
+     their lines a pixel outside it. */
+  &[data-variant='primary']:is([data-tone='warning'], [data-tone='info'])
+    > [data-empty-tortilla-component-name='badge']:not(:empty) {
+    outline: 1px var(--et-border-style) var(--_et-edge);
+    outline-offset: 1px;
+  }
+  &[data-variant='primary'][data-tone='warning']
+    > [data-empty-tortilla-component-name='badge']:not(:empty) {
+    outline-style: dashed;
+  }
+  &[data-variant='primary'][data-tone='info']
+    > [data-empty-tortilla-component-name='badge']:not(:empty) {
+    outline-style: dotted;
+  }
+}
+
+[data-empty-tortilla-component-name='badge'] {
+  /* A plain dot is a square: the screen's own pixel, made larger. */
+  &:empty {
+    border-radius: 0;
+  }
+}

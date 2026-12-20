@@ -1,0 +1,12 @@
+{
+  "name": "Meadow",
+  "summary": "Beige windows under glossy blue title bars with a red close box, pillow buttons that glow orange, green ticks, orange-striped tabs.",
+  "inspiredBy": "An early-2000s desktop operating system",
+  "group": "Desktops",
+  "tags": ["retro", "glossy", "friendly", "dense"],
+  "fonts": [
+    "https://fonts.googleapis.com/css2?family=PT+Sans:ital,wght@0,400;0,700;1,400&family=Fira+Sans:wght@400;700&display=swap"
+  ],
+  "fontNote": "PT Sans for text and Fira Sans for titles, open stand-ins for the original's own typefaces, both under the SIL Open Font License.",
+  "order": 201
+}

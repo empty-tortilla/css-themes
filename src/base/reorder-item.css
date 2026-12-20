@@ -1,0 +1,226 @@
+/* Reorder item: one row of a reorder list. A handle to move it by, its content, and, with
+   the list's `move-buttons`, four buttons that move it one place or to an end.
+
+     [reorder-item]                      role="listitem"
+                                         data-state="default | disabled | dragging | drag-over"
+       button[data-part="handle"]        holds the grip (an <svg>) or what the page slots as `handle`
+       [data-part="handle-hint"]         `hidden`: only read as the handle's description
+       [data-part="content"]
+       button[data-part="move-button"]   data-action="previous | next | first | last"
+
+   The row is a small card. While a pointer drags it the component does not move it: it marks
+   the row being dragged (`dragging`: lifted off the list) and the row it would land on
+   (`drag-over`: outlined as the place to drop).
+
+   The move buttons hold an arrow character each. They are drawn here instead, so they match
+   the theme's other glyphs: a chevron for one place, a chevron against a bar for the end. */
+empty-tortilla-reorder-item {
+  display: block;
+  min-inline-size: 0;
+}
+
+[data-empty-tortilla-component-name='reorder-item'] {
+  display: flex;
+  align-items: center;
+  gap: var(--et-space-1);
+  min-block-size: calc(var(--et-control-height) + var(--et-space-2));
+  padding: var(--et-space-1);
+  border: var(--et-card-border);
+  border-radius: var(--et-card-radius);
+  background: var(--et-card-bg);
+  box-shadow: var(--et-card-shadow);
+  color: var(--et-card-fg);
+  font-size: var(--et-font-size);
+  line-height: var(--et-leading-tight);
+  transition:
+    background-color var(--et-duration-fast) var(--et-ease),
+    border-color var(--et-duration-fast) var(--et-ease),
+    box-shadow var(--et-duration) var(--et-ease),
+    scale var(--et-duration) var(--et-ease);
+
+  /* Picked up: it stands off the list, and above its neighbours. */
+  &[data-state='dragging'] {
+    position: relative;
+    z-index: 1;
+    border-color: var(--et-accent);
+    box-shadow: var(--et-reorder-item-dragging-shadow, var(--et-shadow));
+    scale: 1.02;
+  }
+  /* Where it would land. */
+  &[data-state='drag-over'] {
+    border-color: var(--et-accent);
+    border-style: dashed;
+    background: var(--et-accent-soft);
+    box-shadow: none;
+  }
+  /* It cannot be moved, and nothing can be dropped on it: it lies flat. */
+  &[data-state='disabled'] {
+    background: var(--et-subtle);
+    box-shadow: none;
+    color: var(--et-fg-muted);
+  }
+
+  > [data-part='handle'],
+  > [data-part='move-button'] {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    inline-size: var(--et-icon-button-size);
+    block-size: var(--et-icon-button-size);
+    margin: 0;
+    padding: 0;
+    border: var(--et-icon-button-border);
+    border-radius: var(--et-icon-button-radius);
+    background: var(--et-icon-button-bg);
+    box-shadow: var(--et-icon-button-shadow);
+    color: var(--et-icon-button-fg);
+    font: inherit;
+    line-height: 1;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      background-color var(--et-duration-fast) var(--et-ease),
+      color var(--et-duration-fast) var(--et-ease);
+
+    &:hover:not(:disabled) {
+      background: var(--et-icon-button-hover-bg);
+      color: var(--et-icon-button-hover-fg);
+    }
+    &:active:not(:disabled) {
+      background: var(--et-icon-button-active-bg);
+      box-shadow: var(--et-icon-button-active-shadow);
+    }
+    &:disabled {
+      opacity: var(--et-disabled-opacity);
+      cursor: not-allowed;
+    }
+  }
+
+  > [data-part='handle'] {
+    color: var(--et-fg-subtle);
+    cursor: grab;
+
+    &:active:not(:disabled) {
+      cursor: grabbing;
+    }
+    /* The grip, or an icon slotted in its place: a flex box, so it sits on the centre line. */
+    > slot-fb:not([hidden]),
+    > [slot='handle'] {
+      display: flex;
+    }
+    [data-part='grip'] {
+      inline-size: 1rem;
+      block-size: 1rem;
+    }
+  }
+  &[data-state='dragging'] > [data-part='handle'] {
+    color: var(--et-accent-fg);
+    cursor: grabbing;
+  }
+
+  /* Room above and below for content of more than one line: a single line never needs it,
+     the row has a height of its own. */
+  > [data-part='content'] {
+    flex: 1;
+    min-inline-size: 0;
+    padding-block: var(--et-space-1);
+    padding-inline: var(--et-space-1) var(--et-space-2);
+    overflow-wrap: anywhere;
+  }
+
+  /* ── The move buttons' glyphs ─────────────────────────────────────────────────────────
+     The <span> that holds the character becomes a chevron: two sides of a small square,
+     turned so their corner points the way the item goes. Only the half of the square that
+     the corner is in shows anything, so its margins take the empty half out of the layout
+     and the glyph is centred as it is seen. For `first` and `last`, the button's ::before
+     or ::after is the bar the chevron points at. In a list that runs down the page: */
+  > [data-part='move-button'] {
+    grid-auto-flow: row;
+    align-content: center;
+    gap: 0.09375rem;
+
+    > span {
+      display: block;
+      box-sizing: border-box;
+      inline-size: 0.4375rem;
+      block-size: 0.4375rem;
+      overflow: hidden;
+      border: 0 solid currentColor;
+      border-block-start-width: 0.09375rem;
+      border-inline-start-width: 0.09375rem;
+      font-size: 0;
+    }
+    &[data-action='previous'] > span,
+    &[data-action='first'] > span {
+      margin-block: 0.09375rem -0.21875rem;
+      rotate: 45deg;
+
+      &:dir(rtl) {
+        rotate: -45deg;
+      }
+    }
+    &[data-action='next'] > span,
+    &[data-action='last'] > span {
+      margin-block: -0.21875rem 0.09375rem;
+      rotate: -135deg;
+
+      &:dir(rtl) {
+        rotate: 135deg;
+      }
+    }
+    /* A border, as the chevron's strokes are: the two then land on the screen's pixels the
+       same way, whatever its density. */
+    &[data-action='first']::before,
+    &[data-action='last']::after {
+      content: '';
+      inline-size: 0.6875rem;
+      block-size: 0;
+      border: 0 solid currentColor;
+      border-block-start-width: 0.09375rem;
+    }
+  }
+}
+
+/* In a list that runs along the line, the items are as wide as what they hold, and the
+   glyphs turn: `previous` and `first` point to the start of the line, in either direction of
+   writing. */
+[data-empty-tortilla-component-name='reorder'][data-orientation='horizontal']
+  [data-empty-tortilla-component-name='reorder-item'] {
+  > [data-part='content'] {
+    flex: none;
+  }
+
+  > [data-part='move-button'] {
+    grid-auto-flow: column;
+    justify-content: center;
+    align-items: center;
+
+    &[data-action='previous'] > span,
+    &[data-action='first'] > span {
+      margin-block: 0;
+      margin-inline: 0.09375rem -0.21875rem;
+      rotate: -45deg;
+
+      &:dir(rtl) {
+        rotate: 45deg;
+      }
+    }
+    &[data-action='next'] > span,
+    &[data-action='last'] > span {
+      margin-block: 0;
+      margin-inline: -0.21875rem 0.09375rem;
+      rotate: 135deg;
+
+      &:dir(rtl) {
+        rotate: -135deg;
+      }
+    }
+    &[data-action='first']::before,
+    &[data-action='last']::after {
+      inline-size: 0;
+      block-size: 0.6875rem;
+      border-block-start-width: 0;
+      border-inline-start-width: 0.09375rem;
+    }
+  }
+}

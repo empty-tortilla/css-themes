@@ -1,0 +1,6 @@
+/* A meter is the progress bar's ruled box (progress.css). */
+[data-empty-tortilla-component-name='meter'] > [data-part='meter'] > [data-part='track'] {
+  block-size: calc(var(--_et-size) + 0.5rem);
+  border: var(--et-theme-rule);
+  background: var(--et-surface);
+}

@@ -1,0 +1,10 @@
+{
+  "name": "Workbook",
+  "summary": "White controls in grey hairlines on a near-white page, a blue line that grows under the focused field, a short rounded tab marker, blurred menus.",
+  "inspiredBy": "A productivity suite's design language",
+  "group": "Design systems",
+  "tags": ["productivity", "blue", "frosted", "calm"],
+  "fonts": ["https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap"],
+  "fontNote": "Open Sans, an open stand-in for the original's own typeface, under the SIL Open Font License.",
+  "order": 102
+}

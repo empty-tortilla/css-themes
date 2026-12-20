@@ -1,0 +1,12 @@
+{
+  "name": "Groove",
+  "summary": "Gruvbox's warm browns and orange: keycap buttons on a thick bottom edge, recessed fields, rocker switches, label-tape badges, slab-serif titles.",
+  "inspiredBy": "The Gruvbox colour scheme",
+  "group": "Palettes",
+  "tags": ["warm", "retro", "tactile", "keycaps"],
+  "fonts": [
+    "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Zilla+Slab:wght@500;600;700&display=swap"
+  ],
+  "fontNote": "IBM Plex Sans, IBM Plex Mono and Zilla Slab, all under the SIL Open Font License.",
+  "order": 303
+}

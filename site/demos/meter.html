@@ -1,0 +1,134 @@
+<section class="demo-section">
+  <h2 class="demo-title">
+    A level in a range, with a readout, and with a name only a screen reader gets
+  </h2>
+  <div class="demo-stack demo-narrow">
+    <empty-tortilla-meter
+      label="Tables taken"
+      value="18"
+      max="24"
+      value-text="{value} of {max}"
+    ></empty-tortilla-meter>
+    <empty-tortilla-meter label="Masa in the walk-in" value="42"></empty-tortilla-meter>
+    <empty-tortilla-meter aria-label="Seats at the bar" value="5" max="8"></empty-tortilla-meter>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Low, high and optimum: the band the value is in colours it</h2>
+  <div class="demo-grid">
+    <div class="demo-stack">
+      <empty-tortilla-meter
+        label="Limes"
+        value="86"
+        low="25"
+        high="60"
+        optimum="100"
+        value-text="{percent}% · plenty"
+      ></empty-tortilla-meter>
+      <empty-tortilla-meter
+        label="Cilantro"
+        value="44"
+        low="25"
+        high="60"
+        optimum="100"
+        value-text="{percent}% · order soon"
+      ></empty-tortilla-meter>
+      <empty-tortilla-meter
+        label="Salsa macha"
+        value="9"
+        low="25"
+        high="60"
+        optimum="100"
+        value-text="{percent}% · nearly out"
+      ></empty-tortilla-meter>
+    </div>
+    <div class="demo-stack">
+      <empty-tortilla-meter
+        label="Walk-in fridge"
+        value="3"
+        min="0"
+        max="12"
+        low="5"
+        high="8"
+        optimum="0"
+        value-text="{value} °C"
+      ></empty-tortilla-meter>
+      <empty-tortilla-meter
+        label="Prep fridge"
+        value="6.5"
+        min="0"
+        max="12"
+        low="5"
+        high="8"
+        optimum="0"
+        value-text="{value} °C"
+      ></empty-tortilla-meter>
+      <empty-tortilla-meter
+        label="Bar fridge"
+        value="10"
+        min="0"
+        max="12"
+        low="5"
+        high="8"
+        optimum="0"
+        value-text="{value} °C"
+      ></empty-tortilla-meter>
+    </div>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Bands of the page's own, named after the tones; a readout slotted in</h2>
+  <div class="demo-stack demo-narrow">
+    <empty-tortilla-meter
+      label="Kitchen load"
+      value="92"
+      value-text="{value} tickets an hour"
+      segments='[{"to":40,"level":"info"},{"to":75,"level":"success"},{"to":90,"level":"warning"},{"level":"danger"}]'
+    ></empty-tortilla-meter>
+    <empty-tortilla-meter
+      label="Kitchen load, at 4 pm"
+      value="22"
+      value-text="{value} tickets an hour"
+      segments='[{"to":40,"level":"info"},{"to":75,"level":"success"},{"to":90,"level":"warning"},{"level":"danger"}]'
+    ></empty-tortilla-meter>
+    <empty-tortilla-meter label="Tip jar" value="64">
+      <span slot="value-text">$64 of $100</span>
+    </empty-tortilla-meter>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Tones and sizes</h2>
+  <div class="demo-grid">
+    <div class="demo-stack">
+      <empty-tortilla-meter
+        data-tone="success"
+        label="Five-star reviews"
+        value="78"
+      ></empty-tortilla-meter>
+      <empty-tortilla-meter
+        data-tone="info"
+        label="Orders by delivery"
+        value="35"
+      ></empty-tortilla-meter>
+      <empty-tortilla-meter
+        data-tone="warning"
+        label="Waiting list"
+        value="55"
+      ></empty-tortilla-meter>
+      <empty-tortilla-meter
+        data-tone="danger"
+        label="Returned dishes"
+        value="8"
+      ></empty-tortilla-meter>
+    </div>
+    <div class="demo-stack">
+      <empty-tortilla-meter data-size="sm" aria-label="Small" value="60"></empty-tortilla-meter>
+      <empty-tortilla-meter aria-label="Medium" value="60"></empty-tortilla-meter>
+      <empty-tortilla-meter data-size="lg" aria-label="Large" value="60"></empty-tortilla-meter>
+      <empty-tortilla-meter data-size="lg" aria-label="Empty" value="0"></empty-tortilla-meter>
+    </div>
+  </div>
+</section>

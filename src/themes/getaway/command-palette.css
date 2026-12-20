@@ -1,0 +1,29 @@
+/* The search box is a pill that floats a little off the panel, in a hairline, on a soft
+   shadow; with the focus its edge doubles in ink, as a field's does. */
+[data-empty-tortilla-component-name='command-palette']
+  > empty-tortilla-dialog
+  > [data-empty-tortilla-component-name='dialog']
+  > [data-part='overlay']
+  > [data-part='panel']
+  > empty-tortilla-focus-trap
+  > [data-empty-tortilla-component-name='focus-trap']
+  > div
+  > [data-part='input-wrapper'] {
+  border-color: var(--et-line);
+  border-radius: var(--et-radius-full);
+  box-shadow: var(--et-theme-pill-lift);
+
+  &:hover {
+    border-color: var(--et-line-strong);
+  }
+  &:focus-within {
+    border-color: var(--et-theme-ink);
+    box-shadow: var(--et-theme-edge-2), var(--et-theme-pill-lift);
+  }
+  &::before {
+    margin-inline-start: calc(var(--et-field-padding) + var(--et-space-1));
+  }
+  &::after {
+    inset-inline-start: calc(var(--et-field-padding) + var(--et-space-1) + 1rem * 0.52);
+  }
+}

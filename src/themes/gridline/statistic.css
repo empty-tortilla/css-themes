@@ -1,0 +1,5 @@
+/* A figure is set like a card: under a 4px rule, a hairline at its foot, and flush left. */
+[data-empty-tortilla-component-name='statistic'] {
+  padding-inline: 0;
+  border-width: 4px 0 1px;
+}

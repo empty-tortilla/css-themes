@@ -1,0 +1,42 @@
+/* The question is a small modal: its heading sits in the same grey strip as a dialog's
+   title, ruled off from the words and the keys under it. The strip runs to the panel's
+   edge, less the pixel of bevel the panel draws inside itself. */
+[data-empty-tortilla-component-name='popconfirm']
+  > empty-tortilla-popover
+  > [data-empty-tortilla-component-name='popover']
+  > [data-part='panel']
+  > [data-part='prompt']
+  > [data-part='heading'] {
+  --_et-reach: calc(1px - var(--et-popconfirm-padding, var(--et-space-4)));
+
+  margin: var(--_et-reach) var(--_et-reach) var(--et-space-3);
+  padding: var(--et-space-2) calc(var(--et-popconfirm-padding, var(--et-space-4)) - 1px);
+  border-block-end: var(--et-border-width) solid var(--et-line);
+  border-start-start-radius: calc(var(--et-popup-radius) - 1px);
+  border-start-end-radius: calc(var(--et-popup-radius) - 1px);
+  background: var(--et-theme-band-neutral);
+  font-size: var(--et-text-sm);
+
+  & + [data-part='description'] {
+    margin-block-start: 0;
+    color: var(--et-fg);
+  }
+}
+
+/* A key that destroys has a rim of its own red. */
+empty-tortilla-popconfirm[data-variant='danger']
+  > [data-empty-tortilla-component-name='popconfirm']
+  > empty-tortilla-popover
+  > [data-empty-tortilla-component-name='popover']
+  > [data-part='panel']
+  > [data-part='prompt']
+  > [data-part='actions']
+  > [data-part='confirm-button'] {
+  --_et-shadow:
+    inset 0 -1px 0 1px color-mix(in srgb, var(--et-danger) 55%, #000000),
+    inset 0 0 0 1px var(--et-danger), inset 0 0.5px 0 1.5px rgb(255 255 255 / 0.3);
+  --_et-hover-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.24),
+    inset 0 -1px 0 1px color-mix(in srgb, var(--et-danger-hover) 55%, #000000);
+  --_et-active-shadow: inset 0 3px 0 color-mix(in srgb, var(--et-danger) 45%, #000000);
+}

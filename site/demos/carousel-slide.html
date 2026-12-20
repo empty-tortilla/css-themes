@@ -1,0 +1,66 @@
+<section class="demo-section">
+  <h2 class="demo-title">Slides of different heights share the tallest</h2>
+  <empty-tortilla-carousel class="demo-narrow" aria-label="Today's specials">
+    <empty-tortilla-carousel-slide>
+      <empty-tortilla-card>
+        <h3 slot="header">Birria de res</h3>
+        <p class="demo-text">
+          Slow-cooked overnight, with its consommé on the side and tortillas made to order. Ask for
+          the marrow.
+        </p>
+        <empty-tortilla-badge
+          slot="footer"
+          data-tone="success"
+          label="42 portions left"
+        ></empty-tortilla-badge>
+      </empty-tortilla-card>
+    </empty-tortilla-carousel-slide>
+    <empty-tortilla-carousel-slide>
+      <empty-tortilla-card>
+        <h3 slot="header">Tlayuda</h3>
+        <p class="demo-text">Shorter than the first slide, and as tall.</p>
+      </empty-tortilla-card>
+    </empty-tortilla-carousel-slide>
+    <empty-tortilla-carousel-slide>
+      <empty-tortilla-card>
+        <h3 slot="header">Flan de la casa</h3>
+        <p class="demo-text">Made in the morning, gone by nine.</p>
+        <empty-tortilla-button
+          slot="footer"
+          data-variant="primary"
+          label="Add to order"
+        ></empty-tortilla-button>
+      </empty-tortilla-card>
+    </empty-tortilla-carousel-slide>
+  </empty-tortilla-carousel>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">A slide is whatever is slotted into it</h2>
+  <div class="demo-grid">
+    <empty-tortilla-carousel aria-label="Pictures">
+      <empty-tortilla-carousel-slide>
+        <empty-tortilla-background-image
+          src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 400' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3ClinearGradient id='s' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%238ecae6'/%3E%3Cstop offset='.6' stop-color='%23bfe3f0'/%3E%3Cstop offset='1' stop-color='%23f3e9c6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='800' height='400' fill='url(%23s)'/%3E%3Ccircle cx='590' cy='150' r='62' fill='%23fff6d6'/%3E%3Cpath d='M0 290l120-70 110 50 130-90 150 100 120-60 170 80v100H0z' fill='%236c9a5b'/%3E%3Cpath d='M0 330l160-50 180 40 200-60 260 70v70H0z' fill='%233f6b45'/%3E%3Cpath d='M120 400l14-70 10 40 16-90 12 80 14-50 10 90zM640 400l12-60 10 34 14-76 12 70 12-44 10 76z' fill='%23274a33'/%3E%3C/svg%3E"
+          alt="The fields at noon"
+          min-height="10rem"
+        ></empty-tortilla-background-image>
+      </empty-tortilla-carousel-slide>
+      <empty-tortilla-carousel-slide>
+        <empty-tortilla-background-image
+          src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 400' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3ClinearGradient id='s' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23f4b860'/%3E%3Cstop offset='.6' stop-color='%23e8743b'/%3E%3Cstop offset='1' stop-color='%23b3402a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='800' height='400' fill='url(%23s)'/%3E%3Ccircle cx='590' cy='150' r='62' fill='%23fde9a9'/%3E%3Cpath d='M0 290l120-70 110 50 130-90 150 100 120-60 170 80v100H0z' fill='%238a3b24'/%3E%3Cpath d='M0 330l160-50 180 40 200-60 260 70v70H0z' fill='%235a2a1c'/%3E%3Cpath d='M120 400l14-70 10 40 16-90 12 80 14-50 10 90zM640 400l12-60 10 34 14-76 12 70 12-44 10 76z' fill='%23305c40'/%3E%3C/svg%3E"
+          alt="The fields at sunset"
+          min-height="10rem"
+        ></empty-tortilla-background-image>
+      </empty-tortilla-carousel-slide>
+    </empty-tortilla-carousel>
+    <empty-tortilla-carousel aria-label="Steps">
+      <empty-tortilla-carousel-slide>
+        <div class="demo-box">Press the masa</div>
+      </empty-tortilla-carousel-slide>
+      <empty-tortilla-carousel-slide>
+        <div class="demo-box">Thirty seconds a side</div>
+      </empty-tortilla-carousel-slide>
+    </empty-tortilla-carousel>
+  </div>
+</section>

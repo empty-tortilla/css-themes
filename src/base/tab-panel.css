@@ -1,0 +1,47 @@
+/* Tab panel: the content of one tab. The tabs component writes `role="tabpanel"`,
+   `data-state="open | closed"` and `hidden` on the tag, and `tabindex="0"` when the panel
+   has nothing focusable to start with, so the tag is what takes the keyboard's ring; the
+   <div> inside is the box the content sits in.
+
+   A panel is a region of the page, not a box of its own: it keeps the page's type and has
+   no fill and no padding. All it needs is to be a block (a custom element is `inline`, and
+   its ring would be a line of text's) and to stand off the tabs: `--et-tab-panel-gap`, a
+   margin on the side the tabs are on, so the ring goes around the content and stays clear
+   of the tabs' rule.
+
+   A closed panel takes no room. One kept for find-in-page (`hidden="until-found"`) is
+   still on the page with its content skipped: it drops the margin too. */
+empty-tortilla-tab-panel {
+  display: block;
+  min-inline-size: 0;
+  margin-block-start: var(--et-tab-panel-gap, var(--et-space-4));
+  border-radius: var(--et-radius-sm);
+
+  &[hidden] {
+    margin: 0;
+  }
+  /* Not the panels kept for find-in-page: the browser hides what is in those itself. */
+  &[hidden]:not([hidden='until-found']) {
+    display: none;
+  }
+}
+
+[data-empty-tortilla-component-name='tab-panel'] {
+  min-inline-size: 0;
+
+  /* Prose pasted in starts and ends at the panel's edges, not at its own margins. */
+  > :first-child {
+    margin-block-start: 0;
+  }
+  > :last-child {
+    margin-block-end: 0;
+  }
+}
+
+/* Beside a column of tabs the room is on that side instead. */
+[data-empty-tortilla-component-name='tabs']
+  > [data-part='list'][aria-orientation='vertical']
+  ~ empty-tortilla-tab-panel {
+  margin-block-start: 0;
+  margin-inline-start: var(--et-tab-panel-gap, var(--et-space-4));
+}

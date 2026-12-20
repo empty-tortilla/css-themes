@@ -1,0 +1,10 @@
+/* A collapsible that cannot be opened is dashed and in the disabled colour, not faded: its
+   title stays legible. */
+[data-empty-tortilla-component-name='collapsible'][data-state='disabled'] {
+  border-style: dashed;
+
+  > [data-part='heading'] > [data-part='trigger']:disabled {
+    color: var(--et-fg-disabled);
+    opacity: 1;
+  }
+}

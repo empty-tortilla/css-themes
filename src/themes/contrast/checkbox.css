@@ -1,0 +1,18 @@
+/* A box in error is ringed twice in the danger colour, so its shape says so as well as its
+   colour. A disabled box is dashed in the disabled colour, checked or not, and not faded: a
+   checked one keeps its mark, in that colour, on paper. */
+[data-empty-tortilla-component-name='checkbox'] [data-part='input'] {
+  &[data-state='invalid'] {
+    border-width: 6px;
+    border-style: double;
+  }
+  &:disabled,
+  &:disabled:checked,
+  &:disabled:indeterminate {
+    border-style: dashed;
+    border-color: var(--et-fg-disabled);
+    background: var(--et-theme-paper);
+    color: var(--et-fg-disabled);
+    opacity: 1;
+  }
+}

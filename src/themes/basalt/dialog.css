@@ -1,0 +1,71 @@
+/* A dialog is a window. Its header is the title bar: solid black across the top, inside the
+   black frame, with the title in white bold and centred on the whole bar, and the close
+   button a small square grey button at its end. A window that stands in the middle of the
+   screen has the resize bar along its bottom: a ruled strip, notched near each corner. The
+   command palette is no window (a search field over a list that runs to the panel's edge),
+   and has none. */
+[data-empty-tortilla-component-name='dialog'] > [data-part='overlay'] > [data-part='panel'] {
+  &:not([data-side], :where([data-empty-tortilla-component-name='command-palette'] *)) {
+    background:
+      linear-gradient(to right, var(--et-theme-black) 0 1px, var(--et-theme-hilight) 1px 2px) left
+        1.75rem bottom 0 / 2px 0.5rem no-repeat,
+      linear-gradient(to right, var(--et-theme-black) 0 1px, var(--et-theme-hilight) 1px 2px) right
+        1.75rem bottom 0 / 2px 0.5rem no-repeat,
+      linear-gradient(var(--et-theme-black) 0 1px, var(--et-theme-hilight) 1px 2px, transparent 2px)
+        left bottom / 100% 0.5rem no-repeat,
+      var(--et-modal-bg);
+    padding-block-end: calc(var(--et-modal-padding) + 0.5rem);
+  }
+
+  > empty-tortilla-focus-trap > [data-empty-tortilla-component-name='focus-trap'] {
+    > [data-part='header'] {
+      align-items: center;
+      gap: var(--et-space-2);
+      min-block-size: 1.875rem;
+      /* Out to the frame on three sides. */
+      margin: calc(var(--et-modal-padding) * -1) calc(var(--et-modal-padding) * -1)
+        var(--et-space-5);
+      padding: 0.25rem 0.3125rem 0.25rem var(--et-space-3);
+      background: var(--et-theme-title);
+      color: var(--et-theme-on-title);
+
+      > [data-part='title'] {
+        font-size: var(--et-text-sm);
+        font-weight: var(--et-weight-bold);
+        text-align: center;
+      }
+      /* The title stays centred on the bar: as much room before it as the button takes after. */
+      &:has(> [data-part='close-button']) > [data-part='title'] {
+        padding-inline-start: calc(1.25rem + var(--et-space-2) - var(--et-space-3) + 0.3125rem);
+      }
+      > [data-part='close-button'] {
+        inline-size: 1.25rem;
+        block-size: 1.25rem;
+        margin: 0;
+        background: var(--et-theme-face);
+        box-shadow: var(--et-theme-raised);
+        color: var(--et-fg);
+
+        &:hover {
+          background: var(--et-theme-face-hover);
+          color: var(--et-fg);
+        }
+        &:active {
+          background: var(--et-theme-lit);
+          box-shadow: var(--et-theme-pressed);
+        }
+        &:focus-visible {
+          outline-color: var(--et-theme-on-title);
+        }
+        > slot-fb:not([hidden]) {
+          inline-size: 0.5rem;
+          block-size: 0.5rem;
+        }
+      }
+    }
+    /* Under a title bar the description is the window's first line, not the title's second. */
+    > [data-part='header'] + [data-part='description'] {
+      margin-block-start: 0;
+    }
+  }
+}

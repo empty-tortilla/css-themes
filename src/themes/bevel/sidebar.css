@@ -1,0 +1,27 @@
+/* A sidebar is the pane of a file browser's window: the face around a well of paper sunk into
+   it, where the rows are. The row of the page the reader is on is selected, navy with white
+   text, as a selection is everywhere here. The well takes its margin out of the content's
+   padding, so the rows (and the icons of a rail) stay where the sidebar measures them. */
+[data-empty-tortilla-component-name='sidebar'] {
+  --et-item-selected-bg: var(--et-theme-select);
+  --et-item-selected-fg: var(--et-theme-on-select);
+  --et-item-selected-active-bg: var(--et-theme-select);
+  --et-item-selected-active-fg: var(--et-theme-on-select);
+
+  background: var(--et-theme-face);
+
+  > [data-part='content'] {
+    margin: 0 0.25rem 0.25rem;
+    padding: calc(var(--et-space-2) - 0.25rem);
+    background: var(--et-theme-paper);
+    box-shadow: var(--et-theme-sunken);
+
+    @media (forced-colors: active) {
+      border: 1px solid CanvasText;
+    }
+  }
+  /* The header and the footer stand on the face, the footer under its etched line. */
+  > [data-part='footer'] {
+    border-block-start: 0;
+  }
+}

@@ -1,0 +1,16 @@
+/* A toast is a notification banner: frosted glass with large round corners and a soft
+   shadow, its title heavier than its words. */
+[data-empty-tortilla-component-name='toast'] {
+  border-radius: 1.125rem;
+
+  > empty-tortilla-alert > [data-empty-tortilla-component-name='alert'] {
+    border-radius: 1.125rem;
+    background: var(--et-popup-bg);
+    -webkit-backdrop-filter: var(--et-theme-blur);
+    backdrop-filter: var(--et-theme-blur);
+
+    > [data-part='description'] {
+      font-size: var(--et-text-sm);
+    }
+  }
+}

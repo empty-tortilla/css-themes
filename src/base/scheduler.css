@@ -1,0 +1,735 @@
+/* Scheduler: events on a day, a week or a month. A card with a `titlebar` (the `title` of what
+   is shown, and a toolbar: `nav` with previous, today and next, and `views` with one
+   `view-button` per view), then the view itself (`data-view` on the outer element):
+
+     month        the calendar component, with its own header hidden. Here it is stretched
+                  into a grid of tall cells: the day's number at the top, its events under it.
+     week, day    the `time-grid`: one CSS grid the component lays out itself (a column for
+                  the hours, one per day; a row of `day-header`s, a row of `all-day-cell`s,
+                  then a row per `slot`). Events are placed on it by the component, each over
+                  the slots it covers. The grid scrolls; the day headers and the all-day row
+                  stay in sight.
+
+   An `event` is a <button> with a bar on its leading edge: `event-title`, `event-time` and
+   `event-subtitle`. It is tinted with the accent, or with its own `color`, which the
+   component publishes as `--empty-tortilla-event-color` (any CSS colour: a page that passes
+   `var(--et-cat-3)` stays inside the theme). On the time grid it is a block as tall as it is
+   long; in a month cell and in the all-day row it is one line.
+
+   States:
+     today             `data-today` on a day header and its column; the filled day of a month
+     the day on view   the calendar's `selected` day: neutral here, so it is not taken for today
+     an event          `data-state` = `default`, `readonly` (cannot be moved) or `dragging`
+                       (picked up, by the pointer or with Space); `data-continued` and
+                       `data-continues` on the copies of an event that runs over several days
+     a drop target     `data-drop-target` on the slot or the cell under a dragged event
+     disabled          the whole card fades; `readonly` on the tag: days do not point
+
+   Events that overlap in time are given the same place on the grid by the component, and
+   nothing says which is which: they are drawn one over the other, each with an edge in the
+   surface's colour so the pile can be read.
+
+   Narrow (under 34rem, measured on the scheduler itself, not the window): the spacing
+   tightens, a day header breaks into two lines, the one-line events drop their time, and an
+   event of the week keeps its title only.
+
+   Its own properties: `--et-scheduler-height` (the most the time grid takes before it
+   scrolls), `--et-scheduler-slot-height`, `--et-scheduler-header-height`,
+   `--et-scheduler-day-height` (a month's cell), `--et-scheduler-day-number-size`,
+   `--et-scheduler-line-color`, `--et-scheduler-today-bg`, `--et-scheduler-today-bar`,
+   `--et-scheduler-event-bar`, `--et-scheduler-event-radius`, `--et-scheduler-min-size`. */
+empty-tortilla-scheduler {
+  display: block;
+  /* The scheduler measures itself (see "Narrow"), so its content gives it no width of its
+     own: where nothing stretches it (a row of flex items, a float) it keeps at least this,
+     and never more than the room there is. */
+  min-inline-size: min(100%, var(--et-scheduler-min-size, 18rem));
+
+  /* Read-only: a day selects nothing, so its header does not look pressable. (The month's
+     days are the calendar's, which is read-only too and says so itself.) */
+  &[readonly] > [data-empty-tortilla-component-name='scheduler'] [data-part='day-header'] {
+    cursor: default;
+
+    &:hover:not(:disabled) {
+      background: var(--et-card-bg);
+      color: var(--et-fg-muted);
+    }
+    &[data-today='true']:hover:not(:disabled) {
+      color: var(--et-day-today-fg);
+    }
+  }
+}
+
+[data-empty-tortilla-component-name='scheduler'] {
+  --_et-line: var(--et-scheduler-line-color, var(--et-line));
+  --_et-rule: var(--et-border-width) var(--et-border-style) var(--_et-line);
+  /* One slot of the time grid, the row of day headers, a month's cell. */
+  --_et-slot: var(--et-scheduler-slot-height, 1.5rem);
+  --_et-head: var(--et-scheduler-header-height, 2.25rem);
+  --_et-day: var(--et-scheduler-day-height, 6.5rem);
+  /* Around the events of a month cell and of an all-day cell. */
+  --_et-cell-pad: var(--et-space-1);
+  --_et-today: var(
+    --et-scheduler-today-bg,
+    color-mix(in srgb, var(--et-accent-soft) 40%, transparent)
+  );
+
+  container: et-scheduler / inline-size;
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  /* The grid inside is square: the card's corners cut it. */
+  overflow: hidden;
+  border: var(--et-card-border);
+  border-radius: var(--et-card-radius);
+  background: var(--et-card-bg);
+  box-shadow: var(--et-card-shadow);
+  color: var(--et-card-fg);
+  font-size: var(--et-font-size);
+  line-height: var(--et-leading-tight);
+
+  &[data-state='disabled'] {
+    opacity: var(--et-disabled-opacity);
+  }
+
+  /* ── Title bar ──────────────────────────────────────────────────────────────────────── */
+  > [data-part='titlebar'] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--et-space-2) var(--et-space-4);
+    padding: var(--et-space-3) var(--et-card-padding);
+    border-block-end: var(--_et-rule);
+  }
+  > [data-part='titlebar'] > [data-part='title'] {
+    min-inline-size: 0;
+    font-family: var(--et-title-font);
+    font-size: var(--et-title-font-size);
+    font-weight: var(--et-title-font-weight);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: var(--et-title-tracking);
+    text-transform: var(--et-title-transform);
+  }
+
+  /* The toolbar is a bar of its own on a page. Here the title bar is the bar. */
+  > [data-part='titlebar'] > [data-part='toolbar'] > empty-tortilla-toolbar {
+    inline-size: auto;
+  }
+  > [data-part='titlebar'] [data-empty-tortilla-component-name='toolbar'] {
+    gap: var(--et-space-2) var(--et-space-3);
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    color: inherit;
+  }
+  > [data-part='titlebar'] [data-part='nav'] {
+    display: flex;
+    align-items: center;
+    gap: var(--et-space-1);
+  }
+  > [data-part='titlebar'] [data-part='views'] {
+    display: flex;
+  }
+
+  /* Previous and next: icon buttons. */
+  > [data-part='titlebar'] [data-part='previous-button'],
+  > [data-part='titlebar'] [data-part='next-button'] {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    inline-size: var(--et-icon-button-size);
+    block-size: var(--et-icon-button-size);
+    margin: 0;
+    padding: 0;
+    border: var(--et-icon-button-border);
+    border-radius: var(--et-icon-button-radius);
+    background: var(--et-icon-button-bg);
+    box-shadow: var(--et-icon-button-shadow);
+    color: var(--et-icon-button-fg);
+    font: inherit;
+    line-height: 1;
+    cursor: pointer;
+    transition:
+      background-color var(--et-duration-fast) var(--et-ease),
+      color var(--et-duration-fast) var(--et-ease);
+
+    &:hover:not(:disabled) {
+      background: var(--et-icon-button-hover-bg);
+      color: var(--et-icon-button-hover-fg);
+    }
+    &:active:not(:disabled) {
+      background: var(--et-icon-button-active-bg);
+      box-shadow: var(--et-icon-button-active-shadow);
+    }
+    &:disabled {
+      cursor: not-allowed;
+    }
+
+    /* No icon slotted: the component falls back to its label ("Previous", "Next"). A chevron
+       is drawn in its place, two sides of a small square turned 45 degrees. */
+    > slot-fb:not([hidden]) {
+      display: block;
+      inline-size: 0.5rem;
+      block-size: 0.5rem;
+      overflow: hidden;
+      border: 0 solid currentColor;
+      border-block-end-width: 0.125rem;
+      border-inline-start-width: 0.125rem;
+      font-size: 0;
+      rotate: 45deg;
+      translate: 0.125rem 0;
+
+      &:dir(rtl) {
+        rotate: -45deg;
+        translate: -0.125rem 0;
+      }
+    }
+  }
+  > [data-part='titlebar'] [data-part='next-button'] > slot-fb:not([hidden]) {
+    rotate: -135deg;
+    translate: -0.125rem 0;
+
+    &:dir(rtl) {
+      rotate: 135deg;
+      translate: 0.125rem 0;
+    }
+  }
+
+  /* Today, and the view switch: buttons, as tall as the icon buttons beside them. */
+  > [data-part='titlebar'] [data-part='today-button'],
+  > [data-part='titlebar'] [data-part='view-button'] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: var(--et-icon-button-size);
+    margin: 0;
+    padding: 0 var(--et-control-padding);
+    border-width: var(--et-button-border-width);
+    border-style: var(--et-button-border-style);
+    border-color: var(--et-button-border-color);
+    border-radius: var(--et-button-radius);
+    background: var(--et-button-bg);
+    box-shadow: var(--et-button-shadow);
+    color: var(--et-button-fg);
+    font: inherit;
+    font-family: var(--et-button-font, inherit);
+    font-size: var(--et-control-font-size);
+    font-weight: var(--et-button-font-weight);
+    line-height: var(--et-leading-tight);
+    letter-spacing: var(--et-button-tracking);
+    text-transform: var(--et-button-transform);
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background-color var(--et-duration-fast) var(--et-ease),
+      border-color var(--et-duration-fast) var(--et-ease),
+      color var(--et-duration-fast) var(--et-ease),
+      box-shadow var(--et-duration-fast) var(--et-ease);
+
+    &:hover:not(:disabled, [aria-pressed='true']) {
+      border-color: var(--et-button-hover-border-color);
+      background: var(--et-button-hover-bg);
+      box-shadow: var(--et-button-hover-shadow);
+      color: var(--et-button-hover-fg);
+    }
+    &:active:not(:disabled, [aria-pressed='true']) {
+      background: var(--et-button-active-bg);
+      box-shadow: var(--et-button-active-shadow);
+      color: var(--et-button-active-fg, var(--et-button-hover-fg));
+    }
+    &:disabled {
+      cursor: not-allowed;
+    }
+  }
+  /* The views are one control: joined, each over the border of the one before it, and the
+     view on show pressed as a toggle is. */
+  > [data-part='titlebar'] [data-part='view-button'] {
+    position: relative;
+    border-radius: 0;
+
+    &:first-child {
+      border-start-start-radius: var(--et-button-radius);
+      border-end-start-radius: var(--et-button-radius);
+    }
+    &:last-child {
+      border-start-end-radius: var(--et-button-radius);
+      border-end-end-radius: var(--et-button-radius);
+    }
+    &:not(:first-child) {
+      margin-inline-start: calc(var(--et-button-border-width) * -1);
+    }
+    &[aria-pressed='true'] {
+      z-index: 1;
+      border-color: var(--et-toggle-on-border-color);
+      background: var(--et-toggle-on-bg);
+      box-shadow: var(--et-toggle-on-shadow);
+      color: var(--et-toggle-on-fg);
+
+      /* Forced colours keep no fill: the system's selection, as a pressed toggle's. */
+      @media (forced-colors: active) {
+        forced-color-adjust: none;
+        border-color: Highlight;
+        background: Highlight;
+        box-shadow: none;
+        color: HighlightText;
+        outline-color: CanvasText;
+      }
+    }
+    &:focus-visible {
+      z-index: 2;
+    }
+  }
+
+  /* ── Month: the calendar, as a grid of days ─────────────────────────────────────────── */
+  > [data-part='month'] {
+    min-inline-size: 0;
+  }
+  > [data-part='month'] > empty-tortilla-calendar {
+    display: block;
+  }
+  > [data-part='month'] [data-empty-tortilla-component-name='calendar'] {
+    gap: 0;
+    inline-size: 100%;
+    font-size: inherit;
+    /* Disabled, the scheduler fades as a whole: the calendar does not fade again. */
+    opacity: 1;
+  }
+  > [data-part='month'] [data-part='months'] {
+    display: block;
+  }
+  > [data-part='month'] [data-part='month-panel'] {
+    inline-size: 100%;
+  }
+  > [data-part='month'] [data-part='month-panel'] > [data-part='grid'] {
+    border-collapse: collapse;
+    border-spacing: 0;
+  }
+  /* The weekdays are the head of a table. */
+  > [data-part='month'] [data-part='weekday'] {
+    block-size: auto;
+    padding: var(--et-space-2) calc(var(--_et-cell-pad) + var(--et-space-1));
+    overflow: hidden;
+    background: var(--et-table-header-bg);
+    color: var(--et-table-header-fg);
+    font-family: var(--et-table-header-font);
+    font-size: var(--et-table-header-font-size);
+    font-weight: var(--et-table-header-font-weight);
+    letter-spacing: var(--et-table-header-tracking);
+    text-align: start;
+    text-overflow: ellipsis;
+    text-transform: var(--et-table-header-transform);
+  }
+  > [data-part='month'] [data-part='day-cell'] {
+    /* On a table cell a height is the least it is: a full day makes its week taller. */
+    block-size: var(--_et-day);
+    padding: var(--_et-cell-pad);
+    border-block-start: var(--_et-rule);
+    border-inline-start: var(--_et-rule);
+    text-align: start;
+
+    &:first-child {
+      border-inline-start: 0;
+    }
+    &[data-outside-month='true'] {
+      background: var(--et-subtle);
+    }
+  }
+
+  /* The day's number: a small disc at the top of its cell, not the whole cell. */
+  > [data-part='month'] [data-part='day-cell'] > [data-part='day-button'] {
+    inline-size: var(--et-scheduler-day-number-size, 1.75rem);
+    border-radius: var(--et-radius-full);
+    font-size: var(--et-text-xs);
+    font-weight: var(--et-weight-medium);
+  }
+  /* The day the view is on (the calendar's selected day) is marked quietly; today is the
+     filled one. A disabled calendar says "selected" on the cell only, hence both forms. */
+  > [data-part='month'] [data-part='day-cell'] > [data-part='day-button'][data-state='selected'],
+  > [data-part='month']
+    [data-part='day-cell'][aria-selected='true']
+    > [data-part='day-button'][data-state]:disabled {
+    border-color: transparent;
+    background: var(--et-emphasis);
+    color: var(--et-fg);
+    font-weight: var(--et-weight-bold);
+
+    &:focus-visible {
+      outline-color: var(--et-ring);
+      outline-offset: var(--et-ring-offset);
+    }
+  }
+  > [data-part='month']
+    [data-part='day-cell']
+    > [data-part='day-button'][data-state][data-today='true'],
+  > [data-part='month']
+    [data-part='day-cell'][data-today='true']
+    > [data-part='day-button'][data-state][data-today='true']:disabled {
+    border-color: transparent;
+    background: var(--et-day-selected-bg);
+    color: var(--et-day-selected-fg);
+    font-weight: var(--et-weight-bold);
+
+    &:focus-visible {
+      outline-color: var(--et-ring);
+      outline-offset: var(--et-ring-offset);
+    }
+  }
+  /* Forced colours keep no fill: today is the system's selection (the calendar's picked
+     day), the day on view a ring (the calendar's today). */
+  @media (forced-colors: active) {
+    > [data-part='month'] [data-part='day-cell'] > [data-part='day-button'][data-state='selected'],
+    > [data-part='month']
+      [data-part='day-cell'][aria-selected='true']
+      > [data-part='day-button'][data-state]:disabled {
+      forced-color-adjust: auto;
+      border-color: CanvasText;
+    }
+    > [data-part='month']
+      [data-part='day-cell']
+      > [data-part='day-button'][data-state][data-today='true'],
+    > [data-part='month']
+      [data-part='day-cell'][data-today='true']
+      > [data-part='day-button'][data-state][data-today='true']:disabled {
+      forced-color-adjust: none;
+      border-color: Highlight;
+      background: Highlight;
+      color: HighlightText;
+
+      &:focus-visible {
+        outline-color: CanvasText;
+      }
+    }
+  }
+  /* The events of the day, one under the other. */
+  > [data-part='month'] [data-part='day-cell'] > [data-part='day-content'] {
+    flex-flow: column nowrap;
+    justify-content: flex-start;
+    gap: 0.125rem;
+    min-block-size: 0;
+    margin-block-start: var(--et-space-1);
+    padding: 0;
+    color: inherit;
+    font-size: inherit;
+  }
+
+  /* ── Week and day: the time grid ────────────────────────────────────────────────────── */
+  [data-part='time-grid'] {
+    position: relative;
+    --et-scrollbar-round: var(--et-card-radius);
+
+    max-block-size: var(--et-scheduler-height, 36rem);
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+    font-size: var(--et-text-xs);
+  }
+
+  /* The day headers stay at the top of the grid as it scrolls, over everything. */
+  [data-part='corner'],
+  [data-part='day-header'] {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 4;
+    block-size: var(--_et-head);
+    border-block-end: var(--_et-rule);
+    background: var(--et-card-bg);
+  }
+  [data-part='day-header'] {
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0 var(--et-space-1);
+    overflow: hidden;
+    border-width: 0;
+    border-block-end: var(--_et-rule);
+    border-inline-start: var(--_et-rule);
+    border-radius: 0;
+    color: var(--et-fg-muted);
+    font: inherit;
+    font-weight: var(--et-weight-bold);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--et-leading-tight);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background-color var(--et-duration-fast) var(--et-ease),
+      color var(--et-duration-fast) var(--et-ease);
+
+    &:hover:not(:disabled) {
+      background: var(--et-muted);
+      color: var(--et-fg);
+    }
+    /* Today: its colour, and a bar under it. */
+    &[data-today='true'] {
+      box-shadow: inset 0 calc(var(--et-scheduler-today-bar, 0.125rem) * -1) 0
+        var(--et-day-today-border-color);
+      color: var(--et-day-today-fg);
+    }
+    &:disabled {
+      cursor: not-allowed;
+    }
+    /* Inside the header: the grid clips what is drawn outside it. */
+    &:focus-visible {
+      outline-offset: calc(var(--et-ring-width) * -1);
+    }
+  }
+
+  /* The all-day row stays under the headers. */
+  [data-part='all-day-label'],
+  [data-part='all-day-cell'] {
+    position: sticky;
+    inset-block-start: var(--_et-head);
+    z-index: 3;
+    border-block-end: var(--_et-rule);
+    background: var(--et-card-bg);
+  }
+  [data-part='all-day-label'],
+  [data-part='time-label'] {
+    padding: var(--et-space-1) var(--et-space-2) 0;
+    color: var(--et-fg-subtle);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--et-leading-tight);
+    text-align: end;
+    white-space: nowrap;
+  }
+  [data-part='all-day-cell'] {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    min-inline-size: 0;
+    min-block-size: calc(var(--_et-slot) + var(--_et-cell-pad));
+    padding: var(--_et-cell-pad);
+    border-inline-start: var(--_et-rule);
+  }
+
+  /* A slot: a hairline on the hour, a fainter one between hours. */
+  [data-part='slot'] {
+    min-block-size: var(--_et-slot);
+    border-block-start: var(--et-border-width) var(--et-border-style)
+      color-mix(in srgb, var(--_et-line) 45%, transparent);
+    border-inline-start: var(--_et-rule);
+
+    &[data-hour-start='true'] {
+      border-block-start-color: var(--_et-line);
+    }
+  }
+  /* The first slot is under the all-day row's own rule. */
+  [data-part='all-day-cell'] + [data-part='slot'] {
+    border-block-start-width: 0;
+  }
+  /* Today's column, tinted from top to bottom. The all-day cell covers what scrolls under
+     it, so its tint lies on the card's fill. */
+  [data-part='day-column'][data-today='true'] > [data-part='slot'] {
+    background: var(--_et-today);
+  }
+  [data-part='day-column'][data-today='true'] > [data-part='all-day-cell'] {
+    background: linear-gradient(var(--_et-today), var(--_et-today)), var(--et-card-bg);
+  }
+
+  /* Where a dragged event would land: a tint and a dashed edge, not the tint alone. */
+  [data-part='slot'][data-drop-target='true'],
+  [data-part='all-day-cell'][data-drop-target='true'],
+  > [data-part='month'] [data-part='day-cell'][data-drop-target='true'] {
+    outline: var(--et-ring-width) dashed var(--et-accent);
+    outline-offset: calc(var(--et-ring-width) * -1);
+    background: var(--et-accent-soft);
+  }
+
+  /* ── Events ─────────────────────────────────────────────────────────────────────────── */
+  [data-part='event'] {
+    /* The bar, the fill and the text. An event with a colour of its own keeps the bar as
+       given, fills with a tint of it on the surface, and takes the theme's text colour, so
+       any colour stays readable. */
+    --_et-event: var(--et-accent);
+    --_et-event-bg: var(--et-accent-soft);
+    --_et-event-fg: var(--et-accent-fg);
+    /* An edge around it, where events can lie on one another (the time grid). */
+    --_et-edge: 0 0 0 0 transparent;
+
+    display: flex;
+    flex-direction: column;
+    /* Over the grid's lines, under what stays in sight as the grid scrolls. */
+    z-index: 1;
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0.125rem 0.375rem;
+    overflow: hidden;
+    border: 0;
+    border-inline-start: var(--et-scheduler-event-bar, 0.1875rem) solid var(--_et-event);
+    border-radius: var(--et-scheduler-event-radius, var(--et-radius-sm));
+    background: var(--_et-event-bg);
+    box-shadow: var(--_et-edge);
+    color: var(--_et-event-fg);
+    font: inherit;
+    font-size: var(--et-text-xs);
+    line-height: var(--et-leading-tight);
+    letter-spacing: inherit;
+    text-align: start;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      background-color var(--et-duration-fast) var(--et-ease),
+      box-shadow var(--et-duration-fast) var(--et-ease),
+      opacity var(--et-duration-fast) var(--et-ease);
+
+    &[data-color] {
+      --_et-event: var(--empty-tortilla-event-color);
+      --_et-event-bg: color-mix(in srgb, var(--empty-tortilla-event-color) 16%, var(--et-surface));
+      --_et-event-fg: var(--et-fg);
+    }
+    &:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--_et-event-bg), var(--_et-event) 14%);
+    }
+    /* Picked up, by the pointer or with Space: lifted, and edged so it is not told by the
+       fade alone. */
+    &[data-state='dragging'] {
+      z-index: 2;
+      outline: var(--et-ring-width) dashed var(--_et-event);
+      outline-offset: calc(var(--et-ring-width) * -1);
+      box-shadow: var(--_et-edge), var(--et-shadow);
+      opacity: 0.75;
+      cursor: grabbing;
+    }
+    &:disabled {
+      cursor: not-allowed;
+    }
+    /* Inside the event: its neighbours touch it, and the grid clips. */
+    &:focus-visible {
+      z-index: 2;
+      outline: var(--et-ring-width) var(--et-ring-style) var(--et-ring);
+      outline-offset: calc(var(--et-ring-width) * -1);
+    }
+    /* Picked up with Space: the ring stays, dashed as whatever is being moved is. */
+    &[data-state='dragging']:focus-visible {
+      outline-style: dashed;
+    }
+  }
+  [data-part='event'] > [data-part='event-title'] {
+    overflow: hidden;
+    font-weight: var(--et-weight-medium);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  [data-part='event'] > [data-part='event-time'],
+  [data-part='event'] > [data-part='event-subtitle'] {
+    overflow: hidden;
+    font-variant-numeric: tabular-nums;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* On the time grid: a block over its slots, the title first (a short event shows only its
+     first line). It keeps clear of the column's edge, and wears an edge in the surface's
+     colour, so events that share a time can be told apart. */
+  [data-part='day-column'] > [data-part='event'] {
+    --_et-edge: 0 0 0 1px var(--et-surface);
+
+    /* Its place says when it is: its text must not make its slots any taller. */
+    contain: size;
+    margin: 1px;
+    margin-inline-end: var(--et-space-2);
+
+    > [data-part='event-time'] {
+      order: 1;
+    }
+    > [data-part='event-subtitle'] {
+      order: 2;
+    }
+    /* It carries on tomorrow, or began yesterday: that edge is square. */
+    &[data-continues='true'] {
+      border-end-start-radius: 0;
+      border-end-end-radius: 0;
+    }
+    &[data-continued='true'] {
+      border-start-start-radius: 0;
+      border-start-end-radius: 0;
+    }
+  }
+
+  /* In a month cell and in the all-day row: one line, the time before the title. */
+  [data-part='day-content'] > [data-part='event'],
+  [data-part='all-day-cell'] > [data-part='event'] {
+    flex: none;
+    flex-direction: row;
+    align-items: baseline;
+    gap: var(--et-space-1);
+
+    > [data-part='event-time'] {
+      flex: none;
+    }
+    > [data-part='event-title'] {
+      flex: 1;
+      min-inline-size: 0;
+    }
+    > [data-part='event-subtitle'] {
+      display: none;
+    }
+    /* Over several days: each day's copy reaches into the next cell, so they read as one
+       bar, and only the first has the bar's start. */
+    &[data-continues='true'] {
+      margin-inline-end: calc((var(--_et-cell-pad) + var(--et-border-width)) * -1);
+      border-start-end-radius: 0;
+      border-end-end-radius: 0;
+    }
+    &[data-continued='true'] {
+      margin-inline-start: calc((var(--_et-cell-pad) + var(--et-border-width)) * -1);
+      border-inline-start-width: 0;
+      border-start-start-radius: 0;
+      border-end-start-radius: 0;
+    }
+  }
+
+  /* ── Narrow ─────────────────────────────────────────────────────────────────────────── */
+  @container et-scheduler (inline-size < 34rem) {
+    > [data-part='titlebar'] {
+      padding: var(--et-space-3);
+    }
+    > [data-part='titlebar'] > [data-part='title'] {
+      font-size: var(--et-text-md);
+    }
+    > [data-part='month'] [data-part='weekday'] {
+      padding-inline: var(--et-space-1);
+    }
+    > [data-part='month'] [data-part='day-cell'] {
+      --_et-cell-pad: 0.125rem;
+    }
+    /* A header is "Wed 15": the weekday over the number. */
+    [data-part='time-grid'] {
+      --_et-head: var(--et-scheduler-header-height, 2.75rem);
+      --_et-cell-pad: 0.125rem;
+    }
+    [data-part='day-header'] {
+      padding: 0;
+      white-space: normal;
+    }
+    [data-part='all-day-label'],
+    [data-part='time-label'] {
+      padding-inline: var(--et-space-1);
+    }
+    [data-part='event'] {
+      padding-inline: 0.1875rem;
+      border-inline-start-width: 0.125rem;
+    }
+    [data-part='day-column'] > [data-part='event'] {
+      margin-inline-end: var(--et-space-1);
+    }
+    [data-part='day-content'] > [data-part='event'] > [data-part='event-time'],
+    [data-part='all-day-cell'] > [data-part='event'] > [data-part='event-time'] {
+      display: none;
+    }
+    /* Seven columns this narrow hold a few letters each: an event of the week keeps its
+       title only, on as many lines as its block has. */
+    &[data-view='week'] [data-part='day-column'] > [data-part='event'] {
+      > [data-part='event-title'] {
+        overflow-wrap: anywhere;
+        white-space: normal;
+      }
+      > [data-part='event-time'],
+      > [data-part='event-subtitle'] {
+        display: none;
+      }
+    }
+  }
+}

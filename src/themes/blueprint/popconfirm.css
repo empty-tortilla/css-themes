@@ -1,0 +1,36 @@
+/* A popconfirm is a small sheet: its question sits in a title block ruled across the head of
+   the panel, as a dialog's title does, and its two buttons are lettered as buttons are, the
+   way out dashed. */
+[data-empty-tortilla-component-name='popconfirm']
+  > empty-tortilla-popover
+  > [data-empty-tortilla-component-name='popover']
+  > [data-part='panel']
+  > [data-part='prompt'] {
+  > [data-part='heading'] {
+    margin: calc(var(--et-popconfirm-padding, var(--et-space-4)) * -1)
+      calc(var(--et-popconfirm-padding, var(--et-space-4)) * -1) var(--et-space-3);
+    padding: var(--et-space-2) var(--et-popconfirm-padding, var(--et-space-4));
+    border-block-end: 1px solid var(--et-theme-ink);
+
+    &::before {
+      content: 'Title' / '';
+      display: block;
+      margin-block-end: 0.125rem;
+      color: var(--et-fg-subtle);
+      font-family: var(--et-font-mono);
+      font-size: 0.625rem;
+      letter-spacing: 0.12em;
+      line-height: 1.2;
+    }
+  }
+  > [data-part='heading'] + [data-part='description'] {
+    margin-block-start: 0;
+  }
+  > [data-part='actions'] > [data-part='cancel-button'],
+  > [data-part='actions'] > [data-part='confirm-button'] {
+    font-family: var(--et-theme-hand);
+  }
+  > [data-part='actions'] > [data-part='cancel-button'] {
+    border-style: dashed;
+  }
+}

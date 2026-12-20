@@ -1,0 +1,16 @@
+/* The title of a step is its window's title bar: out to the frame, across the top of the
+   card the tour draws (tour.css), white on the blue. */
+[data-empty-tortilla-component-name='tour-step'] > [data-part='title'] {
+  --_et-pad: var(--et-tour-padding, var(--et-space-4));
+
+  margin: calc(var(--_et-pad) * -1) calc(var(--_et-pad) * -1) var(--et-space-3);
+  padding: 0.3125rem 0.5rem;
+  border-radius: 6px 6px 0 0;
+  background: var(--et-theme-title);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3);
+  color: #ffffff;
+  text-shadow: 1px 1px 0 light-dark(#23048a, #000000);
+}
+[data-empty-tortilla-component-name='tour-step'] > [data-part='title'] + [data-part='description'] {
+  margin-block-start: 0;
+}

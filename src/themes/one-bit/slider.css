@@ -1,0 +1,7 @@
+/* The part of a slider's track that is set is grey, a 50% dither, between paper and the white
+   thumb; a progress bar's fill stays solid ink. */
+[data-empty-tortilla-component-name='slider'] {
+  > [data-part='control'] > [data-part='track'] > [data-part='range'] {
+    background: var(--et-theme-dither);
+  }
+}

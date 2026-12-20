@@ -1,0 +1,11 @@
+/* Picked up, a row keeps its ink edge (its big hard shadow is in theme.css); the row it would
+   land on is drawn in dashed ink on the pale yellow. (A yellow edge on the page is not
+   seen.) */
+[data-empty-tortilla-component-name='reorder-item'] {
+  &[data-state='dragging'] {
+    border-color: var(--et-theme-ink);
+  }
+  &[data-state='drag-over'] {
+    border-color: var(--et-theme-ink);
+  }
+}

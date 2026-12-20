@@ -1,0 +1,10 @@
+{
+  "name": "Linen",
+  "summary": "A woven linen page, glossy blue-grey title bars over pinstripes, convex shiny buttons, stitched paper cards and a switch that says ON and OFF.",
+  "inspiredBy": "Early smartphone skeuomorphism, 2009 to 2012",
+  "group": "Movements",
+  "tags": ["skeuomorphic", "glossy", "textured", "retro"],
+  "fonts": ["https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&display=swap"],
+  "fontNote": "Arimo, an open stand-in for the original's own typeface, under the SIL Open Font License.",
+  "order": 418
+}

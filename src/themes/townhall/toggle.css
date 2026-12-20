@@ -1,0 +1,22 @@
+/* A toggle is a button, and the keyboard turns it yellow on a black line as it does a button.
+   A pressed one keeps its blue, so it still says it is pressed, and wears the yellow round it
+   instead. The outlines stay real for forced colours. The selectors weigh as much as the
+   shared pressed-and-hovered rule and come after it. */
+[data-empty-tortilla-component-name='toggle']:not([role='switch']):focus-visible:is(
+    [data-state]
+  ):not(:disabled) {
+  border-color: var(--et-theme-focus);
+  outline: 3px solid transparent;
+  outline-offset: 0;
+  background: var(--et-theme-focus);
+  box-shadow: 0 4px 0 var(--et-theme-focus-line);
+  color: var(--et-theme-focus-fg);
+  translate: none;
+
+  &:is([aria-pressed='true'], [aria-checked='true']) {
+    border-color: var(--et-toggle-on-border-color);
+    outline: 3px solid var(--et-theme-focus);
+    background: var(--et-toggle-on-bg);
+    color: var(--et-toggle-on-fg);
+  }
+}

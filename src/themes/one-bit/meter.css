@@ -1,0 +1,16 @@
+/* The band is told by the fill's pattern, as a tone is here, not by its colour: the optimum
+   solid ink, a suboptimum level a 50% dither, a critical one hatched. */
+[data-empty-tortilla-component-name='meter'] {
+  &[data-level='suboptimum'],
+  &[data-level='warning'] {
+    --_et-fill: var(--et-theme-dither);
+  }
+  &[data-level='critical'],
+  &[data-level='danger'] {
+    --_et-fill: repeating-linear-gradient(
+      -45deg,
+      var(--et-theme-ink) 0 2px,
+      var(--et-theme-paper) 0 4px
+    );
+  }
+}

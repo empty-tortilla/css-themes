@@ -1,0 +1,107 @@
+<section class="demo-section">
+  <h2 class="demo-title">Joined</h2>
+  <div class="demo-row">
+    <empty-tortilla-button-group aria-label="Order view">
+      <empty-tortilla-button label="List"></empty-tortilla-button>
+      <empty-tortilla-button label="By table"></empty-tortilla-button>
+      <empty-tortilla-button label="By course"></empty-tortilla-button>
+    </empty-tortilla-button-group>
+
+    <empty-tortilla-button-group aria-label="Ticket">
+      <empty-tortilla-button aria-label="Print">
+        <empty-tortilla-icon
+          slot="start-icon"
+          icon="lucide:printer"
+          size="16"
+        ></empty-tortilla-icon>
+      </empty-tortilla-button>
+      <empty-tortilla-button aria-label="Duplicate">
+        <empty-tortilla-icon slot="start-icon" icon="lucide:copy" size="16"></empty-tortilla-icon>
+      </empty-tortilla-button>
+      <empty-tortilla-button aria-label="Share">
+        <empty-tortilla-icon
+          slot="start-icon"
+          icon="lucide:share-2"
+          size="16"
+        ></empty-tortilla-icon>
+      </empty-tortilla-button>
+    </empty-tortilla-button-group>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Variants, and a menu at the end</h2>
+  <div class="demo-row">
+    <empty-tortilla-button-group aria-label="Send the order">
+      <empty-tortilla-button
+        data-variant="primary"
+        label="Send to the kitchen"
+      ></empty-tortilla-button>
+      <empty-tortilla-dropdown-menu
+        data-variant="primary"
+        trigger-aria-label="More ways to send"
+        placement="bottom-end"
+      >
+        <empty-tortilla-menu-item value="rush">Send as a rush order</empty-tortilla-menu-item>
+        <empty-tortilla-menu-item value="later">Send at a set time</empty-tortilla-menu-item>
+      </empty-tortilla-dropdown-menu>
+    </empty-tortilla-button-group>
+
+    <empty-tortilla-button-group aria-label="Tip">
+      <empty-tortilla-button data-variant="soft" label="10%"></empty-tortilla-button>
+      <empty-tortilla-button data-variant="soft" label="15%"></empty-tortilla-button>
+      <empty-tortilla-button data-variant="soft" label="20%"></empty-tortilla-button>
+    </empty-tortilla-button-group>
+
+    <empty-tortilla-button-group aria-label="Table 7">
+      <empty-tortilla-button label="Move"></empty-tortilla-button>
+      <empty-tortilla-button label="Split"></empty-tortilla-button>
+      <empty-tortilla-button data-variant="danger" label="Clear"></empty-tortilla-button>
+    </empty-tortilla-button-group>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Vertical, sizes, disabled</h2>
+  <div class="demo-row start">
+    <empty-tortilla-button-group orientation="vertical" aria-label="Zoom">
+      <empty-tortilla-button aria-label="Zoom in">
+        <empty-tortilla-icon slot="start-icon" icon="lucide:plus" size="16"></empty-tortilla-icon>
+      </empty-tortilla-button>
+      <empty-tortilla-button aria-label="Zoom out">
+        <empty-tortilla-icon slot="start-icon" icon="lucide:minus" size="16"></empty-tortilla-icon>
+      </empty-tortilla-button>
+      <empty-tortilla-button aria-label="Fit the floor plan">
+        <empty-tortilla-icon
+          slot="start-icon"
+          icon="lucide:maximize"
+          size="16"
+        ></empty-tortilla-icon>
+      </empty-tortilla-button>
+    </empty-tortilla-button-group>
+
+    <empty-tortilla-button-group orientation="vertical" aria-label="Course">
+      <empty-tortilla-button label="Starters"></empty-tortilla-button>
+      <empty-tortilla-button label="Mains"></empty-tortilla-button>
+      <empty-tortilla-button label="Desserts"></empty-tortilla-button>
+    </empty-tortilla-button-group>
+
+    <div class="demo-stack">
+      <empty-tortilla-button-group data-size="sm" aria-label="Small">
+        <empty-tortilla-button label="Day"></empty-tortilla-button>
+        <empty-tortilla-button label="Week"></empty-tortilla-button>
+        <empty-tortilla-button label="Month"></empty-tortilla-button>
+      </empty-tortilla-button-group>
+      <empty-tortilla-button-group data-size="lg" aria-label="Large">
+        <empty-tortilla-button label="Day"></empty-tortilla-button>
+        <empty-tortilla-button label="Week"></empty-tortilla-button>
+        <empty-tortilla-button label="Month"></empty-tortilla-button>
+      </empty-tortilla-button-group>
+      <empty-tortilla-button-group disabled aria-label="Closed">
+        <empty-tortilla-button label="Seat"></empty-tortilla-button>
+        <empty-tortilla-button label="Order"></empty-tortilla-button>
+        <empty-tortilla-button label="Bill"></empty-tortilla-button>
+      </empty-tortilla-button-group>
+    </div>
+  </div>
+</section>

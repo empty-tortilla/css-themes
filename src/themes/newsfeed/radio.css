@@ -1,0 +1,15 @@
+/* A chosen radio is a blue ring with a blue dot in it, and white between the two, not a
+   filled disc with a white dot. */
+[data-empty-tortilla-component-name='radio'] [data-part='input'] {
+  &:checked,
+  &:checked:hover:not(:disabled) {
+    background: var(--et-check-bg);
+  }
+  &::before {
+    background: var(--et-check-checked-bg);
+
+    @media (forced-colors: active) {
+      background: CanvasText;
+    }
+  }
+}

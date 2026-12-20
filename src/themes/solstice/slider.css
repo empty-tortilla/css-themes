@@ -1,0 +1,55 @@
+/* The thumb is a caret: a narrow upright block on a thin line, as tall as the old square
+   thumb, a third as wide. The input it stands for keeps its full width, so there is as much
+   to press as before. On a fader the caret lies down. */
+[data-empty-tortilla-component-name='slider'] {
+  --_et-caret: max(0.3125rem, calc(var(--_et-thumb) / 3));
+
+  > [data-part='control'] > [data-part='track'] > [data-part='thumb'] {
+    inline-size: var(--_et-caret);
+    margin-inline-start: calc(var(--_et-caret) / -2);
+  }
+  &[data-orientation='vertical']
+    > [data-part='control']
+    > [data-part='track']
+    > [data-part='thumb'] {
+    inset-inline-start: calc(50% - var(--_et-thumb) / 2);
+    inline-size: var(--_et-thumb);
+    block-size: var(--_et-caret);
+    margin-block-end: calc(var(--_et-caret) / -2);
+    margin-inline-start: 0;
+  }
+
+  /* Pointed at, the caret does not grow a halo: it thickens. */
+  &[data-state='default'] > [data-part='control']:hover > [data-part='track'] {
+    > [data-part='thumb']:not([data-thumb]),
+    > [data-part='thumb'][data-active='true'] {
+      box-shadow: 0 0 0 1px var(--et-accent);
+    }
+  }
+
+  @media (forced-colors: active) {
+    > [data-part='control'] > [data-part='track'] > [data-part='thumb'] {
+      background: ButtonText;
+      forced-color-adjust: none;
+    }
+  }
+}
+
+/* The colour picker's strips are sliders too, but the thumb is a ring over the colour: as
+   wide as it is tall, not a caret, with the picker's own halo under the pointer and nothing
+   filled in over the colour. */
+[data-empty-tortilla-component-name='color-picker']
+  :is([data-part='hue-slider'], [data-part='alpha-slider'])
+  > empty-tortilla-slider
+  > [data-empty-tortilla-component-name='slider'] {
+  > [data-part='control'] > [data-part='track'] > [data-part='thumb'] {
+    inline-size: var(--_et-thumb);
+    background: var(--et-thumb-bg);
+  }
+  &[data-state='default'] > [data-part='control']:hover > [data-part='track'] {
+    > [data-part='thumb']:not([data-thumb]),
+    > [data-part='thumb'][data-active='true'] {
+      box-shadow: var(--et-slider-thumb-hover-shadow, var(--et-thumb-shadow));
+    }
+  }
+}

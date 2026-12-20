@@ -1,0 +1,4 @@
+/* The red asterisk of a required field comes before its name, not after it. */
+[data-empty-tortilla-component-name='label'] > [data-part='required-indicator'] {
+  order: -1;
+}

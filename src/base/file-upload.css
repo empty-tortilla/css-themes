@@ -1,0 +1,267 @@
+/* File upload: a dropzone and, under it, the list of the files chosen.
+
+   The dropzone is a real <button> inside a field (which gives it its label, helper and error
+   text): a dashed box that holds whatever the page slots in, under a glyph drawn here unless
+   the page brought an icon of its own. `data-state` on it and on the outer element says
+   `drag-over`, `invalid`, `readonly` or `disabled`.
+
+   The list (`file-list`) has one `file-item` per file, each holding a chip. A chip is a pill
+   in a line of pills; here it is a row: the name and the remove button on the first line,
+   the size, the upload state and its percentage under them, a message (why it failed) last.
+   The page reports the upload with `setFileState()`, which puts `data-state` on the item:
+   `uploading`, `processing`, `done` or `error`.
+
+   With `show-status` a line under the dropzone says how many files are chosen; with
+   `show-dropzone="false"` the list is all there is.
+
+   The dropzone's edge is a field's unless a theme gives it its own (a theme whose fields
+   have no edge, or only a line under them, may still want the dashed box):
+     --et-file-upload-border-color         (default: --et-field-border-color)
+     --et-file-upload-hover-border-color   under the pointer (default: the colour above when
+                                           a theme gives one, else --et-field-hover-border-color)
+     --et-file-upload-shadow               (default: --et-field-shadow) */
+empty-tortilla-file-upload {
+  display: block;
+  min-inline-size: 0;
+}
+
+[data-empty-tortilla-component-name='file-upload'] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--et-space-2);
+  min-inline-size: 0;
+
+  [data-part='dropzone'] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--et-space-2);
+    inline-size: 100%;
+    min-block-size: var(--et-file-upload-min-height, calc(var(--et-control-height) * 3));
+    margin: 0;
+    padding: var(--et-space-4);
+    border-width: var(--et-file-upload-border-width, var(--et-border-width));
+    border-style: var(--et-file-upload-border-style, dashed);
+    border-color: var(--et-file-upload-border-color, var(--et-field-border-color));
+    border-radius: var(--et-file-upload-radius, var(--et-radius-lg));
+    background: var(--et-field-bg);
+    box-shadow: var(--et-file-upload-shadow, var(--et-field-shadow));
+    color: var(--et-fg-muted);
+    font: inherit;
+    font-size: var(--et-control-font-size);
+    line-height: var(--et-leading);
+    text-align: center;
+    cursor: pointer;
+    transition:
+      background-color var(--et-duration-fast) var(--et-ease),
+      border-color var(--et-duration-fast) var(--et-ease),
+      color var(--et-duration-fast) var(--et-ease);
+
+    /* An arrow into a tray, above the text (or alone in an empty dropzone, which the label
+       then names). It steps aside for an icon the page slotted itself. */
+    &:not(:has(empty-tortilla-icon, svg, img))::before {
+      content: '';
+      flex: none;
+      inline-size: var(--et-file-upload-glyph-size, 1.5rem);
+      block-size: var(--et-file-upload-glyph-size, 1.5rem);
+      background: currentColor;
+      clip-path: polygon(
+        50% 10%,
+        72% 34%,
+        54% 34%,
+        54% 66%,
+        46% 66%,
+        46% 34%,
+        28% 34%,
+        12% 60%,
+        12% 88%,
+        88% 88%,
+        88% 60%,
+        80% 60%,
+        80% 80%,
+        20% 80%,
+        20% 60%,
+        12% 60%,
+        28% 34%
+      );
+      opacity: 0.7;
+
+      /* Forced colours keep no fill: the glyph in the button's text colour. */
+      @media (forced-colors: active) {
+        background: ButtonText;
+      }
+    }
+    > empty-tortilla-icon {
+      display: flex;
+      flex: none;
+    }
+
+    &[data-state='default']:hover,
+    &[data-state='invalid']:hover {
+      border-color: var(
+        --et-file-upload-hover-border-color,
+        var(--et-file-upload-border-color, var(--et-field-hover-border-color))
+      );
+      background: var(--et-field-hover-bg);
+      color: var(--et-fg);
+    }
+    /* Files are over it: the dashes close up into the accent. */
+    &[data-state='drag-over'] {
+      border-style: var(--et-border-style);
+      border-color: var(--et-accent);
+      background: var(--et-accent-soft);
+      color: var(--et-accent-fg);
+    }
+    &[data-state='invalid'],
+    &[data-state='invalid']:hover {
+      border-color: var(--et-field-invalid-border-color);
+    }
+    /* Still focusable, but it opens nothing. */
+    &[data-state='readonly'] {
+      background: var(--et-field-readonly-bg);
+      cursor: default;
+    }
+    &[data-state='disabled'] {
+      opacity: var(--et-disabled-opacity);
+      cursor: not-allowed;
+    }
+  }
+
+  /* "No file chosen" / "3 files chosen". */
+  > [data-part='status'] {
+    color: var(--et-helper-fg);
+    font-size: var(--et-helper-font-size);
+    font-weight: var(--et-weight-medium);
+    line-height: var(--et-leading);
+  }
+
+  > [data-part='file-list'] {
+    display: flex;
+    flex-direction: column;
+    gap: var(--et-space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  > [data-part='file-list'] > [data-part='file-item'] {
+    /* The remove button's square, and the room between the things in a row. */
+    --_et-remove: var(--et-file-upload-remove-size, 1.5rem);
+    --_et-gap: var(--et-space-2);
+    /* The state's badge: neutral until the upload says otherwise. */
+    --_et-status-bg: var(--et-badge-bg);
+    --_et-status-fg: var(--et-badge-fg);
+
+    min-inline-size: 0;
+
+    &[data-state='uploading'],
+    &[data-state='processing'] {
+      --_et-status-bg: var(--et-info-soft);
+      --_et-status-fg: var(--et-info-fg);
+    }
+    &[data-state='done'] {
+      --_et-status-bg: var(--et-success-soft);
+      --_et-status-fg: var(--et-success-fg);
+    }
+    &[data-state='error'] {
+      --_et-status-bg: var(--et-danger-soft);
+      --_et-status-fg: var(--et-danger-fg);
+    }
+
+    > empty-tortilla-chip {
+      display: block;
+    }
+
+    /* The chip, as a row. Its name takes the first line to itself and the remove button
+       (by its flex-basis), so everything else wraps under them, in the order it comes. */
+    [data-empty-tortilla-component-name='chip'] {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--et-space-1) var(--_et-gap);
+      inline-size: 100%;
+      min-block-size: 0;
+      padding: var(--et-space-2) var(--et-space-3);
+      border: var(--et-card-border);
+      border-radius: var(--et-file-upload-radius, var(--et-radius-lg));
+      background: var(--et-card-bg);
+      color: var(--et-fg-subtle);
+      font-size: var(--et-text-xs);
+      font-weight: var(--et-weight-normal);
+      line-height: var(--et-leading-tight);
+      overflow-wrap: normal;
+      transition: border-color var(--et-duration-fast) var(--et-ease);
+
+      &:has(> [data-part='close-button']) {
+        padding-inline-end: var(--et-space-2);
+      }
+    }
+    &[data-state='error'] [data-empty-tortilla-component-name='chip'] {
+      border-color: var(--et-danger);
+    }
+
+    /* One line, cut with an ellipsis: the component keeps the whole name in its `title`. */
+    [data-part='file-name'] {
+      flex: 1 1 100%;
+      min-inline-size: 0;
+      overflow: hidden;
+      color: var(--et-fg);
+      font-size: var(--et-font-size);
+      font-weight: var(--et-weight-medium);
+      line-height: var(--et-leading);
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    [data-empty-tortilla-component-name='chip']:has(> [data-part='close-button'])
+      > [data-part='file-name'] {
+      /* A hair under what is left, so rounding never pushes the button to the next line. */
+      flex-basis: calc(100% - var(--_et-remove) - var(--_et-gap) - 1px);
+    }
+    [data-part='file-size'],
+    [data-part='file-progress'] {
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    [data-part='file-status'] {
+      padding: var(--et-badge-padding);
+      border: var(--et-badge-border);
+      border-radius: var(--et-badge-radius);
+      background: var(--_et-status-bg);
+      color: var(--_et-status-fg);
+      font-size: var(--et-badge-font-size);
+      font-weight: var(--et-badge-font-weight);
+      letter-spacing: var(--et-badge-tracking);
+      text-transform: var(--et-badge-transform);
+      white-space: nowrap;
+
+      /* An `idle` state has no word for itself. */
+      &:empty {
+        display: none;
+      }
+    }
+    /* Last, on a line of its own. */
+    [data-part='file-message'] {
+      order: 3;
+      flex-basis: 100%;
+      line-height: var(--et-leading);
+    }
+    &[data-state='error'] [data-part='file-message'] {
+      color: var(--et-error-fg);
+    }
+
+    /* The chip's close button, grown to a row's: right after the name, on the first line. */
+    [data-empty-tortilla-component-name='chip'] > [data-part='close-button'] {
+      order: 1;
+      inline-size: var(--_et-remove);
+      block-size: var(--_et-remove);
+      margin: 0;
+      border-radius: var(--et-icon-button-radius);
+      color: var(--et-icon-button-fg);
+    }
+    [data-part='file-size'],
+    [data-part='file-status'],
+    [data-part='file-progress'] {
+      order: 2;
+    }
+  }
+}

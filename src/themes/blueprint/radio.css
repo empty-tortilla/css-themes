@@ -1,0 +1,21 @@
+/* A chosen radio is a centre mark: the circle stays open, crossed by two hairlines, with a
+   dot where they meet. The words beside it keep the text's own face and case. */
+[data-empty-tortilla-component-name='radio'] {
+  [data-part='input'] {
+    color: var(--et-theme-ink);
+
+    &:checked,
+    &:checked:hover:not(:disabled) {
+      border-color: var(--et-theme-ink);
+      background:
+        linear-gradient(currentColor 0 0) center / 100% 1px no-repeat,
+        linear-gradient(currentColor 0 0) center / 1px 100% no-repeat;
+    }
+  }
+
+  [data-part='field'] [data-empty-tortilla-component-name='label'] {
+    font-family: var(--et-font);
+    letter-spacing: var(--et-tracking);
+    text-transform: none;
+  }
+}

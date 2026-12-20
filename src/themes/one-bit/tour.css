@@ -1,0 +1,19 @@
+/* Nothing is dimmed: with no target the page behind is dithered, as behind a dialog, and a
+   target is picked out by a marquee, the dashed rectangle a selection was drawn with. The
+   card is a window, with a window's shadow. */
+[data-empty-tortilla-component-name='tour'] {
+  > [data-part='backdrop']:not(:has(+ [data-part='spotlight'])) {
+    background: conic-gradient(at 1px 1px, transparent 75%, var(--et-theme-ink) 0) 0 0 / 2px 2px;
+  }
+  > [data-part='spotlight'] {
+    border-radius: 0;
+    outline: 2px dashed var(--et-theme-ink);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 2px var(--et-theme-paper);
+  }
+  > empty-tortilla-popover > [data-empty-tortilla-component-name='popover'] > [data-part='panel'] {
+    > div > [data-part='step-panel'] {
+      box-shadow: var(--et-theme-window);
+    }
+  }
+}

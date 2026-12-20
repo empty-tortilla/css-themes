@@ -1,0 +1,24 @@
+/* An alert dialog is a window with the dialog's title bar (dialog.css). The mark that says
+   what kind of question it is stands at the end of the bar, a small disc cut out of the
+   stripes as the close box is at the start. */
+[data-empty-tortilla-component-name='alert-dialog'][data-tone]
+  > empty-tortilla-dialog
+  > [data-empty-tortilla-component-name='dialog']
+  > [data-part='overlay']
+  > [data-part='panel']
+  > empty-tortilla-focus-trap
+  > [data-empty-tortilla-component-name='focus-trap']
+  > [data-part='header'] {
+  --_et-size: 1rem;
+
+  &::before,
+  &::after {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-end: 0.375rem;
+    margin: -0.5rem 0 0;
+  }
+  &::before {
+    box-shadow: 0 0 0 2px var(--et-theme-paper);
+  }
+}

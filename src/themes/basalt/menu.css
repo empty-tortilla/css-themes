@@ -1,0 +1,21 @@
+/* A menu is a column of bevelled rows stacked edge to edge in a black frame, under a black
+   strip where its title bar would be. A row of items on the page has no strip. Between two
+   sets of rows the frame shows through: a black bar, not a hairline. */
+[data-empty-tortilla-component-name='menu'] {
+  gap: 0;
+
+  &[data-orientation='vertical'] {
+    border-block-start-width: 0.5rem;
+  }
+  > empty-tortilla-separator > [data-empty-tortilla-component-name='separator'] {
+    margin: 0;
+    border-block-start: 3px solid var(--et-theme-black);
+  }
+  &[data-orientation='horizontal']
+    > empty-tortilla-separator
+    > [data-empty-tortilla-component-name='separator'] {
+    margin: 0;
+    border-block-start: 0;
+    border-inline-start: 3px solid var(--et-theme-black);
+  }
+}

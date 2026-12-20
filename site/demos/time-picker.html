@@ -1,0 +1,110 @@
+<section class="demo-section demo-room tall">
+  <h2 class="demo-title">Open</h2>
+  <div class="demo-row start">
+    <empty-tortilla-time-picker
+      id="demo-time-picker-open"
+      class="demo-narrow"
+      label="Pickup time"
+      value="14:30"
+      hour-cycle="24"
+    >
+      <empty-tortilla-icon slot="icon" icon="lucide:clock" size="16"></empty-tortilla-icon>
+    </empty-tortilla-time-picker>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Typed, segmented, with seconds</h2>
+  <div class="demo-grid">
+    <empty-tortilla-time-picker
+      label="Opens at"
+      placeholder="Pick a time"
+      helper-text="We hold an order for twenty minutes."
+    ></empty-tortilla-time-picker>
+    <empty-tortilla-time-picker
+      label="Closes at"
+      input-mode="segmented"
+      hour-cycle="12"
+      value="22:30"
+      helper-text="Each part is typed or stepped on its own."
+    ></empty-tortilla-time-picker>
+    <empty-tortilla-time-picker label="Timer starts" show-seconds hour-cycle="24" value="07:05:30">
+      <empty-tortilla-icon slot="icon" icon="lucide:clock" size="16"></empty-tortilla-icon>
+    </empty-tortilla-time-picker>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">States</h2>
+  <div class="demo-grid">
+    <empty-tortilla-time-picker
+      label="Invalid"
+      hour-cycle="24"
+      value="03:00"
+      invalid
+      error-text="The kitchen is closed at that hour."
+    ></empty-tortilla-time-picker>
+    <empty-tortilla-time-picker
+      label="Read-only"
+      hour-cycle="24"
+      value="12:00"
+      readonly
+    ></empty-tortilla-time-picker>
+    <empty-tortilla-time-picker
+      label="Disabled"
+      hour-cycle="24"
+      value="12:00"
+      disabled
+    ></empty-tortilla-time-picker>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Sizes</h2>
+  <div class="demo-grid">
+    <empty-tortilla-time-picker
+      data-size="sm"
+      label="Small"
+      hour-cycle="24"
+      value="09:15"
+    ></empty-tortilla-time-picker>
+    <empty-tortilla-time-picker
+      label="Medium"
+      hour-cycle="24"
+      value="09:15"
+    ></empty-tortilla-time-picker>
+    <empty-tortilla-time-picker
+      data-size="lg"
+      label="Large"
+      hour-cycle="24"
+      value="09:15"
+    ></empty-tortilla-time-picker>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Inline</h2>
+  <div class="demo-row start">
+    <empty-tortilla-time-picker
+      inline
+      label="Prep starts"
+      hour-cycle="12"
+      value="09:30"
+      helper-text="The columns alone, no field."
+    ></empty-tortilla-time-picker>
+    <empty-tortilla-time-picker
+      inline
+      label="Disabled"
+      hour-cycle="24"
+      value="18:45"
+      disabled
+    ></empty-tortilla-time-picker>
+  </div>
+</section>
+<script type="module">
+  // Opened once it is on the page, so its columns scroll to the time that is set.
+  const picker = document.getElementById('demo-time-picker-open');
+  await customElements.whenDefined('empty-tortilla-time-picker');
+  await picker.componentOnReady?.();
+  picker.open = true;
+</script>

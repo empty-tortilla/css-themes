@@ -1,0 +1,70 @@
+<section class="demo-section">
+  <h2 class="demo-title">Open, closed, and disabled</h2>
+  <empty-tortilla-accordion class="demo-medium" multiple default-value="open">
+    <empty-tortilla-accordion-item value="open" trigger-text="Tacos al pastor">
+      <p slot="content">
+        Pork marinated in achiote and guajillo, carved off the trompo with a slice of pineapple.
+        Three to a plate.
+      </p>
+    </empty-tortilla-accordion-item>
+    <empty-tortilla-accordion-item value="closed" trigger-text="Tacos de nopales">
+      <p slot="content">Grilled cactus, queso fresco and salsa verde.</p>
+    </empty-tortilla-accordion-item>
+    <empty-tortilla-accordion-item
+      value="disabled"
+      trigger-text="Tacos de barbacoa (Sundays only)"
+      disabled
+    >
+      <p slot="content">Lamb cooked overnight in maguey leaves.</p>
+    </empty-tortilla-accordion-item>
+  </empty-tortilla-accordion>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">A heading of your own, and more than text inside</h2>
+  <empty-tortilla-accordion class="demo-medium" default-value="allergens">
+    <empty-tortilla-accordion-item value="allergens">
+      <span slot="trigger" class="demo-row">
+        <empty-tortilla-icon icon="lucide:wheat-off" size="16"></empty-tortilla-icon>
+        Allergens
+        <empty-tortilla-badge data-tone="warning" label="2 in the mole"></empty-tortilla-badge>
+      </span>
+      <div slot="content" class="demo-stack">
+        <p class="demo-text">
+          Peanuts and sesame in the mole. The tortillas are corn, pressed here, and never share a
+          plancha with wheat.
+        </p>
+        <div class="demo-row">
+          <empty-tortilla-button data-size="sm" label="See the full list"></empty-tortilla-button>
+          <empty-tortilla-button
+            data-size="sm"
+            data-variant="ghost"
+            label="Tell the kitchen"
+          ></empty-tortilla-button>
+        </div>
+      </div>
+    </empty-tortilla-accordion-item>
+    <empty-tortilla-accordion-item value="spice">
+      <span slot="trigger" class="demo-row">
+        <empty-tortilla-icon icon="lucide:flame" size="16"></empty-tortilla-icon>
+        How hot is it?
+      </span>
+      <p slot="content">The salsa macha is the one to ask about.</p>
+    </empty-tortilla-accordion-item>
+  </empty-tortilla-accordion>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">A long heading wraps, and the chevron stays put</h2>
+  <empty-tortilla-accordion class="demo-narrow">
+    <empty-tortilla-accordion-item
+      value="long"
+      trigger-text="Can I bring a cake for a birthday, and will you sing if I ask nicely?"
+    >
+      <p slot="content">Yes, and yes: Las Mañanitas, the whole kitchen.</p>
+    </empty-tortilla-accordion-item>
+    <empty-tortilla-accordion-item value="short" trigger-text="Do you take cards?">
+      <p slot="content">Cards and cash, no cheques.</p>
+    </empty-tortilla-accordion-item>
+  </empty-tortilla-accordion>
+</section>

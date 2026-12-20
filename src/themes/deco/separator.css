@@ -1,0 +1,43 @@
+/* A separator is an ornamented rule: a gold line with a diamond strung on its middle, and a
+   smaller one either side of it. The three are one shape, cut from one box. */
+[data-empty-tortilla-component-name='separator'] {
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset-block-start: calc(-0.25rem - var(--et-separator-size) / 2);
+    inset-inline-start: calc(50% - 1.25rem);
+    inline-size: 2.5rem;
+    block-size: 0.5rem;
+    background: var(--et-theme-gold);
+    clip-path: polygon(
+      0 50%,
+      0.15625rem 0.09375rem,
+      0.3125rem 50%,
+      1rem 50%,
+      1.25rem 0,
+      1.5rem 50%,
+      2.1875rem 50%,
+      2.34375rem 0.09375rem,
+      2.5rem 50%,
+      2.34375rem 0.40625rem,
+      2.1875rem 50%,
+      1.5rem 50%,
+      1.25rem 100%,
+      1rem 50%,
+      0.3125rem 50%,
+      0.15625rem 0.40625rem
+    );
+    pointer-events: none;
+  }
+
+  /* Upright, beside things in a row: one diamond on the line, no taller than a line of text. */
+  &[data-orientation='vertical']::after {
+    inset-block-start: calc(50% - 0.25rem);
+    inset-inline-start: calc(-0.25rem - var(--et-separator-size) / 2);
+    inline-size: 0.5rem;
+    block-size: 0.5rem;
+    clip-path: var(--et-theme-diamond);
+  }
+}

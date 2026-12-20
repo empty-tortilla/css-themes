@@ -1,0 +1,10 @@
+{
+  "name": "Getaway",
+  "summary": "White and airy with near-black ink: one coral-to-raspberry button, tall fields with the label inside, ink ticks and tabs, white floating panels on soft shadows.",
+  "inspiredBy": "A travel marketplace's design language",
+  "group": "Design systems",
+  "tags": ["airy", "ink", "coral", "soft shadows"],
+  "fonts": ["https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&display=swap"],
+  "fontNote": "Figtree, under the SIL Open Font License.",
+  "order": 116
+}

@@ -1,0 +1,25 @@
+/* Tabs are plates standing on a two-pixel line, each with its top end corner cut. The
+   selected one is the ink colour (yellow by night, black by day) and the others light up
+   grey under the pointer. The plates are painted, not clipped, so the ring stays whole. */
+[data-empty-tortilla-component-name='tabs'] > [data-part='list'] [data-part='tab'] {
+  --_et-cut: 0.5rem;
+  --_et-angle: 225deg;
+
+  &:dir(rtl) {
+    --_et-angle: 135deg;
+  }
+  &[data-state='default']:hover {
+    background: linear-gradient(
+      var(--_et-angle),
+      transparent calc(var(--_et-cut) * 0.7071),
+      var(--et-tab-hover-bg) 0
+    );
+  }
+  &[data-state='selected'] {
+    background: linear-gradient(
+      var(--_et-angle),
+      transparent calc(var(--_et-cut) * 0.7071),
+      var(--et-tab-selected-bg) 0
+    );
+  }
+}

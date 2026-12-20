@@ -1,0 +1,19 @@
+/* A fat round bar whose fill carries a highlight: a lighter stripe along its top, held in
+   from the ends, flat (no gradient), as a progress bar's (progress.css). */
+[data-empty-tortilla-component-name='meter']
+  > [data-part='meter']
+  > [data-part='track']
+  > [data-part='fill'] {
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset-block-start: 20%;
+    inset-inline: calc(var(--_et-size) * 0.5);
+    block-size: 24%;
+    border-radius: var(--et-radius-full);
+    background: var(--et-theme-gleam);
+    pointer-events: none;
+  }
+}

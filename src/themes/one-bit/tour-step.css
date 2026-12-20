@@ -1,0 +1,23 @@
+/* A step of a tour is told in a little window: its title is the dialog's title bar, across
+   the top of the card, the words cut out of six pinstripes. */
+[data-empty-tortilla-component-name='tour-step'] > [data-part='title'] {
+  display: flex;
+  justify-content: center;
+  margin: calc(var(--et-tour-padding, var(--et-space-4)) * -1);
+  margin-block-end: var(--et-space-3);
+  padding: 0.125rem 1rem;
+  border-block-end: 1px solid var(--et-theme-ink);
+  background:
+    var(--et-theme-stripes) 50% 50% / calc(100% - 4px) 11px no-repeat,
+    var(--et-theme-paper);
+  font-size: var(--et-text-md);
+  line-height: 1.1;
+  text-align: center;
+
+  > * {
+    display: block;
+    min-inline-size: 0;
+    padding-inline: 0.5rem;
+    background: var(--et-theme-paper);
+  }
+}

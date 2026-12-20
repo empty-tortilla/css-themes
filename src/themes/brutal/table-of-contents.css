@@ -1,0 +1,7 @@
+/* The section being read is marked as a highlighter marks a line: yellow behind it, the
+   words in bold ink. Its stretch of the ink rule stays yellow (from the properties). */
+[data-empty-tortilla-component-name='table-of-contents'] [data-part='link'][data-state='active'] {
+  background: var(--et-accent);
+  color: var(--et-on-accent);
+  font-weight: var(--et-weight-bold);
+}

@@ -1,0 +1,41 @@
+/* The built-in trigger is a button, and is cut and edged as a button is (button.css). Its
+   ::after is the chevron, so the targeting box is its ::before. */
+[data-empty-tortilla-component-name='dropdown-menu']
+  > empty-tortilla-popover
+  > [data-empty-tortilla-component-name='popover']
+  > [data-part='trigger']
+  > [data-part='trigger-button'] {
+  --_et-cut: calc(var(--et-control-height) * 0.22);
+  --_et-face: var(--_et-bg);
+  --_et-edge: var(--_et-border-color);
+  --_et-plate:
+    linear-gradient(315deg, transparent calc(var(--_et-cut) * 0.7071 - 0.4px), var(--_et-face) 0)
+      padding-box,
+    linear-gradient(315deg, transparent calc(var(--_et-cut) * 0.7071), var(--_et-edge) 0) border-box;
+
+  position: relative;
+  border-color: transparent;
+  background: var(--_et-plate);
+
+  &:hover:not(:disabled) {
+    --_et-face: var(--_et-hover-bg);
+    --_et-edge: var(--_et-hover-border-color);
+
+    border-color: transparent;
+    background: var(--_et-plate);
+  }
+  &:active:not(:disabled),
+  &[data-state='open'] {
+    --_et-face: var(--_et-active-bg);
+
+    background: var(--_et-plate);
+  }
+  &:focus-visible::before {
+    content: '';
+    position: absolute;
+    inset: calc((var(--et-ring-offset) + var(--et-ring-width)) * -1);
+    background: var(--et-theme-brackets);
+    color: var(--et-ring);
+    pointer-events: none;
+  }
+}

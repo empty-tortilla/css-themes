@@ -1,0 +1,13 @@
+/* While its control is being typed in, a field's label takes the accent, as the line under
+   the box does: the two say together which field has the keyboard. An invalid one keeps
+   the error's colour. */
+[data-empty-tortilla-component-name='field']:has(> [data-part='control'] :focus-visible)
+  > empty-tortilla-label
+  > [data-empty-tortilla-component-name='label'] {
+  color: var(--et-accent-fg);
+}
+[data-empty-tortilla-component-name='field'][data-state='invalid']
+  > empty-tortilla-label
+  > [data-empty-tortilla-component-name='label'] {
+  color: var(--et-error-fg);
+}

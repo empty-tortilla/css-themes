@@ -1,0 +1,6 @@
+/* A floating button is a gilt diamond (a full radius, cut straight). The inner line a button
+   wears takes the diamond's corners too, not a plain button's: otherwise a square stands
+   inside it. */
+[data-empty-tortilla-component-name='fab'] [data-empty-tortilla-component-name='button']::before {
+  border-radius: inherit;
+}

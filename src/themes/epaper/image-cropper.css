@@ -1,0 +1,4 @@
+/* An e-paper screen has no colour to show a picture in: the one being cropped is grey too. */
+[data-empty-tortilla-component-name='image-cropper'] [data-part='image'] {
+  filter: grayscale(1);
+}

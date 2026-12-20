@@ -1,0 +1,27 @@
+/* A table in the paper: ruled across and never down. A heavy rule over it and under it, a
+   hairline in ink under the column heads, lighter hairlines between the rows, and figures in
+   tabular numerals so the columns of them line up. */
+[data-empty-tortilla-component-name='data-table-primitive'] {
+  > [data-part='wrapper'] {
+    border-width: 2px 0;
+    border-color: var(--et-theme-ink);
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+  > [data-part='wrapper'] > [data-part='table'] {
+    > [data-part='caption'] {
+      padding-inline: 0;
+      font-family: var(--et-font-heading);
+      font-size: var(--et-text-lg);
+    }
+    > thead > tr > th,
+    > thead > tr > td {
+      border-block-end-color: var(--et-theme-ink);
+    }
+    > tfoot > tr > td,
+    > tfoot > tr > th {
+      border-block-start-color: var(--et-theme-ink);
+      color: var(--et-fg);
+      font-weight: var(--et-weight-bold);
+    }
+  }
+}

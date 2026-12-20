@@ -1,0 +1,9 @@
+/* A card's title is 22px and regular weight, with no rule under it; the card is one surface,
+   and the header is only its first line. */
+[data-empty-tortilla-component-name='card'] > [data-part='header'] {
+  padding-block-end: 0;
+  font-size: var(--et-text-lg);
+  font-weight: var(--et-weight-normal);
+  letter-spacing: 0;
+  line-height: 1.27;
+}

@@ -1,0 +1,9 @@
+/* The steps of a wizard: each number in a small square of paper sunk into the face (the
+   check family's box, square from theme.css). The step the reader is on is selected: navy,
+   the number in white. */
+[data-empty-tortilla-component-name='stepper-item']
+  > [data-part='item'][data-state='active']
+  > [data-part='indicator'] {
+  background: var(--et-theme-select);
+  color: var(--et-theme-on-select);
+}

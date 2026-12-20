@@ -1,0 +1,20 @@
+/* A slider is a slot cut into the dark grey, as tall as the dimpled knob that rides in it,
+   shaded along its top and its start. What the knob has passed over is a lit line down the
+   middle of the slot, not a flood of white: the knob says where the value is. */
+[data-empty-tortilla-component-name='slider'] {
+  > [data-part='control'] > [data-part='track'] {
+    &::before {
+      background: var(--et-theme-well);
+      box-shadow: inset 2px 2px 0 var(--et-theme-black);
+    }
+    > [data-part='range'] {
+      background: linear-gradient(var(--et-theme-select) 0 0) center / 100% 0.3125rem no-repeat;
+    }
+  }
+  &[data-orientation='vertical']
+    > [data-part='control']
+    > [data-part='track']
+    > [data-part='range'] {
+    background: linear-gradient(var(--et-theme-select) 0 0) center / 0.3125rem 100% no-repeat;
+  }
+}

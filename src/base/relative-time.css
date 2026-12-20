@@ -1,0 +1,30 @@
+/* Relative time: a <time> holding one phrase ("3 minutes ago", "tomorrow", then a date). The
+   phrase is an `empty-tortilla-text` in the `variant` the page asks for (`caption` unless it
+   says otherwise), and what a caption looks like is the text's own stylesheet's business.
+
+   So there is almost nothing to say here: it sits in a line of text, it is not broken in two
+   at the end of a line, and its figures keep their width while they count. */
+empty-tortilla-relative-time {
+  display: inline-block;
+}
+
+[data-empty-tortilla-component-name='relative-time'] {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+
+  /* On its own a text is a block, with a paragraph's margins. Here it is words in a line. */
+  > empty-tortilla-text[data-part='text'] {
+    display: inline;
+  }
+  > empty-tortilla-text > [data-empty-tortilla-component-name='text'] {
+    display: inline;
+    margin: 0;
+  }
+  /* A caption is small print wherever it is. `body` means "as the text around it" here: the
+     phrase takes the size of the line it is in, not the page's. */
+  > empty-tortilla-text > [data-empty-tortilla-component-name='text'][data-variant='body'] {
+    font-size: inherit;
+    line-height: inherit;
+    letter-spacing: inherit;
+  }
+}

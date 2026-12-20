@@ -1,0 +1,21 @@
+/* A text field that cannot be typed in is a display box: sunk, with no ridge. Disabled, it
+   is ghosted with the screen's pen. */
+[data-empty-tortilla-component-name='text-field'] [data-part='input-wrapper'] {
+  position: relative;
+  background-clip: padding-box;
+
+  &[data-state='readonly'] {
+    box-shadow: var(--et-theme-sunken);
+  }
+  &[data-state='disabled'] {
+    opacity: 1;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--et-theme-ghost);
+      pointer-events: none;
+    }
+  }
+}

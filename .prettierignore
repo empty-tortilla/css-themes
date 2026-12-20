@@ -1,0 +1,7 @@
+dist/
+site/dist/
+pnpm-lock.yaml
+vendor/
+shots/
+# Its code is laid out by its line breaks: re-wrapping it changes what the demo shows.
+site/demos/code-block.html

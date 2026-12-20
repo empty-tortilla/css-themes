@@ -1,0 +1,4 @@
+/* A dashboard's figure is set in the light weight, as the theme sets its largest type. */
+[data-empty-tortilla-component-name='statistic'] > [data-part='value'] {
+  font-weight: 300;
+}

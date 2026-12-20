@@ -1,0 +1,253 @@
+/* Editable: text you click to edit in place. It reads as text (a <button data-part="display">
+   holding the value, or the placeholder while `data-state="empty"`), and while
+   `data-state="editing"` that button gives way to an <input data-part="input"> (a <textarea>
+   with `multiline`) and, with `showActions`, to the `actions`: a `confirm-button` and a
+   `cancel-button`. `data-state` on the root, the display and the input: `default`, `editing`,
+   `invalid`, `readonly`, `disabled`.
+
+   The label, the helper and the error text are drawn by the field the component renders
+   itself through. What is here is the two faces of the value, which are the same box: the
+   display has the field's height, padding and border width (the border unseen), so the text
+   does not move when the field box appears around it. The type is the page's own, inherited:
+   an editable in a heading is a heading. A small pencil after the text says it can be edited
+   before any pointer is over it; `--et-editable-icon-size: 0` takes it away. */
+empty-tortilla-editable {
+  display: block;
+  min-inline-size: 0;
+}
+
+[data-empty-tortilla-component-name='editable'] {
+  /* Above and under the text: what centres one line in a field, and never less than a
+     little, so text larger than a field (a heading) still has a box around it. */
+  --_et-pad-block: max(
+    var(--et-space-1),
+    calc((var(--et-field-height) - 1lh) / 2 - var(--et-border-width))
+  );
+
+  min-inline-size: 0;
+
+  /* ── Reading ────────────────────────────────────────────────────────────────────────── */
+  [data-part='display'] {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: var(--et-control-gap);
+    max-inline-size: 100%;
+    min-block-size: var(--et-field-height);
+    margin: 0;
+    padding: var(--_et-pad-block) var(--et-field-padding);
+    border-width: var(--et-field-border-width);
+    border-style: var(--et-field-border-style);
+    border-color: transparent;
+    border-radius: var(--et-field-radius);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-align: start;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    cursor: text;
+    transition:
+      background-color var(--et-duration-fast) var(--et-ease),
+      border-color var(--et-duration-fast) var(--et-ease);
+
+    /* The pencil: a shaft with its point, and the cap apart from it. */
+    &::after {
+      content: '';
+      flex: none;
+      inline-size: var(--et-editable-icon-size, 0.75em);
+      block-size: var(--et-editable-icon-size, 0.75em);
+      background: var(--et-field-adornment-fg);
+      clip-path: polygon(
+        0 100%,
+        8% 70%,
+        56% 22%,
+        78% 44%,
+        30% 92%,
+        0 100%,
+        64% 14%,
+        78% 0,
+        100% 22%,
+        86% 36%,
+        64% 14%
+      );
+      transition: background-color var(--et-duration-fast) var(--et-ease);
+    }
+    &[data-state='default']:hover,
+    &[data-state='empty']:hover,
+    &[data-state='invalid']:hover {
+      background: var(--et-editable-hover-bg, var(--et-button-ghost-hover-bg));
+    }
+    &[data-state='default']:hover::after,
+    &[data-state='empty']:hover::after,
+    &[data-state='invalid']:hover::after,
+    &:focus-visible::after {
+      background: currentColor;
+    }
+    /* Nothing typed yet: the placeholder, as a field writes it. */
+    &[data-state='empty'] {
+      color: var(--et-field-placeholder);
+      font-weight: var(--et-weight-normal);
+    }
+    &[data-state='invalid'] {
+      border-color: var(--et-field-invalid-border-color);
+    }
+    /* Read-only: text, and nothing that says otherwise. */
+    &[data-state='readonly'] {
+      cursor: default;
+    }
+    &[data-state='readonly']::after {
+      content: none;
+    }
+    &[data-state='disabled'] {
+      opacity: var(--et-disabled-opacity);
+      cursor: not-allowed;
+    }
+    /* Forced colours keep no fill: the pencil in the text's colour, a system one. */
+    @media (forced-colors: active) {
+      &[data-state]::after,
+      &[data-state]:is(:hover, :focus-visible)::after {
+        background: CanvasText;
+      }
+    }
+  }
+
+  /* ── Editing ────────────────────────────────────────────────────────────────────────────
+     A field box, on the <input> itself: it wears its own ring. */
+  [data-part='input'] {
+    inline-size: 100%;
+    min-inline-size: 0;
+    min-block-size: var(--et-field-height);
+    margin: 0;
+    padding: var(--_et-pad-block) var(--et-field-padding);
+    border-width: var(--et-field-border-width);
+    border-style: var(--et-field-border-style);
+    border-color: var(--et-field-border-color);
+    border-radius: var(--et-field-radius);
+    background: var(--et-field-bg);
+    box-shadow: var(--et-field-shadow);
+    color: var(--et-field-fg);
+    font: inherit;
+    letter-spacing: inherit;
+    transition:
+      background-color var(--et-duration-fast) var(--et-ease),
+      border-color var(--et-duration-fast) var(--et-ease),
+      box-shadow var(--et-duration-fast) var(--et-ease);
+
+    &::placeholder {
+      color: var(--et-field-placeholder);
+      font-weight: var(--et-weight-normal);
+      opacity: 1;
+    }
+    &:hover {
+      border-color: var(--et-field-hover-border-color);
+      background: var(--et-field-hover-bg);
+    }
+    &:focus {
+      border-color: var(--et-field-focus-border-color);
+      background: var(--et-field-focus-bg);
+      box-shadow: var(--et-field-focus-shadow);
+      outline: var(--et-field-focus-outline);
+      outline-offset: var(--et-field-focus-outline-offset);
+    }
+    &[data-state='invalid'],
+    &[data-state='invalid']:hover,
+    &[data-state='invalid']:focus {
+      border-color: var(--et-field-invalid-border-color);
+    }
+    &:disabled {
+      opacity: var(--et-disabled-opacity);
+      cursor: not-allowed;
+    }
+  }
+  textarea[data-part='input'] {
+    display: block;
+    min-block-size: calc(var(--et-field-height) * 2);
+    resize: vertical;
+  }
+
+  /* Save and Cancel. Beside one line of text when there is room, under it when there is
+     not; under several lines always, at the end. */
+  [data-part='control']:has(> [data-part='actions']) {
+    flex-flow: row wrap;
+    align-items: flex-start;
+    justify-content: flex-end;
+    gap: var(--et-space-2);
+
+    > input[data-part='input'] {
+      flex: 1 1 12rem;
+      inline-size: auto;
+    }
+  }
+  [data-part='actions'] {
+    display: flex;
+    flex: none;
+    gap: var(--et-space-2);
+  }
+  [data-part='actions'] > button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--et-control-gap);
+    min-block-size: var(--et-control-height);
+    margin: 0;
+    padding: 0 var(--et-control-padding);
+    border-width: var(--et-button-border-width);
+    border-style: var(--et-button-border-style);
+    border-color: var(--et-button-border-color);
+    border-radius: var(--et-button-radius);
+    background: var(--et-button-bg);
+    box-shadow: var(--et-button-shadow);
+    color: var(--et-button-fg);
+    font: inherit;
+    font-family: var(--et-button-font, var(--et-font));
+    font-size: var(--et-control-font-size);
+    font-weight: var(--et-button-font-weight);
+    line-height: var(--et-leading-tight);
+    letter-spacing: var(--et-button-tracking);
+    text-transform: var(--et-button-transform);
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background-color var(--et-duration-fast) var(--et-ease),
+      border-color var(--et-duration-fast) var(--et-ease),
+      color var(--et-duration-fast) var(--et-ease),
+      box-shadow var(--et-duration-fast) var(--et-ease);
+
+    /* Each fill with its text (button.css). */
+    &:hover {
+      border-color: var(--et-button-hover-border-color);
+      background: var(--et-button-hover-bg);
+      box-shadow: var(--et-button-hover-shadow);
+      color: var(--et-button-hover-fg);
+    }
+    &:active {
+      background: var(--et-button-active-bg);
+      box-shadow: var(--et-button-active-shadow);
+      color: var(--et-button-active-fg, var(--et-button-hover-fg));
+    }
+  }
+  /* The one that confirms. */
+  [data-part='actions'] > [data-part='confirm-button'] {
+    border-color: var(--et-button-primary-border-color);
+    background: var(--et-button-primary-bg);
+    box-shadow: var(--et-button-primary-shadow);
+    color: var(--et-button-primary-fg);
+
+    &:hover {
+      border-color: var(--et-button-primary-border-color);
+      background: var(--et-button-primary-hover-bg);
+      box-shadow: var(--et-button-primary-hover-shadow);
+      color: var(--et-button-primary-hover-fg, var(--et-button-primary-fg));
+    }
+    &:active {
+      background: var(--et-button-primary-active-bg);
+      box-shadow: var(--et-button-primary-active-shadow);
+      color: var(
+        --et-button-primary-active-fg,
+        var(--et-button-primary-hover-fg, var(--et-button-primary-fg))
+      );
+    }
+  }
+}

@@ -1,0 +1,32 @@
+/* The slider: a two-pixel grey track, filled in the text colour, under a small round knob in
+   the text colour that grows while it is held. Every size keeps the hairline, and the marks
+   are short ticks across it rather than dots in it. */
+empty-tortilla-slider[data-size] > [data-empty-tortilla-component-name='slider'],
+[data-empty-tortilla-component-name='slider'] {
+  --_et-track: calc(var(--et-border-width) * 2);
+}
+
+[data-empty-tortilla-component-name='slider'] {
+  --et-slider-mark-bg: var(--et-line-strong);
+  --et-slider-mark-on-bg: var(--et-fg);
+
+  > [data-part='control'] > [data-part='track'] > [data-part='range'] {
+    background: var(--et-fg);
+  }
+  > [data-part='control'] > [data-part='marks'] > [data-part='mark'] {
+    inset-block-start: calc(50% - var(--et-space-1));
+    margin-inline-start: calc(var(--et-border-width) * -1);
+    inline-size: calc(var(--et-border-width) * 2);
+    block-size: var(--et-space-2);
+    border-radius: 0;
+  }
+  &[data-orientation='vertical']
+    > [data-part='control']
+    > [data-part='marks']
+    > [data-part='mark'] {
+    inset-inline-start: calc(50% - var(--et-space-1));
+    margin-block-end: calc(var(--et-border-width) * -1);
+    inline-size: var(--et-space-2);
+    block-size: calc(var(--et-border-width) * 2);
+  }
+}

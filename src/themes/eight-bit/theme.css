@@ -1,0 +1,476 @@
+/* Eight-Bit: a cartridge console's screen. One art pixel is four of the page's, and every
+   edge is a whole number of them: a box is framed by four copies of itself pushed one art
+   pixel out in each direction, so its frame is a pixel thick and its corner pixels are
+   missing. A button has a darker pixel along its bottom and right inside the frame and a
+   ledge under it; pressed, it drops onto the ledge. Titles, buttons, tabs and labels are set
+   in a pixel face that is eight pixels to the letter; running text in a softer pixel face
+   that stays readable small. The colours are the console's: black, white, a blue, a green,
+   a red and a yellow. Nothing eases; everything moves in steps.
+
+   The dark scheme is the home: a black screen and white frames. The light one is the same
+   game on a pale grey screen, framed in black. */
+:where(:root, [data-et-scope]) {
+  /* ── The pixel ──────────────────────────────────────────────────────────────────────────
+     The frame: four copies of the box, one art pixel out each way, so the four corner pixels
+     are not drawn. It is a shadow, so it takes no room: a framed box keeps four pixels clear
+     around it. */
+  --et-theme-ink: light-dark(#000000, #fbfcff);
+  --et-theme-frame:
+    0 -4px 0 0 var(--et-theme-ink), 0 4px 0 0 var(--et-theme-ink), -4px 0 0 0 var(--et-theme-ink),
+    4px 0 0 0 var(--et-theme-ink);
+  /* Half an art pixel, for the small things (a key, a badge's edge). */
+  --et-theme-frame-thin:
+    0 -2px 0 0 var(--et-theme-ink), 0 2px 0 0 var(--et-theme-ink), -2px 0 0 0 var(--et-theme-ink),
+    2px 0 0 0 var(--et-theme-ink);
+  /* The darker pixel inside a button, at the bottom and the right; pressed, at the top and
+     the left. A shade of whatever the fill is. */
+  --et-theme-shade: inset -4px -4px 0 0 rgb(0 0 0 / 0.32);
+  --et-theme-shade-in: inset 4px 4px 0 0 rgb(0 0 0 / 0.32);
+  /* The ledge a button stands on: one more art pixel under its frame. */
+  --et-theme-ledge: 0 8px 0 0 var(--et-theme-ink);
+  /* The face of a plain button and of a slider's knob. */
+  --et-theme-face: light-dark(#fbfcff, #3b3c3f);
+  --et-theme-face-hover: light-dark(#e3e4e7, #535457);
+  /* The pixel face, for what is a heading, a button, a tab or a label. */
+  --et-theme-pixel: 'Press Start 2P', ui-monospace, monospace;
+  /* Stepped corners for a box that cannot take a frame (a badge): a clip-path. */
+  --et-theme-notch: polygon(
+    0 2px,
+    2px 2px,
+    2px 0,
+    calc(100% - 2px) 0,
+    calc(100% - 2px) 2px,
+    100% 2px,
+    100% calc(100% - 2px),
+    calc(100% - 2px) calc(100% - 2px),
+    calc(100% - 2px) 100%,
+    2px 100%,
+    2px calc(100% - 2px),
+    0 calc(100% - 2px)
+  );
+  /* The same frame drawn inside a box, as its background, for a box that clips or masks
+     what is outside it (a row that scrolls). The box keeps four pixels of padding for it. */
+  --et-theme-frame-in:
+    linear-gradient(var(--et-theme-ink) 0 0) 4px 0 / calc(100% - 8px) 4px no-repeat,
+    linear-gradient(var(--et-theme-ink) 0 0) 4px 100% / calc(100% - 8px) 4px no-repeat,
+    linear-gradient(var(--et-theme-ink) 0 0) 0 4px / 4px calc(100% - 8px) no-repeat,
+    linear-gradient(var(--et-theme-ink) 0 0) 100% 4px / 4px calc(100% - 8px) no-repeat;
+  /* A window: the frame drawn into the box itself, with its top line one art pixel and a
+     half down, so a title can sit across it. Above the line the box is empty. */
+  --et-theme-window:
+    linear-gradient(var(--et-theme-ink) 0 0) 4px 8px / calc(100% - 8px) 4px no-repeat,
+    linear-gradient(var(--et-theme-ink) 0 0) 4px 100% / calc(100% - 8px) 4px no-repeat,
+    linear-gradient(var(--et-theme-ink) 0 0) 0 12px / 4px calc(100% - 16px) no-repeat,
+    linear-gradient(var(--et-theme-ink) 0 0) 100% 12px / 4px calc(100% - 16px) no-repeat,
+    linear-gradient(var(--et-surface) 0 0) 4px 12px / calc(100% - 8px) calc(100% - 16px) no-repeat;
+  /* A close box's cross, seven pixels square. */
+  --et-theme-cross: polygon(
+    0 0,
+    28.57% 0,
+    28.57% 14.29%,
+    42.86% 14.29%,
+    42.86% 28.57%,
+    57.14% 28.57%,
+    57.14% 14.29%,
+    71.43% 14.29%,
+    71.43% 0,
+    100% 0,
+    100% 14.29%,
+    85.71% 14.29%,
+    85.71% 28.57%,
+    71.43% 28.57%,
+    71.43% 42.86%,
+    57.14% 42.86%,
+    57.14% 57.14%,
+    71.43% 57.14%,
+    71.43% 71.43%,
+    85.71% 71.43%,
+    85.71% 85.71%,
+    100% 85.71%,
+    100% 100%,
+    71.43% 100%,
+    71.43% 85.71%,
+    57.14% 85.71%,
+    57.14% 71.43%,
+    42.86% 71.43%,
+    42.86% 85.71%,
+    28.57% 85.71%,
+    28.57% 100%,
+    0 100%,
+    0 85.71%,
+    14.29% 85.71%,
+    14.29% 71.43%,
+    28.57% 71.43%,
+    28.57% 57.14%,
+    42.86% 57.14%,
+    42.86% 42.86%,
+    28.57% 42.86%,
+    28.57% 28.57%,
+    14.29% 28.57%,
+    14.29% 14.29%,
+    0 14.29%
+  );
+  /* The menu cursor: a pixel triangle pointing at what is under the pointer or the keys. */
+  --et-theme-cursor: polygon(
+    0 0,
+    25% 0,
+    25% 12.5%,
+    50% 12.5%,
+    50% 25%,
+    75% 25%,
+    75% 37.5%,
+    100% 37.5%,
+    100% 62.5%,
+    75% 62.5%,
+    75% 75%,
+    50% 75%,
+    50% 87.5%,
+    25% 87.5%,
+    25% 100%,
+    0 100%
+  );
+
+  /* ── Colour ─────────────────────────────────────────────────────────────────────────── */
+  --et-bg: light-dark(#d7d8db, #000000);
+  --et-surface: light-dark(#fbfcff, #000000);
+  --et-subtle: light-dark(#ebecef, #131417);
+  --et-muted: light-dark(#c3c4c7, #27282b);
+  --et-emphasis: light-dark(#a7a8ab, #3b3c3f);
+
+  --et-fg: light-dark(#000000, #fbfcff);
+  --et-fg-muted: light-dark(#2b2c2f, #bbbcbf);
+  --et-fg-subtle: light-dark(#434447, #a3a4a7);
+  --et-fg-disabled: light-dark(#7b7c7f, #636467);
+  --et-fg-hover: light-dark(#2b2c2f, #d7d8db);
+
+  --et-line: light-dark(#7b7c7f, #5b5c5f);
+  --et-line-strong: var(--et-theme-ink);
+
+  --et-accent: light-dark(#494efa, #494efa);
+  --et-accent-hover: light-dark(#3837ca, #5268fb);
+  --et-on-accent: #fbfcff;
+  --et-accent-fg: light-dark(#3538c2, #67b7ff);
+  --et-accent-soft: light-dark(#c3defe, #171c61);
+  --et-ring: light-dark(#494efa, #dfe027);
+
+  --et-danger: light-dark(#bf4b05, #c55009);
+  --et-danger-hover: light-dark(#9b3901, #a84205);
+  --et-on-danger: #fbfcff;
+  --et-danger-fg: light-dark(#943301, #f37d3f);
+  --et-danger-soft: light-dark(#fbd9c6, #351300);
+
+  --et-success: light-dark(#087640, #0ea65a);
+  --et-success-hover: light-dark(#03572c, #15c56e);
+  --et-on-success: light-dark(#fbfcff, #000000);
+  --et-success-fg: light-dark(#035b2e, #16da7c);
+  --et-success-soft: light-dark(#bbfaca, #012712);
+
+  --et-warning: light-dark(#7f6001, #e4c016);
+  --et-warning-hover: light-dark(#634c01, #e9cf3b);
+  --et-on-warning: light-dark(#fbfcff, #000000);
+  --et-warning-fg: light-dark(#634c01, #e9dd79);
+  --et-warning-soft: light-dark(#f2ebb2, #372a01);
+
+  --et-info: light-dark(#1e668d, #27a5cc);
+  --et-info-hover: light-dark(#194e74, #2cc5ef);
+  --et-on-info: light-dark(#fbfcff, #000000);
+  --et-info-fg: light-dark(#194e74, #6bdbff);
+  --et-info-soft: light-dark(#c2ebfd, #052b3c);
+
+  --et-highlight: light-dark(#e9dd79, #634c01);
+
+  /* The console's other colours, the deep ones on the grey screen and the bright on black. */
+  --et-cat-1: light-dark(#494efa, #67b7ff);
+  --et-cat-2: light-dark(#7f6001, #e4c016);
+  --et-cat-3: light-dark(#bf4b05, #f37d3f);
+  --et-cat-4: light-dark(#087640, #16da7c);
+  --et-cat-5: light-dark(#af038f, #fd7bdb);
+  --et-cat-6: light-dark(#984d03, #f1a633);
+  --et-cat-7: light-dark(#1e668d, #06e6eb);
+  --et-cat-8: light-dark(#434447, #bbbcbf);
+
+  --et-overlay: light-dark(rgb(0 0 0 / 0.55), rgb(0 0 0 / 0.75));
+
+  /* ── Elevation: there is none. What floats is framed, like everything else. ──────────── */
+  --et-shadow-color: var(--et-theme-ink);
+  --et-shadow-sm: var(--et-theme-frame);
+  --et-shadow: var(--et-theme-frame);
+  --et-shadow-up: var(--et-theme-frame);
+  --et-shadow-lg: var(--et-theme-frame);
+
+  /* ── Shape: square, on a grid of four. ──────────────────────────────────────────────── */
+  --et-radius-sm: 0px;
+  --et-radius: 0px;
+  --et-radius-lg: 0px;
+  --et-radius-xl: 0px;
+  --et-radius-full: 0px;
+  --et-border-width: 4px;
+
+  /* ── Type ───────────────────────────────────────────────────────────────────────────── */
+  --et-font: 'Pixelify Sans', ui-monospace, monospace;
+  --et-font-heading: var(--et-theme-pixel);
+  --et-font-mono: ui-monospace, monospace;
+  --et-text-xs: 0.875rem;
+  --et-text-sm: 1rem;
+  --et-text-md: 1.125rem;
+  --et-text-lg: 1.25rem;
+  --et-text-xl: 1.375rem;
+  --et-text-2xl: 1.625rem;
+  --et-leading: 1.5;
+  --et-leading-tight: 1.25;
+  --et-heading-weight: 400;
+  --et-heading-tracking: 0px;
+  --et-heading-transform: uppercase;
+
+  /* ── Motion: in steps, never eased. ─────────────────────────────────────────────────── */
+  --et-duration-fast: 120ms;
+  --et-duration: 200ms;
+  --et-duration-slow: 320ms;
+  --et-ease: steps(2, end);
+  --et-ease-out: steps(4, end);
+  --et-ease-spring: steps(3, end);
+
+  /* ── Focus: a second frame, one pixel out from the first. ───────────────────────────── */
+  --et-ring-width: 4px;
+  --et-ring-offset: 4px;
+
+  --et-disabled-opacity: 0.45;
+
+  /* ── Controls ───────────────────────────────────────────────────────────────────────── */
+  --et-control-padding-sm: 0.75rem;
+  --et-control-padding: 1rem;
+  --et-control-padding-lg: 1.25rem;
+  --et-control-font-weight: 400;
+
+  /* A button: the frame, the shade inside it, the ledge under it. Pressed, it drops onto
+     the ledge and the shade goes to the top and the left. */
+  --et-button-bg: var(--et-theme-face);
+  --et-button-border-width: 0px;
+  --et-button-border-color: transparent;
+  --et-button-shadow: var(--et-theme-shade), var(--et-theme-frame), var(--et-theme-ledge);
+  --et-button-font-weight: 400;
+  --et-button-transform: uppercase;
+  --et-button-hover-bg: var(--et-theme-face-hover);
+  --et-button-active-bg: var(--et-theme-face-hover);
+  --et-button-active-shadow: var(--et-theme-shade-in), var(--et-theme-frame);
+  --et-button-active-translate: 0 4px;
+  --et-button-soft-hover-bg: light-dark(#b0d1fe, #232b89);
+
+  --et-icon-button-radius: 0px;
+
+  --et-toggle-on-border-color: transparent;
+  --et-toggle-on-shadow: var(--et-theme-shade-in), var(--et-theme-frame);
+  --et-toggle-on-translate: 0 4px;
+
+  /* A field: the frame, and inside it a border of one art pixel that is the fill's colour
+     until there is something to say: grey under the pointer, red when the value is wrong. */
+  --et-field-padding: 0.5rem;
+  --et-field-border-color: transparent;
+  --et-field-shadow: var(--et-theme-frame);
+  --et-field-hover-border-color: var(--et-muted);
+  --et-field-focus-border-color: transparent;
+  --et-field-focus-outline-offset: 4px;
+
+  --et-label-font-size: 0.625rem;
+  --et-label-font-weight: 400;
+  --et-label-transform: uppercase;
+  --et-label-gap: 0.5rem;
+  --et-fieldset-legend-font-size: 0.875rem;
+
+  /* Check and radio: a framed square, a pixel tick. */
+  --et-check-size: 1rem;
+  --et-check-border-width: 2px;
+  --et-check-border-color: transparent;
+  --et-check-shadow: var(--et-theme-frame);
+  --et-check-hover-border-color: var(--et-muted);
+  --et-check-checked-border-color: transparent;
+  --et-check-mark: polygon(
+    85.71% 7.14%,
+    100% 7.14%,
+    100% 35.71%,
+    85.71% 35.71%,
+    85.71% 50%,
+    71.43% 50%,
+    71.43% 64.29%,
+    57.14% 64.29%,
+    57.14% 78.57%,
+    42.86% 78.57%,
+    42.86% 92.86%,
+    28.57% 92.86%,
+    28.57% 78.57%,
+    14.29% 78.57%,
+    14.29% 64.29%,
+    0 64.29%,
+    0 35.71%,
+    14.29% 35.71%,
+    14.29% 50%,
+    28.57% 50%,
+    28.57% 64.29%,
+    42.86% 64.29%,
+    42.86% 50%,
+    57.14% 50%,
+    57.14% 35.71%,
+    71.43% 35.71%,
+    71.43% 21.43%,
+    85.71% 21.43%
+  );
+  --et-check-mark-scale: 0.875;
+  --et-radio-dot-size: 50%;
+
+  /* Switch: a framed slot and a block that jumps from end to end. */
+  --et-switch-width: 2.75rem;
+  --et-switch-padding: 0.25rem;
+  --et-switch-bg: var(--et-muted);
+  --et-switch-shadow: var(--et-theme-frame);
+  --et-switch-thumb-bg: var(--et-theme-ink);
+  --et-switch-thumb-checked-bg: #fbfcff;
+  --et-switch-thumb-shadow: none;
+
+  --et-track-size: 1rem;
+  --et-track-bg: var(--et-subtle);
+  --et-thumb-bg: var(--et-theme-face);
+  --et-thumb-border: 0 solid transparent;
+  --et-thumb-shadow: var(--et-theme-frame);
+
+  --et-card-border: 0 solid transparent;
+  --et-card-shadow: var(--et-theme-frame);
+  --et-card-band-padding: var(--et-space-4);
+
+  --et-popup-border: 0 solid transparent;
+  --et-popup-shadow: var(--et-theme-frame);
+  --et-popup-padding: 0.5rem;
+
+  --et-item-padding: 0.75rem;
+  --et-item-active-bg: var(--et-muted);
+  --et-item-check-size: 0.875rem;
+  --et-group-label-transform: uppercase;
+
+  --et-modal-border: 0 solid transparent;
+  --et-modal-shadow: var(--et-theme-frame);
+
+  --et-title-font-size: 0.75rem;
+
+  --et-tooltip-bg: var(--et-surface);
+  --et-tooltip-fg: var(--et-fg);
+  --et-tooltip-shadow: var(--et-theme-frame);
+  --et-tooltip-padding: 0.375rem 0.5rem;
+  --et-tooltip-font-size: var(--et-text-sm);
+
+  --et-badge-padding: 0.25rem 0.375rem;
+  --et-badge-font-size: 0.5rem;
+  --et-badge-font-weight: 400;
+  --et-badge-transform: uppercase;
+  --et-chip-border: 0 solid transparent;
+
+  --et-tabs-gap: 0.5rem;
+  --et-tabs-list-border-width: 0px;
+  --et-tab-fg: var(--et-fg-subtle);
+  --et-tab-font-weight: 400;
+  --et-tab-transform: uppercase;
+  --et-tab-indicator-size: 0px;
+
+  --et-table-cell-padding: 0.5rem 0.75rem;
+  --et-table-header-bg: var(--et-muted);
+  --et-table-header-fg: var(--et-fg);
+  --et-table-header-font-size: 0.5625rem;
+  --et-table-header-font-weight: 400;
+  --et-table-header-transform: uppercase;
+  --et-table-stripe-bg: var(--et-subtle);
+  --et-table-shadow: var(--et-theme-frame);
+
+  --et-link-underline-thickness: 2px;
+  --et-link-underline-offset: 0.25em;
+
+  --et-avatar-bg: var(--et-accent-soft);
+  --et-avatar-fg: var(--et-accent-fg);
+
+  --et-kbd-font: var(--et-theme-pixel);
+  --et-kbd-font-size: 0.5625rem;
+  --et-kbd-bg: var(--et-theme-face);
+  --et-kbd-fg: var(--et-fg);
+  --et-kbd-border: 0 solid transparent;
+  --et-kbd-shadow: inset -2px -2px 0 0 rgb(0 0 0 / 0.32), var(--et-theme-frame-thin);
+
+  --et-code-border: 0 solid transparent;
+
+  --et-skeleton-shine: transparent;
+
+  --et-spinner-color: var(--et-fg);
+  --et-spinner-thickness: 4px;
+
+  --et-alert-border-width: 0px;
+
+  --et-rating-size: 1.75rem;
+  --et-rating-color: var(--et-danger);
+  --et-rating-mark: polygon(
+    14.29% 7.14%,
+    42.86% 7.14%,
+    42.86% 21.43%,
+    57.14% 21.43%,
+    57.14% 7.14%,
+    85.71% 7.14%,
+    85.71% 21.43%,
+    100% 21.43%,
+    100% 50%,
+    85.71% 50%,
+    85.71% 64.29%,
+    71.43% 64.29%,
+    71.43% 78.57%,
+    57.14% 78.57%,
+    57.14% 92.86%,
+    42.86% 92.86%,
+    42.86% 78.57%,
+    28.57% 78.57%,
+    28.57% 64.29%,
+    14.29% 64.29%,
+    14.29% 50%,
+    0 50%,
+    0 21.43%,
+    14.29% 21.43%
+  );
+
+  /* A block of ink on a grey strip, and a square pixel button for each arrow. */
+  /* A block of ink on a grey strip, and a solid pixel square for each arrow. */
+  --et-scrollbar-inset: 0px;
+  --et-scrollbar-radius: 0px;
+  --et-scrollbar-thumb: var(--et-theme-ink);
+  --et-scrollbar-thumb-hover: var(--et-theme-ink);
+  --et-scrollbar-track: var(--et-muted);
+  --et-scrollbar-button-size: var(--et-scrollbar-size);
+  --et-scrollbar-button-bg: var(--et-theme-ink);
+  --et-scrollbar-button-bg-active: var(--et-theme-face-hover);
+  --et-scrollbar-button-shadow-active: inset 0 0 0 2px var(--et-theme-ink);
+  --et-scrollbar-arrow: var(--et-theme-face);
+  --et-scrollbar-arrow-active: var(--et-theme-ink);
+  --et-scrollbar-arrow-size: 0.3125rem;
+  --et-scrollbar-corner: var(--et-muted);
+}
+
+/* Forced colours drop every shadow, and with them the frames: real borders come back. */
+@media (forced-colors: active) {
+  :root,
+  [data-et-scope] {
+    --et-button-border-width: 2px;
+    --et-button-border-color: ButtonText;
+    --et-card-border: 2px solid CanvasText;
+    --et-popup-border: 2px solid CanvasText;
+    --et-modal-border: 2px solid CanvasText;
+    --et-tooltip-border: 2px solid CanvasText;
+    --et-chip-border: 1px solid CanvasText;
+    --et-kbd-border: 1px solid CanvasText;
+    --et-alert-border-width: 2px;
+    --et-thumb-border: 2px solid ButtonText;
+    --et-switch-border: 2px solid ButtonText;
+    --et-tabs-list-border-width: 2px;
+  }
+}
+
+:where(
+  [data-et-page],
+  [data-et-page] *,
+  [data-empty-tortilla-component-name],
+  [data-empty-tortilla-component-name] *
+)::selection {
+  background: var(--et-accent);
+  color: var(--et-on-accent);
+}

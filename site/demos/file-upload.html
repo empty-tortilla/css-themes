@@ -1,0 +1,107 @@
+<section class="demo-section">
+  <h2 class="demo-title">Dropzone</h2>
+  <div class="demo-grid">
+    <empty-tortilla-file-upload
+      label="Photos of the dish"
+      multiple
+      accept="image/*"
+      helper-text="PNG or JPG, up to 10 MB each."
+    >
+      Drop photos here, or click to browse
+    </empty-tortilla-file-upload>
+    <empty-tortilla-file-upload
+      label="Supplier invoice"
+      accept="application/pdf"
+      helper-text="One PDF."
+    >
+      <empty-tortilla-icon icon="lucide:file-text" size="24"></empty-tortilla-icon>
+      <span>Drop the invoice here</span>
+    </empty-tortilla-file-upload>
+    <empty-tortilla-file-upload label="Nothing slotted" show-status></empty-tortilla-file-upload>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Files, and where each upload stands</h2>
+  <empty-tortilla-file-upload
+    id="demo-upload-progress"
+    class="demo-medium"
+    label="Menu photos"
+    multiple
+    show-status
+  >
+    Drop photos here, or click to browse
+  </empty-tortilla-file-upload>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">States</h2>
+  <div class="demo-grid">
+    <empty-tortilla-file-upload
+      label="Health certificate"
+      required
+      invalid
+      error-text="Add the certificate before you publish the menu."
+    >
+      Drop the certificate here
+    </empty-tortilla-file-upload>
+    <empty-tortilla-file-upload
+      id="demo-upload-readonly"
+      label="Read-only"
+      readonly
+      multiple
+      helper-text="Sent to the accountant on Monday."
+    >
+      Files can no longer be added
+    </empty-tortilla-file-upload>
+    <empty-tortilla-file-upload id="demo-upload-disabled" label="Disabled" disabled multiple>
+      Uploads are closed
+    </empty-tortilla-file-upload>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Small, and without a dropzone (the list alone)</h2>
+  <div class="demo-grid">
+    <empty-tortilla-file-upload data-size="sm" label="Logo" accept="image/svg+xml">
+      Drop an SVG
+    </empty-tortilla-file-upload>
+    <empty-tortilla-file-upload
+      id="demo-upload-list"
+      aria-label="Attachments"
+      show-dropzone="false"
+      multiple
+    ></empty-tortilla-file-upload>
+  </div>
+</section>
+
+<script type="module">
+  const file = (name, bytes, type) => new File([new Uint8Array(bytes)], name, { type });
+  const upload = (id) => document.getElementById(id);
+  await customElements.whenDefined('empty-tortilla-file-upload');
+
+  // The component shows what the page reports: here, four uploads caught at different moments.
+  const photos = [
+    file('tacos-al-pastor.jpg', 1_840_000, 'image/jpeg'),
+    file('salsa-macha-close-up.jpg', 2_310_000, 'image/jpeg'),
+    file('horchata.png', 964_000, 'image/png'),
+    file('barbacoa-sunday-special-full-resolution.tiff', 24_600_000, 'image/tiff'),
+  ];
+  const progress = upload('demo-upload-progress');
+  await progress.componentOnReady?.();
+  progress.value = photos;
+  await progress.setFileState(photos[0], 'done');
+  await progress.setFileState(photos[1], 'uploading', { progress: 0.6 });
+  await progress.setFileState(photos[2], 'processing');
+  await progress.setFileState(photos[3], 'error', {
+    message: 'Larger than 10 MB. Export it as a JPG.',
+  });
+
+  const papers = [
+    file('invoice-march.pdf', 248_000, 'application/pdf'),
+    file('rota-week-12.xlsx', 61_000, 'application/vnd.ms-excel'),
+  ];
+  upload('demo-upload-readonly').value = papers;
+  upload('demo-upload-disabled').value = papers.slice(0, 1);
+  upload('demo-upload-list').value = [...papers, file('receipt-212.jpg', 412_000, 'image/jpeg')];
+</script>

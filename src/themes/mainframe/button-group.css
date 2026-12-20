@@ -1,0 +1,22 @@
+/* The plain button has no edge of its own here, so two of them side by side need the joint
+   the shared sheet gives only to the variants: a hairline of the label's colour. */
+[data-empty-tortilla-component-name='button-group'] {
+  &[data-orientation='horizontal'] > :not([data-variant]):not(:first-child) {
+    > [data-empty-tortilla-component-name='button'],
+    > empty-tortilla-popover
+      > [data-empty-tortilla-component-name='popover']
+      > [data-part='trigger']
+      > [data-part='trigger-button'] {
+      border-inline-start-color: color-mix(in srgb, currentColor 30%, transparent);
+    }
+  }
+  &[data-orientation='vertical'] > :not([data-variant]):not(:first-child) {
+    > [data-empty-tortilla-component-name='button'],
+    > empty-tortilla-popover
+      > [data-empty-tortilla-component-name='popover']
+      > [data-part='trigger']
+      > [data-part='trigger-button'] {
+      border-block-start-color: color-mix(in srgb, currentColor 30%, transparent);
+    }
+  }
+}

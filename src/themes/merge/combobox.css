@@ -1,0 +1,21 @@
+/* Here `aria-selected` is the keyboard's cursor when one value is picked, so the bar of the
+   current row (listbox.css) follows the value, which `data-state` names, instead. */
+[data-empty-tortilla-component-name='combobox'] [data-part='listbox'] [data-part='option'] {
+  position: relative;
+
+  &[aria-selected='true']:not([data-state~='selected'])::before {
+    content: none;
+  }
+  &[data-state~='selected']::before {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: calc(var(--et-popup-padding) * -1);
+    inline-size: 4px;
+    block-size: min(1.5rem, 100%);
+    margin-block: auto;
+    border-radius: 6px;
+    background: var(--et-accent);
+    pointer-events: none;
+  }
+}

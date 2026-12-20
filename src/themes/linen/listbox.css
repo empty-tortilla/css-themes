@@ -1,0 +1,26 @@
+/* A list on the page is a grouped table: rows edge to edge in a white group with rounded
+   corners, hairlines between them. Rows drawn by the list itself light up as
+   listbox-option.css's do. */
+[data-empty-tortilla-component-name='listbox'] {
+  --et-item-radius: 0px;
+
+  gap: 0;
+  padding: 0;
+  box-shadow: 0 1px 0 light-dark(rgb(255 255 255 / 0.7), rgb(255 255 255 / 0.06));
+
+  > empty-tortilla-listbox-option
+    + empty-tortilla-listbox-option
+    > [data-empty-tortilla-component-name='listbox-option'],
+  [data-part='option'] + [data-part='option'] {
+    border-block-start: 1px solid var(--et-line);
+  }
+
+  [data-part='option'] {
+    &[data-state~='active'],
+    &[aria-selected='true']:hover,
+    &[aria-selected='true'][data-state~='active'] {
+      background-image: var(--et-theme-row-gloss);
+      text-shadow: var(--et-theme-engraved);
+    }
+  }
+}

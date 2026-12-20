@@ -1,0 +1,56 @@
+<section class="demo-section">
+  <h2 class="demo-title">Vertical: the term above its value</h2>
+  <empty-tortilla-descriptions
+    class="demo-medium"
+    layout="grid"
+    columns="2"
+    gap="1rem"
+    items='[
+      {"term": "Order", "description": "#2048"},
+      {"term": "Placed", "description": "Friday, 7:42 pm"},
+      {"term": "Customer", "description": "Mariana Ortega"},
+      {"term": "Phone", "description": "+52 55 1234 5678"},
+      {"term": "Deliver to", "description": "Calle Regina 28, interior 3, Centro Histórico, 06080 Ciudad de México"},
+      {"term": "Paid with", "description": "Card ending in 4242"}
+    ]'
+  ></empty-tortilla-descriptions>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Horizontal: the values line up</h2>
+  <empty-tortilla-descriptions
+    class="demo-medium"
+    orientation="horizontal"
+    items='[
+      {"term": "Order", "description": "#2048"},
+      {"term": "Status", "slot": "status"},
+      {"term": "Customer", "description": "Mariana Ortega"},
+      {"term": "Deliver to", "description": "Calle Regina 28, interior 3, Centro Histórico, 06080 Ciudad de México"},
+      {"term": "Notes", "description": "No onion on any of the tacos. Salsa macha on the side. Ring twice."},
+      {"term": "Total", "slot": "total"}
+    ]'
+  >
+    <empty-tortilla-badge
+      slot="status"
+      data-tone="warning"
+      label="Running late"
+    ></empty-tortilla-badge>
+    <strong slot="total">$486.00</strong>
+  </empty-tortilla-descriptions>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">In a card</h2>
+  <empty-tortilla-card class="demo-narrow">
+    <h3 slot="header">Opening hours</h3>
+    <empty-tortilla-descriptions
+      orientation="horizontal"
+      items='[
+        {"term": "Monday", "description": "Closed"},
+        {"term": "Tuesday to Thursday", "description": "1 pm to 11 pm"},
+        {"term": "Friday and Saturday", "description": "1 pm to 1 am"},
+        {"term": "Sunday", "description": "11 am to 6 pm"}
+      ]'
+    ></empty-tortilla-descriptions>
+  </empty-tortilla-card>
+</section>

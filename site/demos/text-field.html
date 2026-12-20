@@ -1,0 +1,71 @@
+<section class="demo-section">
+  <h2 class="demo-title">Default</h2>
+  <div class="demo-grid">
+    <empty-tortilla-text-field label="Name" placeholder="Ada Lovelace"></empty-tortilla-text-field>
+    <empty-tortilla-text-field
+      label="Email"
+      type="email"
+      value="ada@example.com"
+      helper-text="We only write when an order ships."
+    ></empty-tortilla-text-field>
+    <empty-tortilla-text-field
+      label="Company"
+      required
+      placeholder="Required"
+    ></empty-tortilla-text-field>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Prefix, suffix and count</h2>
+  <div class="demo-grid">
+    <empty-tortilla-text-field label="Search" type="search" placeholder="Find an order">
+      <empty-tortilla-icon slot="prefix" icon="lucide:search" size="16"></empty-tortilla-icon>
+    </empty-tortilla-text-field>
+    <empty-tortilla-text-field label="Price" value="12.50" inputmode="decimal">
+      <span slot="prefix">$</span>
+      <span slot="suffix">USD</span>
+    </empty-tortilla-text-field>
+    <empty-tortilla-text-field
+      label="Handle"
+      value="tortilla"
+      maxlength="20"
+      show-count
+    ></empty-tortilla-text-field>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">States</h2>
+  <div class="demo-grid">
+    <empty-tortilla-text-field
+      label="Invalid"
+      value="not-an-email"
+      invalid
+      error-text="Enter an email address."
+    ></empty-tortilla-text-field>
+    <empty-tortilla-text-field
+      label="Read-only"
+      value="INV-2048"
+      readonly
+    ></empty-tortilla-text-field>
+    <empty-tortilla-text-field label="Disabled" value="Locked" disabled></empty-tortilla-text-field>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Sizes</h2>
+  <div class="demo-grid">
+    <empty-tortilla-text-field
+      data-size="sm"
+      label="Small"
+      placeholder="Small"
+    ></empty-tortilla-text-field>
+    <empty-tortilla-text-field label="Medium" placeholder="Medium"></empty-tortilla-text-field>
+    <empty-tortilla-text-field
+      data-size="lg"
+      label="Large"
+      placeholder="Large"
+    ></empty-tortilla-text-field>
+  </div>
+</section>

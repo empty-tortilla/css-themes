@@ -1,0 +1,67 @@
+/* A toggle group is a segmented control, as tabs are: a grey track two pixels deep, its
+   segments bare words, and a chosen one a white card with a small shadow. A hairline stands
+   between two segments neither of which is chosen. */
+[data-empty-tortilla-component-name='toggle-group'] {
+  --et-button-bg: transparent;
+  --et-button-fg: var(--et-fg);
+  --et-button-hover-bg: transparent;
+  --et-button-hover-fg: var(--et-fg);
+  --et-button-active-bg: transparent;
+  --et-button-font-weight: 400;
+  --et-toggle-on-bg: var(--et-tab-selected-bg);
+  --et-toggle-on-fg: var(--et-fg);
+  --et-toggle-on-hover-bg: var(--et-tab-selected-bg);
+  --et-toggle-on-shadow: var(--et-tab-selected-shadow);
+  /* Every corner is a segment's own, not shared with a neighbour or the track. */
+  --et-button-radius: var(--et-tab-radius);
+
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  padding: 2px;
+  border-radius: var(--et-tabs-list-radius);
+  background: var(--et-tabs-list-bg);
+
+  > empty-tortilla-toggle-group-item {
+    position: relative;
+  }
+  > empty-tortilla-toggle-group-item [data-empty-tortilla-component-name='toggle'] {
+    border-radius: var(--et-tab-radius);
+
+    &:is([aria-pressed='true'], [aria-checked='true']) {
+      font-weight: var(--et-weight-bold);
+    }
+    &:active:not(:disabled, [aria-disabled='true'], [aria-pressed='true'], [aria-checked='true']) {
+      opacity: 0.6;
+    }
+  }
+
+  > empty-tortilla-toggle-group-item + empty-tortilla-toggle-group-item::before {
+    content: '';
+    position: absolute;
+    z-index: 0;
+    inset-block: 25%;
+    inset-inline-start: -0.5px;
+    inline-size: 1px;
+    background: var(--et-theme-hairline);
+    pointer-events: none;
+  }
+  > empty-tortilla-toggle-group-item:has([aria-pressed='true'], [aria-checked='true'])::before,
+  > empty-tortilla-toggle-group-item:has([aria-pressed='true'], [aria-checked='true'])
+    + empty-tortilla-toggle-group-item::before {
+    content: none;
+  }
+
+  &[aria-orientation='vertical'],
+  empty-tortilla-toggle-group[orientation='vertical'] > & {
+    > empty-tortilla-toggle-group-item:is(:first-of-type, :last-of-type):nth-of-type(n)
+      [data-empty-tortilla-component-name='toggle'] {
+      border-radius: var(--et-tab-radius);
+    }
+    > empty-tortilla-toggle-group-item + empty-tortilla-toggle-group-item::before {
+      inset-block: -0.5px auto;
+      inset-inline: 12%;
+      inline-size: auto;
+      block-size: 1px;
+    }
+  }
+}

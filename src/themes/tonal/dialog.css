@@ -1,0 +1,30 @@
+/* A dialog's headline is a size up from other titles, with its supporting text a full step
+   under it. Its actions are text buttons: a plain button in the footer loses its outline and
+   is a label in the accent, as the dismissing action of a dialog is. */
+[data-empty-tortilla-component-name='dialog']
+  > [data-part='overlay']
+  > [data-part='panel']
+  > empty-tortilla-focus-trap
+  > [data-empty-tortilla-component-name='focus-trap'] {
+  > [data-part='header'] > [data-part='title'] {
+    font-size: var(--et-text-xl);
+    line-height: 1.333;
+  }
+  > [data-part='header'] + [data-part='description'] {
+    margin-block-start: calc(var(--et-space-1) * -1);
+  }
+  > [data-part='footer'] {
+    gap: var(--et-space-2);
+  }
+  > [data-part='footer']
+    > empty-tortilla-button:not([data-variant])
+    > [data-empty-tortilla-component-name='button'] {
+    --_et-bg: transparent;
+    --_et-border-color: transparent;
+    --_et-hover-border-color: transparent;
+    --_et-hover-bg: var(--et-theme-accent-hover);
+    --_et-active-bg: var(--et-theme-accent-press);
+
+    padding-inline: var(--et-space-3);
+  }
+}

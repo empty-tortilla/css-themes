@@ -1,0 +1,20 @@
+/* An alert: the tone's tint, ruled in the tone at forty per cent, and an icon drawn as an
+   outline (a ring around the mark) in the tone's colour rather than a filled disc. */
+[data-empty-tortilla-component-name='alert'] {
+  --et-alert-border-color: color-mix(in srgb, var(--_et-tone) 40%, transparent);
+
+  > [data-part='icon'] {
+    color: var(--_et-tone);
+  }
+  > [data-part='icon']:empty {
+    border: 1.5px solid currentColor;
+    background: transparent;
+  }
+  > [data-part='icon']:empty::before {
+    background: currentColor;
+  }
+
+  @media (forced-colors: active) {
+    --et-alert-border-color: CanvasText;
+  }
+}

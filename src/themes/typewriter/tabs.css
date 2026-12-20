@@ -1,0 +1,8 @@
+/* Tabs are words typed along a rule. The chosen one is underlined in red (the indicator, a
+   property); a tab that is out of use is struck through. */
+[data-empty-tortilla-component-name='tabs'] {
+  [data-part='tab'][data-state='disabled'] {
+    text-decoration: line-through;
+    text-decoration-thickness: 2px;
+  }
+}

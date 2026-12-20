@@ -1,0 +1,8 @@
+/* Forced colours drop the fill the dot is drawn with (the shared radio loses it too): the dot
+   asks for the text colour by name. */
+[data-empty-tortilla-component-name='radio'] [data-part='input']:checked::before {
+  @media (forced-colors: active) {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
+}

@@ -1,0 +1,11 @@
+/* Every box here wobbles, and a wobble's long curve bows in along a whole side. A scroll area
+   that fills such a box keeps its bar a little off the side the bar stands at: the curve
+   would slice the thumb there. */
+[data-empty-tortilla-component-name='scroll-area'] {
+  &:is([data-orientation='vertical'], [data-orientation='both']) {
+    padding-inline-end: 0.5rem;
+  }
+  &:is([data-orientation='horizontal'], [data-orientation='both']) {
+    padding-block-end: 0.5rem;
+  }
+}

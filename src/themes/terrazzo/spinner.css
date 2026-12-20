@@ -1,0 +1,5 @@
+/* A pinwheel: each quarter of the ring its own colour, the spinner's colour leading. */
+[data-empty-tortilla-component-name='spinner'] {
+  border-color: var(--et-spinner-color) var(--et-theme-teal) var(--et-theme-yellow)
+    var(--et-theme-violet);
+}

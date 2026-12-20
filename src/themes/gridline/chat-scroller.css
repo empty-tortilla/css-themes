@@ -1,0 +1,11 @@
+/* The button back to the latest message is a button like the others: square, and turned
+   inside out under the pointer (the shared rule changes its fill and not its text). */
+[data-empty-tortilla-component-name='chat-scroller'] {
+  --et-chat-scroller-jump-radius: 0px;
+  --et-chat-scroller-jump-border-color: var(--et-line-strong);
+  --et-chat-scroller-jump-fg: var(--et-fg);
+
+  > [data-part='jump']:hover {
+    color: var(--et-button-hover-fg);
+  }
+}

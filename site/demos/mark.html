@@ -1,0 +1,57 @@
+<section class="demo-section">
+  <h2 class="demo-title">Search hits</h2>
+  <div class="demo-stack demo-medium">
+    <p class="demo-text">Three dishes match <strong>“pastor”</strong>.</p>
+    <div>
+      Tacos al <empty-tortilla-mark>pastor</empty-tortilla-mark>: pork from the trompo, pineapple,
+      onion and cilantro on two corn tortillas.
+    </div>
+    <div>
+      Gringa de <empty-tortilla-mark>pastor</empty-tortilla-mark>: the same pork in a flour
+      tortilla, with melted cheese.
+    </div>
+    <p class="demo-text">
+      Torta de <empty-tortilla-mark text="pastor"></empty-tortilla-mark> with beans, avocado and
+      salsa verde. A hit keeps its own colour inside muted text.
+    </p>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">A highlight that wraps</h2>
+  <div class="demo-narrow">
+    The ticket said
+    <empty-tortilla-mark
+      >no onion on any of the six tacos, and the salsa macha on the side</empty-tortilla-mark
+    >, and the kitchen read all of it.
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Tones</h2>
+  <div class="demo-stack demo-medium">
+    <div>
+      Order #2048 changed:
+      <empty-tortilla-mark
+        data-tone="danger"
+        announce
+        announce-start="removed"
+        announce-end="end of removed"
+        >2 quesadillas</empty-tortilla-mark
+      >
+      became
+      <empty-tortilla-mark
+        data-tone="success"
+        announce
+        announce-start="added"
+        announce-end="end of added"
+        >3 quesadillas, one without cheese</empty-tortilla-mark
+      >.
+    </div>
+    <div>
+      Pick-up moved to <empty-tortilla-mark data-tone="warning">8:40 pm</empty-tortilla-mark>, the
+      rider is <empty-tortilla-mark data-tone="info">Lucía</empty-tortilla-mark>, and the bill goes
+      to <empty-tortilla-mark data-tone="accent">table 4</empty-tortilla-mark>.
+    </div>
+  </div>
+</section>

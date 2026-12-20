@@ -1,0 +1,6 @@
+/* Paused, the figures are grey: drawn through a 50% dither. */
+[data-empty-tortilla-component-name='stopwatch'][data-state='paused'] > [data-part='display'] {
+  background: var(--et-theme-dither);
+  background-clip: text;
+  color: transparent;
+}

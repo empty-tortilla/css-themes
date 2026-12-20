@@ -1,0 +1,91 @@
+/* Block UI: a region that is locked while something happens to it. The rendered element
+   wraps the region ([data-part='content'], made `inert` while blocked) and lays a cover over
+   it ([data-part='overlay'], `hidden` until then). The component positions the cover itself
+   (inline: `absolute` over the region, or `fixed` over the viewport with `fullscreen`), so
+   these rules are the veil and what stands on it: an `empty-tortilla-spinner`, unless the
+   page slots something of its own.
+
+   `fullscreen` is reflected on the tag: there the cover is a modal's scrim, and the spinner
+   waits on a small tile. */
+empty-tortilla-block-ui {
+  display: block;
+  min-inline-size: 0;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+[data-empty-tortilla-component-name='block-ui'] {
+  > [data-part='overlay'] {
+    display: grid;
+    place-content: center;
+    place-items: center;
+    gap: var(--et-space-3);
+    padding: var(--et-space-4);
+    /* A veil of the page's own colour: the region fades back, and a corner of the veil that
+       reaches past a rounded region does not show on the page. */
+    background: var(--et-block-ui-veil, color-mix(in srgb, var(--et-bg) 75%, transparent));
+    backdrop-filter: var(--et-block-ui-backdrop, none);
+    color: var(--et-fg);
+    font-size: var(--et-font-size);
+    font-weight: var(--et-weight-medium);
+    line-height: var(--et-leading);
+    text-align: center;
+    cursor: progress;
+    animation: et-block-ui-in var(--et-duration) var(--et-ease-out);
+
+    &[hidden] {
+      display: none;
+    }
+    /* Focus waits here while the region is inert, and the cover already shows where: no
+       ring around the whole region. Forced-colors mode still draws this outline. */
+    &:focus-visible {
+      outline-color: transparent;
+    }
+    /* The built-in spinner comes wrapped in the slot's fallback element, which stays in the
+       markup, `hidden`, when the page fills the slot. Shown, the wrapper is no box at all. */
+    > slot-fb:not([hidden]) {
+      display: contents;
+    }
+    /* What the page slots in is used as usual. */
+    > :not(slot-fb) {
+      cursor: auto;
+    }
+
+    /* The built-in spinner stands alone in the middle of a region: larger than one in a line
+       of text. */
+    > slot-fb > empty-tortilla-spinner > [data-empty-tortilla-component-name='spinner'] {
+      inline-size: var(--et-block-ui-spinner-size, calc(var(--et-spinner-size) * 1.6));
+      block-size: var(--et-block-ui-spinner-size, calc(var(--et-spinner-size) * 1.6));
+      border-width: calc(var(--et-spinner-thickness) * 1.5);
+    }
+  }
+}
+
+/* Fullscreen: the whole page waits. The cover is the scrim of a modal, and the spinner sits
+   on a tile of the surface so it reads on the scrim in either scheme. */
+empty-tortilla-block-ui[fullscreen]
+  > [data-empty-tortilla-component-name='block-ui']
+  > [data-part='overlay'] {
+  z-index: var(--et-z-modal);
+  background: var(--et-overlay);
+  backdrop-filter: var(--et-overlay-backdrop);
+  color: var(--et-on-media);
+
+  > slot-fb > empty-tortilla-spinner {
+    display: grid;
+    place-items: center;
+    padding: var(--et-space-4);
+    border: var(--et-modal-border);
+    border-radius: var(--et-modal-radius);
+    background: var(--et-modal-bg);
+    box-shadow: var(--et-modal-shadow);
+  }
+}
+
+@keyframes et-block-ui-in {
+  from {
+    opacity: 0;
+  }
+}

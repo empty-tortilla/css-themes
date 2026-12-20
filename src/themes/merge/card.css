@@ -1,0 +1,9 @@
+/* A box: a hairline frame whose header is a grey band, ruled off from the body. The footer
+   keeps the plain surface under its own hairline. */
+[data-empty-tortilla-component-name='card'] {
+  > [data-part='header'] {
+    border-start-start-radius: calc(var(--et-card-radius) - 1px);
+    border-start-end-radius: calc(var(--et-card-radius) - 1px);
+    background: var(--et-theme-band);
+  }
+}

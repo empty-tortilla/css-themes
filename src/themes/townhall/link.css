@@ -1,0 +1,21 @@
+/* A link's underline is a hairline that gets heavy under the pointer. Reached by the
+   keyboard, the link turns into a yellow block with a thick black line under it, and the
+   underline goes (the black line does its work). */
+[data-empty-tortilla-component-name='link'] {
+  border-radius: 0;
+
+  &:any-link:hover {
+    text-decoration-thickness: max(3px, 0.1875rem, 0.12em);
+  }
+  &:any-link:focus-visible {
+    outline: 3px solid transparent;
+    outline-offset: 0;
+    background: var(--et-theme-focus);
+    box-shadow:
+      0 -2px var(--et-theme-focus),
+      0 4px var(--et-theme-focus-line);
+    color: var(--et-theme-focus-fg);
+    text-decoration-line: none;
+    box-decoration-break: clone;
+  }
+}

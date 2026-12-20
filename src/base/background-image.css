@@ -1,0 +1,106 @@
+/* Background image: a picture with words over it (a hero, a banner on a card). The picture
+   is a CSS background the component loads itself, so it knows whether it arrived:
+   `data-state="loading | loaded | error"` on the rendered element and on the image layer.
+
+     [data-part='image']     the picture, a layer under everything
+     [data-part='skeleton']  an `empty-tortilla-skeleton` over it while it loads (`showSkeleton`)
+     [data-part='overlay']   the page's own scrim, when `overlay` is set
+     [data-part='content']   what is slotted, above them all
+
+   The component places the layers itself (inline `position` and `inset`), and writes
+   `min-height` and the overlay's `background` inline too. Here: the shape, how the picture
+   comes in, and the words. They are set at the foot of the picture in `--et-on-media`, over
+   a scrim of the theme's unless the page gave an `overlay` of its own. A picture that did
+   not arrive leaves a plain well, and the words take the page's colours again. */
+empty-tortilla-background-image {
+  display: block;
+  min-inline-size: 0;
+}
+
+[data-empty-tortilla-component-name='background-image'] {
+  /* A grid of one cell: the content fills whatever height `min-height` gives the box. */
+  display: grid;
+  min-inline-size: 0;
+  overflow: hidden;
+  /* The layers stack inside this box, never over what is around it. */
+  isolation: isolate;
+  border-radius: var(--et-background-image-radius, var(--et-card-radius));
+  /* What shows until the picture does. */
+  background: var(--et-background-image-bg, var(--et-muted));
+  color: var(--et-on-media);
+
+  > [data-part='image'] {
+    transition: opacity var(--et-duration-slow) var(--et-ease-out);
+
+    &[data-state='loading'] {
+      opacity: 0;
+    }
+  }
+
+  /* The skeleton covers the box, in the box's own shape: the corners are this element's. */
+  > [data-part='skeleton'] {
+    display: grid;
+
+    > empty-tortilla-skeleton {
+      display: grid;
+    }
+    [data-empty-tortilla-component-name='skeleton'] {
+      inline-size: 100%;
+      block-size: 100%;
+      aspect-ratio: auto;
+      border-radius: 0;
+    }
+  }
+
+  > [data-part='content'] {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: var(--et-space-1);
+    min-inline-size: 0;
+    padding: var(--et-background-image-padding, var(--et-space-6));
+    font-size: var(--et-font-size);
+    line-height: var(--et-leading);
+
+    /* A heading slotted in is the title: the theme's type, not the browser's margins. */
+    > :is(h1, h2, h3, h4, h5, h6) {
+      margin: 0;
+      font-family: var(--et-title-font);
+      font-size: var(--et-background-image-title-font-size, var(--et-text-2xl));
+      font-weight: var(--et-title-font-weight);
+      line-height: var(--et-leading-tight);
+      letter-spacing: var(--et-title-tracking);
+      text-transform: var(--et-title-transform);
+    }
+    > p {
+      max-inline-size: 60ch;
+      margin: 0;
+    }
+  }
+  /* No overlay from the page: the theme's scrim, only where there are words to read. */
+  &:not(:has(> [data-part='overlay'])) > [data-part='content']:not(:empty) {
+    background: var(
+      --et-background-image-scrim,
+      linear-gradient(
+        to top,
+        var(--et-scrim),
+        transparent var(--et-background-image-scrim-height, 80%)
+      )
+    );
+  }
+
+  /* The picture did not arrive: a well with an edge (an inset ring, so nothing moves), no
+     scrim, and text in the page's colours. */
+  &[data-state='error'] {
+    background: var(--et-subtle);
+    box-shadow: inset 0 0 0 var(--et-border-width) var(--et-line);
+    color: var(--et-fg);
+
+    > [data-part='overlay'] {
+      display: none;
+    }
+    > [data-part='content']:not(:empty) {
+      background: none;
+    }
+  }
+}

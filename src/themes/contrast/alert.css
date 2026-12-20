@@ -1,0 +1,32 @@
+/* A tone is told by the pattern of the alert's edge as well as by its colour and its icon:
+   success is a plain line, information a dotted one, a warning dashed, an error doubled. */
+[data-empty-tortilla-component-name='alert'] {
+  border-style: dotted;
+
+  &[data-variant='success'] {
+    border-style: solid;
+  }
+  &[data-variant='warning'] {
+    border-style: dashed;
+  }
+  &[data-variant='error'] {
+    border-width: 6px;
+    border-style: double;
+  }
+}
+
+/* Forced colours drop the fills the icon and the close button's cross are drawn with: they
+   are drawn again in the system's text colour, the icon's mark cut out of it in the canvas's. */
+@media (forced-colors: active) {
+  [data-empty-tortilla-component-name='alert'] {
+    > [data-part='icon']:empty {
+      background: CanvasText;
+    }
+    > [data-part='icon']:empty::before {
+      background: Canvas;
+    }
+    > [data-part='close-button'] > slot-fb:not([hidden]) {
+      background: ButtonText;
+    }
+  }
+}

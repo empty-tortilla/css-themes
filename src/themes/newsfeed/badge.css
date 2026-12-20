@@ -1,0 +1,10 @@
+/* A badge in its tone's fill is a count, an unread number: a tight pill with bold white
+   figures, red when it is the danger tone (the notification red), and a ring of the surface
+   around it so it still reads where it overlaps an avatar or an icon. */
+empty-tortilla-badge[data-variant='primary'] > [data-empty-tortilla-component-name='badge'] {
+  padding-inline: 0.375rem;
+  box-shadow: 0 0 0 2px var(--et-surface);
+  font-size: var(--et-text-sm);
+  font-weight: var(--et-weight-bold);
+  line-height: 1;
+}

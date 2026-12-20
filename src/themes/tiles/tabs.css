@@ -1,0 +1,20 @@
+/* A tab strip of words: the tabs are words, large and light, set in a row with room between
+   them. The chosen one is at full strength and the rest are dimmed; nothing boxes them and
+   nothing is drawn under the chosen one. The words grow with the controls around them. */
+[data-empty-tortilla-component-name='tabs'] {
+  > [data-part='list'] [data-part='tab'] {
+    font-family: var(--et-theme-display);
+    font-size: calc(var(--et-control-font-size) * 1.75);
+  }
+
+  > [data-part='list']
+    [data-empty-tortilla-component-name='overflow-list']
+    [data-part='more']
+    > empty-tortilla-popover
+    > [data-empty-tortilla-component-name='popover']
+    > [data-part='trigger']
+    > [data-part='trigger-button'] {
+    font-family: var(--et-theme-display);
+    font-size: calc(var(--et-control-font-size) * 1.75);
+  }
+}

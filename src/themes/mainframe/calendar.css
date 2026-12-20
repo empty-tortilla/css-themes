@@ -1,0 +1,17 @@
+/* Today is the link colour in semibold, with a small square under its number in the same
+   colour (white on the picked day): the day is marked by a shape, not only by a hue. */
+[data-empty-tortilla-component-name='calendar'] [data-part='day-button'] {
+  position: relative;
+
+  &[data-today='true']::after {
+    content: '';
+    position: absolute;
+    inset-block-end: 14%;
+    inset-inline-start: 50%;
+    inline-size: 0.25rem;
+    block-size: 0.25rem;
+    margin-inline-start: -0.125rem;
+    background: currentColor;
+    pointer-events: none;
+  }
+}

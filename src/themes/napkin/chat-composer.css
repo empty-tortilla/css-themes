@@ -1,0 +1,12 @@
+/* While a reply is awaited the send button shows a turning ring where a button here draws its
+   pencil outline (button's sheet): the ring takes the place back, in the row of the label,
+   upright and round. */
+[data-empty-tortilla-component-name='chat-composer'][data-state='busy']
+  > [data-part='footer']
+  > [data-part='send']
+  > [data-empty-tortilla-component-name='button']::before {
+  position: static;
+  inset: auto;
+  border-radius: 50%;
+  rotate: none;
+}

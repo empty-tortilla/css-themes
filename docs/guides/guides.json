@@ -1,0 +1,8 @@
+[
+  { "group": "Start here", "guides": ["quick-start", "packaging", "customizing"] },
+  { "group": "No build step", "guides": ["plain-html"] },
+  { "group": "Bundlers", "guides": ["vite", "webpack", "esbuild"] },
+  { "group": "CSS tools", "guides": ["sass", "postcss", "tailwind", "older-browsers"] },
+  { "group": "Frameworks", "guides": ["nextjs", "nuxt", "sveltekit", "astro", "angular"] },
+  { "group": "Component wrappers", "guides": ["react", "vue", "svelte", "solid"] }
+]

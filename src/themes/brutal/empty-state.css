@@ -1,0 +1,7 @@
+/* The icon sits on a square of its status colour, outlined in ink: nothing here is round,
+   and no pale fill touches the page without ink around it. */
+[data-empty-tortilla-component-name='empty-state']
+  > [data-part='icon']:has(> empty-tortilla-icon, > svg) {
+  border: 3px solid var(--et-theme-ink);
+  border-radius: 0;
+}

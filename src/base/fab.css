@@ -1,0 +1,107 @@
+/* Fab: the floating action button, pinned to a corner of the screen. It renders no element
+   of its own, only an `empty-tortilla-button`, so the tag is the outer element: it carries
+   the name, `hidden` while `reveal-after` keeps it away and, then, `data-state="visible |
+   hidden"`.
+
+     empty-tortilla-fab
+       empty-tortilla-button      `position: fixed` and the corner's insets, inline
+         button                   (button.css draws it)
+
+   A button, then, with what floating asks of it: it is round, larger than a control, it
+   casts a shadow, and it sits on the layer of what sticks. An icon alone makes a circle; an
+   icon and a few words, a pill.
+
+   On the tag:
+     data-variant="primary | soft | ghost | danger"
+         A fab is the one action of its screen: with no variant it is the primary button.
+         `ghost` is the quiet one, for what is not that action (back to top). It floats over
+         the page, so it cannot be see-through: it takes the secondary button's fill and edge.
+     data-size="sm | lg"
+
+   `--et-fab-size`, `--et-fab-radius` and `--et-fab-shadow` are its own. */
+empty-tortilla-fab {
+  /* The tag draws nothing and takes no room where it is written: the pinned box inside it is
+     all there is. As a box of its own it would be an empty item in a flex or grid parent,
+     and take a gap there. */
+  display: contents;
+
+  &[hidden] {
+    display: none;
+  }
+  &[data-variant='danger'] [data-empty-tortilla-component-name='button'] {
+    --_et-bg: var(--et-button-danger-bg);
+    --_et-fg: var(--et-button-danger-fg);
+    --_et-border-color: var(--et-button-danger-border-color);
+    --_et-hover-bg: var(--et-button-danger-hover-bg);
+    --_et-hover-fg: var(--et-button-danger-hover-fg, var(--et-button-danger-fg));
+    --_et-hover-border-color: var(--et-button-danger-border-color);
+    --_et-active-bg: var(--et-button-danger-hover-bg);
+    --_et-active-fg: var(--_et-hover-fg);
+  }
+  &[data-variant='soft'] [data-empty-tortilla-component-name='button'] {
+    --_et-bg: var(--et-button-soft-bg);
+    --_et-fg: var(--et-button-soft-fg);
+    --_et-border-color: var(--et-button-soft-border-color);
+    --_et-hover-bg: var(--et-button-soft-hover-bg);
+    --_et-hover-fg: var(--et-button-soft-hover-fg, var(--et-button-soft-fg));
+    --_et-hover-border-color: var(--et-button-soft-border-color);
+    --_et-active-bg: var(--et-button-soft-hover-bg);
+    --_et-active-fg: var(--_et-hover-fg);
+  }
+  &[data-variant='ghost'] [data-empty-tortilla-component-name='button'] {
+    --_et-bg: var(--et-button-bg);
+    --_et-fg: var(--et-button-fg);
+    --_et-border-color: var(--et-button-border-color);
+    --_et-hover-bg: var(--et-button-hover-bg);
+    --_et-hover-fg: var(--et-button-hover-fg);
+    --_et-hover-border-color: var(--et-button-hover-border-color);
+    --_et-active-bg: var(--et-button-active-bg);
+    --_et-active-fg: var(--et-button-active-fg, var(--_et-hover-fg));
+  }
+
+  /* The box the component pins: over the page, under anything that opens. */
+  > empty-tortilla-button {
+    z-index: var(--et-z-sticky);
+  }
+  /* Shown again after the page has scrolled far enough: it grows back in. */
+  &[data-state='visible'] > empty-tortilla-button {
+    animation: et-fab-in var(--et-duration) var(--et-ease-out);
+  }
+}
+
+[data-empty-tortilla-component-name='fab'] [data-empty-tortilla-component-name='button'] {
+  /* The primary button, unless the tag says otherwise. */
+  --_et-bg: var(--et-button-primary-bg);
+  --_et-fg: var(--et-button-primary-fg);
+  --_et-border-color: var(--et-button-primary-border-color);
+  --_et-hover-bg: var(--et-button-primary-hover-bg);
+  --_et-hover-fg: var(--et-button-primary-hover-fg, var(--et-button-primary-fg));
+  --_et-hover-border-color: var(--et-button-primary-border-color);
+  --_et-active-bg: var(--et-button-primary-active-bg);
+  --_et-active-fg: var(--et-button-primary-active-fg, var(--_et-hover-fg));
+  /* Half as tall again as a control, in step with `data-size`. */
+  --_et-height: var(--et-fab-size, calc(var(--et-control-height) * 1.5));
+  /* Room for an icon of 1.5rem with the same space on every side: an icon alone is a circle,
+     and a label starts where the curve of the pill ends. */
+  --_et-padding: calc((var(--_et-height) - 1.5rem) / 2);
+  --_et-shadow: var(--et-fab-shadow, var(--et-shadow));
+  --_et-hover-shadow: var(--et-fab-shadow, var(--et-shadow));
+  --_et-active-shadow: var(--et-fab-shadow, var(--et-shadow));
+
+  min-inline-size: var(--_et-height);
+  border-radius: var(--et-fab-radius, var(--et-radius-full));
+
+  /* The label part is where the page's content lands: an icon and its text, on one line. */
+  > [data-part='label'] {
+    display: flex;
+    align-items: center;
+    gap: var(--et-control-gap);
+  }
+}
+
+@keyframes et-fab-in {
+  from {
+    opacity: 0;
+    scale: 0.8;
+  }
+}

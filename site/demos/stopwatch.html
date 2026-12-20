@@ -1,0 +1,79 @@
+<section class="demo-section">
+  <h2 class="demo-title">Not started, counting, paused</h2>
+  <div class="demo-row end">
+    <div>
+      <p class="demo-text">Table 2</p>
+      <empty-tortilla-stopwatch label="Table 2"></empty-tortilla-stopwatch>
+    </div>
+    <empty-tortilla-separator orientation="vertical"></empty-tortilla-separator>
+    <div>
+      <p class="demo-text">Table 4</p>
+      <empty-tortilla-stopwatch autostart label="Table 4"></empty-tortilla-stopwatch>
+    </div>
+    <empty-tortilla-separator orientation="vertical"></empty-tortilla-separator>
+    <div>
+      <p class="demo-text">Table 7</p>
+      <empty-tortilla-stopwatch
+        id="demo-stopwatch-paused"
+        label="Table 7"
+      ></empty-tortilla-stopwatch>
+    </div>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Sizes, hours and tenths</h2>
+  <div class="demo-row end">
+    <empty-tortilla-stopwatch data-size="sm" autostart label="Small"></empty-tortilla-stopwatch>
+    <empty-tortilla-stopwatch
+      show-milliseconds
+      autostart
+      label="With tenths"
+    ></empty-tortilla-stopwatch>
+    <empty-tortilla-stopwatch
+      data-size="lg"
+      show-hours
+      autostart
+      label="Large, with hours"
+    ></empty-tortilla-stopwatch>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">With controls of your own</h2>
+  <div class="demo-stack">
+    <empty-tortilla-stopwatch
+      id="demo-stopwatch"
+      data-size="lg"
+      show-milliseconds
+      label="Order 1042"
+    ></empty-tortilla-stopwatch>
+    <div class="demo-row">
+      <empty-tortilla-button
+        id="demo-stopwatch-toggle"
+        data-variant="primary"
+        label="Start"
+      ></empty-tortilla-button>
+      <empty-tortilla-button id="demo-stopwatch-reset" label="Reset"></empty-tortilla-button>
+    </div>
+  </div>
+</section>
+<script type="module">
+  await customElements.whenDefined('empty-tortilla-stopwatch');
+  // Paused: started, then stopped a moment later.
+  const paused = document.getElementById('demo-stopwatch-paused');
+  await paused.start();
+  setTimeout(() => paused.pause(), 30);
+
+  const watch = document.getElementById('demo-stopwatch');
+  const toggle = document.getElementById('demo-stopwatch-toggle');
+  toggle.addEventListener('click', async () => {
+    if (watch.running) await watch.pause();
+    else await watch.start();
+    toggle.label = watch.running ? 'Pause' : 'Start';
+  });
+  document.getElementById('demo-stopwatch-reset').addEventListener('click', async () => {
+    await watch.reset();
+    toggle.label = 'Start';
+  });
+</script>

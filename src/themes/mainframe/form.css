@@ -1,0 +1,7 @@
+/* A <fieldset disabled> disables its buttons without their state saying so: they go the
+   flat grey of button.css (which also reads `:disabled`), not faint. */
+[data-empty-tortilla-component-name='form'] {
+  [data-part='fields']:disabled [data-empty-tortilla-component-name='button'] {
+    opacity: 1;
+  }
+}

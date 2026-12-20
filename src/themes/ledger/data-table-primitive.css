@@ -1,0 +1,11 @@
+/* A table is a white panel on a small lift, framed by its shadow and not by a line (the
+   border stays, transparent, for forced colours); inside, hairlines between the rows only.
+   Figures line up in columns. */
+[data-empty-tortilla-component-name='data-table-primitive'] {
+  > [data-part='wrapper'] {
+    border-color: transparent;
+  }
+  > [data-part='wrapper'] > [data-part='table'] {
+    font-variant-numeric: tabular-nums;
+  }
+}

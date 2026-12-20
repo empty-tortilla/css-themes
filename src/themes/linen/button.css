@@ -1,0 +1,23 @@
+/* A button is convex: the shine lies over its colour, and pressed it is shaded from the top
+   instead (the colour, the shadow and the sinking are the button family's). White words on a
+   coloured button are engraved: a dark line over them, not a light one under. */
+[data-empty-tortilla-component-name='button'] {
+  background-image: var(--et-theme-gloss);
+
+  &[data-state='default']:hover {
+    background-image: var(--et-theme-gloss);
+  }
+  &[data-state='default']:active {
+    background-image: var(--et-theme-gloss-pressed);
+  }
+}
+empty-tortilla-button {
+  &[data-variant='primary'] > [data-empty-tortilla-component-name='button'],
+  &[data-variant='danger'] > [data-empty-tortilla-component-name='button'] {
+    text-shadow: var(--et-theme-engraved);
+  }
+  /* A ghost button is no material until the pointer is on it. */
+  &[data-variant='ghost'] > [data-empty-tortilla-component-name='button'] {
+    background-image: none;
+  }
+}

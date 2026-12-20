@@ -1,0 +1,81 @@
+/* Every tab is its own colour, in a cycle of five: pink, teal, yellow, violet, blue. A tab at
+   rest is a pale patch of its colour; the selected one is the colour at full strength,
+   outlined, standing on an ink block and knocked a little off true, with a row of pink teeth
+   under it (the indicator). */
+[data-empty-tortilla-component-name='tabs'] > [data-part='list'] {
+  [data-part='tab'] {
+    --_et-c: var(--et-theme-pink);
+    --_et-t: var(--et-theme-pink-tint);
+
+    border: 2px solid transparent;
+    background: var(--_et-t);
+    transition:
+      background-color var(--et-duration-fast) var(--et-ease),
+      color var(--et-duration-fast) var(--et-ease),
+      box-shadow var(--et-duration-fast) var(--et-ease),
+      translate var(--et-duration-fast) var(--et-ease-spring),
+      rotate var(--et-duration-fast) var(--et-ease-spring);
+  }
+  [data-part='tab']:nth-of-type(5n + 2) {
+    --_et-c: var(--et-theme-teal);
+    --_et-t: var(--et-theme-teal-tint);
+  }
+  [data-part='tab']:nth-of-type(5n + 3) {
+    --_et-c: var(--et-theme-yellow);
+    --_et-t: var(--et-theme-yellow-tint);
+  }
+  [data-part='tab']:nth-of-type(5n + 4) {
+    --_et-c: var(--et-theme-violet);
+    --_et-t: var(--et-theme-violet-tint);
+  }
+  [data-part='tab']:nth-of-type(5n + 5) {
+    --_et-c: var(--et-theme-blue);
+    --_et-t: var(--et-theme-blue-tint);
+  }
+  [data-part='tab'][data-state='default']:hover {
+    border-color: var(--et-theme-ink);
+    border-style: dashed;
+    background: var(--_et-t);
+    translate: 0 -2px;
+  }
+  [data-part='tab'][data-state='selected'] {
+    border-color: var(--et-theme-ink);
+    background: var(--_et-c);
+    box-shadow: 3px 3px 0 var(--et-theme-ink);
+    font-weight: var(--et-weight-bold);
+    rotate: -2deg;
+  }
+  /* Disabled: no colour at all, a dashed outline. */
+  [data-part='tab'][data-state='disabled'] {
+    border-color: var(--et-fg-disabled);
+    border-style: dashed;
+    background: transparent;
+  }
+}
+
+/* In a column the teeth stand along the side the panels are on, pointing at the tab. */
+[data-empty-tortilla-component-name='tabs'] > [data-part='list'][aria-orientation='vertical'] {
+  --et-tab-indicator-bg: conic-gradient(
+      from 45deg at 0 50%,
+      var(--et-theme-pink) 90deg,
+      transparent 0
+    )
+    0 0 / 0.375rem 0.75rem repeat-y;
+
+  gap: var(--et-space-2);
+  padding: var(--et-space-1) var(--et-space-4) var(--et-space-1) var(--et-space-1);
+
+  [data-part='tab'][data-state='selected'] {
+    rotate: -1deg;
+  }
+}
+
+@media (forced-colors: active) {
+  [data-empty-tortilla-component-name='tabs']
+    > [data-part='list']
+    [data-part='tab'][data-state='selected'] {
+    border-color: Highlight;
+    border-style: double;
+    border-width: 4px;
+  }
+}

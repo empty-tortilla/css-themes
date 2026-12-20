@@ -1,0 +1,73 @@
+/* Tabs are file tabs over a line: each in a dark grey edge with round upper corners, the
+   ones behind a darker grey, the selected one the panel's grey with no edge under it, so it
+   joins what it opens. The line is drawn by the list (the tabs stand on it), not as its
+   border, which a scrolling row would not let a tab cover. In a column the tabs stand on a
+   line down their end side. */
+[data-empty-tortilla-component-name='tabs'] {
+  > [data-part='list'] {
+    --_et-line: linear-gradient(var(--et-tabs-list-border-color) 0 0);
+
+    background: var(--_et-line) left bottom / 100% 1px no-repeat;
+
+    [data-part='tab'] {
+      margin-block-start: 3px;
+      border: 1px solid var(--et-tabs-list-border-color);
+      border-start-start-radius: var(--et-tab-radius);
+      border-start-end-radius: var(--et-tab-radius);
+      border-end-start-radius: 0;
+      border-end-end-radius: 0;
+      background: light-dark(#c5c4c1, #1f1e1b);
+      box-shadow: inset 1px 1px 0 var(--et-theme-hi);
+    }
+    [data-part='tab'] + [data-part='tab'] {
+      margin-inline-start: -1px;
+    }
+    [data-part='tab'][data-state='default']:hover {
+      background: var(--et-tab-hover-bg);
+    }
+    /* The selected tab stands taller than the ones behind it. */
+    [data-part='tab'][data-state='selected'] {
+      z-index: 1;
+      margin-block-start: 0;
+      border-block-end-color: transparent;
+      background: var(--et-tab-selected-bg);
+    }
+    [data-part='tab']:focus-visible {
+      outline-offset: -4px;
+    }
+  }
+
+  > [data-part='list'][aria-orientation='vertical'] {
+    background: var(--_et-line) right top / 1px 100% no-repeat;
+
+    &:dir(rtl) {
+      background-position: left top;
+    }
+    [data-part='tab'] {
+      border-start-start-radius: var(--et-tab-radius);
+      border-start-end-radius: 0;
+      border-end-start-radius: var(--et-tab-radius);
+      border-end-end-radius: 0;
+    }
+    [data-part='tab'] {
+      margin-block-start: 0;
+      margin-inline-start: 3px;
+    }
+    [data-part='tab'] + [data-part='tab'] {
+      margin-block-start: -1px;
+    }
+    [data-part='tab'][data-state='selected'] {
+      margin-inline-start: 0;
+      border-block-end-color: var(--et-tabs-list-border-color);
+      border-inline-end-color: transparent;
+    }
+  }
+
+  /* With forced colours the fills are gone: the selected tab is underlined. */
+  @media (forced-colors: active) {
+    > [data-part='list'] [data-part='tab'][data-state='selected'] {
+      text-decoration: underline 2px;
+      text-underline-offset: 0.25em;
+    }
+  }
+}

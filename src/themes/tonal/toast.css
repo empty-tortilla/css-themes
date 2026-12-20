@@ -1,0 +1,71 @@
+/* A toast is a short bar in the inverse surface, with small corners, its text in the inverse
+   text colour and its action a text button in the inverse accent. Its marks take the other
+   scheme's tones, the ones that read on the inverse surface. */
+[data-empty-tortilla-component-name='toast'] {
+  --_et-tone: light-dark(#92cdfb, #01658e);
+
+  border-radius: var(--et-radius-sm);
+
+  &[data-variant='success'] {
+    --_et-tone: light-dark(#b2d26c, #4c6704);
+  }
+  &[data-variant='warning'] {
+    --_et-tone: light-dark(#fdba59, #82540c);
+  }
+  &[data-variant='error'] {
+    --_et-tone: light-dark(#f2b7bf, #b3223d);
+  }
+
+  > empty-tortilla-alert > [data-empty-tortilla-component-name='alert'] {
+    --_et-tone: light-dark(#92cdfb, #01658e);
+    --_et-on-tone: light-dark(#01344c, #ffffff);
+
+    border-radius: var(--et-radius-sm);
+    background: var(--et-theme-inverse-surface);
+    color: var(--et-theme-inverse-on-surface);
+
+    &[data-variant='success'] {
+      --_et-tone: light-dark(#b2d26c, #4c6704);
+      --_et-on-tone: light-dark(#233601, #ffffff);
+    }
+    &[data-variant='warning'] {
+      --_et-tone: light-dark(#fdba59, #82540c);
+      --_et-on-tone: light-dark(#432c04, #ffffff);
+    }
+    &[data-variant='error'] {
+      --_et-tone: light-dark(#f2b7bf, #b3223d);
+      --_et-on-tone: light-dark(#601220, #ffffff);
+    }
+
+    > [data-part='title'] {
+      font-size: var(--et-text-sm);
+    }
+    > [data-part='description'] {
+      color: color-mix(in srgb, var(--et-theme-inverse-on-surface) 85%, transparent);
+    }
+    > [data-part='close-button'] {
+      color: var(--et-theme-inverse-on-surface);
+
+      &:hover {
+        background: color-mix(in srgb, var(--et-theme-inverse-on-surface) 8%, transparent);
+        color: var(--et-theme-inverse-on-surface);
+      }
+    }
+    > [data-part='actions'] > [data-part='action-button'] {
+      padding-inline: var(--et-space-3);
+      border-color: transparent;
+      background: transparent;
+      color: var(--et-theme-inverse-primary);
+      font-size: var(--et-text-sm);
+
+      &:hover {
+        border-color: transparent;
+        background: color-mix(in srgb, var(--et-theme-inverse-primary) 8%, transparent);
+        color: var(--et-theme-inverse-primary);
+      }
+      &:active {
+        background: color-mix(in srgb, var(--et-theme-inverse-primary) 12%, transparent);
+      }
+    }
+  }
+}

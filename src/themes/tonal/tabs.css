@@ -1,0 +1,59 @@
+/* Tabs: the indicator is only as wide as the label (the tab's padding is taken off both
+   ends), three pixels tall, round at the top, sitting on the list's line. A wash covers the
+   whole tab under the pointer. */
+[data-empty-tortilla-component-name='tabs'] {
+  > [data-part='list']:not([aria-orientation='vertical'])
+    [data-part='tab'][data-state='selected']::after {
+    inset-inline: var(--et-tab-padding);
+  }
+  > [data-part='list']
+    [data-empty-tortilla-component-name='overflow-list']
+    [data-part='more']
+    > empty-tortilla-popover
+    > [data-empty-tortilla-component-name='popover']
+    > [data-part='trigger']
+    > [data-part='trigger-button'][data-selected='true']::before {
+    inset-inline: var(--et-tab-padding);
+  }
+
+  /* A column of tabs is a side drawer: every row a full pill, the selected one filled with
+     the secondary container, and no indicator. */
+  > [data-part='list'][aria-orientation='vertical'] {
+    --et-tab-indicator-size: 0px;
+
+    gap: 0;
+    padding-inline-end: var(--et-space-3);
+
+    &::before {
+      content: none;
+    }
+    [data-part='tab'] {
+      min-block-size: 3.5rem;
+      padding-inline: var(--et-space-4) var(--et-space-6);
+      border-radius: var(--et-radius-full);
+    }
+    [data-part='tab'][data-state='selected'] {
+      background: var(--et-theme-secondary-container);
+      color: var(--et-theme-on-secondary-container);
+    }
+    [data-part='tab'][data-state='selected']:hover {
+      background: color-mix(
+        in srgb,
+        var(--et-theme-secondary-container),
+        var(--et-theme-on-secondary-container) 8%
+      );
+    }
+  }
+}
+
+@supports (anchor-name: --et-tab-selected) and (anchor-scope: --et-tab-selected) {
+  [data-empty-tortilla-component-name='tabs']
+    > [data-part='list']:not([aria-orientation='vertical'])
+    > [data-part='indicator'] {
+    inset-inline-start: calc(anchor(--et-tab-selected start, 0px) + var(--et-tab-padding));
+    inline-size: max(
+      0px,
+      calc(anchor-size(--et-tab-selected inline, 0px) - var(--et-tab-padding) * 2)
+    );
+  }
+}

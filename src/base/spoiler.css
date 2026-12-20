@@ -1,0 +1,87 @@
+/* Spoiler: content kept out of reach until the reader asks for it. The component does the
+   hiding (the `content` is blurred, inert and unselectable, all inline) and renders the
+   `trigger`, a <button> that changes shape with the state:
+
+     concealed   it covers the content (the component places it, inline), so a click anywhere
+                 on the blur reveals; what shows is its label, as a small button in the middle
+     revealed    it is that small button, above the content, and hides it again
+                 (with `reHideable="false"` it is gone)
+
+   A trigger of the page's own (`trigger-slot`) always sits above the content, in the flow,
+   and looks like whatever it is. */
+empty-tortilla-spoiler {
+  display: block;
+  min-inline-size: 0;
+}
+
+[data-empty-tortilla-component-name='spoiler'] {
+  > [data-part='trigger'] {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--et-button-radius);
+    background: none;
+    color: var(--et-button-fg);
+    font: inherit;
+    font-family: var(--et-button-font, inherit);
+    font-size: var(--et-text-xs);
+    font-weight: var(--et-button-font-weight);
+    line-height: var(--et-leading-tight);
+    letter-spacing: var(--et-button-tracking);
+    text-transform: var(--et-button-transform);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* The label (the component's own text, or what the page slots as `label`), as a button. */
+  > [data-part='trigger'][data-state='concealed'] > :not([hidden]),
+  > [data-part='trigger'][data-state='revealed'] {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--et-control-gap);
+    min-block-size: var(--et-control-height-sm);
+    padding: 0 var(--et-control-padding);
+    border-width: var(--et-button-border-width);
+    border-style: var(--et-button-border-style);
+    border-color: var(--et-button-border-color);
+    border-radius: var(--et-button-radius);
+    background: var(--et-button-bg);
+    box-shadow: var(--et-button-shadow);
+    transition:
+      background-color var(--et-duration-fast) var(--et-ease),
+      border-color var(--et-duration-fast) var(--et-ease),
+      color var(--et-duration-fast) var(--et-ease);
+  }
+  /* Each fill with its text (button.css). */
+  > [data-part='trigger'][data-state='concealed']:hover > :not([hidden]),
+  > [data-part='trigger'][data-state='revealed']:hover {
+    border-color: var(--et-button-hover-border-color);
+    background: var(--et-button-hover-bg);
+    color: var(--et-button-hover-fg);
+  }
+  > [data-part='trigger'][data-state='concealed']:active > :not([hidden]),
+  > [data-part='trigger'][data-state='revealed']:active {
+    background: var(--et-button-active-bg);
+    color: var(--et-button-active-fg, var(--et-button-hover-fg));
+  }
+
+  > [data-part='trigger'][data-state='concealed'] {
+    display: grid;
+    place-items: center;
+    /* The ring goes round everything a click reveals. */
+    border-radius: var(--et-radius);
+  }
+  > [data-part='trigger'][data-state='revealed'],
+  > [data-part='trigger-slot'] {
+    margin-block-end: var(--et-space-2);
+  }
+
+  > [data-part='content'] {
+    transition: filter var(--et-duration-slow) var(--et-ease);
+
+    /* Tall enough for the button that lies over it, however little there is to hide. */
+    &[data-state='concealed'] {
+      min-block-size: var(--et-control-height-sm);
+    }
+  }
+}

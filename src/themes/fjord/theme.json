@@ -1,0 +1,12 @@
+{
+  "name": "Fjord",
+  "summary": "Arctic night slate and snow, frost-blue fills, hairlines and no shadows. Light, open type; a frost dot marks what is selected.",
+  "inspiredBy": "The Nord colour palette",
+  "group": "Palettes",
+  "tags": ["calm", "cool", "flat", "airy"],
+  "fonts": [
+    "https://fonts.googleapis.com/css2?family=Rubik:wght@300..600&family=DM+Mono:wght@300;400&display=swap"
+  ],
+  "fontNote": "Rubik and DM Mono, both under the SIL Open Font License.",
+  "order": 300
+}

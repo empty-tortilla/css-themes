@@ -1,0 +1,46 @@
+/* The card of a step that has a title is a window: its frame drawn inside it, the title cut
+   into the top line, as a dialog's is (see dialog.css). */
+[data-empty-tortilla-component-name='tour']
+  > empty-tortilla-popover
+  > [data-empty-tortilla-component-name='popover']
+  > [data-part='panel']
+  > div
+  > [data-part='step-panel']:has(
+    > [data-part='body']
+      [data-empty-tortilla-component-name='tour-step'][data-state='active']
+      > [data-part='title']:first-child
+  ) {
+  padding-block-start: 0;
+  background: var(--et-theme-window);
+  box-shadow: none;
+
+  @media (forced-colors: active) {
+    border: 2px solid CanvasText;
+    background: Canvas;
+  }
+
+  > [data-part='body']
+    [data-empty-tortilla-component-name='tour-step'][data-state='active']
+    > [data-part='title']:first-child {
+    inline-size: fit-content;
+    margin-inline-start: -0.5rem;
+    padding-inline: 0.5rem;
+    background: var(--et-popup-bg);
+    line-height: 1.25rem;
+  }
+}
+
+/* Skip, back and next are buttons: the words in the pixel face, as every button's. */
+[data-empty-tortilla-component-name='tour']
+  > empty-tortilla-popover
+  > [data-empty-tortilla-component-name='popover']
+  > [data-part='panel']
+  > div
+  > [data-part='step-panel']
+  > slot-fb[name='controls']
+  > [data-part='controls']
+  > button {
+  font-family: var(--et-theme-pixel);
+  font-size: calc(var(--et-control-font-size) * 0.75);
+  line-height: 1;
+}

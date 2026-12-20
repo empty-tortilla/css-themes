@@ -1,0 +1,12 @@
+/* A checked box is a drop of blue gel with a black tick (theme.css). Forced colours drop the
+   fill the tick is cut from (the shared box loses it too): there the tick asks for the text
+   colour by name. */
+[data-empty-tortilla-component-name='checkbox'] [data-part='input'] {
+  @media (forced-colors: active) {
+    &:checked::before,
+    &:indeterminate::before {
+      background: CanvasText;
+      forced-color-adjust: none;
+    }
+  }
+}

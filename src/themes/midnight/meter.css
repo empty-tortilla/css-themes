@@ -1,0 +1,5 @@
+/* A meter's label is a sign, like a field's: in the mono (its size, case and spacing are the
+   label's properties). */
+[data-empty-tortilla-component-name='meter'] > [data-part='label'] {
+  font-family: var(--et-font-mono);
+}

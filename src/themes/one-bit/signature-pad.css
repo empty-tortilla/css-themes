@@ -1,0 +1,10 @@
+/* The pad says its state with its frame, as a text field's does: doubled when invalid,
+   dotted (a line of 50% grey) when read-only. */
+[data-empty-tortilla-component-name='signature-pad'] {
+  &[data-state='invalid'] [data-part='canvas'] {
+    box-shadow: var(--et-theme-double);
+  }
+  &[data-state='readonly'] [data-part='canvas'] {
+    border-style: dotted;
+  }
+}

@@ -1,0 +1,17 @@
+/* The actions of a dialog stand on a ledge: a band of the page's own slate across the foot of
+   the panel, ruled off by a hairline, out to the panel's edges. It is what a dialog has
+   instead of a shadow to say where it ends. An alert dialog and a sheet are this dialog, so
+   they have it too; a card, a popconfirm, a tour card and a floating panel stand their
+   actions on the same ledge (their own files). */
+[data-empty-tortilla-component-name='dialog']
+  > [data-part='overlay']
+  > [data-part='panel']
+  > empty-tortilla-focus-trap
+  > [data-empty-tortilla-component-name='focus-trap'] {
+  > [data-part='footer'] {
+    margin: var(--et-space-6) calc(var(--et-modal-padding) * -1) calc(var(--et-modal-padding) * -1);
+    padding: var(--et-space-4) var(--et-modal-padding);
+    border-block-start: var(--et-border-width) var(--et-border-style) var(--et-line);
+    background: var(--et-theme-ledge);
+  }
+}

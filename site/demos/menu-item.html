@@ -1,0 +1,88 @@
+<section class="demo-section">
+  <h2 class="demo-title">Actions</h2>
+  <div class="demo-row start">
+    <empty-tortilla-menu aria-label="Dish">
+      <empty-tortilla-menu-item value="plain">Add to the order</empty-tortilla-menu-item>
+      <empty-tortilla-menu-item value="shortcut">
+        Rename the dish
+        <kbd slot="shortcut">F2</kbd>
+      </empty-tortilla-menu-item>
+      <empty-tortilla-menu-item value="link" href="#recipe"
+        >Open the recipe</empty-tortilla-menu-item
+      >
+      <empty-tortilla-menu-item value="disabled" disabled>
+        Mark as sold out
+        <kbd slot="shortcut">⌘O</kbd>
+      </empty-tortilla-menu-item>
+      <empty-tortilla-menu-item value="danger" data-variant="danger"
+        >Remove from the menu</empty-tortilla-menu-item
+      >
+    </empty-tortilla-menu>
+
+    <empty-tortilla-menu aria-label="Dish, with icons">
+      <empty-tortilla-menu-item value="add">
+        <empty-tortilla-icon slot="icon" icon="lucide:plus" size="16"></empty-tortilla-icon>
+        Add to the order
+      </empty-tortilla-menu-item>
+      <empty-tortilla-menu-item value="rename">
+        <empty-tortilla-icon slot="icon" icon="lucide:pencil" size="16"></empty-tortilla-icon>
+        Rename the dish
+        <kbd slot="shortcut">F2</kbd>
+      </empty-tortilla-menu-item>
+      <empty-tortilla-menu-item value="recipe" href="#recipe">
+        <empty-tortilla-icon slot="icon" icon="lucide:book-open" size="16"></empty-tortilla-icon>
+        Open the recipe
+      </empty-tortilla-menu-item>
+      <empty-tortilla-menu-item value="sold-out" disabled>
+        <empty-tortilla-icon slot="icon" icon="lucide:ban" size="16"></empty-tortilla-icon>
+        Mark as sold out
+        <kbd slot="shortcut">⌘O</kbd>
+      </empty-tortilla-menu-item>
+      <empty-tortilla-menu-item value="remove" data-variant="danger">
+        <empty-tortilla-icon slot="icon" icon="lucide:trash-2" size="16"></empty-tortilla-icon>
+        Remove from the menu
+      </empty-tortilla-menu-item>
+    </empty-tortilla-menu>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Checkboxes and radios</h2>
+  <div class="demo-row start">
+    <empty-tortilla-menu aria-label="Toppings">
+      <empty-tortilla-menu-item value="onion" type="menuitemcheckbox" checked
+        >Onion and cilantro</empty-tortilla-menu-item
+      >
+      <empty-tortilla-menu-item value="pineapple" type="menuitemcheckbox" checked>
+        Pineapple
+        <kbd slot="shortcut">⌘P</kbd>
+      </empty-tortilla-menu-item>
+      <empty-tortilla-menu-item value="radish" type="menuitemcheckbox"
+        >Radish</empty-tortilla-menu-item
+      >
+      <empty-tortilla-menu-item value="cheese" type="menuitemcheckbox" disabled
+        >Cheese</empty-tortilla-menu-item
+      >
+      <empty-tortilla-menu-item value="lime" type="menuitemcheckbox" checked disabled
+        >Lime</empty-tortilla-menu-item
+      >
+    </empty-tortilla-menu>
+
+    <empty-tortilla-menu aria-label="Salsa">
+      <empty-tortilla-menu-item value="verde" type="menuitemradio"
+        >Salsa verde</empty-tortilla-menu-item
+      >
+      <empty-tortilla-menu-item value="roja" type="menuitemradio" checked
+        >Salsa roja</empty-tortilla-menu-item
+      >
+      <empty-tortilla-menu-item value="macha" type="menuitemradio"
+        >Salsa macha</empty-tortilla-menu-item
+      >
+      <empty-tortilla-separator decorative="false"></empty-tortilla-separator>
+      <empty-tortilla-menu-item value="mild" type="menuitemradio" checked
+        >Mild</empty-tortilla-menu-item
+      >
+      <empty-tortilla-menu-item value="hot" type="menuitemradio">Hot</empty-tortilla-menu-item>
+    </empty-tortilla-menu>
+  </div>
+</section>

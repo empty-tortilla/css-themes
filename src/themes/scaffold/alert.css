@@ -1,0 +1,11 @@
+/* An alert is its tone all through: the tint for a fill, a border a few shades stronger, and
+   every line of its text in a deep shade of the tone (a light one in the dark scheme). */
+[data-empty-tortilla-component-name='alert'] {
+  --et-alert-border-color: color-mix(in srgb, var(--_et-tone) 35%, var(--_et-soft));
+
+  color: color-mix(in srgb, var(--_et-tone) 40%, light-dark(#000000, #ffffff));
+
+  > [data-part='description'] {
+    color: inherit;
+  }
+}

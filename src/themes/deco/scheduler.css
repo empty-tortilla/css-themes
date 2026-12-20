@@ -1,0 +1,6 @@
+/* A scheduler's grid runs to its edge and its cells are filled, so the inner gold line a card
+   wears would show only where the grid does not cover it: here the frame is the single
+   gold edge. */
+[data-empty-tortilla-component-name='scheduler'] {
+  box-shadow: none;
+}

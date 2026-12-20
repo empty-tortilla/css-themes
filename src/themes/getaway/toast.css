@@ -1,0 +1,6 @@
+/* A toast is a line of news on a white card, not a heading: its title a step smaller than a
+   panel's, and what it says under it in the size of the controls. */
+[data-empty-tortilla-component-name='toast'] {
+  --et-title-font-size: var(--et-text-md);
+  --et-description-font-size: var(--et-font-size);
+}

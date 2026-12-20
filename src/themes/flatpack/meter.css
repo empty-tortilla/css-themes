@@ -1,0 +1,12 @@
+/* In its best range a meter fills with the yellow, the thing to notice; its readout stays in
+   the text colour, as yellow carries no words. On white the yellow bar is drawn by a fine
+   dark edge (`--et-theme-yellow-edge`), which the dark scheme does without. */
+[data-empty-tortilla-component-name='meter'] {
+  &[data-level='optimum'] {
+    --_et-fill: var(--et-theme-yellow);
+    --_et-value-fg: var(--et-fg);
+  }
+  &[data-level='optimum'] > [data-part='meter'] > [data-part='track'] > [data-part='fill'] {
+    box-shadow: inset 0 0 0 1px var(--et-theme-yellow-edge);
+  }
+}

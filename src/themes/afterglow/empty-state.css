@@ -1,0 +1,5 @@
+/* An empty state's title is a sign over an empty road: italic capitals that bloom. */
+[data-empty-tortilla-component-name='empty-state'] > [data-part='title'] {
+  font-style: italic;
+  text-shadow: var(--et-theme-bloom);
+}

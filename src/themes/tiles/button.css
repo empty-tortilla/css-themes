@@ -1,0 +1,11 @@
+/* A button is a frame in the text's colour. Pressed, any button turns solid: the text's
+   colour fills it, frame and all, and the words take the page's. Other things that borrow
+   the pressed colour (a menu's trigger while it is open) get a plain grey from theme.css,
+   since they keep their own words' colour. */
+[data-empty-tortilla-component-name='button'] {
+  &[data-state='default']:active {
+    border-color: var(--et-theme-ink);
+    background: var(--et-theme-ink);
+    color: var(--et-theme-paper);
+  }
+}

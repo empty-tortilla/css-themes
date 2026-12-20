@@ -1,0 +1,8 @@
+/* The quiet floating button (back to the top, a compose button) is a white circle on the
+   large soft shadow with a dark icon, not the grey fill a button has on a card: it floats
+   over the feed, so it is the colour of what floats. */
+empty-tortilla-fab[data-variant='ghost'] [data-empty-tortilla-component-name='button'] {
+  --_et-bg: var(--et-surface);
+  --_et-hover-bg: light-dark(#f2f3f5, #303235);
+  --_et-active-bg: var(--et-theme-fill);
+}

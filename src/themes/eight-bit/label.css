@@ -1,0 +1,6 @@
+/* A field's name is set in the pixel face, small and in capitals, as a game's menu labels
+   are. (A checkbox's, a radio's and a switch's own label is running text: see those.) */
+[data-empty-tortilla-component-name='label'] {
+  font-family: var(--et-theme-pixel);
+  line-height: 1.4;
+}

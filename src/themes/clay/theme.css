@@ -1,0 +1,460 @@
+/* Clay: everything is a lump of soft modelling clay, inflated. A thing is told from the page
+   by its colour and by how it is puffed up: a white sheen inside its top-left edge, a darker
+   rim inside its bottom-right one, and under it a soft shadow in its own colour (a violet
+   button casts violet, a mint one mint, a peach card a warm rose). Each kind of thing is its
+   own pastel: buttons mint, cards peach, dialogs cream, the tab strip sky with a butter pill
+   in it, what is on or chosen violet. What is typed into is pressed into the clay instead:
+   the same two shades inside it, the other way round.
+
+   Corners are big (20 to 32 pixels) and the type is round and thick. Pressing squashes: the
+   shades swap, and the thing goes wider and shorter for a moment. Motion is springy. Nothing
+   has an outline but what has to: the edge of an empty checkbox, and a field that is wrong.
+
+   The dark scheme is the same clay in jewel colours (amethyst, emerald, garnet, sapphire,
+   citrine) on an aubergine page, the sheen dimmer and the shadows deeper. */
+:where(:root, [data-et-scope]) {
+  /* ── The clay ───────────────────────────────────────────────────────────────────────────
+     The sheen and the shade inside a lump, and the shadow it casts in its own colour. */
+  --et-theme-gloss: light-dark(rgb(255 255 255 / 0.78), rgb(255 255 255 / 0.2));
+  --et-theme-dent: light-dark(rgb(70 40 150 / 0.2), rgb(8 0 20 / 0.45));
+  --et-theme-dent-deep: light-dark(rgb(70 40 150 / 0.3), rgb(8 0 20 / 0.6));
+
+  /* Puffed out: sheen top left, shade bottom right. Three sizes. */
+  --et-theme-puff-sm:
+    inset 2px 2px 3px var(--et-theme-gloss), inset -2px -3px 4px var(--et-theme-dent);
+  --et-theme-puff:
+    inset 3px 4px 6px var(--et-theme-gloss), inset -3px -5px 8px var(--et-theme-dent);
+  --et-theme-puff-lg:
+    inset 6px 7px 12px var(--et-theme-gloss), inset -6px -9px 16px var(--et-theme-dent);
+  /* Pressed in: the shade on the top left, the sheen on the bottom right. */
+  --et-theme-press:
+    inset 3px 5px 8px var(--et-theme-dent-deep), inset -3px -3px 6px var(--et-theme-gloss);
+  --et-theme-well:
+    inset 2px 4px 6px var(--et-theme-dent-deep), inset -2px -3px 5px var(--et-theme-gloss);
+  --et-theme-well-sm:
+    inset 1px 2px 3px var(--et-theme-dent-deep), inset -1px -2px 3px var(--et-theme-gloss);
+
+  /* How far a lump stands off the page (offsets; the colour follows). */
+  --et-theme-lift-sm: 0 4px 8px -2px;
+  --et-theme-lift: 0 8px 16px -4px;
+  --et-theme-lift-hover: 0 12px 22px -5px;
+  --et-theme-lift-lg: 0 20px 36px -10px;
+  --et-theme-lift-none: 0 2px 4px -2px;
+
+  /* The shadows, each in the colour of the clay that casts it. */
+  --et-theme-cast-violet: light-dark(rgb(98 64 226 / 0.45), rgb(20 4 70 / 0.75));
+  --et-theme-cast-mint: light-dark(rgb(30 140 96 / 0.38), rgb(0 30 20 / 0.7));
+  --et-theme-cast-peach: light-dark(rgb(214 104 92 / 0.3), rgb(30 2 24 / 0.7));
+  --et-theme-cast-red: light-dark(rgb(207 51 80 / 0.42), rgb(60 0 16 / 0.75));
+  --et-theme-cast-lilac: light-dark(rgb(104 74 214 / 0.3), rgb(14 2 40 / 0.72));
+  --et-theme-cast-butter: light-dark(rgb(200 140 10 / 0.42), rgb(40 24 0 / 0.7));
+  --et-theme-cast-cream: light-dark(rgb(160 110 60 / 0.3), rgb(6 6 30 / 0.75));
+
+  /* The pastels, one per kind of thing, and the ink that reads on each. */
+  --et-theme-mint: light-dark(#c6f1db, #1e5c49);
+  --et-theme-mint-hover: light-dark(#b2eacd, #236a54);
+  --et-theme-mint-ink: light-dark(#134430, #d6fbe7);
+  --et-theme-lilac: light-dark(#e1d7ff, #46358c);
+  --et-theme-lilac-hover: light-dark(#d5c8ff, #503e9c);
+  --et-theme-lilac-ink: light-dark(#4526b0, #ece5ff);
+  --et-theme-peach: light-dark(#fff0e7, #47264a);
+  --et-theme-cream: light-dark(#fff8ea, #2f2a5c);
+  --et-theme-butter: light-dark(#ffe08a, #f2c94c);
+  --et-theme-butter-ink: light-dark(#3d2c00, #2b1e00);
+  --et-theme-sky: light-dark(#d6e6ff, #202a57);
+  --et-theme-sky-hover: light-dark(#e9f1ff, #2b3870);
+  /* A ball: a sphere of white clay, lit from the top left. */
+  --et-theme-ball: radial-gradient(
+    circle at 34% 30%,
+    #ffffff 0 12%,
+    light-dark(#f4f0ff, #eee8ff) 34%,
+    light-dark(#d8cef8, #c9b8ff) 74%,
+    light-dark(#bfb1ee, #a48bf0) 100%
+  );
+
+  /* ── Colour ─────────────────────────────────────────────────────────────────────────── */
+  --et-bg: light-dark(#ebe6fb, #2a1735);
+  --et-surface: light-dark(#fbf9ff, #3a2449);
+  --et-subtle: light-dark(#f4f0fe, #33203f);
+  --et-muted: light-dark(#e2dbf7, #46305a);
+  --et-emphasis: light-dark(#d4cbf1, #553b6c);
+
+  --et-fg: light-dark(#2b2045, #f8f0ff);
+  --et-fg-muted: light-dark(#4a3f66, #e0d2f0);
+  --et-fg-subtle: light-dark(#5c5278, #c4b2da);
+  --et-fg-disabled: light-dark(#a097bd, #7d6a92);
+  --et-fg-hover: light-dark(#3e2f68, #e8dcff);
+
+  --et-line: light-dark(#d8d0f1, #4d3562);
+  --et-line-strong: light-dark(#7f73a8, #9c86bd);
+
+  --et-accent: light-dark(#7452ea, #b39bff);
+  --et-accent-hover: light-dark(#5f3fd9, #c8b6ff);
+  --et-on-accent: light-dark(#ffffff, #22104a);
+  --et-accent-fg: light-dark(#5a38d6, #c4b0ff);
+  --et-accent-soft: light-dark(#e4dbff, #3f2f78);
+  --et-ring: var(--et-accent);
+
+  --et-danger: light-dark(#cf3350, #ff7a8a);
+  --et-danger-hover: light-dark(#b52643, #ff99a6);
+  --et-on-danger: light-dark(#ffffff, #3a0612);
+  --et-danger-fg: light-dark(#b72a45, #ff9aa6);
+  --et-danger-soft: light-dark(#ffe1e6, #4f1f32);
+
+  --et-success: light-dark(#197a50, #5ad69b);
+  --et-success-hover: light-dark(#136540, #7ee2b1);
+  --et-on-success: light-dark(#ffffff, #06291a);
+  --et-success-fg: light-dark(#16704a, #7ee2b1);
+  --et-success-soft: light-dark(#d4f5e3, #173e2f);
+
+  --et-warning: light-dark(#9a5c00, #f5c04a);
+  --et-warning-hover: light-dark(#7f4b00, #ffd27a);
+  --et-on-warning: light-dark(#ffffff, #2e1d00);
+  --et-warning-fg: light-dark(#8a5200, #ffd27a);
+  --et-warning-soft: light-dark(#ffefc4, #45330f);
+
+  --et-info: light-dark(#2a64c8, #7fb0ff);
+  --et-info-hover: light-dark(#1f52ab, #a0c4ff);
+  --et-on-info: light-dark(#ffffff, #0a1d40);
+  --et-info-fg: light-dark(#2458b5, #9cc2ff);
+  --et-info-soft: light-dark(#dbe8ff, #1e2d55);
+
+  --et-highlight: light-dark(#ffe08a, #6b4f12);
+
+  --et-cat-1: light-dark(#7452ea, #b39bff);
+  --et-cat-2: light-dark(#d9467a, #ff8fb8);
+  --et-cat-3: light-dark(#2a64c8, #7fb0ff);
+  --et-cat-4: light-dark(#197a50, #5ad69b);
+  --et-cat-5: light-dark(#c05a00, #ffad5c);
+  --et-cat-6: light-dark(#0f7d86, #5fd4dc);
+  --et-cat-7: light-dark(#a23fc0, #e09bff);
+  --et-cat-8: light-dark(#9a5c00, #f5c04a);
+
+  --et-overlay: light-dark(rgb(64 40 130 / 0.32), rgb(10 2 20 / 0.62));
+
+  /* ── Elevation: soft, and in colour. ────────────────────────────────────────────────── */
+  --et-shadow-color: light-dark(rgb(90 60 190 / 0.22), rgb(8 0 20 / 0.6));
+  --et-shadow-sm: 0 4px 10px -2px var(--et-shadow-color);
+  --et-shadow: 0 12px 24px -6px var(--et-shadow-color), 0 4px 8px -2px var(--et-shadow-color);
+  --et-shadow-up: 0 -12px 30px -6px var(--et-shadow-color);
+  --et-shadow-lg: 0 24px 48px -12px var(--et-shadow-color), 0 8px 16px -4px var(--et-shadow-color);
+
+  /* ── Shape: nothing is sharp. ───────────────────────────────────────────────────────── */
+  --et-radius-sm: 10px;
+  --et-radius: 20px;
+  --et-radius-lg: 26px;
+  --et-radius-xl: 32px;
+  --et-border-width: 2px;
+
+  /* ── Type: round and thick. ─────────────────────────────────────────────────────────── */
+  --et-font: 'Fredoka', ui-rounded, system-ui, sans-serif;
+  --et-font-mono: ui-monospace, monospace;
+  --et-weight-normal: 400;
+  --et-weight-medium: 500;
+  --et-weight-bold: 600;
+  --et-leading: 1.45;
+  --et-tracking: 0.005em;
+  --et-heading-weight: 600;
+  --et-heading-tracking: 0;
+
+  /* ── Motion: springy. Things overshoot a little and settle. ─────────────────────────── */
+  --et-duration-fast: 180ms;
+  --et-duration: 280ms;
+  --et-duration-slow: 460ms;
+  --et-ease: cubic-bezier(0.34, 1.36, 0.64, 1);
+  --et-ease-out: cubic-bezier(0.22, 1.5, 0.4, 1);
+  --et-ease-spring: cubic-bezier(0.3, 2, 0.5, 0.85);
+
+  /* ── Focus: a fat violet ring, well clear of the clay. ──────────────────────────────── */
+  --et-ring-width: 3px;
+  --et-ring-offset: 3px;
+
+  /* ── Controls: chunky. ──────────────────────────────────────────────────────────────── */
+  --et-control-height-sm: 2rem;
+  --et-control-height: 2.5rem;
+  --et-control-height-lg: 3rem;
+  --et-control-padding-sm: 0.75rem;
+  --et-control-padding: 1.125rem;
+  --et-control-padding-lg: 1.5rem;
+  --et-control-radius: var(--et-radius);
+  --et-button-radius: var(--et-radius-full);
+
+  /* Buttons are mint, the main one violet, each puffed and casting its own colour. Pointed
+     at, a button rises; pressed, it is pushed in (and squashed, in button.css). */
+  --et-button-bg: var(--et-theme-mint);
+  --et-button-fg: var(--et-theme-mint-ink);
+  --et-button-border-color: transparent;
+  --et-button-font-weight: 600;
+  --et-button-shadow: var(--et-theme-puff), var(--et-theme-lift) var(--et-theme-cast-mint);
+  --et-button-hover-bg: var(--et-theme-mint-hover);
+  --et-button-hover-shadow:
+    var(--et-theme-puff), var(--et-theme-lift-hover) var(--et-theme-cast-mint);
+  --et-button-hover-translate: 0 -2px;
+  --et-button-active-bg: var(--et-theme-mint-hover);
+  --et-button-active-shadow:
+    var(--et-theme-press), var(--et-theme-lift-none) var(--et-theme-cast-mint);
+  --et-button-active-translate: 0 1px;
+  --et-button-primary-shadow:
+    var(--et-theme-puff), var(--et-theme-lift) var(--et-theme-cast-violet);
+  --et-button-primary-hover-shadow:
+    var(--et-theme-puff), var(--et-theme-lift-hover) var(--et-theme-cast-violet);
+  --et-button-primary-active-shadow:
+    var(--et-theme-press), var(--et-theme-lift-none) var(--et-theme-cast-violet);
+  --et-button-soft-bg: var(--et-theme-lilac);
+  --et-button-soft-fg: var(--et-theme-lilac-ink);
+  --et-button-soft-hover-bg: var(--et-theme-lilac-hover);
+  --et-button-ghost-fg: var(--et-fg);
+  --et-button-ghost-hover-bg: var(--et-theme-lilac);
+
+  /* Icon buttons are small lilac balls. */
+  --et-icon-button-bg: var(--et-theme-lilac);
+  --et-icon-button-fg: var(--et-theme-lilac-ink);
+  --et-icon-button-radius: var(--et-radius-full);
+  --et-icon-button-shadow:
+    var(--et-theme-puff-sm), var(--et-theme-lift-sm) var(--et-theme-cast-lilac);
+  --et-icon-button-hover-bg: var(--et-theme-lilac-hover);
+  --et-icon-button-hover-fg: var(--et-theme-lilac-ink);
+  --et-icon-button-active-bg: var(--et-theme-lilac-hover);
+  --et-icon-button-active-shadow: var(--et-theme-well-sm), var(--et-theme-lift-none) transparent;
+
+  /* A toggle that is on is pushed into the clay, and violet. */
+  --et-toggle-on-bg: var(--et-accent-soft);
+  --et-toggle-on-fg: var(--et-accent-fg);
+  --et-toggle-on-border-color: transparent;
+  --et-toggle-on-shadow: var(--et-theme-press), var(--et-theme-lift-none) transparent;
+  --et-toggle-on-hover-bg: light-dark(#d8cdff, #4a3888);
+
+  /* A field is a dent pressed into the clay with a thumb: no edge until it is wrong. The
+     border is there, transparent, for forced colours and for the invalid state. */
+  --et-field-padding: 1rem;
+  --et-field-bg: light-dark(#fbfaff, #1f1029);
+  --et-field-border-color: transparent;
+  --et-field-shadow: var(--et-theme-well);
+  --et-field-placeholder: light-dark(#685e86, #b6a5cc);
+  --et-field-hover-bg: light-dark(#ffffff, #241330);
+  --et-field-hover-border-color: transparent;
+  --et-field-focus-bg: light-dark(#ffffff, #241330);
+  --et-field-focus-border-color: transparent;
+  --et-field-readonly-bg: light-dark(#efeafc, #2c1a38);
+  --et-field-adornment-fg: var(--et-fg-subtle);
+
+  --et-label-font-weight: 500;
+  --et-label-gap: 0.4375rem;
+
+  /* Checkboxes are fat and round: an empty one is a dent with an edge, a checked one a
+     puffed violet lump (checkbox.css, radio.css). */
+  --et-check-size: 1.5rem;
+  --et-check-radius: 0.5rem;
+  --et-check-bg: var(--et-field-bg);
+  --et-check-border-width: 2px;
+  --et-check-border-color: var(--et-line-strong);
+  --et-check-shadow: var(--et-theme-well-sm);
+  --et-check-hover-border-color: var(--et-accent);
+  --et-check-checked-border-color: transparent;
+  --et-check-mark: polygon(8% 50%, 22% 36%, 40% 54%, 78% 14%, 92% 28%, 40% 82%);
+  --et-check-mark-scale: 0.68;
+  --et-radio-dot-size: 46%;
+
+  /* A fat pill with a white ball in it. */
+  --et-switch-width: 3.25rem;
+  --et-switch-height: 1.875rem;
+  --et-switch-padding: 0.1875rem;
+  --et-switch-bg: light-dark(#857ab9, #6a5590);
+  --et-switch-shadow: var(--et-theme-well);
+  --et-switch-thumb-bg: var(--et-theme-ball);
+  --et-switch-thumb-checked-bg: var(--et-theme-ball);
+  --et-switch-thumb-shadow: 0 3px 6px -1px rgb(30 10 80 / 0.4);
+
+  /* A groove for the track, a puffed fill, and a ball for the thumb. */
+  --et-track-size: 0.75rem;
+  --et-track-bg: var(--et-muted);
+  --et-fill-bg: var(--et-accent);
+  --et-thumb-size: 1.625rem;
+  --et-thumb-bg: var(--et-theme-ball);
+  --et-thumb-border: 0 solid transparent;
+  --et-thumb-shadow: 0 4px 8px -1px var(--et-theme-cast-violet);
+  --et-slider-thumb-hover-shadow:
+    0 6px 10px -1px var(--et-theme-cast-violet),
+    0 0 0 0.3125rem color-mix(in srgb, var(--et-accent) 20%, transparent);
+  --et-slider-thumb-active-scale: 1.18 0.86;
+
+  /* Cards are peach and float on a warm shadow. */
+  --et-card-bg: var(--et-theme-peach);
+  --et-card-border: 0 solid transparent;
+  --et-card-radius: 28px;
+  --et-card-shadow: var(--et-theme-puff-lg), var(--et-theme-lift-lg) var(--et-theme-cast-peach);
+  --et-card-padding: 1.25rem;
+  --et-card-divider: 0 solid transparent;
+
+  /* Popups are white clay, puffed. Their rows are pills. */
+  --et-popup-bg: light-dark(#fdfcff, #3b2758);
+  --et-popup-border: 0 solid transparent;
+  --et-popup-radius: 22px;
+  --et-popup-shadow: var(--et-theme-puff), var(--et-theme-lift-lg) var(--et-theme-cast-lilac);
+  --et-popup-padding: 0.5rem;
+  --et-item-height: 2.25rem;
+  --et-item-padding: 0.75rem;
+  --et-item-radius: 14px;
+  --et-item-hover-bg: light-dark(#eee8ff, #4b3878);
+  --et-item-active-bg: light-dark(#eee8ff, #4b3878);
+  --et-item-selected-bg: var(--et-accent-soft);
+  --et-item-selected-fg: var(--et-accent-fg);
+  --et-item-selected-font-weight: 600;
+  --et-item-selected-active-bg: light-dark(#d8ccff, #4f3a92);
+  --et-item-selected-active-fg: var(--et-accent-fg);
+  --et-group-label-fg: var(--et-fg-subtle);
+  --et-group-label-font-size: var(--et-text-xs);
+
+  /* Dialogs are big cream slabs that pop in. */
+  --et-modal-bg: var(--et-theme-cream);
+  --et-modal-border: 0 solid transparent;
+  --et-modal-radius: 32px;
+  --et-modal-shadow: var(--et-theme-puff-lg), var(--et-theme-lift-lg) var(--et-theme-cast-cream);
+  --et-modal-padding: 1.75rem;
+
+  --et-title-font-size: var(--et-text-xl);
+
+  /* The tooltip is a little violet bubble. */
+  --et-tooltip-bg: light-dark(#5a38d6, #c4b0ff);
+  --et-tooltip-fg: light-dark(#ffffff, #22104a);
+  --et-tooltip-radius: 14px;
+  --et-tooltip-shadow: var(--et-theme-puff-sm), var(--et-theme-lift) var(--et-theme-cast-violet);
+  --et-tooltip-padding: 0.4375rem 0.75rem;
+  --et-tooltip-font-weight: 500;
+
+  /* Badges and chips are small puffed pills (badge.css, chip.css). */
+  --et-badge-bg: var(--et-muted);
+  --et-badge-padding: 0.125rem 0.625rem;
+  --et-badge-height: 1.5rem;
+  --et-badge-font-weight: 600;
+  --et-chip-height: 2rem;
+  --et-chip-bg: var(--et-theme-lilac);
+  --et-chip-fg: var(--et-theme-lilac-ink);
+  --et-chip-border: 0 solid transparent;
+
+  /* Tabs: a sky-blue groove with a butter pill in it, which slides along (tabs.css). */
+  --et-tabs-gap: 0.25rem;
+  --et-tabs-list-bg: var(--et-theme-sky);
+  --et-tabs-list-padding: 0.3125rem;
+  --et-tabs-list-radius: var(--et-radius-full);
+  --et-tabs-list-border-width: 0;
+  --et-tabs-list-width: fit-content;
+  --et-tab-height: calc(var(--et-control-height) - 0.25rem);
+  --et-tab-padding: 1rem;
+  --et-tab-radius: var(--et-radius-full);
+  --et-tab-fg: var(--et-fg-muted);
+  --et-tab-font-weight: 500;
+  --et-tab-hover-bg: var(--et-theme-sky-hover);
+  --et-tab-hover-fg: var(--et-fg);
+  --et-tab-selected-bg: var(--et-theme-butter);
+  --et-tab-selected-fg: var(--et-theme-butter-ink);
+  --et-tab-selected-shadow:
+    var(--et-theme-puff), var(--et-theme-lift-sm) var(--et-theme-cast-butter);
+  --et-tab-indicator-size: 0;
+
+  /* A table is a slab of white clay. */
+  --et-table-bg: var(--et-surface);
+  --et-table-border-color: var(--et-line);
+  --et-table-radius: 24px;
+  --et-table-shadow: var(--et-theme-puff), var(--et-theme-lift) var(--et-theme-cast-lilac);
+  --et-table-cell-padding: 0.75rem 1rem;
+  --et-table-header-bg: var(--et-theme-lilac);
+  --et-table-header-fg: var(--et-theme-lilac-ink);
+  /* The sorted heading, and one under the pointer, keep the lilac's own ink. */
+  --et-table-header-active-fg: var(--et-table-header-fg);
+  --et-table-header-font-size: var(--et-text-sm);
+  --et-table-header-font-weight: 600;
+  --et-table-row-hover-bg: var(--et-subtle);
+  --et-table-row-selected-bg: var(--et-accent-soft);
+
+  --et-day-radius: var(--et-radius-full);
+  --et-day-hover-bg: var(--et-theme-lilac);
+  --et-day-range-bg: var(--et-accent-soft);
+
+  --et-link-underline-thickness: 2px;
+  --et-link-underline-offset: 0.22em;
+  --et-link-font-weight: 500;
+
+  --et-separator-color: var(--et-line);
+
+  --et-avatar-bg: light-dark(#ffd6bf, #6a3a2c);
+  --et-avatar-fg: light-dark(#5c2810, #ffe0cf);
+
+  --et-kbd-bg: var(--et-surface);
+  --et-kbd-border: 0 solid transparent;
+  --et-kbd-radius: 8px;
+  --et-kbd-shadow: var(--et-theme-puff-sm), 0 2px 3px -1px var(--et-theme-cast-lilac);
+
+  --et-code-border: 0 solid transparent;
+  --et-code-radius: 20px;
+
+  --et-skeleton-radius: 12px;
+
+  --et-spinner-size: 1.5rem;
+  --et-spinner-thickness: 4px;
+
+  /* An alert is a lump in its tone's pastel. */
+  --et-alert-border-width: 0;
+  --et-alert-radius: 24px;
+  --et-alert-tint: 1;
+  --et-alert-shadow: var(--et-theme-puff), var(--et-theme-lift) var(--et-theme-cast-lilac);
+
+  --et-toast-shadow: var(--et-theme-puff), var(--et-theme-lift-lg) var(--et-theme-cast-lilac);
+  --et-fab-shadow: var(--et-theme-puff), var(--et-theme-lift-hover) var(--et-theme-cast-violet);
+
+  /* Stars of amber clay; the empty ones a pale lilac. */
+  --et-rating-color: light-dark(#b06f00, #f5c04a);
+  --et-rating-empty-color: light-dark(#b9ade6, #6a5590);
+
+  /* Room for a chunky label on one line. */
+  --et-image-cropper-control-min-width: 7.5rem;
+
+  /* A fat pill, lit from above. */
+  /* A pill lit from above. */
+  --et-scrollbar-thumb: light-dark(#b9ade6, #6a5590);
+  --et-scrollbar-thumb-shadow:
+    inset 0 -1px 0 rgb(0 0 0 / 0.16), inset 0 1px 0 rgb(255 255 255 / 0.45);
+}
+
+/* The page: lavender, with two soft blobs of colour in it, as if it were lit. */
+:where([data-et-page]) {
+  background:
+    radial-gradient(ellipse 60% 45% at 0% 0%, light-dark(#ffe6db, #3e1b3e) 0, transparent 70%)
+      no-repeat,
+    radial-gradient(ellipse 55% 45% at 100% 100%, light-dark(#d5f3e6, #1a2a4a) 0, transparent 70%)
+      no-repeat,
+    var(--et-bg);
+}
+
+:where(
+  [data-et-page],
+  [data-et-page] *,
+  [data-empty-tortilla-component-name],
+  [data-empty-tortilla-component-name] *
+)::selection {
+  background: light-dark(#d8ccff, #5a43a8);
+  color: var(--et-fg);
+}
+
+/* Forced colours drop every shadow, and the clay is drawn with nothing else: give the boxes
+   real edges back, in the colours the reader chose. */
+@media (forced-colors: active) {
+  :root,
+  [data-et-scope] {
+    --et-button-border-color: ButtonText;
+    --et-button-primary-border-color: ButtonText;
+    --et-button-danger-border-color: ButtonText;
+    --et-button-soft-border-color: ButtonText;
+    --et-icon-button-border: 1px solid ButtonText;
+    --et-card-border: 1px solid CanvasText;
+    --et-popup-border: 1px solid CanvasText;
+    --et-modal-border: 1px solid CanvasText;
+    --et-alert-border-width: 1px;
+    --et-chip-border: 1px solid CanvasText;
+    --et-kbd-border: 1px solid CanvasText;
+    --et-code-border: 1px solid CanvasText;
+    --et-thumb-border: 1px solid ButtonText;
+    --et-switch-border: 1px solid ButtonText;
+    --et-track-border: 1px solid CanvasText;
+  }
+}

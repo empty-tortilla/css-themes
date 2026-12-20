@@ -1,0 +1,15 @@
+/* The dropzone is a well pressed into the grey, with a dashed hairline round it that turns
+   blue when the pointer is over it. (The shared rule takes the field's fill but not its
+   shadow, and the field's border colour here is transparent: both are said again.) */
+[data-empty-tortilla-component-name='file-upload'] [data-part='dropzone'] {
+  border-color: var(--et-line-strong);
+  box-shadow: var(--et-theme-well);
+
+  &[data-state='default']:hover {
+    border-color: var(--et-accent);
+  }
+  &[data-state='invalid'],
+  &[data-state='invalid']:hover {
+    border-color: var(--et-field-invalid-border-color);
+  }
+}

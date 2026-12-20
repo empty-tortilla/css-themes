@@ -1,0 +1,4 @@
+/* A focused radio glows round its ring, as a button does. */
+[data-empty-tortilla-component-name='radio'] [data-part='input']:focus-visible {
+  box-shadow: var(--et-theme-glow);
+}

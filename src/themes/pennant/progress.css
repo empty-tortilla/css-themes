@@ -1,0 +1,16 @@
+/* A progress bar is a sunken box, the bar inside it glossed over its upper half. */
+[data-empty-tortilla-component-name='progress'] {
+  > [data-part='track'] {
+    padding: 1px;
+    box-shadow: inset 1px 1px 0 var(--et-theme-lo);
+  }
+  > [data-part='track'] > [data-part='bar'] {
+    background: var(--et-theme-gloss), var(--_et-fill);
+  }
+  > [data-part='track'] > [data-part='bar'][data-state='indeterminate'] {
+    background: none;
+  }
+  > [data-part='track'] > [data-part='bar'][data-state='indeterminate']::before {
+    background: var(--et-theme-gloss), var(--_et-fill);
+  }
+}

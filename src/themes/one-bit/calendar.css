@@ -1,0 +1,32 @@
+/* Days: the one under the pointer is inverted, as a row is; days of the months either side
+   are dithered, grey as a disabled thing is; a range is a band ruled above and below. */
+[data-empty-tortilla-component-name='calendar'] {
+  [data-part='day-cell'][data-range] {
+    box-shadow:
+      inset 0 1px 0 var(--et-theme-ink),
+      inset 0 -1px 0 var(--et-theme-ink);
+  }
+  [data-part='day-cell'][data-range][data-preview='true'] {
+    box-shadow:
+      inset 0 1px 0 var(--et-theme-ink),
+      inset 0 -1px 0 var(--et-theme-ink);
+    background: var(--et-theme-paper);
+  }
+  [data-part='day-button'] {
+    &[data-state='default']:hover,
+    &[data-state='focused']:hover {
+      background: var(--et-theme-ink);
+      color: var(--et-theme-paper);
+    }
+    &[data-outside-month='true'] {
+      mask: var(--et-theme-dither-mask);
+    }
+  }
+  &[data-state='readonly'] [data-part='day-button'] {
+    &[data-state='default']:hover,
+    &[data-state='focused']:hover {
+      background: transparent;
+      color: inherit;
+    }
+  }
+}

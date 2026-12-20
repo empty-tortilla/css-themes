@@ -1,0 +1,32 @@
+/* What a bevel alone cannot say: the default button's label is bold, a pressed button's
+   label moves down and right with the press, a disabled one is engraved, and the keyboard's
+   dotted rectangle sits inside the edge. */
+[data-empty-tortilla-component-name='button'] {
+  outline-offset: -4px;
+
+  &[data-state='default']:active > [data-part] {
+    translate: 1px 1px;
+  }
+  &[data-state='disabled'] {
+    opacity: 1;
+    color: var(--et-fg-disabled);
+    text-shadow: 1px 1px 0 var(--et-theme-hilight);
+  }
+}
+
+empty-tortilla-button {
+  &[data-variant='primary'] > [data-empty-tortilla-component-name='button'] {
+    font-weight: var(--et-weight-bold);
+  }
+  /* Soft: a toolbar's button, with one line of edge instead of two. */
+  &[data-variant='soft'] > [data-empty-tortilla-component-name='button'] {
+    --_et-shadow: var(--et-theme-thin-raised);
+    --_et-hover-shadow: var(--et-theme-thin-raised);
+    --_et-active-shadow: var(--et-theme-thin-sunken);
+  }
+  /* Ghost: flat until the pointer is over it, as a toolbar's were by 1998. */
+  &[data-variant='ghost'] > [data-empty-tortilla-component-name='button'] {
+    --_et-hover-shadow: var(--et-theme-thin-raised);
+    --_et-active-shadow: var(--et-theme-thin-sunken);
+  }
+}

@@ -1,0 +1,12 @@
+/* The trigger is a button: pressed or held open, its tube dims to a tint and its label goes
+   back to its own colour (as button.css has it). */
+[data-empty-tortilla-component-name='dropdown-menu']
+  > empty-tortilla-popover
+  > [data-empty-tortilla-component-name='popover']
+  > [data-part='trigger']
+  > [data-part='trigger-button'] {
+  &:active:not(:disabled),
+  &[data-state='open'] {
+    color: var(--_et-fg);
+  }
+}

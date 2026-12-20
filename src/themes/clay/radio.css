@@ -1,0 +1,25 @@
+/* An empty radio is a round dent; a chosen one a puffed violet ball with a white ball in it. */
+[data-empty-tortilla-component-name='radio'] [data-part='input'] {
+  transition:
+    background-color var(--et-duration-fast) var(--et-ease),
+    border-color var(--et-duration-fast) var(--et-ease),
+    box-shadow var(--et-duration-fast) var(--et-ease),
+    scale var(--et-duration) var(--et-ease-spring);
+
+  &::before {
+    background: var(--et-theme-ball);
+    box-shadow: 0 1px 2px rgb(30 10 80 / 0.45);
+
+    @media (forced-colors: active) {
+      background: CanvasText;
+    }
+  }
+  &:checked {
+    box-shadow:
+      var(--et-theme-puff-sm),
+      var(--et-theme-lift-sm) var(--et-theme-cast-violet);
+  }
+  &:active:not(:disabled) {
+    scale: 1.12 0.88;
+  }
+}

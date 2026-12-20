@@ -1,0 +1,13 @@
+/* The countdown runs down in steps, as a screen that redraws would draw it. On a toast whose
+   alert is inverted (alert.css) it is drawn in paper. */
+[data-empty-tortilla-component-name='toast'] {
+  > [data-part='progress-bar'] {
+    animation-timing-function: steps(12, end);
+  }
+  &:has(
+    > empty-tortilla-alert:not([data-tone]) > [data-variant='error'],
+    > empty-tortilla-alert[data-tone='danger']
+  ) {
+    --_et-tone: var(--et-theme-paper);
+  }
+}

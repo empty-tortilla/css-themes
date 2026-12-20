@@ -1,0 +1,4 @@
+/* A pad to sign on is a box, not a pill: a textarea's 18px corners (text-field.css). */
+[data-empty-tortilla-component-name='signature-pad'] [data-part='canvas'] {
+  border-radius: 18px;
+}

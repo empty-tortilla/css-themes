@@ -1,0 +1,28 @@
+/* A card is a group box: a rounded hairline on the face, its title in blue standing on the
+   line at the top, in a gap cut out of it. The header is only as wide as what it holds, and
+   lifted by half its first line; its fill is the card's, so the line stops either side of
+   it. What a header holds beside its title (a badge, a second line) comes with it. */
+[data-empty-tortilla-component-name='card'] {
+  > [data-part='header'] {
+    --_et-lift: calc(var(--et-text-sm) * var(--et-leading-tight) / 2 + 1px);
+
+    align-self: flex-start;
+    max-inline-size: calc(100% - var(--et-space-4));
+    margin-block: calc(var(--_et-lift) * -1) 0;
+    margin-inline: calc(var(--et-card-padding) - 0.25rem) 0;
+    padding: 0 0.25rem;
+    background: var(--et-card-bg);
+    color: var(--et-accent-fg);
+    font-family: var(--et-font);
+    font-size: var(--et-text-sm);
+    font-weight: var(--et-weight-normal);
+
+    p {
+      color: var(--et-fg-muted);
+    }
+  }
+  /* The lift is taken back from the body, so the box keeps its own room above the text. */
+  > [data-part='header'] + [data-part='body'] {
+    padding-block-start: calc(var(--et-card-padding) - var(--et-space-1));
+  }
+}

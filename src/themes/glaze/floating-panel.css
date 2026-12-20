@@ -1,0 +1,32 @@
+/* A floating panel is a window like a dialog (dialog.css draws its glass and its pane): its
+   bar is the caption on the glass, with no line of its own, and the strips of buttons at
+   its foot are the grey one a window's buttons stand on. */
+[data-empty-tortilla-component-name='floating-panel']
+  > empty-tortilla-dialog
+  > [data-empty-tortilla-component-name='dialog']
+  > [data-part='overlay']
+  > [data-part='panel'] {
+  padding: var(--_et-caption) var(--_et-frame) var(--_et-frame);
+
+  /* The bar is the caption: with one, the pane starts under it. */
+  &:has(
+    > empty-tortilla-focus-trap
+      > [data-empty-tortilla-component-name='focus-trap']
+      > [data-part='header']:not([hidden])
+  ) {
+    padding-block-start: 0;
+  }
+
+  > empty-tortilla-focus-trap > [data-empty-tortilla-component-name='focus-trap'] {
+    > [data-part='header'] {
+      padding: 0 0 0 0.125rem;
+      border-block-end: 0;
+    }
+    > [data-part='footer'],
+    > div:not([data-part]) > [data-part='step-controls'] {
+      margin: 0;
+      border-block-start-color: var(--et-theme-command-line);
+      background: var(--et-theme-command);
+    }
+  }
+}

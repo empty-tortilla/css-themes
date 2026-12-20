@@ -1,0 +1,15 @@
+/* The current event is a band of ink, not a tint: what is written on it is in the ink's
+   opposite (a tone's text colour is drawn for the paper, and would sink into the band), and
+   its marker gets a ring of that colour, since a black dot or badge would sink too. */
+[data-empty-tortilla-component-name='timeline-item'] > [data-part='item'][data-state='selected'] {
+  color: var(--et-item-selected-fg);
+
+  > [data-part='content'] > [data-part='label'],
+  > [data-part='content'] > [slot='time'] {
+    color: inherit;
+  }
+  > [data-part='marker']:not(:empty),
+  > [data-part='marker']:empty::before {
+    box-shadow: 0 0 0 2px var(--et-item-selected-fg);
+  }
+}

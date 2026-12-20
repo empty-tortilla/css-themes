@@ -1,0 +1,5 @@
+/* Sections hang between rules, as a card does: 4px above the first, a hairline under the
+   last, and no sides. */
+[data-empty-tortilla-component-name='accordion'] {
+  border-width: 4px 0 1px;
+}

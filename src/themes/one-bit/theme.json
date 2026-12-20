@@ -1,0 +1,13 @@
+{
+  "name": "One-Bit",
+  "summary": "Ink and paper only: dithers for grey, pinstriped title bars, round-cornered buttons with a thick default ring, and every selection inverted.",
+  "inspiredBy": "A black-and-white desktop of the 1980s",
+  "group": "Desktops",
+  "tags": ["retro", "monochrome", "pixel", "dithered"],
+  "fonts": ["https://fonts.googleapis.com/css2?family=Jersey+10&display=swap"],
+  "fontNote": "Jersey 10, a pixel face and an open stand-in for the original's own typeface, under the SIL Open Font License.",
+  "order": 203,
+  "contrastNotes": {
+    "check-checked-bg on bg": "A checked box stays paper inside its one-pixel ink frame (21:1 on the page); what says it is checked is the X, ink on paper."
+  }
+}

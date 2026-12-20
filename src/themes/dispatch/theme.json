@@ -1,0 +1,12 @@
+{
+  "name": "Dispatch",
+  "summary": "Black and white at forty-eight pixels: grey-filled fields, black primary buttons, a five-pixel black tab bar, colour only for status.",
+  "inspiredBy": "A ride-hailing company's design system",
+  "group": "Design systems",
+  "tags": ["monochrome", "big", "bold"],
+  "fonts": [
+    "https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap"
+  ],
+  "fontNote": "Inter, an open stand-in for the original's own typeface, under the SIL Open Font License.",
+  "order": 110
+}

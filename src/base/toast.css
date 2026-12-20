@@ -1,0 +1,148 @@
+/* Toast: one notification in the stack a toast provider shows. It is an alert (the box, the
+   tone, the icon, the title, the description and the dismiss button are all alert.css's) with
+   what a notification that comes and goes adds: a shadow, since it floats; an action; and a
+   bar that runs down while the provider counts to its dismissal.
+
+     [toast]                          data-state="entering | visible | leaving",
+                                      data-variant, `data-paused` while the countdown is held
+       alert
+         … [data-part="actions"] > button[data-part="action-button"]   with `action-label`
+       [data-part="progress-bar"]     only while the toast dismisses itself (`duration` > 0)
+
+   `entering` lasts two frames and `leaving` 300ms before the provider removes the toast, so
+   both are states to travel from and to, not animations. Where the stack stands, and from
+   which side a toast comes in, is the provider's to say.
+
+   A toast is not tinted as an alert on the page may be (`--et-alert-tint`): it floats, on
+   whatever is under it. A theme that wants it tinted says so for toasts alone:
+     --et-toast-tint   0 to 1 (0): the alert's tint, in a toast */
+empty-tortilla-toast {
+  display: block;
+  inline-size: var(--et-toast-width, 22rem);
+  /* Never wider than what holds it, nor than the window: a stack of toasts is as wide as
+     its toasts, so the first alone would not stop it. */
+  max-inline-size: min(100%, calc(100vw - var(--et-space-8)));
+}
+
+[data-empty-tortilla-component-name='toast'] {
+  /* The variant's colour, for the countdown. */
+  --_et-tone: var(--et-info);
+
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--et-alert-radius);
+  box-shadow: var(--et-toast-shadow, var(--et-shadow));
+  transition:
+    opacity var(--et-duration) var(--et-ease-out),
+    translate var(--et-duration) var(--et-ease-out),
+    scale var(--et-duration) var(--et-ease-out);
+
+  &[data-variant='success'] {
+    --_et-tone: var(--et-success);
+  }
+  &[data-variant='warning'] {
+    --_et-tone: var(--et-warning);
+  }
+  &[data-variant='error'] {
+    --_et-tone: var(--et-danger);
+  }
+  &[data-state='entering'] {
+    opacity: 0;
+    translate: 0 var(--et-space-2);
+  }
+  &[data-state='leaving'] {
+    opacity: 0;
+    scale: 0.97;
+  }
+
+  /* The toast casts the shadow; the alert in it is only the box, untinted. */
+  > empty-tortilla-alert > [data-empty-tortilla-component-name='alert'] {
+    --et-alert-tint: var(--et-toast-tint, 0);
+
+    box-shadow: none;
+
+    /* The action: a small button, the quiet one. */
+    > [data-part='actions'] > [data-part='action-button'] {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--et-control-gap);
+      min-block-size: var(--et-control-height-sm);
+      margin: 0;
+      padding: 0 var(--et-control-padding-sm);
+      border-width: var(--et-button-border-width);
+      border-style: var(--et-button-border-style);
+      border-color: var(--et-button-border-color);
+      border-radius: var(--et-button-radius);
+      background: var(--et-button-bg);
+      box-shadow: var(--et-button-shadow);
+      color: var(--et-button-fg);
+      font: inherit;
+      font-family: var(--et-button-font, inherit);
+      font-size: var(--et-text-xs);
+      font-weight: var(--et-button-font-weight);
+      line-height: var(--et-leading-tight);
+      letter-spacing: var(--et-button-tracking);
+      text-transform: var(--et-button-transform);
+      white-space: nowrap;
+      cursor: pointer;
+      transition:
+        background-color var(--et-duration-fast) var(--et-ease),
+        border-color var(--et-duration-fast) var(--et-ease),
+        color var(--et-duration-fast) var(--et-ease),
+        box-shadow var(--et-duration-fast) var(--et-ease);
+
+      &:hover {
+        border-color: var(--et-button-hover-border-color);
+        background: var(--et-button-hover-bg);
+        box-shadow: var(--et-button-hover-shadow);
+        color: var(--et-button-hover-fg);
+      }
+      &:active {
+        background: var(--et-button-active-bg);
+        box-shadow: var(--et-button-active-shadow);
+        color: var(--et-button-active-fg, var(--et-button-hover-fg));
+      }
+    }
+  }
+
+  /* The countdown: a line along the bottom edge that runs down to nothing. It is the
+     provider's timer drawn, so its length is the component's own
+     (`--empty-tortilla-toast-duration`, written inline), not one of the contract's
+     durations, and it stops while the provider holds the timer. */
+  > [data-part='progress-bar'] {
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline-start: 0;
+    inline-size: 100%;
+    block-size: var(--et-toast-progress-size, 0.1875rem);
+    background: var(--_et-tone);
+    animation: et-toast-countdown var(--empty-tortilla-toast-duration) linear forwards;
+
+    /* Forced colours keep no fill: the line in the text's colour. */
+    @media (forced-colors: active) {
+      background: CanvasText;
+    }
+  }
+  &[data-paused] > [data-part='progress-bar'] {
+    animation-play-state: paused;
+  }
+  /* With animations off the line would stand still and say nothing. */
+  &[data-no-animation] > [data-part='progress-bar'] {
+    display: none;
+  }
+}
+
+/* It has to keep moving to mean anything: for a reader who asked for less motion it moves
+   in a few steps instead of gliding. */
+@media (prefers-reduced-motion: reduce) {
+  [data-empty-tortilla-component-name='toast'] > [data-part='progress-bar'] {
+    animation-timing-function: steps(5, end);
+  }
+}
+
+@keyframes et-toast-countdown {
+  to {
+    inline-size: 0;
+  }
+}

@@ -1,0 +1,68 @@
+/* Descriptions: a list of terms, each with its value (the details of an order, of an
+   account). A real <dl>; each pair is a <div data-part="item"> holding a <dt data-part="term">
+   and a <dd data-part="description">.
+
+   `data-orientation` on the <dl>:
+     vertical     (default) the term, small, above its value
+     horizontal   the term in a column of its own, the value beside it
+
+   With `layout="grid"` the component writes `display`, the columns and the gap inline; they
+   win over the ones here, which are for the default (`layout="none"`): one column of pairs.
+
+   A term reads `--et-descriptions-term-fg`, `-font-size`, `-font-weight`, `-tracking` and
+   `-transform`. Beside its value it is set at the value's size and weight, unless a theme
+   sizes or weighs its terms: then they keep that size in both layouts (a caps transform
+   would otherwise make large capitals of them). */
+empty-tortilla-descriptions {
+  display: block;
+  min-inline-size: 0;
+}
+
+[data-empty-tortilla-component-name='descriptions'] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--et-descriptions-gap, var(--et-space-3)) var(--et-space-6);
+  margin: 0;
+  padding: 0;
+  font-size: var(--et-font-size);
+  line-height: var(--et-leading);
+
+  > [data-part='item'] {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--et-space-1) / 2);
+    min-inline-size: 0;
+  }
+  > [data-part='item'] > [data-part='term'] {
+    margin: 0;
+    color: var(--et-descriptions-term-fg, var(--et-fg-subtle));
+    font-size: var(--et-descriptions-term-font-size, var(--et-text-xs));
+    font-weight: var(--et-descriptions-term-font-weight, var(--et-weight-medium));
+    letter-spacing: var(--et-descriptions-term-tracking, var(--et-tracking));
+    text-transform: var(--et-descriptions-term-transform, none);
+  }
+  > [data-part='item'] > [data-part='description'] {
+    min-inline-size: 0;
+    margin: 0;
+    /* An address, an id, an email: it breaks rather than push the list wider. */
+    overflow-wrap: anywhere;
+  }
+
+  /* Side by side: every term takes the same column, so the values line up down the list. */
+  &[data-orientation='horizontal'] {
+    row-gap: var(--et-descriptions-gap, var(--et-space-2));
+
+    > [data-part='item'] {
+      display: grid;
+      grid-template-columns:
+        minmax(0, min(var(--et-descriptions-term-width, 9rem), 40%))
+        minmax(0, 1fr);
+      align-items: baseline;
+      gap: var(--et-space-4);
+    }
+    > [data-part='item'] > [data-part='term'] {
+      font-size: var(--et-descriptions-term-font-size, inherit);
+      font-weight: var(--et-descriptions-term-font-weight, var(--et-weight-normal));
+    }
+  }
+}

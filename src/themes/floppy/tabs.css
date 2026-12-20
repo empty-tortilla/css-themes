@@ -1,0 +1,27 @@
+/* Tabs are a row of buttons: each one raised, the chosen one held down in the chosen pen.
+   The row keeps a pixel's room for the black edge the buttons throw, which it would clip.
+   The keyboard's ring is drawn inside the button in the colour of its words, so it shows on
+   the chosen pen as well as on the screen's. */
+[data-empty-tortilla-component-name='tabs'] {
+  > [data-part='list'] {
+    padding-block-end: 2px;
+    padding-inline-end: 1px;
+  }
+  > [data-part='list'] [data-part='tab'] {
+    background: var(--et-theme-back);
+    box-shadow: var(--et-theme-raised);
+
+    &[data-state='selected'] {
+      background: var(--et-tab-selected-bg);
+      box-shadow: var(--et-tab-selected-shadow);
+    }
+    &[data-state='disabled'] {
+      opacity: 1;
+      color: var(--et-fg-disabled);
+    }
+    &:focus-visible {
+      outline-color: currentColor;
+      outline-offset: -5px;
+    }
+  }
+}

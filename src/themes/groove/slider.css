@@ -1,0 +1,69 @@
+/* A mixing desk's fader. The track is a slot cut into the panel; the thumb is a cap narrower
+   than it is tall, standing on its ledge, with an index line across it where the value is
+   read. The cap stays the native thumb's width for the travel's sake: only what is painted
+   is narrower, centred on the same point. */
+[data-empty-tortilla-component-name='slider'] {
+  --_et-cap: calc(var(--_et-thumb) * 0.62);
+  --_et-index: light-dark(#3c3836, #282828);
+
+  > [data-part='control'] > [data-part='track']::before {
+    box-shadow: var(--et-theme-recess);
+  }
+
+  > [data-part='control'] > [data-part='track'] > [data-part='thumb'] {
+    inline-size: var(--_et-cap);
+    margin-inline-start: calc(var(--_et-cap) / -2);
+    background:
+      linear-gradient(var(--_et-index), var(--_et-index)) center / 2px 55% no-repeat,
+      var(--et-thumb-bg);
+  }
+  &[data-state='default'] > [data-part='control']:hover > [data-part='track'] {
+    > [data-part='thumb']:not([data-thumb]),
+    > [data-part='thumb'][data-active='true'] {
+      background:
+        linear-gradient(var(--_et-index), var(--_et-index)) center / 2px 55% no-repeat,
+        var(--et-theme-key-hover);
+    }
+  }
+
+  /* Upright, the cap lies across the slot, and its line with it. */
+  &[data-orientation='vertical']
+    > [data-part='control']
+    > [data-part='track']
+    > [data-part='thumb'] {
+    inline-size: var(--_et-thumb);
+    block-size: var(--_et-cap);
+    margin-block-end: calc(var(--_et-cap) / -2);
+    margin-inline-start: 0;
+    background:
+      linear-gradient(var(--_et-index), var(--_et-index)) center / 55% 2px no-repeat,
+      var(--et-thumb-bg);
+  }
+  &[data-orientation='vertical'][data-state='default']
+    > [data-part='control']:hover
+    > [data-part='track'] {
+    > [data-part='thumb']:not([data-thumb]),
+    > [data-part='thumb'][data-active='true'] {
+      background:
+        linear-gradient(var(--_et-index), var(--_et-index)) center / 55% 2px no-repeat,
+        var(--et-theme-key-hover);
+    }
+  }
+}
+
+/* The colour picker's strips are sliders too, but their thumb is a ring over a colour and the
+   strip is the track: no slot cut under it, no fader cap on it. */
+[data-empty-tortilla-component-name='color-picker'] [data-empty-tortilla-component-name='slider'] {
+  > [data-part='control'] > [data-part='track']::before {
+    box-shadow: none;
+  }
+  > [data-part='control'] > [data-part='track'] > [data-part='thumb'],
+  &[data-state='default']
+    > [data-part='control']:hover
+    > [data-part='track']
+    > [data-part='thumb'] {
+    inline-size: var(--_et-thumb);
+    margin-inline-start: 0;
+    background: var(--et-thumb-bg);
+  }
+}

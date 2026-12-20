@@ -1,0 +1,191 @@
+/* Mention: a <textarea> (or, with `multiline` off, an <input>) in which typing a trigger
+   character ("@") opens a list of people or things to insert. It is drawn through a field
+   (label, helper, error); the `input-wrapper` is the box the eye reads as the field, and it
+   wears the border and the focus ring, as a text field's does.
+
+   The list is a popover (its panel is `fixed`, placed at the caret, or under the field when
+   the caret cannot be measured) around a `listbox` part, which holds a listbox and, when
+   nothing matches and there is an `emptyText`, the `empty` part. The rows are the listbox's
+   own `[data-part='option']`, each with an `option-label` and an `option-description`, or
+   with whatever the page projects into it. Their stylesheets are theirs; what is here is the
+   box you type in and what the list does differently inside it.
+
+   The list has no selection: `aria-selected` is the keyboard's cursor.
+
+     --et-mention-list-width    the panel
+     --et-mention-list-height   the most the list grows to before it scrolls */
+empty-tortilla-mention {
+  display: block;
+  min-inline-size: 0;
+}
+
+[data-empty-tortilla-component-name='mention'] {
+  min-inline-size: 0;
+
+  /* ── The field box ──────────────────────────────────────────────────────────────────── */
+  [data-part='input-wrapper'] {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-block-size: var(--et-field-height);
+    border-width: var(--et-field-border-width);
+    border-style: var(--et-field-border-style);
+    border-color: var(--et-field-border-color);
+    border-radius: var(--et-field-radius);
+    background: var(--et-field-bg);
+    box-shadow: var(--et-field-shadow);
+    color: var(--et-field-fg);
+    transition:
+      background-color var(--et-duration-fast) var(--et-ease),
+      border-color var(--et-duration-fast) var(--et-ease),
+      box-shadow var(--et-duration-fast) var(--et-ease);
+
+    &[data-state='default']:hover,
+    &[data-state='focused']:hover,
+    &[data-state='invalid']:hover {
+      border-color: var(--et-field-hover-border-color);
+      background: var(--et-field-hover-bg);
+    }
+    &:focus-within {
+      border-color: var(--et-field-focus-border-color);
+      background: var(--et-field-focus-bg);
+      box-shadow: var(--et-field-focus-shadow);
+      outline: var(--et-field-focus-outline);
+      outline-offset: var(--et-field-focus-outline-offset);
+    }
+    &[data-state='invalid'],
+    &[data-state='invalid']:hover {
+      border-color: var(--et-field-invalid-border-color);
+    }
+    &[data-state='readonly'] {
+      background: var(--et-field-readonly-bg);
+    }
+    &[data-state='disabled'] {
+      opacity: var(--et-disabled-opacity);
+      cursor: not-allowed;
+    }
+  }
+
+  [data-part='input-wrapper'] > [data-part='input'] {
+    flex: 1;
+    align-self: stretch;
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0 var(--et-field-padding);
+    border: 0;
+    border-radius: inherit;
+    /* The wrapper wears the ring; forced-colors mode still shows this one. */
+    outline: 2px solid transparent;
+    outline-offset: -2px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: var(--et-control-font-size);
+    line-height: var(--et-leading-tight);
+    letter-spacing: inherit;
+
+    &::placeholder {
+      color: var(--et-field-placeholder);
+      opacity: 1;
+    }
+    &:disabled {
+      cursor: not-allowed;
+    }
+  }
+  /* The height is the textarea's own: `rows`, then whatever the reader drags it to. */
+  [data-part='input-wrapper'] > textarea[data-part='input'] {
+    min-block-size: calc(var(--et-field-height) * 2);
+    padding-block: var(--et-space-2);
+    line-height: var(--et-leading);
+    resize: vertical;
+  }
+
+  /* ── The list ───────────────────────────────────────────────────────────────────────────
+     The popover's tag takes no room in the box: its panel is placed at the caret. */
+  [data-part='input-wrapper'] > empty-tortilla-popover {
+    position: absolute;
+
+    /* The list fills the panel and scrolls in it. */
+    > [data-empty-tortilla-component-name='popover'] > [data-part='panel'] {
+      inline-size: var(--et-mention-list-width, 16rem);
+      max-inline-size: calc(100vw - 2rem);
+      padding: 0;
+      overflow: hidden;
+    }
+    /* Nothing matches: the component hides the listbox, whose tag has a `display` of its
+       own. */
+    [data-part='listbox'] > empty-tortilla-listbox[hidden] {
+      display: none;
+    }
+    [data-part='listbox'] [data-empty-tortilla-component-name='listbox'] {
+      max-block-size: var(--et-mention-list-height, 14rem);
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+    }
+    /* A row. `aria-selected` is the keyboard's cursor here, so it is painted as the active
+       item, and no row ends with a tick. */
+    [data-part='listbox'] [data-part='option'] {
+      &::after {
+        display: none;
+      }
+      &[aria-selected='true'],
+      &[aria-selected='true']:hover {
+        border-color: var(--et-item-active-border-color);
+        background: var(--et-item-active-bg);
+        color: var(--et-item-active-fg);
+        font-weight: inherit;
+      }
+      /* Forced colours drop the fill, and the list has no focus ring (the caret stays in the
+         text): the cursor is painted in the system's selection colours. */
+      @media (forced-colors: active) {
+        &[aria-selected='true'] {
+          background: Highlight;
+          color: HighlightText;
+          forced-color-adjust: none;
+        }
+        &[aria-selected='true'] > [data-part='option-description'] {
+          color: inherit;
+        }
+      }
+      > [data-part='option-label'] {
+        min-inline-size: 0;
+      }
+      /* A handle, a role: quieter, at the end of the row, cut short before the name is. */
+      > [data-part='option-description'] {
+        min-inline-size: 0;
+        margin-inline-start: auto;
+        overflow: hidden;
+        color: var(--et-fg-subtle);
+        font-size: var(--et-text-xs);
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      /* On the filled row (the cursor, the pointer's), in the colour a theme with strong fills
+         gives it (`--et-item-filled-subtle-fg`). */
+      &:where(:hover, [aria-selected='true']) > [data-part='option-description'] {
+        color: var(--et-item-filled-subtle-fg, var(--et-fg-subtle));
+      }
+      &[aria-disabled='true'] > [data-part='option-description'] {
+        color: inherit;
+      }
+      /* What the page projects into a row (an avatar and a name, say): on one line, on the
+         row's centre line. */
+      > [aria-hidden='true'],
+      > [aria-hidden='true'] > [slot] {
+        display: flex;
+        flex: 1;
+        align-items: center;
+        gap: var(--et-item-gap);
+        min-inline-size: 0;
+      }
+    }
+    /* One quiet line, lined up with the rows' text. */
+    [data-part='listbox'] > [data-part='empty'] {
+      padding: var(--et-space-3) calc(var(--et-popup-padding) + var(--et-item-padding));
+      color: var(--et-fg-subtle);
+      font-size: var(--et-item-font-size);
+      line-height: var(--et-leading-tight);
+    }
+  }
+}

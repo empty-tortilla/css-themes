@@ -1,0 +1,36 @@
+/* A floating panel is a small window: its bar is a band of the layer's grey with the title
+   in semibold body type and a 40-pixel close square flush at its end, and its actions are
+   its floor, edge to edge as a modal's, at the ordinary button height. */
+[data-empty-tortilla-component-name='floating-panel']
+  > empty-tortilla-dialog
+  > [data-empty-tortilla-component-name='dialog']
+  > [data-part='overlay']
+  > [data-part='panel']
+  > empty-tortilla-focus-trap
+  > [data-empty-tortilla-component-name='focus-trap'] {
+  > [data-part='header'] {
+    min-block-size: 2.5rem;
+    padding-block: 0;
+    padding-inline-end: 0;
+
+    > [data-part='title'] {
+      font-family: var(--et-font);
+      font-size: var(--et-text-sm);
+      font-weight: var(--et-weight-bold);
+      letter-spacing: var(--et-tracking);
+    }
+    > [data-part='close-button'] {
+      --et-icon-button-size: 2.5rem;
+    }
+  }
+  > [data-part='footer'] {
+    padding: 0;
+    border-block-start: 0;
+
+    > empty-tortilla-button > [data-empty-tortilla-component-name='button'] {
+      align-items: center;
+      min-block-size: var(--et-control-height);
+      padding-block: 0;
+    }
+  }
+}

@@ -1,0 +1,21 @@
+/* Days are round. Under the pointer a day is ringed in ink rather than filled; today has a
+   grey ring of its own (from the properties), and a picked day is an ink disc. */
+[data-empty-tortilla-component-name='calendar'] [data-part='day-button'] {
+  transition:
+    background-color var(--et-duration-fast) var(--et-ease),
+    border-color var(--et-duration-fast) var(--et-ease),
+    color var(--et-duration-fast) var(--et-ease);
+
+  &[data-state='default']:hover,
+  &[data-state='focused']:hover,
+  &[data-state='in-range']:hover {
+    border-color: var(--et-theme-ink);
+    background: transparent;
+  }
+}
+[data-empty-tortilla-component-name='calendar'][data-state='readonly']
+  [data-part='day-button']:is([data-state='default'], [data-state='focused']):not(
+    [data-today='true']
+  ):hover {
+  border-color: transparent;
+}

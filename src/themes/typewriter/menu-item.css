@@ -1,0 +1,7 @@
+/* An item that is out of use is struck through, as well as greyed. */
+[data-empty-tortilla-component-name='menu-item'] {
+  &[aria-disabled='true'],
+  &[aria-disabled='true']:hover {
+    text-decoration: line-through;
+  }
+}

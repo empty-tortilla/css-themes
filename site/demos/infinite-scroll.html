@@ -1,0 +1,83 @@
+<section class="demo-section">
+  <h2 class="demo-title">More to come, a page on its way, the end of the list</h2>
+  <div class="demo-grid">
+    <empty-tortilla-infinite-scroll manual load-more-label="Show older orders">
+      <ol class="demo-stack" style="margin: 0; padding: 0; list-style: none">
+        <li>
+          <strong>Order 2048</strong>
+          <p class="demo-text">Table 7 · two tacos al pastor, one horchata</p>
+        </li>
+        <li>
+          <strong>Order 2047</strong>
+          <p class="demo-text">To take away · three quesadillas</p>
+        </li>
+        <li>
+          <strong>Order 2046</strong>
+          <p class="demo-text">Table 2 · churros for four</p>
+        </li>
+      </ol>
+    </empty-tortilla-infinite-scroll>
+
+    <empty-tortilla-infinite-scroll manual loading load-more-label="Show older orders">
+      <ol class="demo-stack" style="margin: 0; padding: 0; list-style: none">
+        <li>
+          <strong>Order 2045</strong>
+          <p class="demo-text">Delivery · Calle Luna 14</p>
+        </li>
+        <li>
+          <strong>Order 2044</strong>
+          <p class="demo-text">Table 5 · the tasting menu</p>
+        </li>
+        <li>
+          <strong>Order 2043</strong>
+          <p class="demo-text">Table 1 · two aguas frescas</p>
+        </li>
+      </ol>
+    </empty-tortilla-infinite-scroll>
+
+    <empty-tortilla-infinite-scroll manual done end-label="That is every order of today">
+      <ol class="demo-stack" style="margin: 0; padding: 0; list-style: none">
+        <li>
+          <strong>Order 2003</strong>
+          <p class="demo-text">Table 4 · huevos rancheros</p>
+        </li>
+        <li>
+          <strong>Order 2002</strong>
+          <p class="demo-text">To take away · two coffees</p>
+        </li>
+        <li>
+          <strong>Order 2001</strong>
+          <p class="demo-text">The first of the day</p>
+        </li>
+      </ol>
+    </empty-tortilla-infinite-scroll>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Words of the page's own while loading and at the end, and sizes</h2>
+  <div class="demo-grid">
+    <empty-tortilla-infinite-scroll manual loading>
+      <span slot="loading">Fetching last week's orders…</span>
+      <div class="demo-box">Orders</div>
+    </empty-tortilla-infinite-scroll>
+
+    <empty-tortilla-infinite-scroll manual done>
+      <span slot="end">You have reached the day we opened.</span>
+      <div class="demo-box">Orders</div>
+    </empty-tortilla-infinite-scroll>
+
+    <div class="demo-stack">
+      <empty-tortilla-infinite-scroll
+        manual
+        data-size="sm"
+        load-more-label="Small"
+      ></empty-tortilla-infinite-scroll>
+      <empty-tortilla-infinite-scroll
+        manual
+        data-size="lg"
+        load-more-label="Large"
+      ></empty-tortilla-infinite-scroll>
+    </div>
+  </div>
+</section>

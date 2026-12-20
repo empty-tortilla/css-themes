@@ -1,0 +1,39 @@
+/* The thumb is a narrow upright tab, not a disc: a small pillow with a green foot that
+   turns orange under the pointer (the hover shadow, theme.css). A fader's lies on its
+   side. */
+[data-empty-tortilla-component-name='slider'] {
+  > [data-part='control'] > [data-part='track'] > [data-part='thumb'] {
+    inline-size: calc(var(--_et-thumb) * 0.52);
+    margin-inline-start: calc(var(--_et-thumb) * -0.26);
+  }
+  &[data-orientation='vertical']
+    > [data-part='control']
+    > [data-part='track']
+    > [data-part='thumb'] {
+    inline-size: var(--_et-thumb);
+    block-size: calc(var(--_et-thumb) * 0.52);
+    inset-inline-start: calc(50% - var(--_et-thumb) / 2);
+    margin-block-end: calc(var(--_et-thumb) * -0.26);
+    margin-inline-start: 0;
+  }
+  /* The groove is sunk into the face. */
+  > [data-part='control'] > [data-part='track']::before {
+    box-shadow: inset 1px 1px 0 light-dark(rgb(0 0 0 / 0.12), rgb(0 0 0 / 0.5));
+  }
+}
+
+/* The colour picker's strips are sliders too, but the strip is the track and the thumb is a
+   ring over the colour: no groove under the strip, and the ring as wide as it is tall. */
+[data-empty-tortilla-component-name='color-picker']
+  :is([data-part='hue-slider'], [data-part='alpha-slider'])
+  > empty-tortilla-slider
+  > [data-empty-tortilla-component-name='slider']
+  > [data-part='control']
+  > [data-part='track'] {
+  &::before {
+    box-shadow: none;
+  }
+  > [data-part='thumb'] {
+    inline-size: var(--_et-thumb);
+  }
+}

@@ -1,0 +1,17 @@
+/* A ledger: the column heads in slab capitals over a double rule, and a single one over the
+   totals. */
+[data-empty-tortilla-component-name='data-table-primitive']
+  > [data-part='wrapper']
+  > [data-part='table'] {
+  > thead > tr > th,
+  > thead > tr > td {
+    border-block-end: 4px double var(--et-line-strong);
+    font-family: var(--et-font-heading);
+    font-size: var(--et-text-sm);
+    font-weight: var(--et-weight-bold);
+  }
+  > tfoot > tr > td,
+  > tfoot > tr > th {
+    border-block-start: 2px solid var(--et-line-strong);
+  }
+}

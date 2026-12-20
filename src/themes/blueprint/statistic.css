@@ -1,0 +1,10 @@
+/* A figure is a value: the text's mono, not the lettering, which is for its name. */
+[data-empty-tortilla-component-name='statistic'] {
+  > [data-part='label'] {
+    font-family: var(--et-theme-hand);
+  }
+  > [data-part='value'] {
+    font-family: var(--et-font-mono);
+    letter-spacing: 0;
+  }
+}

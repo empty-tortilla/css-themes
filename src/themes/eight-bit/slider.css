@@ -1,0 +1,31 @@
+/* The track is a framed slot, the fill runs inside the frame, and the thumb is a framed block
+   with a pixel of shade. Nothing grows under the pointer: pixels do not scale. */
+[data-empty-tortilla-component-name='slider'] {
+  --et-slider-thumb-active-scale: 1;
+  --et-slider-thumb-hover-shadow: var(--et-theme-shade), var(--et-theme-frame);
+
+  > [data-part='control'] > [data-part='track']::before {
+    box-shadow: var(--et-theme-frame);
+  }
+  > [data-part='control'] > [data-part='track'] > [data-part='thumb'] {
+    box-shadow:
+      inset -4px -4px 0 0 rgb(0 0 0 / 0.32),
+      var(--et-theme-frame);
+  }
+}
+
+/* The colour picker's strips are sliders too, but the strip is the track and the thumb is a
+   ring over the colour: no frame round either, under the pointer or not. */
+[data-empty-tortilla-component-name='color-picker']
+  :is([data-part='hue-slider'], [data-part='alpha-slider'])
+  > empty-tortilla-slider
+  > [data-empty-tortilla-component-name='slider'] {
+  --et-slider-thumb-hover-shadow: inherit;
+
+  > [data-part='control'] > [data-part='track']::before {
+    box-shadow: none;
+  }
+  > [data-part='control'] > [data-part='track'] > [data-part='thumb'] {
+    box-shadow: var(--et-thumb-shadow);
+  }
+}

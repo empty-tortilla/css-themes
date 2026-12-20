@@ -1,0 +1,41 @@
+<section class="demo-section">
+  <h2 class="demo-title">
+    A command: its label, a description, a shortcut. Press the button to see them
+  </h2>
+  <div class="demo-row">
+    <empty-tortilla-command-palette
+      label="Order 2048"
+      placeholder="What to do with order 2048"
+      shortcut=""
+    >
+      <empty-tortilla-button slot="trigger" label="Order 2048"></empty-tortilla-button>
+      <empty-tortilla-command-palette-item value="edit">
+        Edit the order
+        <kbd slot="shortcut">⌘E</kbd>
+      </empty-tortilla-command-palette-item>
+      <empty-tortilla-command-palette-item
+        value="duplicate"
+        description="A new order with the same dishes"
+      >
+        Duplicate
+        <kbd slot="shortcut">⌘D</kbd>
+      </empty-tortilla-command-palette-item>
+      <empty-tortilla-command-palette-item
+        value="print"
+        label="Print the ticket"
+        description="On the printer in the kitchen"
+        keywords="paper,receipt"
+      ></empty-tortilla-command-palette-item>
+      <empty-tortilla-command-palette-item value="refund" description="Needs a manager" disabled>
+        Refund
+      </empty-tortilla-command-palette-item>
+      <empty-tortilla-command-palette-item
+        value="cancel"
+        description="The guest is refunded in full"
+      >
+        Cancel the order
+        <kbd slot="shortcut">⌘⌫</kbd>
+      </empty-tortilla-command-palette-item>
+    </empty-tortilla-command-palette>
+  </div>
+</section>

@@ -1,0 +1,12 @@
+/* A field has no edge until focus, but a dropzone is told by its dashes: they are kept, as a
+   hairline of slate, and turn frost under the pointer. */
+[data-empty-tortilla-component-name='file-upload'] [data-part='dropzone'] {
+  border-color: var(--et-line-strong);
+
+  &[data-state='default']:hover {
+    border-color: var(--et-theme-frost);
+  }
+  &[data-state='readonly'] {
+    border-color: var(--et-line);
+  }
+}

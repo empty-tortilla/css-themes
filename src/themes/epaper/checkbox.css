@@ -1,0 +1,8 @@
+/* A checkbox's error lines up with its label, past the box (checkbox.css says so with a
+   padding): the slip (field.css) starts there instead of reaching back under the box. */
+[data-empty-tortilla-component-name='checkbox']
+  [data-empty-tortilla-component-name='field']
+  > [data-part='error']:not(:empty, [hidden]) {
+  margin-inline-start: calc(var(--et-check-size) + var(--et-space-2));
+  padding-inline-start: 0.5rem;
+}

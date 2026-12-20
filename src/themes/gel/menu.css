@@ -1,0 +1,6 @@
+/* A menu is translucent white with faint pinstripes; the row under the pointer is the blue
+   of the original's selection (theme.css). Opened by a dropdown, the popover's panel is the
+   box and carries the stripes (popover.css). */
+[data-empty-tortilla-component-name='menu'] {
+  background: var(--et-theme-menu-stripes), var(--et-popup-bg);
+}

@@ -1,0 +1,173 @@
+/* Chat scroller: a message log that keeps up with the conversation, and offers a way back to
+   the latest message once the reader has scrolled away from it.
+
+     [chat-scroller]                  data-state="following | paused | anchored",
+                                      data-unread="<count>", data-streaming="true" while a
+                                      message is still being written
+       [data-part="status"]           } announcements for a screen reader; they hide
+       [data-part="message-status"]   } themselves (inline)
+       scroll area                    the box that scrolls (scroll-area.css)
+         [data-part="top-sentinel"]   `hidden` unless `load-older`; 1px, sized inline
+         [data-part="content"]        role="log": the page's messages; the Tab stop while
+                                      they overflow
+         [data-part="anchor-spacer"]  `hidden` unless `anchor-turns`; sized by the component
+       button[data-part="jump"]       "Jump to latest"; `hidden` while following
+
+   It brings no frame, as a scroll area brings none: the log fills whatever holds it (a pane, a
+   card, the page). The tag is the box that needs a height: its own, or its container's.
+
+   The messages are the page's. A slotted list of them loses its markers and gets a gap, and
+   that is all: what a message looks like is not this component's to say. */
+empty-tortilla-chat-scroller {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  min-block-size: 0;
+  block-size: 100%;
+}
+
+[data-empty-tortilla-component-name='chat-scroller'] {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-inline-size: 0;
+  min-block-size: 0;
+  color: var(--et-chat-scroller-fg, var(--et-fg));
+  font-size: var(--et-font-size);
+  line-height: var(--et-leading);
+
+  /* The height comes down to the viewport through the scroll area's own flex boxes. */
+  > empty-tortilla-scroll-area {
+    flex: 1 1 auto;
+  }
+
+  > empty-tortilla-scroll-area
+    > [data-empty-tortilla-component-name='scroll-area']
+    > [data-part='viewport']
+    > [data-part='content'] {
+    padding: var(--et-chat-scroller-padding, var(--et-space-4));
+
+    /* The log is inside the box that scrolls: its ring is drawn inwards. */
+    &:focus-visible {
+      outline-offset: calc(var(--et-ring-width) * -1);
+    }
+    /* The list of messages (or the one wrapper the page gave them): no markers, a gap. */
+    > :is(ol, ul, [role='list'], [role='feed']) {
+      display: flex;
+      flex-direction: column;
+      gap: var(--et-chat-scroller-gap, var(--et-space-3));
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+  }
+
+  /* While a message is being written: a dot in the log's gutter, beside its last line. Its
+     pulse is decoration (the dot alone says "still writing"), and a pulse has no end to
+     shorten, so for a reader who asked for less motion it stands still. */
+  &[data-streaming='true']::after {
+    content: '';
+    position: absolute;
+    inset-block-end: calc(var(--et-chat-scroller-padding, var(--et-space-4)) + 0.375rem);
+    inset-inline-start: calc(var(--et-chat-scroller-padding, var(--et-space-4)) / 2 - 0.1875rem);
+    inline-size: 0.375rem;
+    block-size: 0.375rem;
+    border-radius: var(--et-radius-full);
+    background: var(--et-chat-scroller-streaming-color, var(--et-accent));
+    pointer-events: none;
+    animation: et-chat-scroller-pulse var(--et-chat-scroller-pulse-duration, 1.6s) var(--et-ease)
+      infinite;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
+    /* Forced colours keep no fill: the dot in the text's colour. */
+    @media (forced-colors: active) {
+      background: CanvasText;
+    }
+  }
+
+  /* Back to the latest message: a small button, a pill that floats over the foot of the log,
+     with an arrow that points down to where it goes. Its text is its own colour on the
+     button's fills, under the pointer and pressed too (`--et-chat-scroller-jump-hover-fg`,
+     default the colour at rest). */
+  > [data-part='jump'] {
+    position: absolute;
+    inset-block-end: var(--et-space-3);
+    inset-inline-start: 50%;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--et-space-1);
+    max-inline-size: calc(100% - var(--et-space-4));
+    min-block-size: var(--et-control-height-sm);
+    margin: 0;
+    padding: 0 var(--et-control-padding);
+    border-width: var(--et-button-border-width);
+    border-style: var(--et-button-border-style);
+    border-color: var(--et-chat-scroller-jump-border-color, var(--et-line));
+    border-radius: var(--et-chat-scroller-jump-radius, var(--et-radius-full));
+    background: var(--et-button-bg);
+    box-shadow: var(--et-chat-scroller-jump-shadow, var(--et-shadow));
+    color: var(--et-chat-scroller-jump-fg, var(--et-accent-fg));
+    font: inherit;
+    font-family: var(--et-button-font, inherit);
+    font-size: var(--et-text-xs);
+    font-weight: var(--et-button-font-weight);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--et-leading-tight);
+    letter-spacing: var(--et-button-tracking);
+    text-transform: var(--et-button-transform);
+    white-space: nowrap;
+    translate: -50% 0;
+    cursor: pointer;
+    animation: et-chat-scroller-jump-in var(--et-duration) var(--et-ease-out);
+    transition:
+      background-color var(--et-duration-fast) var(--et-ease),
+      color var(--et-duration-fast) var(--et-ease),
+      box-shadow var(--et-duration-fast) var(--et-ease);
+
+    &:dir(rtl) {
+      translate: 50% 0;
+    }
+    &:hover,
+    &:active {
+      color: var(
+        --et-chat-scroller-jump-hover-fg,
+        var(--et-chat-scroller-jump-fg, var(--et-accent-fg))
+      );
+    }
+    &:hover {
+      background: var(--et-button-hover-bg);
+    }
+    &:active {
+      background: var(--et-button-active-bg);
+    }
+    /* The arrow: two borders of a small box turned 45 degrees, lifted so its point sits on
+       the centre line. */
+    &::before {
+      content: '';
+      flex: none;
+      inline-size: 0.375rem;
+      block-size: 0.375rem;
+      margin-block-start: -0.1875rem;
+      margin-inline-end: var(--et-space-1);
+      border: solid currentColor;
+      border-width: 0 0.09375rem 0.09375rem 0;
+      rotate: 45deg;
+    }
+  }
+}
+
+@keyframes et-chat-scroller-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+@keyframes et-chat-scroller-jump-in {
+  from {
+    opacity: 0;
+  }
+}

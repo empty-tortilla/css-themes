@@ -1,0 +1,20 @@
+/* A badge is a word pressed into the grey. The primary one is a small fill of its tone,
+   standing out of it; the ghost one is only its edge. A dot is a bead. */
+[data-empty-tortilla-component-name='badge'] {
+  box-shadow: var(--et-theme-well-sm);
+
+  &:empty {
+    box-shadow: 1px 1px 2px var(--et-theme-shade);
+  }
+}
+empty-tortilla-badge {
+  &[data-variant='primary'] > [data-empty-tortilla-component-name='badge']:not(:empty) {
+    box-shadow:
+      var(--et-theme-bevel-fill),
+      -2px -2px 4px var(--et-theme-glow),
+      2px 2px 4px var(--et-theme-shade);
+  }
+  &[data-variant='ghost'] > [data-empty-tortilla-component-name='badge']:not(:empty) {
+    box-shadow: none;
+  }
+}

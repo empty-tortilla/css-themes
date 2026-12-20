@@ -1,0 +1,76 @@
+<section class="demo-section">
+  <h2 class="demo-title">
+    Variants (a toast provider shows them one by one; here they stand still)
+  </h2>
+  <div class="demo-row start">
+    <empty-tortilla-toast
+      toast-id="demo-toast-info"
+      toast-state="visible"
+      live="off"
+      duration="0"
+      heading="Table 7 asked for the bill"
+      description="It prints at the bar."
+    ></empty-tortilla-toast>
+    <empty-tortilla-toast
+      toast-id="demo-toast-success"
+      toast-state="visible"
+      live="off"
+      duration="0"
+      variant="success"
+      heading="Order sent to the kitchen"
+      description="Two tacos al pastor and one horchata."
+    ></empty-tortilla-toast>
+    <empty-tortilla-toast
+      toast-id="demo-toast-warning"
+      toast-state="visible"
+      live="off"
+      duration="0"
+      variant="warning"
+      heading="Three limes left"
+      description="The next delivery comes on Thursday."
+    ></empty-tortilla-toast>
+    <empty-tortilla-toast
+      toast-id="demo-toast-error"
+      toast-state="visible"
+      live="off"
+      duration="0"
+      variant="error"
+      heading="The ticket did not print"
+      description="The printer in the kitchen is out of paper."
+    ></empty-tortilla-toast>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">An action, a countdown (held here), a heading alone</h2>
+  <div class="demo-row start">
+    <empty-tortilla-toast
+      toast-id="demo-toast-undo"
+      toast-state="visible"
+      live="off"
+      duration="8000"
+      paused
+      variant="success"
+      heading="Order 2048 cancelled"
+      description="The guest is refunded in full."
+      action-label="Undo"
+    ></empty-tortilla-toast>
+    <empty-tortilla-toast
+      toast-id="demo-toast-plain"
+      toast-state="visible"
+      live="off"
+      duration="0"
+      heading="Menu saved"
+    ></empty-tortilla-toast>
+    <empty-tortilla-toast
+      toast-id="demo-toast-sticky"
+      toast-state="visible"
+      live="off"
+      duration="0"
+      dismissible="false"
+      variant="warning"
+      heading="You are offline"
+      description="Orders are kept here and sent when the connection is back."
+    ></empty-tortilla-toast>
+  </div>
+</section>

@@ -1,0 +1,51 @@
+/* A toast is the page turned inside out: a white pill with black words at night, a near-black
+   one with white words by day. What is in it is drawn for that pill: its tone's disc and its
+   countdown in the other scheme's tone, its action a small outlined pill, its cross grey, and
+   the focus ring in the pill's ink. One line makes a whole pill; more lines keep round ends as
+   far as the height allows. */
+[data-empty-tortilla-component-name='toast'] {
+  --_et-tone: var(--et-theme-inverse-info);
+  --et-alert-bg: var(--et-theme-inverse-bg);
+  --et-alert-radius: 1.625rem;
+  --et-alert-padding: var(--et-space-3) var(--et-space-5);
+  --et-title-font-size: var(--et-text-md);
+  --et-fg: var(--et-theme-inverse-fg);
+  --et-description-fg: var(--et-theme-inverse-muted);
+  --et-ring: var(--et-theme-inverse-fg);
+  --et-icon-button-fg: var(--et-theme-inverse-muted);
+  --et-icon-button-hover-fg: var(--et-theme-inverse-fg);
+  --et-icon-button-hover-bg: transparent;
+  --et-icon-button-active-bg: transparent;
+  --et-button-bg: transparent;
+  --et-button-fg: var(--et-theme-inverse-fg);
+  --et-button-border-color: var(--et-theme-inverse-line);
+  --et-button-hover-bg: transparent;
+  --et-button-hover-fg: var(--et-theme-inverse-fg);
+  --et-button-hover-border-color: var(--et-theme-inverse-fg);
+  --et-button-active-bg: transparent;
+
+  &[data-variant='success'] {
+    --_et-tone: var(--et-theme-inverse-success);
+  }
+  &[data-variant='warning'] {
+    --_et-tone: var(--et-theme-inverse-warning);
+  }
+  &[data-variant='error'] {
+    --_et-tone: var(--et-theme-inverse-danger);
+  }
+
+  > empty-tortilla-alert > [data-empty-tortilla-component-name='alert'] {
+    --_et-tone: var(--et-theme-inverse-info);
+    --_et-on-tone: var(--et-theme-inverse-on-tone);
+
+    &[data-variant='success'] {
+      --_et-tone: var(--et-theme-inverse-success);
+    }
+    &[data-variant='warning'] {
+      --_et-tone: var(--et-theme-inverse-warning);
+    }
+    &[data-variant='error'] {
+      --_et-tone: var(--et-theme-inverse-danger);
+    }
+  }
+}

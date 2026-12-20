@@ -1,0 +1,4 @@
+/* The grip is square like everything else: a short bar along the join, not a pill. */
+[data-empty-tortilla-component-name='resizable-handle']::after {
+  border-radius: 0px;
+}

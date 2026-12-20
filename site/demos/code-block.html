@@ -1,0 +1,87 @@
+<section class="demo-section">
+  <h2 class="demo-title">A snippet</h2>
+  <empty-tortilla-code-block class="demo-medium" language="sh" code="npm install @empty-tortilla/core @empty-tortilla/css-themes"></empty-tortilla-code-block>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">A bar, line numbers and highlighted markup</h2>
+  <empty-tortilla-code-block class="demo-medium" language="js" label="bill.js" show-line-numbers code="// What table 4 owes, tip included.
+const TIP = 0.1;
+
+function billFor(order) {
+  const subtotal = order.items.reduce((sum, item) =&gt; sum + item.price * item.count, 0);
+  return { subtotal, tip: subtotal * TIP, total: subtotal * (1 + TIP) };
+}
+
+billFor({
+  table: 4,
+  items: [
+    { dish: &#x27;Taco al pastor&#x27;, price: 28, count: 6 },
+    { dish: &#x27;Quesadilla sin queso&#x27;, price: 45, count: 2 },
+    { dish: &#x27;Agua de jamaica (1 l)&#x27;, price: 60, count: 1 },
+  ],
+});"><span slot="actions">kitchen/bill.js</span><empty-tortilla-copy-button slot="actions" data-size="sm" data-variant="ghost" value="// What table 4 owes, tip included.
+const TIP = 0.1;
+
+function billFor(order) {
+  const subtotal = order.items.reduce((sum, item) =&gt; sum + item.price * item.count, 0);
+  return { subtotal, tip: subtotal * TIP, total: subtotal * (1 + TIP) };
+}
+
+billFor({
+  table: 4,
+  items: [
+    { dish: &#x27;Taco al pastor&#x27;, price: 28, count: 6 },
+    { dish: &#x27;Quesadilla sin queso&#x27;, price: 45, count: 2 },
+    { dish: &#x27;Agua de jamaica (1 l)&#x27;, price: 60, count: 1 },
+  ],
+});"></empty-tortilla-copy-button><span class="hljs-comment">// What table 4 owes, tip included.</span>
+<span class="hljs-keyword">const</span> TIP = <span class="hljs-number">0.1</span>;
+
+<span class="hljs-keyword">function</span> <span class="hljs-title">billFor</span>(order) {
+  <span class="hljs-keyword">const</span> subtotal = order.items.<span class="hljs-title">reduce</span>((sum, item) =&gt; sum + item.price * item.count, <span class="hljs-number">0</span>);
+  <span class="hljs-keyword">return</span> { subtotal, <span class="hljs-attr">tip</span>: subtotal * TIP, <span class="hljs-attr">total</span>: subtotal * (<span class="hljs-number">1</span> + TIP) };
+}
+
+<span class="hljs-title">billFor</span>({
+  <span class="hljs-attr">table</span>: <span class="hljs-number">4</span>,
+  <span class="hljs-attr">items</span>: [
+    { <span class="hljs-attr">dish</span>: <span class="hljs-string">'Taco al pastor'</span>, <span class="hljs-attr">price</span>: <span class="hljs-number">28</span>, <span class="hljs-attr">count</span>: <span class="hljs-number">6</span> },
+    { <span class="hljs-attr">dish</span>: <span class="hljs-string">'Quesadilla sin queso'</span>, <span class="hljs-attr">price</span>: <span class="hljs-number">45</span>, <span class="hljs-attr">count</span>: <span class="hljs-number">2</span> },
+    { <span class="hljs-attr">dish</span>: <span class="hljs-string">'Agua de jamaica (1 l)'</span>, <span class="hljs-attr">price</span>: <span class="hljs-number">60</span>, <span class="hljs-attr">count</span>: <span class="hljs-number">1</span> },
+  ],
+});</empty-tortilla-code-block>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">A long file scrolls, both ways, under its numbers</h2>
+  <empty-tortilla-code-block class="demo-medium" language="json" label="Tonight's tickets" show-line-numbers start-line="118" max-height="11rem" code="{&quot;ticket&quot;: 2048, &quot;table&quot;: 4, &quot;placed&quot;: &quot;19:42&quot;, &quot;items&quot;: [&quot;6 tacos al pastor&quot;, &quot;2 quesadillas sin queso&quot;, &quot;1 agua de jamaica&quot;], &quot;notes&quot;: &quot;No onion. Salsa macha on the side.&quot;}
+{&quot;ticket&quot;: 2049, &quot;table&quot;: 9, &quot;placed&quot;: &quot;19:44&quot;, &quot;items&quot;: [&quot;3 tacos de suadero&quot;, &quot;1 torta de milanesa&quot;], &quot;notes&quot;: &quot;&quot;}
+{&quot;ticket&quot;: 2050, &quot;table&quot;: 2, &quot;placed&quot;: &quot;19:47&quot;, &quot;items&quot;: [&quot;4 gringas&quot;, &quot;2 horchatas&quot;], &quot;notes&quot;: &quot;Birthday: bring the flan with a candle.&quot;}
+{&quot;ticket&quot;: 2051, &quot;table&quot;: 7, &quot;placed&quot;: &quot;19:51&quot;, &quot;items&quot;: [&quot;2 tlayudas&quot;, &quot;1 mezcal&quot;], &quot;notes&quot;: &quot;&quot;}
+{&quot;ticket&quot;: 2052, &quot;table&quot;: 4, &quot;placed&quot;: &quot;19:55&quot;, &quot;items&quot;: [&quot;1 flan&quot;], &quot;notes&quot;: &quot;Same bill as 2048.&quot;}
+{&quot;ticket&quot;: 2053, &quot;table&quot;: 1, &quot;placed&quot;: &quot;19:58&quot;, &quot;items&quot;: [&quot;5 tacos de canasta&quot;], &quot;notes&quot;: &quot;To go.&quot;}
+{&quot;ticket&quot;: 2054, &quot;table&quot;: 6, &quot;placed&quot;: &quot;20:02&quot;, &quot;items&quot;: [&quot;2 pozoles&quot;, &quot;2 tostadas&quot;], &quot;notes&quot;: &quot;&quot;}
+{&quot;ticket&quot;: 2055, &quot;table&quot;: 3, &quot;placed&quot;: &quot;20:05&quot;, &quot;items&quot;: [&quot;1 guacamole&quot;, &quot;4 tacos de pescado&quot;], &quot;notes&quot;: &quot;Allergy: peanuts.&quot;}
+{&quot;ticket&quot;: 2056, &quot;table&quot;: 8, &quot;placed&quot;: &quot;20:09&quot;, &quot;items&quot;: [&quot;3 sopes&quot;, &quot;1 agua de horchata&quot;], &quot;notes&quot;: &quot;&quot;}
+{&quot;ticket&quot;: 2057, &quot;table&quot;: 5, &quot;placed&quot;: &quot;20:12&quot;, &quot;items&quot;: [&quot;2 tortas ahogadas&quot;], &quot;notes&quot;: &quot;Extra salsa.&quot;}">
+    <span slot="actions">tickets.jsonl</span>
+    <empty-tortilla-copy-button slot="actions" data-size="sm" data-variant="ghost" value="{&quot;ticket&quot;: 2048, &quot;table&quot;: 4, &quot;placed&quot;: &quot;19:42&quot;, &quot;items&quot;: [&quot;6 tacos al pastor&quot;, &quot;2 quesadillas sin queso&quot;, &quot;1 agua de jamaica&quot;], &quot;notes&quot;: &quot;No onion. Salsa macha on the side.&quot;}
+{&quot;ticket&quot;: 2049, &quot;table&quot;: 9, &quot;placed&quot;: &quot;19:44&quot;, &quot;items&quot;: [&quot;3 tacos de suadero&quot;, &quot;1 torta de milanesa&quot;], &quot;notes&quot;: &quot;&quot;}
+{&quot;ticket&quot;: 2050, &quot;table&quot;: 2, &quot;placed&quot;: &quot;19:47&quot;, &quot;items&quot;: [&quot;4 gringas&quot;, &quot;2 horchatas&quot;], &quot;notes&quot;: &quot;Birthday: bring the flan with a candle.&quot;}
+{&quot;ticket&quot;: 2051, &quot;table&quot;: 7, &quot;placed&quot;: &quot;19:51&quot;, &quot;items&quot;: [&quot;2 tlayudas&quot;, &quot;1 mezcal&quot;], &quot;notes&quot;: &quot;&quot;}
+{&quot;ticket&quot;: 2052, &quot;table&quot;: 4, &quot;placed&quot;: &quot;19:55&quot;, &quot;items&quot;: [&quot;1 flan&quot;], &quot;notes&quot;: &quot;Same bill as 2048.&quot;}
+{&quot;ticket&quot;: 2053, &quot;table&quot;: 1, &quot;placed&quot;: &quot;19:58&quot;, &quot;items&quot;: [&quot;5 tacos de canasta&quot;], &quot;notes&quot;: &quot;To go.&quot;}
+{&quot;ticket&quot;: 2054, &quot;table&quot;: 6, &quot;placed&quot;: &quot;20:02&quot;, &quot;items&quot;: [&quot;2 pozoles&quot;, &quot;2 tostadas&quot;], &quot;notes&quot;: &quot;&quot;}
+{&quot;ticket&quot;: 2055, &quot;table&quot;: 3, &quot;placed&quot;: &quot;20:05&quot;, &quot;items&quot;: [&quot;1 guacamole&quot;, &quot;4 tacos de pescado&quot;], &quot;notes&quot;: &quot;Allergy: peanuts.&quot;}
+{&quot;ticket&quot;: 2056, &quot;table&quot;: 8, &quot;placed&quot;: &quot;20:09&quot;, &quot;items&quot;: [&quot;3 sopes&quot;, &quot;1 agua de horchata&quot;], &quot;notes&quot;: &quot;&quot;}
+{&quot;ticket&quot;: 2057, &quot;table&quot;: 5, &quot;placed&quot;: &quot;20:12&quot;, &quot;items&quot;: [&quot;2 tortas ahogadas&quot;], &quot;notes&quot;: &quot;Extra salsa.&quot;}"></empty-tortilla-copy-button>
+  </empty-tortilla-code-block>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Wrapped instead</h2>
+  <empty-tortilla-code-block class="demo-medium" language="sh" wrap code="curl --request POST https://example.com/api/orders --header &quot;Content-Type: application/json&quot; --data &#x27;{&quot;table&quot;: 4, &quot;items&quot;: [{&quot;dish&quot;: &quot;Taco al pastor&quot;, &quot;count&quot;: 6}, {&quot;dish&quot;: &quot;Agua de jamaica&quot;, &quot;count&quot;: 1}], &quot;notes&quot;: &quot;No onion. Salsa macha on the side.&quot;}&#x27;">
+    <empty-tortilla-copy-button slot="actions" data-size="sm" data-variant="ghost" value="curl --request POST https://example.com/api/orders --header &quot;Content-Type: application/json&quot; --data &#x27;{&quot;table&quot;: 4, &quot;items&quot;: [{&quot;dish&quot;: &quot;Taco al pastor&quot;, &quot;count&quot;: 6}, {&quot;dish&quot;: &quot;Agua de jamaica&quot;, &quot;count&quot;: 1}], &quot;notes&quot;: &quot;No onion. Salsa macha on the side.&quot;}&#x27;"></empty-tortilla-copy-button>
+  </empty-tortilla-code-block>
+</section>

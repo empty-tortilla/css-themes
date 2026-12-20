@@ -1,0 +1,14 @@
+/* A checkbox is a square slot; checked, it fills with the ink colour and a right-angled tick.
+   The keyboard's focus puts the targeting box's corners around it, over the outline. */
+[data-empty-tortilla-component-name='checkbox'] [data-part='input'] {
+  position: relative;
+
+  &:focus-visible::after {
+    content: '';
+    position: absolute;
+    inset: calc((var(--et-ring-offset) + var(--et-ring-width) + var(--et-check-border-width)) * -1);
+    background: var(--et-theme-brackets);
+    color: var(--et-ring);
+    pointer-events: none;
+  }
+}

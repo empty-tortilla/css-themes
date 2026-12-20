@@ -1,0 +1,12 @@
+{
+  "name": "Citation",
+  "summary": "The plain document: white page, grey text, blue links turning purple once read, book-serif headings over a hairline, small two-pixel controls, gridded tables.",
+  "inspiredBy": "A free encyclopedia's design system",
+  "group": "Design systems",
+  "tags": ["document", "plain", "serif headings", "grid tables", "blue links"],
+  "fonts": [
+    "https://fonts.googleapis.com/css2?family=Libertinus+Serif:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+  ],
+  "fontNote": "Libertinus Serif, under the SIL Open Font License.",
+  "order": 121
+}

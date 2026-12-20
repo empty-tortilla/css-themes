@@ -1,0 +1,6 @@
+/* A step's title is a modal's (dialog.css): large and medium-weight. */
+[data-empty-tortilla-component-name='tour-step'] > [data-part='title'] {
+  font-size: var(--et-text-xl);
+  font-weight: var(--et-weight-medium);
+  line-height: 1.2;
+}

@@ -1,0 +1,12 @@
+/* What floats has one big corner, the first, and stands on a violet block. It pops open. */
+[data-empty-tortilla-component-name='popover'] > [data-part='panel'] {
+  border-radius: var(--et-theme-corner-popup);
+
+  &[data-state='open'] {
+    animation-timing-function: var(--et-ease-spring);
+  }
+  /* The arrow takes the outline on its two outer sides. */
+  > [data-part='arrow'] {
+    border: var(--et-theme-line);
+  }
+}

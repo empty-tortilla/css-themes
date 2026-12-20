@@ -1,0 +1,55 @@
+/* An eight-pixel bar with its percentage after it on the same line, not over it. While it is
+   short of the end a pale light keeps sweeping along the fill; at the end, with no tone of its
+   own, the bar turns green. */
+empty-tortilla-progress {
+  &[data-size='sm'] > [data-empty-tortilla-component-name='progress'] {
+    --_et-size: 0.375rem;
+  }
+  &[data-size='lg'] > [data-empty-tortilla-component-name='progress'] {
+    --_et-size: 0.75rem;
+  }
+  &:not([data-tone])
+    > [data-empty-tortilla-component-name='progress']
+    > [data-part='track'][data-percent='100']
+    > [data-part='bar'] {
+    background: var(--et-success);
+  }
+}
+
+[data-empty-tortilla-component-name='progress'] {
+  --_et-size: 0.5rem;
+
+  &[data-state='determinate'] > [data-part='label'] {
+    padding-inline-end: 0;
+  }
+  > [data-part='label'] + [data-part='track'][data-state='determinate'] {
+    margin-inline-end: 3rem;
+
+    &::after {
+      inset-block: 50% auto;
+      inset-inline-end: -3rem;
+      inline-size: 2.5rem;
+      translate: 0 -50%;
+      color: var(--et-fg);
+      font-size: var(--et-font-size);
+      text-align: start;
+    }
+  }
+
+  > [data-part='track']:not([data-percent='100'])
+    > [data-part='bar'][data-state='determinate']::after {
+    content: '';
+    display: block;
+    inline-size: 0;
+    block-size: 100%;
+    border-radius: inherit;
+    background: #ffffff;
+    opacity: 0;
+    pointer-events: none;
+    animation: et-intranet-progress-active 2.4s var(--et-ease-out) infinite;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
+  }
+}

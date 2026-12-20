@@ -1,0 +1,35 @@
+/* The question is asked in a little window: its heading is the dialog's title bar, the words
+   cut out of six pinstripes. The answer at work is waiting, not disabled: no dither on it. */
+[data-empty-tortilla-component-name='popconfirm']
+  > empty-tortilla-popover
+  > [data-empty-tortilla-component-name='popover']
+  > [data-part='panel'] {
+  > [data-part='prompt'] > [data-part='heading'] {
+    display: flex;
+    justify-content: center;
+    margin: calc(var(--et-popconfirm-padding, var(--et-space-4)) * -1);
+    margin-block-end: var(--et-space-3);
+    padding: 0.125rem 1rem;
+    border-block-end: 1px solid var(--et-theme-ink);
+    background:
+      var(--et-theme-stripes) 50% 50% / calc(100% - 4px) 11px no-repeat,
+      var(--et-theme-paper);
+    font-size: var(--et-text-md);
+    line-height: 1.1;
+    text-align: center;
+
+    /* The words in a box of paper (the fallback's wrapper draws no box of its own: it is
+       given one). */
+    > * {
+      display: block;
+      min-inline-size: 0;
+      padding-inline: 0.5rem;
+      background: var(--et-theme-paper);
+    }
+  }
+  > [data-part='prompt']
+    > [data-part='actions']
+    > [data-part='confirm-button'][aria-disabled='true'] {
+    mask: none;
+  }
+}

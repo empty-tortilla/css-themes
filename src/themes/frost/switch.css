@@ -1,0 +1,12 @@
+/* The thumb is a bead of glass: what is under it shows through, blurred, so on it is tinted
+   by the track. A switch that is on glows in the accent's colour. */
+[data-empty-tortilla-component-name='switch'] {
+  > [data-part='track'] > [data-empty-tortilla-component-name='toggle'][aria-checked='true'] {
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.35),
+      var(--et-theme-glow-sm);
+  }
+  [data-part='thumb'] {
+    backdrop-filter: blur(3px) saturate(160%);
+  }
+}

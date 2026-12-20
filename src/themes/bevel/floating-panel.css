@@ -1,0 +1,51 @@
+/* A floating panel is the window the others pretend to be: its bar is the title bar (navy,
+   from the properties), held three pixels in from the edge, with no rule under it. The grip
+   is white on the navy, and the bars at the foot are etched off the body. */
+[data-empty-tortilla-component-name='floating-panel']
+  > empty-tortilla-dialog
+  > [data-empty-tortilla-component-name='dialog']
+  > [data-part='overlay']
+  > [data-part='panel'] {
+  /* A panel the page left without a header has no bar to drag it by: dialog.css draws no
+     bar that would look like one. */
+  &[aria-label]::before {
+    content: none;
+  }
+}
+
+[data-empty-tortilla-component-name='floating-panel']
+  > empty-tortilla-dialog
+  > [data-empty-tortilla-component-name='dialog']
+  > [data-part='overlay']
+  > [data-part='panel']
+  > empty-tortilla-focus-trap
+  > [data-empty-tortilla-component-name='focus-trap'] {
+  > [data-part='header'] {
+    min-block-size: 1.125rem;
+    padding: 0.125rem 0.125rem 0.125rem 0.125rem;
+    border-block-end: 0;
+
+    > [data-part='move-handle'] {
+      inline-size: 1rem;
+      block-size: 1rem;
+      color: var(--et-theme-on-select);
+      font-size: 0.75rem;
+
+      &:hover,
+      &:focus-visible {
+        color: var(--et-theme-on-select);
+      }
+    }
+    /* The ring on navy: the white of the title, dotted as everywhere else. */
+    > [data-part='move-handle']:focus-visible {
+      outline-color: var(--et-theme-on-select);
+    }
+  }
+  > div:not([data-part]) > [data-part='step-controls'],
+  > [data-part='footer'] {
+    border-block-start: 0;
+    box-shadow:
+      inset 0 1px 0 var(--et-theme-shade),
+      inset 0 2px 0 var(--et-theme-hilight);
+  }
+}

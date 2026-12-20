@@ -1,0 +1,35 @@
+/* A dialog is a box: its header a grey band from edge to edge, ruled off from the body, the
+   title in it and the close button at its end; the actions under a hairline at the foot.
+   Sheets and alert dialogs are this component, and get the same. */
+[data-empty-tortilla-component-name='dialog']
+  > [data-part='overlay']
+  > [data-part='panel']
+  > empty-tortilla-focus-trap
+  > [data-empty-tortilla-component-name='focus-trap'] {
+  > [data-part='header'] {
+    align-items: center;
+    min-block-size: calc(var(--et-icon-button-size) + var(--et-space-2) * 2);
+    margin: calc(var(--et-modal-padding) * -1) calc(var(--et-modal-padding) * -1)
+      var(--et-modal-padding);
+    padding: var(--et-space-2) var(--et-space-2) var(--et-space-2) var(--et-modal-padding);
+    border-block-end: 1px solid var(--et-line);
+    background: var(--et-theme-band);
+
+    > [data-part='close-button'] {
+      margin: 0;
+    }
+  }
+  /* With no close button the title keeps the same room at the end. */
+  > [data-part='header']:not(:has(> [data-part='close-button'])) {
+    padding-inline-end: var(--et-modal-padding);
+  }
+  > [data-part='header'] + [data-part='description'] {
+    margin-block-start: 0;
+  }
+  > [data-part='footer'] {
+    margin: var(--et-modal-padding) calc(var(--et-modal-padding) * -1)
+      calc(var(--et-modal-padding) * -1);
+    padding: var(--et-modal-padding);
+    border-block-start: 1px solid var(--et-line);
+  }
+}

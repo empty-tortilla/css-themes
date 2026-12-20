@@ -1,0 +1,26 @@
+/* A list's rows touch, parted by hairlines (listbox-option.css); a group starts under a
+   band of shade with its heading in small grey words, as a section of a settings screen. */
+[data-empty-tortilla-component-name='listbox'] {
+  gap: 0;
+
+  [data-part='group'],
+  [data-part='group-options'] {
+    gap: 0;
+  }
+  [data-part='group']:not(:first-child) {
+    margin-block-start: 0;
+    padding-block-start: var(--et-space-2);
+    border-block-start: 0.5rem solid light-dark(rgb(0 0 0 / 0.04), rgb(0 0 0 / 0.32));
+  }
+  [data-part='group-label'] {
+    font-weight: 400;
+  }
+}
+/* Standing on a page it is a group: no edge, the fill alone. */
+[data-empty-tortilla-component-name='listbox'] {
+  border-color: transparent;
+
+  @media (forced-colors: active) {
+    border-color: CanvasText;
+  }
+}

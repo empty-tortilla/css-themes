@@ -1,0 +1,11 @@
+/* A table open at the sides, with no box round it: rows ruled in the border grey, every other
+   one striped, and the head ruled off from the body by a heavy line in the text's colour. */
+[data-empty-tortilla-component-name='data-table-primitive'] {
+  > [data-part='wrapper'] {
+    border-color: transparent;
+  }
+  > [data-part='wrapper'] > [data-part='table'] > thead > tr:last-child > th,
+  > [data-part='wrapper'] > [data-part='table'] > thead > tr:last-child > td {
+    border-block-end: calc(var(--et-border-width) * 2) var(--et-border-style) var(--et-fg);
+  }
+}

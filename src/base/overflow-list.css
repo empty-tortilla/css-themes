@@ -1,0 +1,68 @@
+/* Overflow list: a row of the page's own things (buttons, links, chips) that never wraps.
+   What does not fit is folded into a "more" menu at the end of the row, or at the start with
+   `collapseFrom="start"`. The row is `list`; the things are in `items` (`display: contents`);
+   the menu (`more`) is a dropdown menu, drawn by its own stylesheet.
+
+   Nothing here draws a box: the things in the row look like what they are, and so does the
+   menu's button.
+
+   The gap is the one thing to get right. The component works out what fits from its `gap`
+   prop (pixels; 0 unless the page says), and the row has to be spaced by exactly that much,
+   or the last thing it keeps would stick out. So the row's gap comes from the tag's `gap`
+   attribute and from nowhere else:
+
+     <empty-tortilla-overflow-list gap="8">
+
+   A browser that reads a number from an attribute (`attr(gap px)`) takes any value; the
+   others take the usual steps listed below, and no gap at all for anything else, which only
+   folds a little early. */
+empty-tortilla-overflow-list {
+  --_et-gap: 0px;
+
+  display: block;
+  min-inline-size: 0;
+
+  &[gap='2'] {
+    --_et-gap: 2px;
+  }
+  &[gap='4'] {
+    --_et-gap: 4px;
+  }
+  &[gap='6'] {
+    --_et-gap: 6px;
+  }
+  &[gap='8'] {
+    --_et-gap: 8px;
+  }
+  &[gap='12'] {
+    --_et-gap: 12px;
+  }
+  &[gap='16'] {
+    --_et-gap: 16px;
+  }
+  &[gap='24'] {
+    --_et-gap: 24px;
+  }
+  @supports (gap: attr(gap px)) {
+    &[gap] {
+      --_et-gap: attr(gap px, 0px);
+    }
+  }
+}
+
+[data-empty-tortilla-component-name='overflow-list'] {
+  min-inline-size: 0;
+
+  > [data-part='list'] {
+    gap: var(--_et-gap);
+  }
+  /* The row is measured with nothing squeezed: nothing in it gives way. */
+  > [data-part='list'] > [data-part='items'] > *,
+  > [data-part='list'] > [data-part='more'] {
+    flex: none;
+  }
+  /* A folded thing is `hidden`, and stays so whatever its own `display` says. */
+  > [data-part='list'] > [data-part='items'] > [hidden] {
+    display: none;
+  }
+}

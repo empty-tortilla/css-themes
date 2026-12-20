@@ -1,0 +1,516 @@
+/* Floppy: a home computer's desktop of the late 1980s. The dark scheme is its older
+   release, four pens and no more: a blue screen, white text and lines, black for shadows,
+   orange for whatever is chosen. The light scheme is the newer release: a grey screen, black
+   text, edges of one white and one black line, and a pale blue for what is chosen. Red is
+   the one colour either adds, for danger.
+
+   A hi-res screen has pixels twice as tall as they are wide, and so does everything here: a
+   line across is two pixels thick and a line down is one, the font is the system's pixel
+   face at its doubled size, and a pattern of dots is a checkerboard of tall pixels. A window
+   has a striped drag bar with a close box at its start and a stacking box at its end;
+   pressing a button fills it with the chosen pen; a ghosted (disabled) one is dithered with
+   the screen. */
+:where(:root, [data-et-scope]) {
+  /* ── The pens ───────────────────────────────────────────────────────────────────────── */
+  --et-theme-back: light-dark(#a9aaad, #2f50ae);
+  --et-theme-ink: light-dark(#000000, #ffffff);
+  --et-theme-select: light-dark(#7285bd, #ed9312);
+  --et-theme-on-select: #000000;
+  /* What a pressed primary button becomes: the chosen pen's complement. */
+  --et-theme-select-pressed: light-dark(#7285bd, #2f50ae);
+  --et-theme-on-select-pressed: light-dark(#000000, #ffffff);
+  /* A menu, a list, a slot: the paper things are written on. */
+  --et-theme-paper: light-dark(#ffffff, #2f50ae);
+  --et-theme-well: light-dark(#ffffff, #000000);
+
+  /* ── The edges ──────────────────────────────────────────────────────────────────────────
+     The newer release raises a control with white above and to the left and black below and
+     to the right. The older release drew a white frame and threw a black edge below and to
+     the right: the same lists, with other pens. Inset shadows: a box keeps two pixels clear
+     inside. */
+  --et-theme-lit: #ffffff;
+  --et-theme-unlit: light-dark(#000000, #ffffff);
+  --et-theme-drop: light-dark(transparent, #000000);
+  --et-theme-sunk-lit: light-dark(#ffffff, #000000);
+  --et-theme-ridge-in-unlit: light-dark(#000000, transparent);
+  --et-theme-ridge-in-lit: light-dark(#ffffff, transparent);
+
+  --et-theme-raised:
+    inset 0 2px 0 var(--et-theme-lit), inset 1px 0 0 var(--et-theme-lit),
+    inset 0 -2px 0 var(--et-theme-unlit), inset -1px 0 0 var(--et-theme-unlit),
+    1px 2px 0 var(--et-theme-drop);
+  --et-theme-sunken:
+    inset 0 2px 0 #000000, inset 1px 0 0 #000000, inset 0 -2px 0 var(--et-theme-sunk-lit),
+    inset -1px 0 0 var(--et-theme-sunk-lit);
+  --et-theme-pressed:
+    inset 0 2px 0 #000000, inset 1px 0 0 #000000, inset 0 -2px 0 var(--et-theme-sunk-lit),
+    inset -1px 0 0 var(--et-theme-sunk-lit), 1px 2px 0 var(--et-theme-drop);
+  /* A text field: raised outside, sunk inside (in the older release, a plain white frame). */
+  --et-theme-ridge:
+    inset 0 2px 0 var(--et-theme-lit), inset 1px 0 0 var(--et-theme-lit),
+    inset 0 -2px 0 var(--et-theme-unlit), inset -1px 0 0 var(--et-theme-unlit),
+    inset 0 4px 0 var(--et-theme-ridge-in-unlit), inset 2px 0 0 var(--et-theme-ridge-in-unlit),
+    inset 0 -4px 0 var(--et-theme-ridge-in-lit), inset -2px 0 0 var(--et-theme-ridge-in-lit);
+  /* An outline drawn outside the box, two pixels across and one down, and what floats. */
+  --et-theme-outline:
+    0 0 0 1px var(--et-theme-ink), 0 1px 0 1px var(--et-theme-ink), 0 -1px 0 1px var(--et-theme-ink);
+  --et-theme-float: var(--et-theme-outline), 2px 4px 0 1px var(--et-theme-drop);
+  /* A window: its outer edge, and in the newer release the active window's blue frame inside
+     it. */
+  --et-theme-frame: light-dark(#7285bd, #2f50ae);
+  --et-theme-window:
+    inset 0 2px 0 var(--et-theme-lit), inset 1px 0 0 var(--et-theme-lit),
+    inset 0 -2px 0 var(--et-theme-unlit), inset -1px 0 0 var(--et-theme-unlit),
+    inset 5px 0 0 var(--et-theme-frame), inset -5px 0 0 var(--et-theme-frame),
+    inset 0 -6px 0 var(--et-theme-frame);
+
+  /* The drag bar: horizontal lines on the bar's pen, clear of its top and bottom. */
+  --et-theme-bar-fill: light-dark(#7285bd, #2f50ae);
+  --et-theme-bar-fg: light-dark(#000000, #ffffff);
+  --et-theme-bar-lines: light-dark(#ffffff, #ffffff);
+  --et-theme-bar:
+    repeating-linear-gradient(var(--et-theme-bar-lines) 0 2px, transparent 2px 4px) 0 50% / 100%
+      calc(100% - 0.75rem) no-repeat,
+    var(--et-theme-bar-fill);
+
+  /* Ghosted: every other tall pixel of a control painted over in the screen's pen. */
+  --et-theme-ghost: repeating-conic-gradient(var(--et-theme-back) 0 25%, transparent 0 50%) 0 0 /
+    2px 4px;
+  /* The same dots, drawn: a scroller's or a slider's slot. */
+  --et-theme-dots: repeating-conic-gradient(var(--et-theme-ink) 0 25%, transparent 0 50%) 0 0 / 2px
+    4px;
+
+  /* ── Colour ─────────────────────────────────────────────────────────────────────────── */
+  --et-bg: light-dark(#a9aaad, #2f50ae);
+  --et-surface: light-dark(#a9aaad, #2f50ae);
+  --et-subtle: light-dark(#a9aaad, #2f50ae);
+  --et-muted: light-dark(#ffffff, #000000);
+  --et-emphasis: light-dark(#7285bd, #000000);
+
+  --et-fg: light-dark(#000000, #ffffff);
+  --et-fg-muted: light-dark(#000000, #ffffff);
+  --et-fg-subtle: light-dark(#000000, #ffffff);
+  /* A ghosted word: what the dither of the word and the screen looks like from a step away. */
+  --et-fg-disabled: light-dark(#656669, #94a7de);
+  --et-fg-hover: light-dark(#000000, #ffffff);
+
+  --et-line: light-dark(#000000, #ffffff);
+  --et-line-strong: light-dark(#000000, #ffffff);
+
+  /* What is checked, filled or on. In the newer release the blue cannot be told from the
+     grey by itself, so a mark or a fill there is black, and the blue is the pen of selection. */
+  --et-accent: light-dark(#000000, #ed9312);
+  --et-accent-hover: light-dark(#000000, #ed9312);
+  --et-on-accent: light-dark(#ffffff, #000000);
+  --et-accent-fg: light-dark(#000000, #ffffff);
+  --et-accent-soft: light-dark(#ffffff, #000000);
+  --et-ring: light-dark(#000000, #ed9312);
+
+  --et-danger: light-dark(#962f02, #fb8c65);
+  --et-danger-hover: light-dark(#772500, #fdac8d);
+  --et-on-danger: light-dark(#ffffff, #000000);
+  --et-danger-fg: light-dark(#702200, #ffc1b6);
+  --et-danger-soft: light-dark(#ffffff, #000000);
+
+  /* The other tones keep to the pens: told apart by their marks, not by a colour. */
+  --et-success: light-dark(#000000, #ffffff);
+  --et-success-hover: light-dark(#000000, #ffffff);
+  --et-on-success: light-dark(#ffffff, #000000);
+  --et-success-fg: light-dark(#000000, #ffffff);
+  --et-success-soft: light-dark(#ffffff, #000000);
+
+  --et-warning: light-dark(#000000, #ed9312);
+  --et-warning-hover: light-dark(#000000, #ed9312);
+  --et-on-warning: light-dark(#ffffff, #000000);
+  --et-warning-fg: light-dark(#000000, #ffffff);
+  --et-warning-soft: light-dark(#ffffff, #000000);
+
+  --et-info: light-dark(#000000, #ffffff);
+  --et-info-hover: light-dark(#000000, #ffffff);
+  --et-on-info: light-dark(#ffffff, #000000);
+  --et-info-fg: light-dark(#000000, #ffffff);
+  --et-info-soft: light-dark(#ffffff, #000000);
+
+  --et-highlight: light-dark(#ffffff, #ed9312);
+
+  /* The newer release's pens, then the older one's blue among them; in the dark, the light
+     ones of both. */
+  --et-cat-1: light-dark(#000000, #ed9312);
+  --et-cat-2: light-dark(#2f50ae, #ffffff);
+  --et-cat-3: light-dark(#962f02, #fb8c65);
+  --et-cat-4: light-dark(#323336, #a9aaad);
+  --et-cat-5: light-dark(#5e3800, #f8cf95);
+  --et-cat-6: light-dark(#183069, #c2caef);
+  --et-cat-7: light-dark(#434447, #f6af48);
+  --et-cat-8: light-dark(#4b1201, #dbdde2);
+
+  --et-overlay: light-dark(rgb(0 0 0 / 0.2), rgb(0 0 0 / 0.35));
+
+  /* ── Elevation: a black edge, in the older release only. The newer floated nothing. ─── */
+  --et-shadow-color: var(--et-theme-drop);
+  --et-shadow-sm: none;
+  --et-shadow: 2px 4px 0 var(--et-theme-drop);
+  --et-shadow-up: 0 -4px 0 var(--et-theme-drop);
+  --et-shadow-lg: 2px 4px 0 var(--et-theme-drop);
+
+  /* ── Shape: square. ─────────────────────────────────────────────────────────────────── */
+  --et-radius-sm: 0;
+  --et-radius: 0px;
+  --et-radius-lg: 0;
+  --et-radius-xl: 0;
+  --et-border-width: 2px;
+
+  /* ── Type: the system's pixel face, eight pixels, doubled. One size for nearly everything. */
+  --et-font: 'Workbench', ui-monospace, monospace;
+  --et-font-mono: var(--et-font);
+  --et-text-xs: 1rem;
+  --et-text-sm: 1rem;
+  --et-text-md: 1rem;
+  --et-text-lg: 1rem;
+  --et-text-xl: 1.5rem;
+  --et-text-2xl: 2rem;
+  --et-text-3xl: 2rem;
+  --et-text-4xl: 3rem;
+  --et-leading: 1.25;
+  --et-leading-tight: 1.125;
+  --et-weight-normal: 400;
+  --et-weight-medium: 400;
+  --et-weight-bold: 700;
+  --et-heading-weight: 400;
+  --et-heading-tracking: 0;
+
+  /* ── Motion: controls answer at once; what travels jumps in three steps. ────────────── */
+  --et-duration-fast: 0.01ms;
+  --et-duration: 90ms;
+  --et-duration-slow: 150ms;
+  --et-ease: steps(3, end);
+  --et-ease-out: steps(3, end);
+  --et-ease-spring: steps(3, end);
+
+  /* ── Focus: a frame in the pen that is never a line. ────────────────────────────────── */
+  --et-ring-width: 2px;
+  --et-ring-offset: 2px;
+  --et-disabled-opacity: 0.55;
+
+  /* ── Controls ───────────────────────────────────────────────────────────────────────── */
+  --et-control-height-sm: 1.75rem;
+  --et-control-height: 2.25rem;
+  --et-control-height-lg: 2.75rem;
+  --et-control-padding-sm: 0.625rem;
+  --et-control-padding: 1rem;
+  --et-control-padding-lg: 1.375rem;
+  --et-control-gap: 0.5rem;
+
+  /* A button is the screen's pen, raised. Pressed, it sinks and fills with the chosen pen
+     (button.css turns its words black). The primary one is the chosen pen already. */
+  --et-button-bg: var(--et-theme-back);
+  --et-button-border-width: 0px;
+  --et-button-border-color: transparent;
+  --et-button-shadow: var(--et-theme-raised);
+  --et-button-hover-bg: var(--et-theme-back);
+  --et-button-active-bg: var(--et-theme-select);
+  --et-button-active-shadow: var(--et-theme-pressed);
+  --et-button-primary-bg: var(--et-theme-select);
+  --et-button-primary-fg: var(--et-theme-on-select);
+  --et-button-primary-hover-bg: var(--et-theme-select);
+  --et-button-primary-active-bg: var(--et-theme-select-pressed);
+  --et-button-danger-bg: var(--et-danger);
+  --et-button-danger-fg: var(--et-on-danger);
+  --et-button-danger-hover-bg: var(--et-danger);
+  --et-button-soft-bg: var(--et-muted);
+  --et-button-soft-fg: var(--et-fg);
+  --et-button-soft-hover-bg: var(--et-muted);
+  --et-button-ghost-hover-bg: transparent;
+
+  --et-icon-button-size: 1.75rem;
+  --et-icon-button-fg: var(--et-fg);
+  --et-icon-button-hover-bg: transparent;
+  --et-icon-button-hover-fg: var(--et-fg);
+  --et-icon-button-active-bg: var(--et-theme-select);
+  --et-icon-button-active-shadow: var(--et-theme-sunken);
+
+  --et-toggle-on-bg: var(--et-theme-select);
+  --et-toggle-on-fg: var(--et-theme-on-select);
+  --et-toggle-on-border-color: transparent;
+  --et-toggle-on-shadow: var(--et-theme-pressed);
+  --et-toggle-on-hover-bg: var(--et-theme-select);
+
+  /* A text field: the ridge, on the screen's pen. The border is a gap that only an
+     error fills, in red. */
+  --et-field-padding: 0.75rem;
+  --et-field-bg: var(--et-theme-back);
+  --et-field-border-width: 2px 1px;
+  --et-field-border-color: transparent;
+  --et-field-shadow: var(--et-theme-ridge);
+  /* Words that are not there yet: a step towards the screen's pen. */
+  --et-field-placeholder: light-dark(#323336, #cfdcf0);
+  --et-field-hover-border-color: transparent;
+  --et-field-focus-border-color: transparent;
+  --et-field-invalid-border-color: var(--et-danger);
+  --et-field-readonly-bg: var(--et-theme-back);
+  --et-field-adornment-fg: var(--et-fg);
+
+  --et-label-font-weight: 400;
+  --et-label-gap: 0.25rem;
+
+  /* A check box is a small button, raised, with a black tick (in the older release an orange
+     box). */
+  --et-check-size: 1.375rem;
+  --et-check-bg: var(--et-theme-back);
+  --et-check-border-width: 2px;
+  --et-check-border-color: transparent;
+  --et-check-shadow: var(--et-theme-raised);
+  --et-check-hover-border-color: transparent;
+  --et-check-checked-bg: light-dark(#a9aaad, #ed9312);
+  --et-check-checked-border-color: transparent;
+  --et-check-checked-fg: #000000;
+  /* A tick of square pixels. */
+  --et-check-mark: polygon(
+    85.71% 0,
+    100% 0,
+    100% 33.33%,
+    85.71% 33.33%,
+    85.71% 50%,
+    71.43% 50%,
+    71.43% 66.67%,
+    57.14% 66.67%,
+    57.14% 83.33%,
+    42.86% 83.33%,
+    42.86% 100%,
+    28.57% 100%,
+    28.57% 83.33%,
+    14.29% 83.33%,
+    14.29% 66.67%,
+    0 66.67%,
+    0 33.33%,
+    14.29% 33.33%,
+    14.29% 50%,
+    28.57% 50%,
+    28.57% 66.67%,
+    42.86% 66.67%,
+    42.86% 50%,
+    57.14% 50%,
+    57.14% 33.33%,
+    71.43% 33.33%,
+    71.43% 16.67%,
+    85.71% 16.67%
+  );
+  --et-check-mark-scale: 0.7;
+  --et-radio-dot-size: 40%;
+
+  /* A switch: a slot with a button in it, which fills when on. */
+  --et-switch-width: 3rem;
+  --et-switch-height: 1.5rem;
+  --et-switch-padding: 0.25rem;
+  --et-switch-radius: 0;
+  --et-switch-bg: var(--et-theme-well);
+  --et-switch-shadow: var(--et-theme-sunken);
+  --et-switch-checked-bg: light-dark(#000000, #ed9312);
+  --et-switch-thumb-bg: var(--et-theme-back);
+  --et-switch-thumb-checked-bg: var(--et-theme-back);
+  --et-switch-thumb-radius: 0;
+  --et-switch-thumb-shadow: var(--et-theme-raised);
+
+  /* A proportional scroller: a slot, a raised knob. */
+  --et-track-size: 0.75rem;
+  --et-track-bg: var(--et-theme-well);
+  --et-track-radius: 0;
+  --et-fill-bg: var(--et-theme-select);
+  --et-thumb-size: 1.25rem;
+  --et-thumb-bg: var(--et-theme-back);
+  --et-thumb-border: 0 solid transparent;
+  --et-thumb-radius: 0;
+  --et-thumb-shadow: var(--et-theme-raised);
+
+  /* A card is a window with no title: its edge, on the screen. */
+  --et-card-border: 0 solid transparent;
+  --et-card-shadow: var(--et-theme-raised);
+  --et-card-padding: var(--et-space-4);
+  --et-card-divider: 2px solid var(--et-theme-ink);
+
+  /* A menu: paper in an outline (and in the older release a black edge). The row under the
+     pointer takes the chosen pen. */
+  --et-popup-bg: var(--et-theme-paper);
+  --et-popup-border: 0 solid transparent;
+  --et-popup-shadow: var(--et-theme-float);
+  --et-popup-padding: 0.25rem;
+  --et-item-height: 1.75rem;
+  --et-item-padding: 0.5rem;
+  --et-item-radius: 0px;
+  --et-item-hover-bg: var(--et-theme-select);
+  --et-item-hover-fg: var(--et-theme-on-select);
+  --et-item-active-bg: var(--et-theme-select);
+  --et-item-active-fg: var(--et-theme-on-select);
+  --et-item-selected-fg: var(--et-fg);
+  --et-item-selected-font-weight: 700;
+  --et-item-selected-active-bg: var(--et-theme-select);
+  --et-item-selected-active-fg: var(--et-theme-on-select);
+  /* On a highlighted row the ring and the quiet text are black, as its text is: in the dark
+     scheme the ring is the highlight's own orange. */
+  --et-item-ring: currentColor;
+  --et-item-filled-subtle-fg: currentColor;
+  --et-item-disabled-fg: var(--et-fg-disabled);
+
+  --et-modal-border: 0 solid transparent;
+  --et-modal-shadow: var(--et-theme-window);
+  --et-modal-padding: var(--et-space-4);
+  --et-modal-inset: 6px;
+  --et-modal-width: 30rem;
+
+  --et-title-font-size: var(--et-text-md);
+
+  --et-tooltip-bg: #ffffff;
+  --et-tooltip-fg: light-dark(#000000, #2f50ae);
+  --et-tooltip-border: 2px solid #000000;
+  --et-tooltip-shadow: var(--et-shadow);
+  --et-tooltip-padding: 0.25rem 0.5rem;
+
+  --et-badge-bg: var(--et-muted);
+  --et-badge-radius: 0;
+  --et-badge-padding: 0 0.375rem;
+  --et-badge-font-weight: 400;
+  --et-chip-bg: var(--et-muted);
+  --et-chip-radius: 0px;
+  --et-chip-border: 0 solid transparent;
+
+  /* Tabs are a row of buttons; the chosen one is held down (tabs.css). */
+  --et-tabs-gap: 0.25rem;
+  --et-tabs-list-border-width: 0;
+  --et-tab-radius: 0;
+  --et-tab-fg: var(--et-fg);
+  --et-tab-font-weight: 400;
+  --et-tab-hover-bg: var(--et-theme-back);
+  --et-tab-hover-fg: var(--et-fg);
+  --et-tab-selected-bg: var(--et-theme-select);
+  --et-tab-selected-fg: var(--et-theme-on-select);
+  --et-tab-selected-shadow: var(--et-theme-pressed);
+  --et-tab-indicator-size: 0;
+
+  /* A list view: paper rows under a band of column titles. */
+  --et-table-bg: var(--et-theme-back);
+  --et-table-border-color: var(--et-theme-ink);
+  --et-table-cell-padding: 0.375rem 0.75rem;
+  --et-table-header-bg: var(--et-muted);
+  --et-table-header-fg: var(--et-fg);
+  --et-table-header-font-weight: 400;
+  --et-table-row-hover-bg: transparent;
+  --et-table-row-selected-bg: light-dark(#7285bd, #000000);
+
+  --et-day-size: 2.25rem;
+  --et-day-hover-bg: var(--et-muted);
+  --et-day-today-fg: var(--et-fg);
+  --et-day-today-border-color: var(--et-theme-ink);
+  --et-day-selected-bg: var(--et-theme-select);
+  --et-day-selected-fg: var(--et-theme-on-select);
+  --et-day-range-bg: var(--et-muted);
+  --et-day-outside-fg: var(--et-fg-disabled);
+
+  --et-link-fg: var(--et-fg);
+  --et-link-hover-fg: var(--et-fg);
+  --et-link-underline-thickness: 2px;
+  --et-link-underline-offset: 0.2em;
+
+  --et-separator-color: var(--et-theme-ink);
+  --et-separator-size: 2px;
+
+  --et-avatar-radius: 0px;
+  --et-avatar-bg: var(--et-muted);
+  --et-avatar-fg: var(--et-fg);
+  --et-avatar-font-weight: 400;
+
+  --et-kbd-bg: var(--et-theme-back);
+  --et-kbd-fg: var(--et-fg);
+  --et-kbd-border: 0 solid transparent;
+  --et-kbd-shadow: var(--et-theme-raised);
+
+  /* The command line's window. */
+  --et-code-bg: var(--et-theme-well);
+  --et-code-fg: var(--et-fg);
+  --et-code-border: 0 solid transparent;
+
+  --et-skeleton-bg: var(--et-muted);
+  --et-skeleton-shine: transparent;
+
+  --et-spinner-color: var(--et-fg);
+  --et-spinner-track: transparent;
+  --et-spinner-thickness: 3px;
+  --et-spinner-duration: 1.2s;
+
+  /* A message window: a window's edge round a message, its kind told by its mark. */
+  --et-alert-bg: var(--et-theme-back);
+  --et-alert-border-width: 0;
+  --et-alert-shadow: var(--et-theme-raised);
+  --et-alert-icon-size: 1.25rem;
+
+  /* A slot of tall-pixel dots, a raised knob in the colour of what is chosen, and a square
+     raised button for each arrow. */
+  /* A slot of tall-pixel dots, a raised knob in the colour of what is chosen, and a raised
+     square button for each arrow. */
+  --et-scrollbar-inset: 0px;
+  --et-scrollbar-radius: 0px;
+  --et-scrollbar-thumb: var(--et-theme-select);
+  --et-scrollbar-thumb-hover: var(--et-theme-select);
+  --et-scrollbar-thumb-shadow:
+    inset 0 2px 0 var(--et-theme-lit), inset 1px 0 0 var(--et-theme-lit), inset 0 -2px 0 #000000,
+    inset -1px 0 0 #000000;
+  --et-scrollbar-track: var(--et-theme-well);
+  --et-scrollbar-track-image:
+    var(--et-theme-dots), linear-gradient(var(--et-theme-back), var(--et-theme-back));
+  --et-scrollbar-button-size: var(--et-scrollbar-size);
+  --et-scrollbar-button-bg: var(--et-theme-back);
+  --et-scrollbar-button-bg-active: var(--et-theme-select);
+  --et-scrollbar-button-shadow:
+    inset 0 2px 0 var(--et-theme-lit), inset 1px 0 0 var(--et-theme-lit), inset 0 -2px 0 #000000,
+    inset -1px 0 0 #000000;
+  --et-scrollbar-button-shadow-active:
+    inset 0 2px 0 #000000, inset 1px 0 0 #000000, inset 0 -2px 0 var(--et-theme-lit),
+    inset -1px 0 0 var(--et-theme-lit);
+  --et-scrollbar-arrow: var(--et-theme-ink);
+  --et-scrollbar-arrow-size: 0.3125rem;
+  --et-scrollbar-corner: var(--et-theme-back);
+
+  /* ── What single components read ───────────────────────────────────────────────────── */
+  --et-mark-fg: #000000;
+  --et-mark-radius: 0;
+  --et-fab-radius: 0;
+  --et-fab-shadow: var(--et-theme-raised);
+  --et-floating-panel-header-bg: var(--et-theme-bar);
+  --et-floating-panel-header-fg: var(--et-theme-bar-fg);
+  --et-floating-panel-inset: 2px 1px;
+  /* A toast takes the alert's own edge away and casts this instead: the popup's outline. */
+  --et-toast-shadow: var(--et-theme-float);
+  /* Stars: the accent pen for the ones given, white for the rest, in both releases. */
+  --et-rating-color: var(--et-accent);
+  --et-rating-empty-color: #ffffff;
+}
+
+:where(
+  [data-et-page],
+  [data-et-page] *,
+  [data-empty-tortilla-component-name],
+  [data-empty-tortilla-component-name] *
+)::selection {
+  background: var(--et-theme-select);
+  color: var(--et-theme-on-select);
+}
+
+/* Forced colours drop every shadow, and the edges here are shadows: give the boxes real
+   borders back, in the colours the reader chose. */
+@media (forced-colors: active) {
+  :root,
+  [data-et-scope] {
+    --et-button-border-width: 1px;
+    --et-button-border-color: ButtonText;
+    --et-field-border-color: CanvasText;
+    --et-check-border-color: ButtonText;
+    --et-card-border: 1px solid CanvasText;
+    --et-popup-border: 1px solid CanvasText;
+    --et-modal-border: 1px solid CanvasText;
+    --et-alert-border-width: 1px;
+    --et-thumb-border: 1px solid ButtonText;
+    --et-switch-border: 1px solid ButtonText;
+    --et-kbd-border: 1px solid CanvasText;
+    --et-code-border: 1px solid CanvasText;
+    --et-chip-border: 1px solid CanvasText;
+  }
+}

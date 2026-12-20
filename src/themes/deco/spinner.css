@@ -1,0 +1,4 @@
+/* A spinner's ring is round under every theme: the cut corners stop at it. */
+[data-empty-tortilla-component-name='spinner'] {
+  corner-shape: round;
+}

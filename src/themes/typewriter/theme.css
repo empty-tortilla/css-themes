@@ -1,0 +1,390 @@
+/* Typewriter: a page that was typed. Cream paper, black type with a little ink in it, and
+   the red half of the ribbon for what matters (the action to take, and the thing that went
+   wrong). Buttons are the machine's keys: round caps in a dark ring that stand on a small
+   drop and go down when struck, the main one a red key. Fields are lines to type on, a tick
+   is a typed [x], a choice a typed (o), a rule a row of hyphens. What is chosen is
+   underlined in red, never filled in; what is out of use is struck through. Cards are
+   sheets with punch holes down their edge; badges are rubber stamps, a little crooked.
+
+   The dark scheme is the carbon copy: blue-black paper and pale type. */
+:where(:root, [data-et-scope]) {
+  /* ── The theme's own ──────────────────────────────────────────────────────────────────── */
+  /* The ink: what a key's ring, a typed line and a stamp are made of. */
+  --et-theme-ink: light-dark(#211e1b, #c9cfdf);
+  /* The face of a key, and the drop it stands on. */
+  --et-theme-key: light-dark(#fbf7ec, #1f2638);
+  --et-theme-key-hover: light-dark(#f3ecdb, #283046);
+  --et-theme-key-drop: light-dark(#211e1b, #05070c);
+  /* The red half of the ribbon, for marks that are drawn rather than read. */
+  --et-theme-ribbon: light-dark(#b3261e, #ff6b5b);
+  /* A punch hole in a sheet: the desk shows through, with a shadowed rim. */
+  --et-theme-hole: radial-gradient(
+    circle,
+    var(--et-bg) 0 0.25rem,
+    light-dark(rgb(60 45 20 / 0.4), rgb(201 207 223 / 0.3)) 0.25rem 0.3125rem,
+    transparent 0.325rem
+  );
+  /* A typed row of hyphens, for rules. */
+  --et-theme-hyphens: repeating-linear-gradient(
+    90deg,
+    var(--et-separator-color) 0 0.4em,
+    transparent 0.4em 0.6em
+  );
+
+  /* ── Colour ─────────────────────────────────────────────────────────────────────────── */
+  --et-bg: light-dark(#efe7d3, #10141f);
+  --et-surface: light-dark(#f8f3e5, #171c2b);
+  --et-subtle: light-dark(#f3ecdb, #141927);
+  --et-muted: light-dark(#e6dcc4, #222a3d);
+  --et-emphasis: light-dark(#d8cba9, #2e3750);
+
+  --et-fg: light-dark(#211e1b, #dde2ef);
+  --et-fg-muted: light-dark(#3f3a33, #b9c0d3);
+  --et-fg-subtle: light-dark(#5a5248, #98a0b7);
+  --et-fg-disabled: light-dark(#8f8576, #5f6880);
+  --et-fg-hover: light-dark(#3f3a33, #b9c0d3);
+
+  --et-line: light-dark(#cdbf9f, #2f3750);
+  --et-line-strong: light-dark(#6f6556, #7b849d);
+
+  --et-accent: light-dark(#b3261e, #ff6b5b);
+  --et-accent-hover: light-dark(#92201a, #ff8a7c);
+  --et-on-accent: light-dark(#fbf7ec, #10141f);
+  --et-accent-fg: light-dark(#a3221b, #ff8a7c);
+  --et-accent-soft: light-dark(#f2d9cf, #3a1f29);
+  --et-ring: var(--et-theme-ink);
+
+  /* The ribbon's red is the one red: danger is typed in it too. */
+  --et-danger: light-dark(#b3261e, #ff6b5b);
+  --et-danger-hover: light-dark(#92201a, #ff8a7c);
+  --et-on-danger: light-dark(#fbf7ec, #10141f);
+  --et-danger-fg: light-dark(#a3221b, #ff8a7c);
+  --et-danger-soft: light-dark(#f2d9cf, #3a1f29);
+
+  --et-success: light-dark(#2f6a3a, #8fd29c);
+  --et-success-hover: light-dark(#24532d, #aee0b8);
+  --et-on-success: light-dark(#fbf7ec, #10141f);
+  --et-success-fg: light-dark(#285c32, #9ed9a9);
+  --et-success-soft: light-dark(#dbe8d3, #1b3024);
+
+  --et-warning: light-dark(#8a5700, #e8b75f);
+  --et-warning-hover: light-dark(#6e4500, #f0ca85);
+  --et-on-warning: light-dark(#fbf7ec, #10141f);
+  --et-warning-fg: light-dark(#784c00, #eec27a);
+  --et-warning-soft: light-dark(#f1e2bd, #33280f);
+
+  --et-info: light-dark(#2c4a8a, #9fb5ff);
+  --et-info-hover: light-dark(#223a6d, #bdcbff);
+  --et-on-info: light-dark(#fbf7ec, #10141f);
+  --et-info-fg: light-dark(#28447f, #adc0ff);
+  --et-info-soft: light-dark(#dbe0ee, #1c2541);
+
+  --et-highlight: light-dark(#f1dc8f, #4b4220);
+
+  --et-cat-1: light-dark(#211e1b, #dde2ef);
+  --et-cat-2: light-dark(#b3261e, #ff6b5b);
+  --et-cat-3: light-dark(#2c4a8a, #9fb5ff);
+  --et-cat-4: light-dark(#2f6a3a, #8fd29c);
+  --et-cat-5: light-dark(#8a5700, #e8b75f);
+  --et-cat-6: light-dark(#6b3f7d, #d3a6e6);
+  --et-cat-7: light-dark(#7a6a55, #b3a58f);
+  --et-cat-8: light-dark(#1f6b70, #7fd0d4);
+
+  --et-overlay: light-dark(rgb(60 45 20 / 0.4), rgb(0 0 0 / 0.65));
+
+  /* ── Depth: sheets lie on the desk with a faint shadow under them. ───────────────────── */
+  --et-shadow-color: light-dark(rgb(70 50 20 / 0.18), rgb(0 0 0 / 0.5));
+  --et-shadow-sm: 0 1px 1px light-dark(rgb(70 50 20 / 0.14), rgb(0 0 0 / 0.45));
+  --et-shadow:
+    0 1px 2px light-dark(rgb(70 50 20 / 0.16), rgb(0 0 0 / 0.5)),
+    0 3px 8px light-dark(rgb(70 50 20 / 0.1), rgb(0 0 0 / 0.35));
+  --et-shadow-up: 0 -2px 8px light-dark(rgb(70 50 20 / 0.12), rgb(0 0 0 / 0.4));
+  --et-shadow-lg:
+    0 2px 4px light-dark(rgb(70 50 20 / 0.14), rgb(0 0 0 / 0.5)),
+    0 14px 32px light-dark(rgb(70 50 20 / 0.2), rgb(0 0 0 / 0.55));
+
+  /* ── Shape: paper has square corners; only the keys are round. ─────────────────────── */
+  --et-radius-sm: 1px;
+  --et-radius: 2px;
+  --et-radius-lg: 3px;
+  --et-radius-xl: 4px;
+
+  /* ── Type: every character as wide as the next. ─────────────────────────────────────── */
+  --et-font: 'Courier Prime', monospace;
+  --et-font-heading: 'Special Elite', 'Courier Prime', monospace;
+  --et-font-mono: 'Courier Prime', monospace;
+  --et-leading: 1.5;
+  --et-weight-normal: 400;
+  --et-weight-medium: 400;
+  --et-weight-bold: 700;
+  --et-heading-weight: 400;
+  --et-heading-tracking: 0.02em;
+  --et-title-font-weight: 400;
+
+  /* ── Motion: a key goes down at once and comes back a little slower. ───────────────── */
+  --et-duration-fast: 70ms;
+  --et-duration: 140ms;
+  --et-duration-slow: 240ms;
+  --et-ease: cubic-bezier(0.3, 0.7, 0.4, 1);
+
+  /* ── Focus: a dashed line around the thing, like a cut-here mark. ───────────────────── */
+  --et-ring-width: 2px;
+  --et-ring-style: dashed;
+  --et-ring-offset: 3px;
+
+  --et-disabled-opacity: 0.5;
+
+  /* ── Controls ───────────────────────────────────────────────────────────────────────── */
+  --et-control-height: 2.375rem;
+  --et-control-padding: 1.125rem;
+  --et-control-font-weight: 700;
+
+  /* A key: a round cap in a dark ring, on a drop it sinks into when struck. */
+  --et-button-bg: var(--et-theme-key);
+  --et-button-fg: var(--et-fg);
+  --et-button-border-width: 2px;
+  --et-button-border-color: var(--et-theme-ink);
+  --et-button-radius: var(--et-radius-full);
+  --et-button-shadow:
+    inset 0 0 0 2px var(--et-theme-key),
+    inset 0 0 0 3px light-dark(rgb(33 30 27 / 0.22), rgb(201 207 223 / 0.25)),
+    0 3px 0 var(--et-theme-key-drop);
+  --et-button-font-weight: 700;
+  --et-button-tracking: 0.02em;
+  --et-button-hover-bg: var(--et-theme-key-hover);
+  --et-button-hover-fg: var(--et-fg);
+  --et-button-hover-border-color: var(--et-theme-ink);
+  --et-button-hover-shadow:
+    inset 0 0 0 2px var(--et-theme-key-hover),
+    inset 0 0 0 3px light-dark(rgb(33 30 27 / 0.22), rgb(201 207 223 / 0.25)),
+    0 2px 0 var(--et-theme-key-drop);
+  --et-button-hover-translate: 0 1px;
+  --et-button-active-bg: var(--et-muted);
+  --et-button-active-shadow:
+    inset 0 1px 2px light-dark(rgb(33 30 27 / 0.3), rgb(0 0 0 / 0.5)),
+    0 0 0 var(--et-theme-key-drop);
+  --et-button-active-translate: 0 3px;
+  --et-button-primary-bg: var(--et-accent);
+  --et-button-primary-fg: var(--et-on-accent);
+  --et-button-primary-border-color: light-dark(#211e1b, #ffb3a9);
+  --et-button-primary-shadow:
+    inset 0 0 0 2px var(--et-accent),
+    inset 0 0 0 3px light-dark(rgb(255 240 230 / 0.35), rgb(16 20 31 / 0.3)),
+    0 3px 0 var(--et-theme-key-drop);
+  --et-button-primary-hover-bg: var(--et-accent-hover);
+  --et-button-primary-hover-shadow:
+    inset 0 0 0 2px var(--et-accent-hover),
+    inset 0 0 0 3px light-dark(rgb(255 240 230 / 0.35), rgb(16 20 31 / 0.3)),
+    0 2px 0 var(--et-theme-key-drop);
+  --et-button-primary-active-bg: light-dark(#7d1b16, #e85a4b);
+  --et-button-primary-active-shadow:
+    inset 0 1px 2px rgb(0 0 0 / 0.35), 0 0 0 var(--et-theme-key-drop);
+  /* Danger is a pale key typed in red: the red key is already the main one. */
+  --et-button-danger-bg: var(--et-theme-key);
+  --et-button-danger-fg: var(--et-danger-fg);
+  --et-button-danger-border-color: var(--et-danger);
+  --et-button-danger-hover-bg: var(--et-danger-soft);
+  --et-button-soft-bg: var(--et-muted);
+  --et-button-soft-fg: var(--et-fg);
+  --et-button-soft-border-color: var(--et-line-strong);
+  --et-button-soft-hover-bg: var(--et-emphasis);
+  --et-button-ghost-fg: var(--et-fg);
+  --et-button-ghost-hover-bg: var(--et-muted);
+
+  --et-icon-button-radius: var(--et-radius-full);
+  --et-icon-button-fg: var(--et-fg-muted);
+  --et-icon-button-hover-bg: var(--et-muted);
+  --et-icon-button-hover-fg: var(--et-fg);
+
+  /* A toggle that is on is a key held down. */
+  --et-toggle-on-bg: var(--et-muted);
+  --et-toggle-on-fg: var(--et-accent-fg);
+  --et-toggle-on-border-color: var(--et-theme-ink);
+  --et-toggle-on-shadow: inset 0 1px 2px light-dark(rgb(33 30 27 / 0.3), rgb(0 0 0 / 0.5));
+  --et-toggle-on-hover-bg: var(--et-emphasis);
+  --et-toggle-on-translate: 0 3px;
+
+  /* A field is a line to type on: dotted, with nothing around it. */
+  --et-field-padding: 0.375rem;
+  --et-field-bg: transparent;
+  --et-field-border-width: 0 0 2px;
+  --et-field-border-style: dotted;
+  --et-field-border-color: var(--et-line-strong);
+  --et-field-radius: 0px;
+  --et-field-placeholder: light-dark(#6a6153, #8d95ad);
+  --et-field-hover-border-color: var(--et-theme-ink);
+  --et-field-focus-bg: light-dark(rgb(255 252 242 / 0.6), rgb(255 255 255 / 0.03));
+  --et-field-focus-border-color: var(--et-theme-ink);
+  --et-field-invalid-border-color: var(--et-danger);
+  --et-field-readonly-bg: transparent;
+  --et-field-adornment-fg: var(--et-fg-subtle);
+
+  --et-label-fg: var(--et-fg);
+  --et-label-font-weight: 700;
+  --et-label-transform: uppercase;
+  --et-label-tracking: 0.06em;
+  --et-helper-fg: var(--et-fg-subtle);
+
+  /* The checkbox and the radio are typed, [x] and (o) (checkbox.css, radio.css). The boxes
+     other components draw from these (a table's row, a tree's item) are a square inked on
+     the paper with a red tick in it. */
+  --et-check-bg: transparent;
+  --et-check-border-width: 2px;
+  --et-check-border-color: var(--et-theme-ink);
+  --et-check-hover-border-color: var(--et-accent);
+  --et-check-checked-bg: transparent;
+  --et-check-checked-border-color: var(--et-theme-ink);
+  --et-check-checked-fg: var(--et-theme-ribbon);
+
+  /* A switch is a slot with a key that slides in it. */
+  --et-switch-width: 2.75rem;
+  --et-switch-height: 1.5rem;
+  --et-switch-padding: 0.1875rem;
+  --et-switch-bg: var(--et-subtle);
+  --et-switch-border: 2px solid var(--et-theme-ink);
+  --et-switch-checked-bg: var(--et-accent);
+  --et-switch-checked-border-color: var(--et-theme-ink);
+  --et-switch-thumb-bg: var(--et-theme-ink);
+  --et-switch-thumb-checked-bg: var(--et-on-accent);
+  --et-switch-thumb-shadow: none;
+
+  --et-track-size: 0.25rem;
+  --et-track-bg: var(--et-emphasis);
+  --et-thumb-size: 1.25rem;
+  --et-thumb-bg: var(--et-theme-key);
+  --et-thumb-border: 2px solid var(--et-theme-ink);
+  --et-thumb-shadow: 0 2px 0 var(--et-theme-key-drop);
+
+  /* A card is a sheet of paper (card.css punches its holes). */
+  --et-card-bg: var(--et-surface);
+  --et-card-border: 1px solid light-dark(rgb(110 90 50 / 0.22), rgb(201 207 223 / 0.14));
+  --et-card-shadow: var(--et-shadow);
+  --et-card-padding: var(--et-space-5);
+
+  --et-popup-bg: var(--et-surface);
+  --et-popup-border: 1px solid light-dark(rgb(110 90 50 / 0.3), rgb(201 207 223 / 0.18));
+  --et-popup-shadow: var(--et-shadow-lg);
+
+  /* What is chosen is underlined in red (listbox-option.css), never filled. */
+  --et-item-hover-bg: var(--et-muted);
+  --et-item-hover-fg: var(--et-fg);
+  --et-item-active-bg: var(--et-muted);
+  --et-item-active-fg: var(--et-fg);
+  --et-item-selected-bg: transparent;
+  --et-item-selected-fg: var(--et-fg);
+  --et-item-selected-font-weight: 700;
+  --et-item-selected-active-bg: var(--et-muted);
+  --et-item-selected-active-fg: var(--et-fg);
+  --et-group-label-fg: var(--et-fg-subtle);
+  --et-group-label-transform: uppercase;
+  --et-group-label-tracking: 0.08em;
+
+  --et-modal-bg: var(--et-surface);
+  --et-modal-border: 1px solid light-dark(rgb(110 90 50 / 0.3), rgb(201 207 223 / 0.18));
+  --et-modal-shadow: var(--et-shadow-lg);
+
+  --et-title-font-size: var(--et-text-xl);
+  --et-description-fg: var(--et-fg-muted);
+
+  /* A tooltip is a slip of the carbon (or of the paper, by night). */
+  --et-tooltip-bg: light-dark(#2a2622, #dde2ef);
+  --et-tooltip-fg: light-dark(#fbf7ec, #10141f);
+  --et-tooltip-radius: var(--et-radius-sm);
+
+  /* A badge is a rubber stamp (badge.css tilts it). */
+  --et-badge-bg: transparent;
+  --et-badge-fg: var(--et-fg);
+  --et-badge-border: 2px solid currentColor;
+  --et-badge-radius: var(--et-radius);
+  --et-badge-padding: 0 0.4375rem;
+  --et-badge-font-weight: 400;
+  --et-badge-transform: uppercase;
+  --et-badge-tracking: 0.1em;
+  --et-chip-bg: var(--et-subtle);
+  --et-chip-border: 1px solid var(--et-line-strong);
+  --et-chip-radius: var(--et-radius-sm);
+
+  /* Tabs are typed words along a rule; the chosen one is underlined in red. */
+  --et-tabs-list-border-width: 0 0 1px;
+  --et-tabs-list-border-color: var(--et-line-strong);
+  --et-tab-fg: var(--et-fg-muted);
+  --et-tab-font-weight: 700;
+  --et-tab-hover-bg: transparent;
+  --et-tab-hover-fg: var(--et-fg);
+  --et-tab-selected-bg: transparent;
+  --et-tab-selected-fg: var(--et-fg);
+  --et-tab-indicator-size: 3px;
+  --et-tab-indicator-bg: var(--et-theme-ribbon);
+  --et-tab-indicator-radius: 0px;
+
+  --et-table-bg: var(--et-surface);
+  --et-table-border-color: var(--et-line);
+  --et-table-header-bg: var(--et-surface);
+  --et-table-header-fg: var(--et-fg);
+  --et-table-header-font-weight: 700;
+  --et-table-header-transform: uppercase;
+  --et-table-header-tracking: 0.06em;
+  --et-table-row-hover-bg: var(--et-subtle);
+  --et-table-row-selected-bg: transparent;
+
+  --et-day-radius: var(--et-radius-full);
+  --et-day-hover-bg: var(--et-muted);
+  --et-day-today-fg: var(--et-accent-fg);
+  --et-day-today-border-color: var(--et-theme-ribbon);
+  --et-day-selected-bg: var(--et-accent);
+  --et-day-selected-fg: var(--et-on-accent);
+  --et-day-range-bg: var(--et-accent-soft);
+
+  --et-link-fg: var(--et-fg);
+  --et-link-hover-fg: var(--et-accent-fg);
+  --et-link-underline-thickness: 1px;
+  --et-link-underline-offset: 0.2em;
+  --et-link-font-weight: 700;
+
+  --et-separator-color: var(--et-line-strong);
+
+  --et-avatar-bg: var(--et-muted);
+  --et-avatar-fg: var(--et-fg);
+  --et-avatar-border: 1px solid var(--et-line-strong);
+
+  /* A key on the page is a small round key. */
+  --et-kbd-bg: var(--et-theme-key);
+  --et-kbd-fg: var(--et-fg);
+  --et-kbd-border: 1px solid var(--et-theme-ink);
+  --et-kbd-radius: 0.5em;
+  --et-kbd-shadow: 0 2px 0 var(--et-theme-key-drop);
+
+  --et-code-bg: var(--et-subtle);
+  --et-code-border: 1px dashed var(--et-line-strong);
+
+  --et-skeleton-bg: var(--et-muted);
+  --et-skeleton-shine: light-dark(rgb(255 252 242 / 0.6), rgb(255 255 255 / 0.05));
+
+  --et-spinner-color: var(--et-theme-ribbon);
+  --et-spinner-track: var(--et-line);
+
+  --et-alert-bg: var(--et-surface);
+  --et-alert-stripe: 3px;
+
+  --et-scrollbar-radius: 1px;
+  --et-scrollbar-thumb: var(--et-line-strong);
+}
+
+/* Selected text is struck with the red half of the ribbon under it, on a faint tint. */
+:where(
+  [data-et-page],
+  [data-et-page] *,
+  [data-empty-tortilla-component-name],
+  [data-empty-tortilla-component-name] *
+)::selection {
+  background: light-dark(rgb(179 38 30 / 0.14), rgb(255 107 91 / 0.22));
+  color: inherit;
+  text-decoration: underline 2px var(--et-theme-ribbon);
+}
+
+@media (forced-colors: active) {
+  :where(:root, [data-et-scope]) {
+    --et-tab-indicator-bg: Highlight;
+    --et-ring: Highlight;
+  }
+}

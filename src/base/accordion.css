@@ -1,0 +1,19 @@
+/* Accordion: sections stacked in one box, each under a header that opens it. The <div> it
+   renders is only that box; the rows are `empty-tortilla-accordion-item` (see its stylesheet),
+   and each of those is a collapsible with the accordion keeping its state.
+
+   The box is a card: its border, its corners and its fill. The rows inside are clipped to
+   those corners, so a header's hover fill never pokes past them. */
+empty-tortilla-accordion {
+  display: block;
+  min-inline-size: 0;
+}
+
+[data-empty-tortilla-component-name='accordion'] {
+  overflow: hidden;
+  border: var(--et-card-border);
+  border-radius: var(--et-card-radius);
+  background: var(--et-card-bg);
+  box-shadow: var(--et-card-shadow);
+  color: var(--et-card-fg);
+}

@@ -1,0 +1,33 @@
+/* An alert's window has the brushed bar of every dialog (dialog.css); its mark (what kind of
+   question it is) stands at the start of the bar, where the window buttons would be (the
+   original's alerts had none in their bar). With no tone it wears the three, all decoration. */
+[data-empty-tortilla-component-name='alert-dialog'][data-tone]
+  > empty-tortilla-dialog
+  > [data-empty-tortilla-component-name='dialog']
+  > [data-part='overlay']
+  > [data-part='panel']
+  > empty-tortilla-focus-trap
+  > [data-empty-tortilla-component-name='focus-trap']
+  > [data-part='header'] {
+  --_et-size: 1rem;
+
+  background: var(--et-theme-brushed);
+
+  &:dir(rtl) {
+    background: var(--et-theme-brushed);
+  }
+
+  &::before,
+  &::after {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 0.5rem;
+    margin: -0.5rem 0 0;
+  }
+  &::before {
+    border: 0;
+    box-shadow:
+      inset 0 -2px 3px rgb(0 0 0 / 0.2),
+      0 1px 1px rgb(0 0 0 / 0.25);
+  }
+}

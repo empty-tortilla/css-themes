@@ -1,0 +1,49 @@
+/* The thumb is a white rounded square with a short grip line down its middle, grey at rest
+   and black under the pointer or the keyboard. Across a fader the grip lies flat. */
+[data-empty-tortilla-component-name='slider'] {
+  > [data-part='control'] > [data-part='track'] > [data-part='thumb'] {
+    display: grid;
+    place-items: center;
+
+    &::before {
+      content: '';
+      inline-size: 2px;
+      block-size: 40%;
+      border-radius: 1px;
+      background: #aeafb2;
+      transition: background-color var(--et-duration-fast) var(--et-ease);
+      pointer-events: none;
+    }
+  }
+  &[data-orientation='vertical']
+    > [data-part='control']
+    > [data-part='track']
+    > [data-part='thumb']::before {
+    inline-size: 40%;
+    block-size: 2px;
+  }
+
+  &[data-state='default'] > [data-part='control']:hover > [data-part='track'] {
+    > [data-part='thumb']:not([data-thumb])::before,
+    > [data-part='thumb'][data-active='true']::before {
+      background: #000000;
+    }
+  }
+  > [data-part='control']:has(> [data-part='input']:not([data-thumb]):focus-visible)
+    > [data-part='track']
+    > [data-part='thumb']::before,
+  > [data-part='control']:has(> [data-part='input'][data-thumb='start']:focus-visible)
+    > [data-part='track']
+    > [data-part='thumb'][data-thumb='start']::before,
+  > [data-part='control']:has(> [data-part='input'][data-thumb='end']:focus-visible)
+    > [data-part='track']
+    > [data-part='thumb'][data-thumb='end']::before {
+    background: #000000;
+  }
+
+  @media (forced-colors: active) {
+    > [data-part='control'] > [data-part='track'] > [data-part='thumb']::before {
+      background: ButtonText;
+    }
+  }
+}

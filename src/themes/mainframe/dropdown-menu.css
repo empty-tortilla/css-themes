@@ -1,0 +1,53 @@
+/* The built-in trigger is a button like the theme's others: focus drawn inside it, disabled
+   in flat grey rather than faint. The soft one fills with blue under the pointer and while
+   its menu is open, and its text turns white with it; the ghost one is held down in grey. */
+[data-empty-tortilla-component-name='dropdown-menu'] {
+  > empty-tortilla-popover > [data-empty-tortilla-component-name='popover'] {
+    > [data-part='trigger'] > [data-part='trigger-button'] {
+      &:focus-visible {
+        outline-offset: calc(var(--et-ring-width) * -1);
+        box-shadow: inset 0 0 0 calc(var(--et-ring-width) + 1px) var(--et-theme-focus-inset);
+      }
+    }
+  }
+  /* A filled trigger goes flat grey; a quiet one (ghost, or a title in a menu bar) keeps no
+     fill and only fades, as dropdown-menu.css has it. */
+  &:not([data-variant='ghost'], [data-empty-tortilla-component-name='menubar-menu'] > *)
+    > empty-tortilla-popover
+    > [data-empty-tortilla-component-name='popover']
+    > [data-part='trigger']
+    > [data-part='trigger-button']:disabled {
+    border-color: transparent;
+    background: var(--et-theme-disabled-bg);
+    color: var(--et-theme-disabled-fg);
+    opacity: 1;
+  }
+
+  &[data-variant='soft']
+    > empty-tortilla-popover
+    > [data-empty-tortilla-component-name='popover']
+    > [data-part='trigger']
+    > [data-part='trigger-button'] {
+    --_et-hover-bg: var(--et-theme-tertiary-fill);
+    --_et-hover-fg: var(--et-theme-on-tertiary);
+    --_et-hover-border-color: var(--et-theme-tertiary-fill);
+    --_et-active-bg: var(--et-theme-tertiary-press);
+
+    &[data-state='open'] {
+      border-color: var(--_et-active-bg);
+      color: var(--_et-hover-fg);
+    }
+    &:disabled {
+      border-color: var(--et-theme-disabled-bg);
+      background: transparent;
+    }
+  }
+  &[data-variant='ghost']
+    > empty-tortilla-popover
+    > [data-empty-tortilla-component-name='popover']
+    > [data-part='trigger']
+    > [data-part='trigger-button'] {
+    --_et-hover-fg: light-dark(#005590, #96ccfb);
+    --_et-active-bg: var(--et-emphasis);
+  }
+}

@@ -1,0 +1,9 @@
+/* A badge is a tinted tag edged in a softened line of its own tone (a neutral badge in the
+   comment blue). The ghost variant keeps the tone's full edge, the filled one none. */
+[data-empty-tortilla-component-name='badge'] {
+  --_et-border: var(--et-border-width) var(--et-border-style)
+    color-mix(in srgb, var(--_et-edge) 45%, transparent);
+}
+empty-tortilla-badge[data-variant='primary'] > [data-empty-tortilla-component-name='badge'] {
+  --_et-border: var(--et-border-width) var(--et-border-style) transparent;
+}

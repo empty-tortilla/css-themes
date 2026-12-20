@@ -1,0 +1,42 @@
+/* The field's ledge, as on a text field (text-field.css): the bottom border takes the ledge's
+   colour, sky blue while focused or open, red while invalid. Both boxes: the native wrapper
+   and the custom trigger. */
+[data-empty-tortilla-component-name='select'] {
+  [data-part='select-wrapper'] {
+    border-block-end-color: var(--et-theme-ledge);
+
+    &[data-state='default']:hover,
+    &[data-state='focused']:hover,
+    &[data-state='invalid']:hover {
+      border-block-end-color: var(--et-theme-ledge);
+    }
+    &:focus-within {
+      border-block-end-color: var(--et-theme-sky-ledge);
+    }
+    &[data-state='invalid'],
+    &[data-state='invalid']:hover {
+      border-block-end-color: var(--et-theme-red-ledge);
+      box-shadow: 0 var(--et-theme-lip) 0 var(--et-theme-red-ledge);
+    }
+  }
+
+  [data-part='trigger-button'] {
+    border-block-end-color: var(--et-theme-ledge);
+
+    &[data-state='default']:hover,
+    &[data-state='focused']:hover,
+    &[data-state='invalid']:hover {
+      border-block-end-color: var(--et-theme-ledge);
+    }
+    &:focus,
+    &[aria-expanded='true'],
+    &[aria-expanded='true']:hover {
+      border-block-end-color: var(--et-theme-sky-ledge);
+    }
+    &[data-state='invalid'],
+    &[data-state='invalid']:hover {
+      border-block-end-color: var(--et-theme-red-ledge);
+      box-shadow: 0 var(--et-theme-lip) 0 var(--et-theme-red-ledge);
+    }
+  }
+}

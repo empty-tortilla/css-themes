@@ -1,0 +1,37 @@
+/* A status badge says how far along a thing is with a small circle before its words, as an
+   order list does: full when it is done (success), half when it is part way (warning),
+   empty when it has not started (danger, info), a plain dot for the brand's own (accent).
+   Only the soft badges of a tone carry it, and not one that already holds an icon; a count
+   or a neutral label does not. The circle is drawn in the text's colour, so the state is
+   told by the shape as well as the hue. */
+empty-tortilla-badge {
+  &[data-tone='success'] > [data-empty-tortilla-component-name='badge'] {
+    --_et-mark: currentColor;
+  }
+  &[data-tone='warning'] > [data-empty-tortilla-component-name='badge'] {
+    --_et-mark: conic-gradient(currentColor 0 50%, transparent 0);
+  }
+}
+
+empty-tortilla-badge[data-tone]:not([data-variant='primary'], [data-variant='ghost'])
+  > [data-empty-tortilla-component-name='badge']:not(:empty, :has(empty-tortilla-icon)) {
+  padding-inline-start: 0.375rem;
+
+  &::before {
+    content: '';
+    flex: none;
+    inline-size: 0.625rem;
+    block-size: 0.625rem;
+    border: 1.5px solid currentColor;
+    border-radius: var(--et-radius-full);
+    background: var(--_et-mark, transparent);
+  }
+}
+empty-tortilla-badge[data-tone='accent']:not([data-variant='primary'], [data-variant='ghost'])
+  > [data-empty-tortilla-component-name='badge']:not(:empty, :has(empty-tortilla-icon))::before {
+  inline-size: 0.375rem;
+  block-size: 0.375rem;
+  margin-inline: 0.125rem;
+  border-width: 0;
+  background: currentColor;
+}

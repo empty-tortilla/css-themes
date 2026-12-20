@@ -1,0 +1,12 @@
+/* The current event is chosen, so it is inverted (`--et-item-selected-*`): what timeline-item
+   draws on it in the tone's ink (the label, the marker) is drawn in paper instead, and its
+   time in a grey that reads on ink. */
+[data-empty-tortilla-component-name='timeline-item'] > [data-part='item'][data-state='selected'] {
+  --_et-ink: var(--et-theme-paper);
+  --_et-mark: var(--et-theme-paper);
+  --_et-on-mark: var(--et-theme-ink);
+
+  > [data-part='content'] > [slot='time'] {
+    color: var(--et-theme-rule);
+  }
+}

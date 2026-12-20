@@ -1,0 +1,58 @@
+<section class="demo-section">
+  <h2 class="demo-title">In a sentence</h2>
+  <p class="demo-text demo-medium">
+    The comal is lit at noon. Have a look at
+    <empty-tortilla-link href="#menu" label="tonight's menu"></empty-tortilla-link>, or
+    <empty-tortilla-link href="#tables"
+      >book a table for Friday, when the trompo is carved at the counter</empty-tortilla-link
+    >
+    before it fills up. Delivery goes through
+    <empty-tortilla-link
+      href="https://example.com/delivery"
+      external
+      label="the riders' app"
+    ></empty-tortilla-link
+    >.
+  </p>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">With icons</h2>
+  <div class="demo-row">
+    <empty-tortilla-link href="#map" label="Find the taquería">
+      <empty-tortilla-icon slot="start-icon" icon="lucide:map-pin" size="16"></empty-tortilla-icon>
+    </empty-tortilla-link>
+    <empty-tortilla-link href="#orders" label="All of today's orders">
+      <empty-tortilla-icon
+        slot="end-icon"
+        icon="lucide:arrow-right"
+        size="16"
+      ></empty-tortilla-icon>
+    </empty-tortilla-link>
+    <empty-tortilla-link href="https://example.com/allergens.pdf" external label="Allergen sheet">
+      <empty-tortilla-icon
+        slot="start-icon"
+        icon="lucide:file-text"
+        size="16"
+      ></empty-tortilla-icon>
+    </empty-tortilla-link>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Where you are</h2>
+  <div class="demo-row">
+    <empty-tortilla-link href="#orders" label="Orders"></empty-tortilla-link>
+    <empty-tortilla-link href="#menu" label="Menu" current="page"></empty-tortilla-link>
+    <empty-tortilla-link href="#tables" label="Tables"></empty-tortilla-link>
+    <empty-tortilla-link href="#staff" label="Staff"></empty-tortilla-link>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Disabled, and no address</h2>
+  <div class="demo-row">
+    <empty-tortilla-link href="#refunds" disabled label="Refund this order"></empty-tortilla-link>
+    <empty-tortilla-link label="Not a link without an address"></empty-tortilla-link>
+  </div>
+</section>

@@ -1,0 +1,9 @@
+/* A chip is a little button on a ledge: an edge and a thicker, darker bottom, both mixed
+   from its own words and fill, so a toned chip stands on a ledge of its tone. */
+[data-empty-tortilla-component-name='chip'] {
+  --_et-ledge: color-mix(in srgb, var(--_et-fg) 45%, var(--_et-bg));
+
+  border-color: color-mix(in srgb, var(--_et-fg) 16%, var(--_et-bg));
+  border-block-end-color: var(--_et-ledge);
+  box-shadow: 0 var(--et-theme-lip) 0 var(--_et-ledge);
+}

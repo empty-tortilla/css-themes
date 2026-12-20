@@ -1,0 +1,12 @@
+/* The calendar's grid is ruled in thin lines (the frame round it is the thick one), and its
+   buttons are buttons: their words in the pixel face. */
+[data-empty-tortilla-component-name='scheduler'] {
+  --_et-rule: 2px solid var(--_et-line);
+
+  > [data-part='titlebar'] [data-part='today-button'],
+  > [data-part='titlebar'] [data-part='view-button'] {
+    font-family: var(--et-theme-pixel);
+    font-size: calc(var(--et-control-font-size) * 0.75);
+    line-height: 1;
+  }
+}

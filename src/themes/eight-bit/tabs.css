@@ -1,0 +1,47 @@
+/* Tabs are a game's menu: a framed bar of words in the pixel face, and a cursor (a stepped
+   triangle) before the one that is chosen. The others keep the cursor's room, so choosing
+   moves nothing; under the pointer their cursor shows, dim. */
+[data-empty-tortilla-component-name='tabs'] {
+  > [data-part='list'] {
+    /* The frame is drawn inside the bar: a row that scrolls masks what is outside it. */
+    padding: 4px 0.5rem;
+    background: var(--et-theme-frame-in);
+
+    @media (forced-colors: active) {
+      border: 2px solid CanvasText;
+    }
+  }
+  > [data-part='list'] [data-part='tab'] {
+    gap: 0.5rem;
+    padding-inline: 0.5rem 0.75rem;
+    font-family: var(--et-theme-pixel);
+    font-size: calc(var(--et-control-font-size) * 0.75);
+
+    &::before {
+      content: '';
+      flex: none;
+      inline-size: 0.5rem;
+      block-size: 1rem;
+      background: currentColor;
+      clip-path: var(--et-theme-cursor);
+      opacity: 0;
+    }
+    &[data-state='default']:hover::before {
+      opacity: 0.5;
+    }
+    &[data-state='selected']::before {
+      opacity: 1;
+    }
+  }
+  /* The "more" button that folds the rest into a menu is one more word of the bar. */
+  > [data-part='list']
+    [data-empty-tortilla-component-name='overflow-list']
+    [data-part='more']
+    > empty-tortilla-popover
+    > [data-empty-tortilla-component-name='popover']
+    > [data-part='trigger']
+    > [data-part='trigger-button'] {
+    font-family: var(--et-theme-pixel);
+    font-size: calc(var(--et-control-font-size) * 0.75);
+  }
+}

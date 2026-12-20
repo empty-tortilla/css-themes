@@ -1,0 +1,13 @@
+/* A rule is engraved: a line of shade with a line of light along its lit side. */
+[data-empty-tortilla-component-name='separator'] {
+  border-block-start-color: var(--et-theme-shade);
+  box-shadow: 0 1px 0 var(--et-theme-glow);
+
+  &[data-orientation='vertical'] {
+    border-inline-start-color: var(--et-theme-shade);
+    box-shadow: 1px 0 0 var(--et-theme-glow);
+  }
+  &[data-orientation='vertical']:dir(rtl) {
+    box-shadow: -1px 0 0 var(--et-theme-glow);
+  }
+}

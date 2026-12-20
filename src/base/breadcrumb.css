@@ -1,0 +1,97 @@
+/* Breadcrumb: where a page sits, as a trail of links. A <nav> around a
+   <div role="list" data-part="list"> that holds the page's `empty-tortilla-breadcrumb-item`s
+   (see that stylesheet for a crumb).
+
+   With `max-visible` the middle of a long trail collapses: the component hides those crumbs
+   and puts this in their place:
+
+     [data-part='overflow-item']
+       [data-part='separator']     a copy of the next crumb's separator
+       [data-part='overflow']
+         empty-tortilla-dropdown-menu, its button reading "..." and its menu listing the
+         collapsed crumbs
+
+   The dropdown menu keeps its own stylesheet; here its button is cut down to the size of a
+   crumb. */
+empty-tortilla-breadcrumb {
+  display: block;
+  min-inline-size: 0;
+}
+
+[data-empty-tortilla-component-name='breadcrumb'] {
+  min-inline-size: 0;
+  font-size: var(--et-breadcrumb-font-size, var(--et-font-size));
+  line-height: var(--et-leading-tight);
+
+  > [data-part='list'] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    row-gap: var(--et-space-1);
+    margin: 0;
+    padding: 0;
+  }
+
+  > [data-part='list'] > [data-part='overflow-item'] {
+    display: inline-flex;
+    align-items: center;
+
+    /* The same separator a crumb draws (breadcrumb-item's stylesheet): this one is a copy the
+       breadcrumb makes for itself. */
+    > [data-part='separator'] {
+      display: inline-flex;
+      flex: none;
+      align-items: center;
+      margin-inline: var(--et-breadcrumb-gap, var(--et-space-2));
+      color: var(--et-breadcrumb-separator-fg, var(--et-fg-subtle));
+      user-select: none;
+
+      /* A separator the page slotted in, copied: on the centre line, as in the crumb. */
+      > * {
+        display: flex;
+      }
+      > slot-fb {
+        display: none;
+      }
+      &:has(> slot-fb:not([hidden]))::before {
+        content: var(--et-breadcrumb-separator, '/');
+      }
+    }
+
+    > [data-part='overflow'] {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    /* The "..." button: an icon button the height of a crumb, with no chevron after it. */
+    > [data-part='overflow'] [data-part='trigger-button'] {
+      min-inline-size: calc(var(--et-breadcrumb-height, 1.5rem) + var(--et-space-1));
+      min-block-size: var(--et-breadcrumb-height, 1.5rem);
+      padding: 0 var(--et-space-1);
+      border: var(--et-icon-button-border);
+      border-radius: var(--et-radius-sm);
+      background: var(--et-icon-button-bg);
+      box-shadow: var(--et-icon-button-shadow);
+      color: var(--et-breadcrumb-fg, var(--et-fg-muted));
+      font-size: inherit;
+      font-weight: var(--et-weight-bold);
+      letter-spacing: 0.08em;
+
+      &::after {
+        content: none;
+      }
+      &:hover:not(:disabled) {
+        border: var(--et-icon-button-border);
+        background: var(--et-icon-button-hover-bg);
+        box-shadow: var(--et-icon-button-shadow);
+        color: var(--et-icon-button-hover-fg);
+      }
+      &:active:not(:disabled),
+      &[data-state='open'] {
+        background: var(--et-icon-button-active-bg);
+        box-shadow: var(--et-icon-button-active-shadow);
+        color: var(--et-icon-button-hover-fg);
+      }
+    }
+  }
+}

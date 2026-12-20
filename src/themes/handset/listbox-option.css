@@ -1,0 +1,19 @@
+/* A row of a list: parted from the one above by a hairline that starts where the words do,
+   and chosen by a blue tick at its end. */
+[data-empty-tortilla-component-name='listbox-option'] {
+  position: relative;
+
+  &[aria-selected='true']::after {
+    background: var(--et-accent-fg);
+  }
+}
+empty-tortilla-listbox-option
+  + empty-tortilla-listbox-option
+  > [data-empty-tortilla-component-name='listbox-option']::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: var(--et-item-padding) 0;
+  border-block-start: var(--et-border-width) solid var(--et-line);
+  pointer-events: none;
+}

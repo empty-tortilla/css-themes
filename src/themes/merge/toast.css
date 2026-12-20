@@ -1,0 +1,49 @@
+/* A toast is white, and its icon stands in a block of the tone's colour down its whole
+   starting edge, the mark in white. The tint of an alert is for messages on the page. */
+[data-empty-tortilla-component-name='toast']
+  > empty-tortilla-alert
+  > [data-empty-tortilla-component-name='alert'] {
+  --_et-block: 3rem;
+
+  row-gap: 0;
+  padding-block: var(--et-space-3);
+  padding-inline-start: 0;
+  border-color: var(--et-line);
+  background: var(--et-popup-bg);
+
+  > [data-part='icon'] {
+    grid-row: 1 / span 3;
+    align-self: stretch;
+    inline-size: var(--_et-block);
+    min-inline-size: var(--_et-block);
+    block-size: auto;
+    min-block-size: var(--_et-icon-size);
+    margin-block: calc(var(--et-space-3) * -1);
+    margin-inline-end: var(--et-space-4);
+    border: 0;
+    border-start-start-radius: calc(var(--et-alert-radius) - 1px);
+    border-end-start-radius: calc(var(--et-alert-radius) - 1px);
+    background: var(--_et-tone);
+    color: var(--_et-on-tone);
+  }
+  > [data-part='icon']:empty {
+    inline-size: var(--_et-block);
+    border: 0;
+    border-radius: 0;
+    border-start-start-radius: calc(var(--et-alert-radius) - 1px);
+    border-end-start-radius: calc(var(--et-alert-radius) - 1px);
+    background: var(--_et-tone);
+  }
+  > [data-part='icon']:empty::before {
+    inline-size: 0.875rem;
+    block-size: 0.875rem;
+    background: var(--_et-on-tone);
+  }
+  > [data-part='title'] + [data-part='description'] {
+    margin-block-start: var(--et-space-1);
+  }
+
+  @media (forced-colors: active) {
+    border-color: CanvasText;
+  }
+}

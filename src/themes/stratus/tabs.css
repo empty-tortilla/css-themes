@@ -1,0 +1,13 @@
+/* In a row, the tabs are told apart by hairlines between them, half as tall as the tab. */
+[data-empty-tortilla-component-name='tabs']
+  > [data-part='list']:not([aria-orientation='vertical'])
+  [data-part='tab']
+  + [data-part='tab']::before {
+  content: '';
+  position: absolute;
+  inset-block: 30%;
+  inset-inline-start: calc(var(--et-tabs-gap) / -2);
+  inline-size: var(--et-border-width);
+  background: var(--et-line);
+  pointer-events: none;
+}

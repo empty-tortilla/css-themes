@@ -1,0 +1,183 @@
+/* Form: a native <form> around the page's own controls, with a summary of what failed above
+   them and a veil over them while a submission is in flight. Mostly layout: the controls keep
+   their own stylesheets and the veil is the block-ui's, so what is here is the rhythm of the
+   column and the summary, which is drawn as an alert of the danger tone (the `--et-alert-*`
+   family: a theme that tints or stripes its alerts does the same to this).
+
+     [form]                              data-state="default | invalid | busy"; data-dirty="true"
+       [data-part="summary-status"]      for screen readers; hidden by the component itself
+       form[data-part="form"]
+         [data-part="summary"]           `hidden` until a check fails; takes focus after a
+                                         failed submit
+           [data-part="summary-heading"]
+           ul[data-part="summary-list"]  one <li> per control, each a `summary-link` to it
+         empty-tortilla-block-ui         the veil while `busy`
+           fieldset[data-part="fields"]  what the page slotted; the component strips its box
+
+   The controls are stacked one under the other with the same gap. A page that wants columns
+   wraps the controls in a grid of its own, which is then one row of the stack. */
+empty-tortilla-form {
+  display: block;
+  min-inline-size: 0;
+}
+
+[data-empty-tortilla-component-name='form'] {
+  --_et-gap: var(--et-form-gap, var(--et-space-5));
+
+  min-inline-size: 0;
+
+  > [data-part='form'] {
+    display: flex;
+    flex-direction: column;
+    gap: var(--_et-gap);
+    min-inline-size: 0;
+    margin: 0;
+  }
+  [data-part='content'] > [data-part='fields'] {
+    display: flex;
+    flex-direction: column;
+    gap: var(--_et-gap);
+  }
+  /* A button put straight in the column keeps its own width. */
+  [data-part='content'] > [data-part='fields'] > :is(button, empty-tortilla-button) {
+    align-self: flex-start;
+  }
+
+  /* `disabled` is a <fieldset disabled>: the platform disables a button inside it without the
+     button's own state saying so. The library's controls say it themselves. The button is
+     faded as a disabled one is; button.css gives it a theme's disabled colours (`:disabled`). */
+  [data-part='fields']:disabled [data-empty-tortilla-component-name='button'] {
+    opacity: var(--et-button-disabled-opacity, var(--et-disabled-opacity));
+    pointer-events: none;
+  }
+
+  /* ── The summary ────────────────────────────────────────────────────────────────────── */
+  > [data-part='form'] > [data-part='summary'] {
+    /* The first line of text, which the mark is centred on. */
+    --_et-line: calc(var(--et-title-font-size) * var(--et-leading-tight));
+    --_et-icon-size: var(--et-alert-icon-size, 1.25rem);
+
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: var(--et-space-3);
+    row-gap: var(--et-space-1);
+    align-items: start;
+    padding: var(--et-alert-padding);
+    border: var(--et-alert-border-width) var(--et-border-style)
+      var(--et-alert-border-color, var(--et-danger));
+    border-radius: var(--et-alert-radius);
+    background:
+      linear-gradient(
+        color-mix(in srgb, var(--et-danger-soft) calc(var(--et-alert-tint, 0) * 100%), transparent)
+          0 0
+      ),
+      var(--et-alert-bg);
+    box-shadow: var(--et-alert-shadow);
+    color: var(--et-fg);
+    font-size: var(--et-font-size);
+    line-height: var(--et-leading);
+
+    &[hidden] {
+      display: none;
+    }
+    /* Focused by script after a failed submit, a mouse press on Send included: the ring
+       shows on any focus, not only the keyboard's. */
+    &:focus {
+      outline: var(--et-ring-width) var(--et-ring-style) var(--et-ring);
+      outline-offset: var(--et-ring-offset);
+    }
+    /* The alert's stripe down the starting edge. Nothing while it is 0. */
+    &::before {
+      content: '';
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: 0;
+      inline-size: var(--et-alert-stripe);
+      border-start-start-radius: inherit;
+      border-end-start-radius: inherit;
+      background: var(--et-danger);
+    }
+    /* The alert's mark for an error, so the summary is never told by colour alone: a disc of
+       the tone with a cross cut out of it (the box, then the cross, one path: what is inside
+       both is outside). */
+    &::after {
+      content: '';
+      grid-area: 1 / 1;
+      inline-size: var(--_et-icon-size);
+      block-size: var(--_et-icon-size);
+      margin-block: calc((var(--_et-line) - var(--_et-icon-size)) / 2);
+      border-radius: var(--et-radius-full);
+      background: var(--et-danger);
+      clip-path: polygon(
+        evenodd,
+        0 0,
+        100% 0,
+        100% 100%,
+        0 100%,
+        0 0,
+        22.5% 30.2%,
+        30.2% 22.5%,
+        50% 42.3%,
+        69.8% 22.5%,
+        77.5% 30.2%,
+        57.7% 50%,
+        77.5% 69.8%,
+        69.8% 77.5%,
+        50% 57.7%,
+        30.2% 77.5%,
+        22.5% 69.8%,
+        42.3% 50%,
+        22.5% 30.2%,
+        0 0
+      );
+    }
+    /* Forced colours drop fills: the stripe and the disc in the system's text colour. */
+    @media (forced-colors: active) {
+      &::before,
+      &::after {
+        background: CanvasText;
+      }
+    }
+
+    > [data-part='summary-heading'] {
+      grid-column: 2;
+      margin: 0;
+      font-family: var(--et-title-font);
+      font-size: var(--et-title-font-size);
+      font-weight: var(--et-title-font-weight);
+      line-height: var(--et-leading-tight);
+      letter-spacing: var(--et-title-tracking);
+      text-transform: var(--et-title-transform);
+      overflow-wrap: anywhere;
+    }
+    > [data-part='summary-list'] {
+      display: flex;
+      flex-direction: column;
+      grid-column: 2;
+      gap: var(--et-space-1);
+      margin: 0;
+      padding: 0;
+      padding-inline-start: 1.125em;
+      color: var(--et-description-fg);
+      font-size: var(--et-description-font-size);
+      list-style: disc;
+
+      > li::marker {
+        color: var(--et-danger);
+      }
+    }
+    [data-part='summary-link'] {
+      border-radius: var(--et-radius-sm);
+      color: inherit;
+      text-decoration: underline;
+      text-decoration-thickness: var(--et-link-underline-thickness);
+      text-underline-offset: var(--et-link-underline-offset);
+      transition: color var(--et-duration-fast) var(--et-ease);
+
+      &:hover {
+        color: var(--et-danger-fg);
+      }
+    }
+  }
+}

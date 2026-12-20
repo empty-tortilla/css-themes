@@ -1,0 +1,8 @@
+/* A progress bar is a slot cut into the face, and what is done is lit inside it, clear of
+   the slot's edge. */
+[data-empty-tortilla-component-name='progress'] {
+  > [data-part='track'] {
+    padding: 3px;
+    box-shadow: var(--et-theme-sunken);
+  }
+}

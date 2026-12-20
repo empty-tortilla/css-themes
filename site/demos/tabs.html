@@ -1,0 +1,200 @@
+<section class="demo-section">
+  <h2 class="demo-title">A selected tab, and one disabled</h2>
+  <empty-tortilla-tabs class="demo-medium" default-value="orders" aria-label="The taquería today">
+    <button slot="tabs" data-tab-id="menu">Menu</button>
+    <button slot="tabs" data-tab-id="orders">Orders</button>
+    <button slot="tabs" data-tab-id="tables">Tables</button>
+    <button slot="tabs" data-tab-id="staff" disabled>Staff</button>
+    <empty-tortilla-tab-panel tab-id="menu">
+      <p class="demo-text">Fourteen tacos, three soups and whatever the market had this morning.</p>
+    </empty-tortilla-tab-panel>
+    <empty-tortilla-tab-panel tab-id="orders">
+      <p class="demo-text">Seven tickets open. The longest has waited eleven minutes.</p>
+    </empty-tortilla-tab-panel>
+    <empty-tortilla-tab-panel tab-id="tables">
+      <p class="demo-text">Table 4 is asking for the bill. The terrace is full from eight.</p>
+    </empty-tortilla-tab-panel>
+    <empty-tortilla-tab-panel tab-id="staff">
+      <p class="demo-text">The rota opens on Monday.</p>
+    </empty-tortilla-tab-panel>
+  </empty-tortilla-tabs>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">With icons and a count</h2>
+  <empty-tortilla-tabs class="demo-medium" default-value="kitchen" aria-label="Tickets by station">
+    <button slot="tabs" data-tab-id="kitchen">
+      <empty-tortilla-icon icon="lucide:chef-hat" size="16"></empty-tortilla-icon>
+      Kitchen
+      <empty-tortilla-badge data-tone="accent" label="7"></empty-tortilla-badge>
+    </button>
+    <button slot="tabs" data-tab-id="bar">
+      <empty-tortilla-icon icon="lucide:cup-soda" size="16"></empty-tortilla-icon>
+      Bar
+      <empty-tortilla-badge label="2"></empty-tortilla-badge>
+    </button>
+    <button slot="tabs" data-tab-id="delivery">
+      <empty-tortilla-icon icon="lucide:bike" size="16"></empty-tortilla-icon>
+      Delivery
+    </button>
+    <empty-tortilla-tab-panel tab-id="kitchen">
+      <div class="demo-stack">
+        <p class="demo-text">Two tacos al pastor, no onion on the second, for table 7.</p>
+        <div class="demo-row">
+          <empty-tortilla-button
+            data-variant="primary"
+            label="Mark as ready"
+          ></empty-tortilla-button>
+          <empty-tortilla-button
+            data-variant="ghost"
+            label="Print the ticket"
+          ></empty-tortilla-button>
+        </div>
+      </div>
+    </empty-tortilla-tab-panel>
+    <empty-tortilla-tab-panel tab-id="bar">
+      <p class="demo-text">One horchata, one agua de jamaica.</p>
+    </empty-tortilla-tab-panel>
+    <empty-tortilla-tab-panel tab-id="delivery">
+      <p class="demo-text">Both riders are out.</p>
+    </empty-tortilla-tab-panel>
+  </empty-tortilla-tabs>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Vertical</h2>
+  <empty-tortilla-tabs
+    class="demo-medium"
+    orientation="vertical"
+    default-value="hours"
+    aria-label="Settings"
+  >
+    <button slot="tabs" data-tab-id="hours">Opening hours</button>
+    <button slot="tabs" data-tab-id="printers">Printers</button>
+    <button slot="tabs" data-tab-id="taxes">Taxes and tips</button>
+    <button slot="tabs" data-tab-id="delivery" disabled>Delivery zones</button>
+    <empty-tortilla-tab-panel tab-id="hours">
+      <p class="demo-text">
+        Tuesday to Sunday, noon to eleven. The kitchen takes its last orders at half past ten.
+      </p>
+    </empty-tortilla-tab-panel>
+    <empty-tortilla-tab-panel tab-id="printers">
+      <p class="demo-text">One by the plancha, one at the bar.</p>
+    </empty-tortilla-tab-panel>
+    <empty-tortilla-tab-panel tab-id="taxes">
+      <p class="demo-text">
+        Sixteen per cent, included in every price. Tips are shared at closing.
+      </p>
+    </empty-tortilla-tab-panel>
+    <empty-tortilla-tab-panel tab-id="delivery">
+      <p class="demo-text">Not this week.</p>
+    </empty-tortilla-tab-panel>
+  </empty-tortilla-tabs>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">More tabs than fit: the row scrolls, or folds into a menu</h2>
+  <div class="demo-grid">
+    <empty-tortilla-tabs default-value="tuesday" aria-label="Bookings by day">
+      <button slot="tabs" data-tab-id="monday">Monday</button>
+      <button slot="tabs" data-tab-id="tuesday">Tuesday</button>
+      <button slot="tabs" data-tab-id="wednesday">Wednesday</button>
+      <button slot="tabs" data-tab-id="thursday">Thursday</button>
+      <button slot="tabs" data-tab-id="friday">Friday</button>
+      <button slot="tabs" data-tab-id="saturday">Saturday</button>
+      <button slot="tabs" data-tab-id="sunday">Sunday</button>
+      <empty-tortilla-tab-panel tab-id="monday"
+        ><p class="demo-text">Closed.</p></empty-tortilla-tab-panel
+      >
+      <empty-tortilla-tab-panel tab-id="tuesday"
+        ><p class="demo-text">12 covers booked.</p></empty-tortilla-tab-panel
+      >
+      <empty-tortilla-tab-panel tab-id="wednesday"
+        ><p class="demo-text">19 covers booked.</p></empty-tortilla-tab-panel
+      >
+      <empty-tortilla-tab-panel tab-id="thursday"
+        ><p class="demo-text">38 covers booked.</p></empty-tortilla-tab-panel
+      >
+      <empty-tortilla-tab-panel tab-id="friday"
+        ><p class="demo-text">Full from eight.</p></empty-tortilla-tab-panel
+      >
+      <empty-tortilla-tab-panel tab-id="saturday"
+        ><p class="demo-text">Full all evening.</p></empty-tortilla-tab-panel
+      >
+      <empty-tortilla-tab-panel tab-id="sunday"
+        ><p class="demo-text">Lunch only.</p></empty-tortilla-tab-panel
+      >
+    </empty-tortilla-tabs>
+
+    <empty-tortilla-tabs default-value="sunday" aria-label="Bookings by day, folded">
+      <empty-tortilla-overflow-list slot="tabs" gap="4" more-label="More" menu-label="More days">
+        <button type="button" data-tab-id="monday">Monday</button>
+        <button type="button" data-tab-id="tuesday">Tuesday</button>
+        <button type="button" data-tab-id="wednesday">Wednesday</button>
+        <button type="button" data-tab-id="thursday">Thursday</button>
+        <button type="button" data-tab-id="friday">Friday</button>
+        <button type="button" data-tab-id="saturday">Saturday</button>
+        <button type="button" data-tab-id="sunday">Sunday</button>
+      </empty-tortilla-overflow-list>
+      <empty-tortilla-tab-panel tab-id="monday"
+        ><p class="demo-text">Closed.</p></empty-tortilla-tab-panel
+      >
+      <empty-tortilla-tab-panel tab-id="tuesday"
+        ><p class="demo-text">12 covers booked.</p></empty-tortilla-tab-panel
+      >
+      <empty-tortilla-tab-panel tab-id="wednesday"
+        ><p class="demo-text">19 covers booked.</p></empty-tortilla-tab-panel
+      >
+      <empty-tortilla-tab-panel tab-id="thursday"
+        ><p class="demo-text">38 covers booked.</p></empty-tortilla-tab-panel
+      >
+      <empty-tortilla-tab-panel tab-id="friday"
+        ><p class="demo-text">Full from eight.</p></empty-tortilla-tab-panel
+      >
+      <empty-tortilla-tab-panel tab-id="saturday"
+        ><p class="demo-text">Full all evening.</p></empty-tortilla-tab-panel
+      >
+      <empty-tortilla-tab-panel tab-id="sunday"
+        ><p class="demo-text">Sunday is in the menu: lunch only.</p></empty-tortilla-tab-panel
+      >
+    </empty-tortilla-tabs>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Sizes</h2>
+  <div class="demo-grid">
+    <empty-tortilla-tabs data-size="sm" default-value="a" aria-label="Small">
+      <button slot="tabs" data-tab-id="a">Small</button>
+      <button slot="tabs" data-tab-id="b">Salsas</button>
+      <button slot="tabs" data-tab-id="c">Sides</button>
+      <empty-tortilla-tab-panel tab-id="a"
+        ><p class="demo-text">
+          The tabs follow the size of the controls around them.
+        </p></empty-tortilla-tab-panel
+      >
+      <empty-tortilla-tab-panel tab-id="b"
+        ><p class="demo-text">Verde, roja and macha.</p></empty-tortilla-tab-panel
+      >
+      <empty-tortilla-tab-panel tab-id="c"
+        ><p class="demo-text">Frijoles charros and arroz rojo.</p></empty-tortilla-tab-panel
+      >
+    </empty-tortilla-tabs>
+    <empty-tortilla-tabs data-size="lg" default-value="a" aria-label="Large">
+      <button slot="tabs" data-tab-id="a">Large</button>
+      <button slot="tabs" data-tab-id="b">Salsas</button>
+      <button slot="tabs" data-tab-id="c">Sides</button>
+      <empty-tortilla-tab-panel tab-id="a"
+        ><p class="demo-text">
+          The tabs follow the size of the controls around them.
+        </p></empty-tortilla-tab-panel
+      >
+      <empty-tortilla-tab-panel tab-id="b"
+        ><p class="demo-text">Verde, roja and macha.</p></empty-tortilla-tab-panel
+      >
+      <empty-tortilla-tab-panel tab-id="c"
+        ><p class="demo-text">Frijoles charros and arroz rojo.</p></empty-tortilla-tab-panel
+      >
+    </empty-tortilla-tabs>
+  </div>
+</section>

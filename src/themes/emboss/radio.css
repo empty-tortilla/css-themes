@@ -1,0 +1,16 @@
+/* A radio stays a round well when it is chosen: what fills it is a blue bead, standing up out
+   of the bottom of the well. */
+[data-empty-tortilla-component-name='radio'] [data-part='input'] {
+  color: var(--et-accent);
+
+  &::before {
+    box-shadow:
+      1px 1px 2px var(--et-theme-shade),
+      inset 1px 1px 0 rgb(255 255 255 / 0.35);
+  }
+  &:checked,
+  &:checked:hover:not(:disabled) {
+    border-color: transparent;
+    background: var(--et-check-bg);
+  }
+}

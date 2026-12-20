@@ -1,0 +1,5 @@
+/* A column of joined buttons, as a column of toggles: round ends half a control high at the
+   top and the bottom, square between. */
+[data-empty-tortilla-component-name='button-group'][data-orientation='vertical'] {
+  --et-button-radius: calc(var(--et-control-height) / 2);
+}

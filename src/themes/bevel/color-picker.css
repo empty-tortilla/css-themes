@@ -1,0 +1,10 @@
+/* Corners are square here: the frame round the picked swatch is square too (the shared rule
+   rounds it by the gap, to stay concentric with a rounded swatch). */
+[data-empty-tortilla-component-name='color-picker']
+  [data-part='swatches']
+  > empty-tortilla-toggle-group
+  > [data-empty-tortilla-component-name='toggle-group']
+  > empty-tortilla-toggle-group-item
+  [data-empty-tortilla-component-name='toggle'][aria-checked='true']::after {
+  border-radius: 0;
+}

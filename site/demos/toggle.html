@@ -1,0 +1,63 @@
+<section class="demo-section">
+  <h2 class="demo-title">Off, and pressed</h2>
+  <div class="demo-row">
+    <empty-tortilla-toggle label="Notify me"></empty-tortilla-toggle>
+    <empty-tortilla-toggle label="Notify me" pressed></empty-tortilla-toggle>
+    <empty-tortilla-toggle pressed>
+      <empty-tortilla-icon icon="lucide:star" size="16"></empty-tortilla-icon>
+      Favourite
+    </empty-tortilla-toggle>
+    <empty-tortilla-toggle aria-label="Mute">
+      <empty-tortilla-icon icon="lucide:volume-x" size="16"></empty-tortilla-icon>
+    </empty-tortilla-toggle>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Ghost, for a toolbar</h2>
+  <div class="demo-row">
+    <empty-tortilla-toggle data-variant="ghost" aria-label="Bold" pressed>
+      <empty-tortilla-icon icon="lucide:bold" size="16"></empty-tortilla-icon>
+    </empty-tortilla-toggle>
+    <empty-tortilla-toggle data-variant="ghost" aria-label="Italic">
+      <empty-tortilla-icon icon="lucide:italic" size="16"></empty-tortilla-icon>
+    </empty-tortilla-toggle>
+    <empty-tortilla-toggle data-variant="ghost" aria-label="Underline">
+      <empty-tortilla-icon icon="lucide:underline" size="16"></empty-tortilla-icon>
+    </empty-tortilla-toggle>
+    <empty-tortilla-toggle
+      data-variant="ghost"
+      label="Show hidden files"
+      pressed
+    ></empty-tortilla-toggle>
+    <empty-tortilla-toggle data-variant="ghost" label="Word wrap"></empty-tortilla-toggle>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Sizes</h2>
+  <div class="demo-row">
+    <empty-tortilla-toggle data-size="sm" label="Small" pressed></empty-tortilla-toggle>
+    <empty-tortilla-toggle label="Medium" pressed></empty-tortilla-toggle>
+    <empty-tortilla-toggle data-size="lg" label="Large" pressed></empty-tortilla-toggle>
+    <empty-tortilla-toggle data-size="sm" label="Small"></empty-tortilla-toggle>
+    <empty-tortilla-toggle label="Medium"></empty-tortilla-toggle>
+    <empty-tortilla-toggle data-size="lg" label="Large"></empty-tortilla-toggle>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Read-only, and disabled</h2>
+  <div class="demo-row">
+    <empty-tortilla-toggle label="Read-only" readonly></empty-tortilla-toggle>
+    <empty-tortilla-toggle label="Read-only, pressed" readonly pressed></empty-tortilla-toggle>
+    <empty-tortilla-toggle label="Disabled" disabled></empty-tortilla-toggle>
+    <empty-tortilla-toggle label="Disabled, pressed" disabled pressed></empty-tortilla-toggle>
+    <empty-tortilla-toggle
+      data-variant="ghost"
+      label="Ghost, disabled"
+      disabled
+      pressed
+    ></empty-tortilla-toggle>
+  </div>
+</section>

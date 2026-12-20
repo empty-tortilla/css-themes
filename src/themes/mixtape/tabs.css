@@ -1,0 +1,21 @@
+/* Tabs are filter chips: every tab is a raised grey pill, a lighter grey under the pointer,
+   and the chosen one is white with black words (theme.css). The words are a step smaller
+   than a button's, as a chip's are. The "more" button is one more chip. */
+[data-empty-tortilla-component-name='tabs'] {
+  > [data-part='list'] [data-part='tab'] {
+    background: var(--et-muted);
+    font-size: calc(var(--et-control-font-size) * 0.875);
+  }
+
+  > [data-part='list']
+    [data-empty-tortilla-component-name='overflow-list']
+    [data-part='more']
+    > empty-tortilla-popover
+    > [data-empty-tortilla-component-name='popover']
+    > [data-part='trigger']
+    > [data-part='trigger-button'] {
+    --_et-bg: var(--et-muted);
+
+    font-size: calc(var(--et-control-font-size) * 0.875);
+  }
+}

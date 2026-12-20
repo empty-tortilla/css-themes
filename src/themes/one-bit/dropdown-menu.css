@@ -1,0 +1,25 @@
+/* A menu's title is inverted while its menu is down, as in the menu bar, and while it is
+   pressed. */
+[data-empty-tortilla-component-name='dropdown-menu'] {
+  > empty-tortilla-popover
+    > [data-empty-tortilla-component-name='popover']
+    > [data-part='trigger']
+    > [data-part='trigger-button'] {
+    &:active:not(:disabled),
+    &[data-state='open'] {
+      background: var(--et-theme-ink);
+      color: var(--et-theme-paper);
+    }
+  }
+  &[data-variant='danger']
+    > empty-tortilla-popover
+    > [data-empty-tortilla-component-name='popover']
+    > [data-part='trigger']
+    > [data-part='trigger-button'] {
+    &:active:not(:disabled),
+    &[data-state='open'] {
+      background: var(--et-theme-paper);
+      color: var(--et-theme-ink);
+    }
+  }
+}

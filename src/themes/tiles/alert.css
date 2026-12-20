@@ -1,0 +1,5 @@
+/* An alert keeps the light lower-case title, a size down from a dialog's: it sits in the
+   page, beside a bar of its tone's colour. */
+[data-empty-tortilla-component-name='alert'] {
+  --et-title-font-size: var(--et-text-lg);
+}

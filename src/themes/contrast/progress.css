@@ -1,0 +1,26 @@
+/* The fill ends in a square edge of ink across the track, so the value reads at its end and
+   not only by where a colour stops.
+
+   With no value and a reader who asked for less motion, the bar does not cross: it fills the
+   track with hatching, which says "working" without moving and without standing for 40%. */
+[data-empty-tortilla-component-name='progress'] > [data-part='track'] {
+  > [data-part='bar']:not([data-state='indeterminate']) {
+    box-shadow: inset calc(var(--et-theme-rule) * -1) 0 0 var(--et-theme-ink);
+
+    &:dir(rtl) {
+      box-shadow: inset var(--et-theme-rule) 0 0 var(--et-theme-ink);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    > [data-part='bar'][data-state='indeterminate']::before {
+      inline-size: 100%;
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--_et-fill) 0 0.375rem,
+        transparent 0.375rem 0.75rem
+      );
+      animation: none;
+    }
+  }
+}

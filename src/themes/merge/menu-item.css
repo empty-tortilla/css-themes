@@ -1,0 +1,60 @@
+/* Items of a menu of actions.
+   - One of a set (a radio): bold on grey, its check at the start, and the blue bar in the
+     gutter before it, as the current row of a list has.
+   - Any number of a set (a checkbox): a small checkbox at the start, blue with a white tick
+     when ticked; the row itself stays plain. */
+[data-empty-tortilla-component-name='menu-item'] {
+  position: relative;
+
+  &[role='menuitemradio'][aria-checked='true']::before {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: calc(var(--et-popup-padding) * -1);
+    inline-size: 4px;
+    block-size: min(1.5rem, 100%);
+    margin-block: auto;
+    border-radius: 6px;
+    background: var(--et-accent);
+    pointer-events: none;
+  }
+
+  &[role='menuitemcheckbox'] {
+    &[aria-checked='true'] {
+      background: transparent;
+      color: var(--_et-fg);
+      font-weight: inherit;
+    }
+    &[aria-checked='true']:hover,
+    &[aria-checked='true']:focus-visible {
+      background: var(--_et-hover-bg);
+      color: var(--_et-hover-fg);
+    }
+    /* Drawn only where the page slotted no icon of its own. */
+    > [data-part='icon']:empty {
+      justify-content: center;
+      inline-size: 1rem;
+      min-inline-size: 1rem;
+      block-size: 1rem;
+      visibility: visible;
+      border: 1px solid var(--et-check-border-color);
+      border-radius: var(--et-check-radius);
+      background: var(--et-check-bg);
+      color: var(--et-check-checked-fg);
+    }
+    &[aria-checked='true'] > [data-part='icon']:empty {
+      border-color: var(--et-check-checked-border-color);
+      background: var(--et-check-checked-bg);
+    }
+    &[aria-checked='false'] > [data-part='icon']:empty::before {
+      content: none;
+    }
+    @media (forced-colors: active) {
+      &[aria-checked='true'] > [data-part='icon']:empty {
+        background: Highlight;
+        color: HighlightText;
+        forced-color-adjust: none;
+      }
+    }
+  }
+}

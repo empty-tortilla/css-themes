@@ -1,0 +1,367 @@
+/* Time picker: a field you can type a time into, and a panel of spin columns (hour, minute,
+   and with them seconds and AM/PM) that opens under it.
+
+   It is drawn through three other components: a field (label, helper, error), a popover (the
+   panel) and one listbox per column, whose rows are the listbox's own `[data-part='option']`.
+   Their stylesheets are theirs; what is here is the box you type in, the columns, and what a
+   list and its rows do differently as a spin column: centred digits, the selected one filled
+   like a picked day (the `--et-day-*` family is the calendar's days and these cells).
+
+   The field box (`input-wrapper`) holds either the <input> (`trigger`) or, with
+   `inputMode="segmented"`, a group of `segment` spinbuttons with `separator`s between them;
+   both end in the `open-button`, which holds the `icon` (a chevron until one is slotted).
+   `data-state` on the root and the box: `closed`, `open`, `invalid`, `readonly`, `disabled`.
+
+   With `inline` there is no field and no panel: the columns are the control, a card on the
+   page. Inside a date picker or a date-time picker the tag carries `data-composed`, and the
+   card is dropped: the composer draws the box. */
+empty-tortilla-time-picker {
+  display: block;
+  min-inline-size: 0;
+
+  /* Composed: no card, the composer's box is the frame. */
+  &[data-composed] > [data-empty-tortilla-component-name='time-picker'] > [data-part='columns'] {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+}
+
+[data-empty-tortilla-component-name='time-picker'] {
+  min-inline-size: 0;
+
+  /* The popover is the anchor of the panel, and here it is the field: it fills the line. */
+  > empty-tortilla-field [data-part='control'] > empty-tortilla-popover {
+    display: block;
+  }
+
+  /* ── The field box ──────────────────────────────────────────────────────────────────── */
+  [data-part='input-wrapper'] {
+    display: flex;
+    align-items: center;
+    min-block-size: var(--et-field-height);
+    border-width: var(--et-field-border-width);
+    border-style: var(--et-field-border-style);
+    border-color: var(--et-field-border-color);
+    border-radius: var(--et-field-radius);
+    background: var(--et-field-bg);
+    box-shadow: var(--et-field-shadow);
+    color: var(--et-field-fg);
+    transition:
+      background-color var(--et-duration-fast) var(--et-ease),
+      border-color var(--et-duration-fast) var(--et-ease),
+      box-shadow var(--et-duration-fast) var(--et-ease);
+
+    &[data-state='closed']:hover,
+    &[data-state='open']:hover,
+    &[data-state='invalid']:hover {
+      border-color: var(--et-field-hover-border-color);
+      background: var(--et-field-hover-bg);
+    }
+    /* Open: the focused field's edge, for as long as the panel is. */
+    &[data-state='open'],
+    &[data-state='open']:hover {
+      border-color: var(--et-field-focus-border-color);
+      background: var(--et-field-focus-bg);
+      box-shadow: var(--et-field-focus-shadow);
+    }
+    &:focus-within {
+      border-color: var(--et-field-focus-border-color);
+      background: var(--et-field-focus-bg);
+      box-shadow: var(--et-field-focus-shadow);
+      outline: var(--et-field-focus-outline);
+      outline-offset: var(--et-field-focus-outline-offset);
+    }
+    &[data-state='invalid'],
+    &[data-state='invalid']:hover {
+      border-color: var(--et-field-invalid-border-color);
+    }
+    &[data-state='readonly'] {
+      background: var(--et-field-readonly-bg);
+    }
+    &[data-state='disabled'] {
+      opacity: var(--et-disabled-opacity);
+      cursor: not-allowed;
+    }
+  }
+
+  [data-part='input-wrapper'] [data-part='trigger'] {
+    flex: 1;
+    align-self: stretch;
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0 var(--et-field-padding);
+    /* The open button follows: the text keeps half its padding on that side. */
+    padding-inline-end: calc(var(--et-field-padding) / 2);
+    border: 0;
+    border-radius: inherit;
+    /* The wrapper wears the ring; forced-colors mode still shows this one. */
+    outline: 2px solid transparent;
+    outline-offset: -2px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: var(--et-control-font-size);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--et-leading-tight);
+    letter-spacing: inherit;
+    text-overflow: ellipsis;
+
+    &::placeholder {
+      color: var(--et-field-placeholder);
+      opacity: 1;
+    }
+    &:disabled {
+      cursor: not-allowed;
+    }
+  }
+
+  /* Segmented entry: each part of the time is a spinbutton. The focused one is filled, as a
+     selection is; the box around them wears the ring. */
+  [data-part='segments'] {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    min-inline-size: 0;
+    padding-inline: calc(var(--et-field-padding) - 0.125rem);
+    font-size: var(--et-control-font-size);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--et-leading-tight);
+  }
+  [data-part='segments'] > [data-part='segment'] {
+    min-inline-size: 1.5em;
+    padding: 0.125rem;
+    border-radius: var(--et-radius-sm);
+    /* Forced-colors mode shows this one. */
+    outline: 2px solid transparent;
+    outline-offset: -2px;
+    text-align: center;
+    cursor: text;
+
+    &[data-state='empty'] {
+      color: var(--et-field-placeholder);
+    }
+    &:focus {
+      background: var(--et-accent);
+      color: var(--et-on-accent);
+    }
+    &[aria-disabled='true'] {
+      cursor: not-allowed;
+    }
+  }
+  [data-part='segments'] > [data-part='separator'] {
+    padding-inline: 0.125rem;
+    color: var(--et-field-adornment-fg);
+    /* A separator may be a space. */
+    white-space: pre;
+  }
+
+  /* The button that opens the panel: a small icon button inside the box. */
+  [data-part='open-button'] {
+    --_et-size: calc(var(--et-field-height) - var(--et-space-2));
+
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    inline-size: var(--_et-size);
+    block-size: var(--_et-size);
+    margin: 0;
+    margin-inline-end: var(--et-space-1);
+    padding: 0;
+    border: var(--et-icon-button-border);
+    border-radius: var(--et-icon-button-radius);
+    background: var(--et-icon-button-bg);
+    color: var(--et-field-adornment-fg);
+    font: inherit;
+    line-height: 1;
+    cursor: pointer;
+    transition:
+      background-color var(--et-duration-fast) var(--et-ease),
+      color var(--et-duration-fast) var(--et-ease);
+
+    &:hover:not(:disabled) {
+      background: var(--et-icon-button-hover-bg);
+      color: var(--et-icon-button-hover-fg);
+    }
+    &:active:not(:disabled) {
+      background: var(--et-icon-button-active-bg);
+      color: var(--et-icon-button-hover-fg);
+    }
+    &:disabled {
+      cursor: not-allowed;
+    }
+    /* Inside the field box, clear of its edge. */
+    &:focus-visible {
+      outline-offset: calc(var(--et-ring-width) * -1);
+    }
+
+    > [data-part='icon'] {
+      display: flex;
+      font-size: 1rem;
+    }
+    /* The chevron drawn when no icon is slotted turns over while the panel is open. */
+    > [data-part='icon'] > svg {
+      display: block;
+      transition: rotate var(--et-duration) var(--et-ease);
+
+      &[data-state='open'] {
+        rotate: 180deg;
+      }
+    }
+  }
+
+  /* ── The panel ──────────────────────────────────────────────────────────────────────── */
+  /* The columns run to its edges, and it clips their corners. */
+  [data-empty-tortilla-component-name='popover'] > [data-part='panel'] {
+    padding: var(--et-popup-inset);
+    overflow: hidden;
+  }
+
+  [data-part='columns'] {
+    display: flex;
+    max-inline-size: 100%;
+  }
+  [data-part='column'] {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-inline-size: var(--et-time-picker-column-width, 4rem);
+
+    /* The rule between two columns. */
+    &:not(:last-child) {
+      border-inline-end: var(--et-border-width) var(--et-border-style) var(--et-line);
+    }
+  }
+  [data-part='column-label'] {
+    display: block;
+    padding: var(--et-space-2) var(--et-space-1);
+    border-block-end: var(--et-border-width) var(--et-border-style) var(--et-line);
+    color: var(--et-group-label-fg);
+    font-size: var(--et-group-label-font-size);
+    font-weight: var(--et-weight-medium);
+    line-height: var(--et-leading-tight);
+    letter-spacing: var(--et-group-label-tracking);
+    text-align: center;
+    text-transform: var(--et-group-label-transform);
+    white-space: nowrap;
+  }
+
+  /* A column's list: no box of its own, a fixed height it scrolls in. */
+  [data-part='column-list'] > [data-empty-tortilla-component-name='listbox'] {
+    /* Its height to start from; beside something taller (a calendar) it grows to match. */
+    flex: 1 1 auto;
+    block-size: var(--et-time-picker-height, 14rem);
+    max-block-size: none;
+    overflow-x: hidden;
+    scroll-padding-block: var(--et-popup-padding);
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    opacity: 1;
+
+    /* The list is the Tab stop, and the panel clips: the ring goes inside. */
+    &:focus-visible {
+      outline-offset: calc(var(--et-ring-width) * -1);
+    }
+  }
+  /* A cell: the digits centred, the selected one filled like a picked day, no check mark. */
+  [data-part='column-list'] [data-part='option'] {
+    flex: none;
+    justify-content: center;
+    min-block-size: var(--et-day-size);
+    padding: 0;
+    border-radius: var(--et-day-radius);
+    font-variant-numeric: tabular-nums;
+    transition:
+      background-color var(--et-duration-fast) var(--et-ease),
+      color var(--et-duration-fast) var(--et-ease);
+
+    &::after {
+      content: none;
+    }
+    &:hover,
+    &[data-state~='active'] {
+      background: var(--et-day-hover-bg);
+    }
+    &[aria-selected='true'],
+    &[aria-selected='true']:hover,
+    &[aria-selected='true'][data-state~='active'] {
+      background: var(--et-day-selected-bg);
+      color: var(--et-day-selected-fg);
+      font-weight: var(--et-weight-medium);
+    }
+    /* Forced colours drop the fill, and the cell has no tick: the system's selection colours
+       are asked for by name. */
+    @media (forced-colors: active) {
+      &[aria-selected='true'],
+      &[aria-selected='true']:hover,
+      &[aria-selected='true'][data-state~='active'] {
+        background: Highlight;
+        color: HighlightText;
+        forced-color-adjust: none;
+      }
+    }
+  }
+  /* The keyboard's cursor on the selected cell: the ring would vanish on the fill, so it is
+     drawn inside it, in the text's colour. */
+  [data-part='column-list']
+    > [data-empty-tortilla-component-name='listbox']:focus-visible
+    [data-part='option'][aria-selected='true'][data-state~='active'] {
+    outline-color: var(--et-day-selected-fg);
+    outline-offset: calc(var(--et-ring-width) * -2);
+
+    @media (forced-colors: active) {
+      outline-color: HighlightText;
+    }
+  }
+
+  /* What a page slots under the columns: a Done button, a Clear. */
+  [data-part='footer'] {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--et-space-2);
+    padding: var(--et-space-2);
+    border-block-start: var(--et-border-width) var(--et-border-style) var(--et-line);
+  }
+
+  /* ── Inline ─────────────────────────────────────────────────────────────────────────────
+     No field and no panel: the label, the columns and the helper text are the root's own
+     children, and the columns are a card. */
+  &:has(> [data-part='columns']) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--et-label-gap);
+    inline-size: fit-content;
+    max-inline-size: 100%;
+  }
+  > [data-part='columns'] {
+    overflow: hidden;
+    border: var(--et-card-border);
+    border-radius: var(--et-card-radius);
+    background: var(--et-card-bg);
+    box-shadow: var(--et-card-shadow);
+    color: var(--et-card-fg);
+    font-size: var(--et-font-size);
+  }
+  &[data-state='readonly'] > [data-part='columns'] {
+    background: var(--et-field-readonly-bg);
+  }
+  &[data-state='disabled'] > [data-part='columns'] {
+    opacity: var(--et-disabled-opacity);
+  }
+  &[data-state='invalid'] > [data-part='columns'] {
+    border-color: var(--et-field-invalid-border-color);
+  }
+  > [data-part='helper'],
+  > [data-part='error'] {
+    font-size: var(--et-helper-font-size);
+    line-height: var(--et-leading);
+  }
+  > [data-part='helper'] {
+    color: var(--et-helper-fg);
+  }
+  > [data-part='error'] {
+    color: var(--et-error-fg);
+  }
+}

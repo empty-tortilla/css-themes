@@ -1,0 +1,16 @@
+/* A window is the night, edged in pink, with the sunset drawn along its top edge as a horizon
+   line. Its title is in italic capitals and blooms. Alert dialogs, sheets, the command
+   palette and floating panels are this dialog, so they have the same horizon. */
+[data-empty-tortilla-component-name='dialog'] > [data-part='overlay'] > [data-part='panel'] {
+  background-image: var(--et-theme-sunset);
+  background-repeat: no-repeat;
+  background-size: 100% 3px;
+
+  > empty-tortilla-focus-trap
+    > [data-empty-tortilla-component-name='focus-trap']
+    > [data-part='header']
+    > [data-part='title'] {
+    font-style: italic;
+    text-shadow: var(--et-theme-bloom);
+  }
+}

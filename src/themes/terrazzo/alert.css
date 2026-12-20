@@ -1,0 +1,14 @@
+/* An alert is a tinted panel in the ink outline, standing on a block of its own tone; its mark
+   is a lopsided sticker of the tone, outlined too. */
+[data-empty-tortilla-component-name='alert'] {
+  box-shadow: 5px 5px 0 var(--_et-tone);
+
+  > [data-part='icon']:empty {
+    border: 2px solid var(--et-theme-ink);
+    border-radius: 0.5rem 0.125rem;
+    rotate: -6deg;
+  }
+  > [data-part='title'] {
+    font-weight: var(--et-title-font-weight);
+  }
+}

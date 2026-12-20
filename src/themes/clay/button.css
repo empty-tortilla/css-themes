@@ -1,0 +1,64 @@
+/* A clay button is a lump: the properties puff it (a sheen inside its top-left edge, a shade
+   inside its bottom-right one) and cast its shadow in its own colour. Here: the glint of
+   light on its shoulder, the shadow's colour for the variants the properties cannot reach,
+   and the squash of a press: for a moment it goes wider and shorter, and springs back. */
+[data-empty-tortilla-component-name='button'] {
+  position: relative;
+  transition:
+    background-color var(--et-duration-fast) var(--et-ease),
+    border-color var(--et-duration-fast) var(--et-ease),
+    color var(--et-duration-fast) var(--et-ease),
+    box-shadow var(--et-duration-fast) var(--et-ease),
+    translate var(--et-duration-fast) var(--et-ease),
+    scale var(--et-duration) var(--et-ease-spring);
+
+  /* The glint: a short soft streak of white on the top-left shoulder, above the label. */
+  &::before {
+    content: '';
+    position: absolute;
+    inset-block-start: calc(var(--_et-height) * 0.15);
+    inset-inline-start: calc(var(--_et-height) * 0.4);
+    inline-size: calc(var(--_et-height) * 0.28);
+    block-size: calc(var(--_et-height) * 0.1);
+    border-radius: var(--et-radius-full);
+    background: var(--et-theme-gloss);
+    rotate: -8deg;
+    filter: blur(0.5px);
+    pointer-events: none;
+  }
+
+  /* A spinner at the start of the label would turn under it. */
+  &:has([data-empty-tortilla-component-name='spinner'])::before {
+    opacity: 0;
+  }
+
+  &[data-state='default']:active {
+    scale: 1.04 0.92;
+  }
+}
+
+empty-tortilla-button {
+  &[data-variant='danger'] > [data-empty-tortilla-component-name='button'] {
+    --_et-shadow: var(--et-theme-puff), var(--et-theme-lift) var(--et-theme-cast-red);
+    --_et-hover-shadow: var(--et-theme-puff), var(--et-theme-lift-hover) var(--et-theme-cast-red);
+    --_et-active-shadow: var(--et-theme-press), var(--et-theme-lift-none) var(--et-theme-cast-red);
+  }
+  &[data-variant='soft'] > [data-empty-tortilla-component-name='button'] {
+    --_et-shadow: var(--et-theme-puff), var(--et-theme-lift) var(--et-theme-cast-lilac);
+    --_et-hover-shadow: var(--et-theme-puff), var(--et-theme-lift-hover) var(--et-theme-cast-lilac);
+    --_et-active-shadow:
+      var(--et-theme-press), var(--et-theme-lift-none) var(--et-theme-cast-lilac);
+  }
+  /* Ghost: no clay until the pointer is over it; then a lilac lump rises under the label. */
+  &[data-variant='ghost'] > [data-empty-tortilla-component-name='button'] {
+    --_et-hover-shadow: var(--et-theme-puff), var(--et-theme-lift-sm) var(--et-theme-cast-lilac);
+    --_et-active-shadow: var(--et-theme-press), var(--et-theme-lift-none) transparent;
+
+    &::before {
+      opacity: 0;
+    }
+    &[data-state='default']:hover::before {
+      opacity: 1;
+    }
+  }
+}

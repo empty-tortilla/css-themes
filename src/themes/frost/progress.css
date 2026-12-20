@@ -1,0 +1,20 @@
+/* The fill brightens toward the end it is growing from and glows in its own colour. */
+[data-empty-tortilla-component-name='progress'] {
+  --_et-glow: 0 0 12px -2px color-mix(in srgb, var(--_et-fill) 75%, transparent);
+
+  > [data-part='track'] {
+    box-shadow: inset 0 1px 2px var(--et-shadow-color);
+  }
+  > [data-part='track'] > [data-part='bar'][data-state='determinate'],
+  > [data-part='track'] > [data-part='bar'][data-state='indeterminate']::before {
+    background: linear-gradient(to right, transparent, rgb(255 255 255 / 0.3)), var(--_et-fill);
+    box-shadow: var(--_et-glow);
+  }
+  &:dir(rtl) > [data-part='track'] > [data-part='bar'][data-state='determinate'],
+  &:dir(rtl) > [data-part='track'] > [data-part='bar'][data-state='indeterminate']::before {
+    background: linear-gradient(to left, transparent, rgb(255 255 255 / 0.3)), var(--_et-fill);
+  }
+  > [data-part='track'][data-percent='0'] > [data-part='bar'] {
+    box-shadow: none;
+  }
+}

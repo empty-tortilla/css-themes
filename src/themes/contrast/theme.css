@@ -1,0 +1,510 @@
+/* Contrast: the high-contrast colour scheme an operating system keeps for people who cannot
+   read the others. Pure black and pure white, one strong colour for what can be acted on
+   (yellow on black, a deep blue on white), another for links (cyan, purple), and nothing
+   faint: every word is at 7:1 or more on what it sits on, every edge a solid line of two or
+   three pixels in the text's own colour. No shadow, no blur, no tint that lets the page
+   through.
+
+   Nothing is told by colour alone. Links are underlined. What is selected is bold and
+   carries a mark; a tone has an icon and a border of its own (solid, dashed, dotted,
+   double); a field in error grows a thick bar along its start; a disabled thing is drawn in
+   a dashed line instead of being faded. The keyboard's ring is three pixels thick and three
+   pixels clear of what it rings, so it never runs into an edge.
+
+   Type is large (18px, in a face made to tell letters apart) and controls are 48px tall.
+
+   Home is the dark scheme. The light one is the same theme on paper: black ink, the blue
+   where the yellow was, purple where the cyan was. */
+:where(:root, [data-et-scope]) {
+  /* ── The few things everything is made of ──────────────────────────────────────────────── */
+  --et-theme-ink: light-dark(#000000, #ffffff);
+  --et-theme-paper: light-dark(#ffffff, #000000);
+  /* Links, and what is second to the accent. */
+  --et-theme-second: light-dark(#5a189a, #00ffff);
+  /* What a pressed thing turns to: a step back from full ink, still far from the paper. */
+  --et-theme-press: light-dark(#333333, #cccccc);
+  /* The edge of every control, and the thinner line that rules things off. */
+  --et-theme-edge: 3px;
+  --et-theme-rule: 2px;
+  /* A groove that has to be seen beside a fill of ink and on the page both, at 4.5:1 to
+     each: a ring with no edge of its own to draw it (a knob's). The one grey that does it is
+     the same in both schemes. */
+  --et-theme-groove: #767676;
+  /* The bar a field in error grows along its start. */
+  --et-theme-flag: 0.75rem;
+  /* The mark an error message starts with: a disc of its text colour, "!" cut out of it. */
+  --et-theme-alarm:
+    linear-gradient(var(--et-theme-paper) 0 0) 50% 20% / 0.14em 0.42em no-repeat,
+    linear-gradient(var(--et-theme-paper) 0 0) 50% 80% / 0.14em 0.14em no-repeat, currentColor;
+
+  /* ── Colour ─────────────────────────────────────────────────────────────────────────── */
+  --et-bg: light-dark(#ffffff, #000000);
+  --et-surface: light-dark(#ffffff, #000000);
+  --et-subtle: light-dark(#f0f0f0, #121212);
+  --et-muted: light-dark(#e0e0e0, #262626);
+  --et-emphasis: light-dark(#d6d6d6, #3d3d3d);
+
+  --et-fg: light-dark(#000000, #ffffff);
+  --et-fg-muted: light-dark(#1a1a1a, #ebebeb);
+  --et-fg-subtle: light-dark(#333333, #d6d6d6);
+  --et-fg-disabled: light-dark(#666666, #8f8f8f);
+  --et-fg-hover: light-dark(#333333, #cccccc);
+
+  --et-line: light-dark(#000000, #ffffff);
+  --et-line-strong: light-dark(#000000, #ffffff);
+
+  --et-accent: light-dark(#1a1aa6, #ffff00);
+  --et-accent-hover: light-dark(#000000, #ffffff);
+  --et-on-accent: light-dark(#ffffff, #000000);
+  --et-accent-fg: light-dark(#1a1aa6, #ffff00);
+  --et-accent-soft: light-dark(#e0e0ff, #383800);
+  --et-ring: light-dark(#000000, #ffff00);
+
+  --et-danger: light-dark(#8f0000, #ff8080);
+  --et-danger-hover: light-dark(#5c0000, #ffb3b3);
+  --et-on-danger: light-dark(#ffffff, #000000);
+  --et-danger-fg: light-dark(#8f0000, #ff9494);
+  --et-danger-soft: light-dark(#ffebeb, #2b0000);
+
+  --et-success: light-dark(#005a00, #3ff23f);
+  --et-success-hover: light-dark(#003800, #8cff8c);
+  --et-on-success: light-dark(#ffffff, #000000);
+  --et-success-fg: light-dark(#004d00, #5cff5c);
+  --et-success-soft: light-dark(#e6f5e6, #002600);
+
+  --et-warning: light-dark(#663a00, #ffa31a);
+  --et-warning-hover: light-dark(#422500, #ffc670);
+  --et-on-warning: light-dark(#ffffff, #000000);
+  --et-warning-fg: light-dark(#663a00, #ffb84d);
+  --et-warning-soft: light-dark(#fff0d6, #2e1a00);
+
+  --et-info: light-dark(#00507d, #00ffff);
+  --et-info-hover: light-dark(#003352, #99ffff);
+  --et-on-info: light-dark(#ffffff, #000000);
+  --et-info-fg: light-dark(#00507d, #00ffff);
+  --et-info-soft: light-dark(#e6f2fa, #002b2b);
+
+  /* A highlighter's yellow, in both schemes, and black text on it in both. */
+  --et-highlight: #ffff00;
+  --et-mark-fg: #000000;
+
+  --et-cat-1: light-dark(#1a1aa6, #ffff00);
+  --et-cat-2: light-dark(#5a189a, #00ffff);
+  --et-cat-3: light-dark(#8f0000, #ff8080);
+  --et-cat-4: light-dark(#005a00, #3ff23f);
+  --et-cat-5: light-dark(#663a00, #ffa31a);
+  --et-cat-6: light-dark(#00507d, #99ccff);
+  --et-cat-7: light-dark(#8a005c, #ff80df);
+  --et-cat-8: light-dark(#000000, #ffffff);
+
+  /* What is behind a modal goes almost out: the dialog is the only thing to read. */
+  --et-overlay: light-dark(rgb(0 0 0 / 0.8), rgb(0 0 0 / 0.85));
+  --et-scrim: rgb(0 0 0 / 0.75);
+
+  /* ── Elevation: none. What floats over the page is told by its edge. ─────────────────── */
+  --et-shadow-color: transparent;
+  --et-shadow-sm: none;
+  --et-shadow: none;
+  --et-shadow-up: none;
+  --et-shadow-lg: none;
+
+  /* ── Shape: plain rounded boxes, the edge thick enough to see without looking for it. ── */
+  --et-radius-sm: 4px;
+  --et-radius: 8px;
+  --et-radius-lg: 10px;
+  --et-radius-xl: 14px;
+  --et-border-width: var(--et-theme-rule);
+
+  /* ── Type: large, plain, made to be told apart letter by letter. ────────────────────── */
+  --et-font: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+  --et-font-mono: 'Atkinson Hyperlegible Mono', ui-monospace, monospace;
+  --et-text-xs: 1rem;
+  --et-text-sm: 1.0625rem;
+  --et-text-md: 1.125rem;
+  --et-text-lg: 1.3125rem;
+  --et-text-xl: 1.5rem;
+  --et-text-2xl: 1.875rem;
+  --et-text-3xl: 2.25rem;
+  --et-text-4xl: 2.75rem;
+  --et-font-size: var(--et-text-md);
+  --et-page-font-size: var(--et-text-md);
+  --et-leading: 1.55;
+  --et-leading-tight: 1.25;
+  --et-weight-normal: 400;
+  --et-weight-medium: 700;
+  --et-weight-bold: 800;
+  --et-heading-weight: 800;
+  --et-heading-tracking: 0;
+
+  /* ── Space: a little more room around everything. ───────────────────────────────────── */
+  --et-space-3: 0.875rem;
+  --et-space-4: 1.125rem;
+  --et-space-5: 1.375rem;
+  --et-space-6: 1.75rem;
+
+  /* ── Motion: short, straight, nothing that bounces. ─────────────────────────────────── */
+  --et-duration-fast: 60ms;
+  --et-duration: 100ms;
+  --et-duration-slow: 160ms;
+  --et-ease: linear;
+  --et-ease-out: linear;
+  --et-ease-spring: linear;
+
+  /* ── Focus: three pixels, three pixels away. ────────────────────────────────────────── */
+  --et-ring-width: 3px;
+  --et-ring-offset: 3px;
+
+  /* Disabled is a dashed edge and a quieter colour (the component files), not a fade. What
+     no file of this theme reaches keeps a fade that still leaves its text at 7:1. */
+  --et-disabled-opacity: 0.7;
+
+  /* ── Controls: 48 pixels, a finger's width. ─────────────────────────────────────────── */
+  --et-control-height-sm: 2.5rem;
+  --et-control-height: 3rem;
+  --et-control-height-lg: 3.5rem;
+  --et-control-padding-sm: 0.875rem;
+  --et-control-padding: 1.25rem;
+  --et-control-padding-lg: 1.625rem;
+  --et-control-gap: 0.625rem;
+  --et-control-font-weight: 700;
+
+  /* A button is a box of paper in a line of ink, and its text keeps its colour in every
+     state, so no state can lose it: the pointer turns its line to the accent over a tint of
+     it, a press fills it with a step of grey. The primary one is the accent, solid, with
+     the paper's colour for text; under the pointer it turns to ink, pressed to a step short
+     of ink. */
+  --et-button-border-width: var(--et-theme-edge);
+  --et-button-border-color: var(--et-theme-ink);
+  --et-button-bg: var(--et-theme-paper);
+  --et-button-fg: var(--et-theme-ink);
+  --et-button-hover-bg: var(--et-accent-soft);
+  --et-button-hover-fg: var(--et-theme-ink);
+  --et-button-hover-border-color: var(--et-accent);
+  --et-button-active-bg: var(--et-emphasis);
+  --et-button-primary-border-color: var(--et-accent);
+  --et-button-primary-hover-bg: var(--et-theme-ink);
+  --et-button-primary-active-bg: var(--et-theme-press);
+  --et-button-danger-border-color: var(--et-danger);
+  --et-button-soft-bg: var(--et-theme-paper);
+  --et-button-soft-fg: var(--et-accent-fg);
+  --et-button-soft-border-color: var(--et-accent);
+  --et-button-soft-hover-bg: var(--et-accent-soft);
+  --et-button-ghost-fg: var(--et-theme-ink);
+  --et-button-ghost-hover-bg: var(--et-accent-soft);
+
+  --et-icon-button-size: 2.5rem;
+  --et-icon-button-bg: var(--et-theme-paper);
+  --et-icon-button-fg: var(--et-theme-ink);
+  --et-icon-button-border: var(--et-theme-rule) solid var(--et-theme-ink);
+  --et-icon-button-hover-bg: var(--et-accent-soft);
+  --et-icon-button-hover-fg: var(--et-theme-ink);
+  --et-icon-button-active-bg: var(--et-emphasis);
+
+  /* A pressed toggle is the accent, solid, with a corner folded in (toggle.css). */
+  --et-toggle-on-bg: var(--et-accent);
+  --et-toggle-on-fg: var(--et-on-accent);
+  --et-toggle-on-border-color: var(--et-accent);
+  --et-toggle-on-hover-bg: var(--et-accent);
+
+  /* A field: paper in a line of ink, the accent's line while it is typed in. */
+  --et-field-bg: var(--et-theme-paper);
+  --et-field-fg: var(--et-theme-ink);
+  --et-field-border-width: var(--et-theme-edge);
+  --et-field-border-color: var(--et-theme-ink);
+  --et-field-placeholder: var(--et-fg-subtle);
+  --et-field-hover-bg: var(--et-subtle);
+  --et-field-hover-border-color: var(--et-theme-ink);
+  --et-field-focus-border-color: var(--et-accent);
+  --et-field-invalid-border-color: var(--et-danger);
+  --et-field-readonly-bg: var(--et-muted);
+  --et-field-adornment-fg: var(--et-fg-muted);
+
+  --et-label-font-size: var(--et-text-sm);
+  --et-label-font-weight: 700;
+  --et-label-gap: 0.5rem;
+  --et-helper-fg: var(--et-fg-muted);
+  --et-helper-font-size: var(--et-text-xs);
+
+  --et-check-size: 1.5rem;
+  --et-check-radius: var(--et-radius-sm);
+  --et-check-bg: var(--et-theme-paper);
+  --et-check-border-width: var(--et-theme-edge);
+  --et-check-border-color: var(--et-theme-ink);
+  --et-check-hover-border-color: var(--et-accent);
+  --et-check-mark: polygon(12% 46%, 0 62%, 40% 100%, 100% 22%, 86% 8%, 40% 72%);
+  --et-check-mark-scale: 0.72;
+  --et-radio-dot-size: 50%;
+
+  /* The switch: a track of paper in a line of ink, an ink thumb; on, the track is the
+     accent and the thumb its text colour, at the other end. */
+  --et-switch-width: 4rem;
+  --et-switch-height: 2.25rem;
+  --et-switch-padding: 0.1875rem;
+  --et-switch-bg: var(--et-theme-paper);
+  --et-switch-border: var(--et-theme-edge) solid var(--et-theme-ink);
+  --et-switch-checked-border-color: var(--et-accent);
+  --et-switch-thumb-bg: var(--et-theme-ink);
+  --et-switch-thumb-shadow: none;
+
+  --et-track-size: 0.875rem;
+  --et-track-bg: var(--et-theme-paper);
+  --et-track-border: var(--et-theme-rule) solid var(--et-theme-ink);
+  --et-thumb-size: 1.75rem;
+  --et-thumb-bg: var(--et-theme-paper);
+  --et-thumb-border: var(--et-theme-edge) solid var(--et-theme-ink);
+  --et-thumb-shadow: none;
+  --et-slider-thumb-hover-shadow: none;
+
+  --et-card-border: var(--et-theme-rule) solid var(--et-theme-ink);
+  --et-card-padding: var(--et-space-5);
+
+  --et-popup-border: var(--et-theme-edge) solid var(--et-theme-ink);
+  --et-popup-padding: 0.375rem;
+
+  /* A row: the accent under the pointer and the keyboard; chosen, it is bold, in the accent's
+     colour, with its mark. */
+  --et-item-height: 2.75rem;
+  --et-item-padding: 0.875rem;
+  --et-item-gap: 0.75rem;
+  --et-item-radius: var(--et-radius-sm);
+  --et-item-hover-bg: var(--et-accent);
+  --et-item-hover-fg: var(--et-on-accent);
+  --et-item-active-bg: var(--et-accent);
+  --et-item-active-fg: var(--et-on-accent);
+  --et-item-selected-fg: var(--et-accent-fg);
+  --et-item-selected-font-weight: 800;
+  --et-item-selected-active-bg: var(--et-accent);
+  --et-item-selected-active-fg: var(--et-on-accent);
+  /* On a row filled with the accent the ring, the quiet text and a box's edge are the row's
+     own text colour (a black frame in a yellow row, a white one in a blue row): in the
+     accent they would vanish. */
+  --et-item-ring: currentColor;
+  --et-item-filled-subtle-fg: currentColor;
+  --et-item-check-border-color: currentColor;
+  --et-item-check-size: 1rem;
+  --et-group-label-fg: var(--et-fg-muted);
+  --et-group-label-font-size: var(--et-text-xs);
+  /* A shortcut is the row's own colour, never a fade of it. */
+  --et-menu-item-shortcut-fg: currentColor;
+  --et-command-palette-shortcut-fg: currentColor;
+  --et-command-palette-description-fg: currentColor;
+
+  --et-modal-border: var(--et-theme-edge) solid var(--et-theme-ink);
+  --et-modal-padding: var(--et-space-6);
+  --et-modal-width: 34rem;
+
+  --et-title-font-size: var(--et-text-xl);
+
+  --et-tooltip-bg: var(--et-theme-paper);
+  --et-tooltip-fg: var(--et-theme-ink);
+  --et-tooltip-border: var(--et-theme-rule) solid var(--et-theme-ink);
+  --et-tooltip-radius: var(--et-radius-sm);
+  --et-tooltip-padding: 0.5rem 0.75rem;
+  --et-tooltip-font-size: var(--et-text-sm);
+
+  --et-badge-bg: var(--et-theme-paper);
+  --et-badge-fg: var(--et-theme-ink);
+  --et-badge-border: var(--et-theme-rule) solid var(--et-theme-ink);
+  --et-badge-padding: 0.125rem 0.625rem;
+  --et-badge-font-size: var(--et-text-xs);
+  --et-badge-font-weight: 700;
+  --et-chip-height: 2.5rem;
+  --et-chip-bg: var(--et-theme-paper);
+  --et-chip-fg: var(--et-theme-ink);
+  --et-chip-border: var(--et-theme-rule) solid var(--et-theme-ink);
+  --et-chip-font-size: var(--et-text-sm);
+
+  /* Tabs: a row on a line of ink; the selected one is bold over a thick bar of the accent. */
+  --et-tabs-gap: 0.25rem;
+  --et-tabs-list-border-width: 0 0 var(--et-theme-rule);
+  --et-tabs-list-border-color: var(--et-theme-ink);
+  --et-tab-padding: 1rem;
+  --et-tab-fg: var(--et-theme-ink);
+  --et-tab-font-weight: 400;
+  --et-tab-hover-bg: var(--et-muted);
+  --et-tab-selected-fg: var(--et-theme-ink);
+  --et-tab-indicator-size: 0.375rem;
+
+  --et-table-border-color: var(--et-theme-ink);
+  --et-table-cell-padding: 0.75rem 1rem;
+  --et-table-header-bg: var(--et-subtle);
+  --et-table-header-fg: var(--et-theme-ink);
+  --et-table-header-font-size: var(--et-text-sm);
+  --et-table-header-font-weight: 800;
+  --et-table-row-hover-bg: var(--et-muted);
+  --et-table-row-selected-bg: var(--et-accent-soft);
+  --et-scheduler-today-bg: var(--et-accent-soft);
+
+  --et-day-size: 2.75rem;
+  --et-day-radius: var(--et-radius-sm);
+  --et-day-hover-bg: var(--et-muted);
+  --et-day-today-fg: var(--et-theme-ink);
+  --et-day-today-border-color: var(--et-theme-ink);
+  --et-day-range-bg: var(--et-accent-soft);
+  --et-day-outside-fg: var(--et-fg-muted);
+
+  /* A link is the second colour, and always underlined, thickly. */
+  --et-link-fg: var(--et-theme-second);
+  --et-link-hover-fg: var(--et-theme-ink);
+  --et-link-underline-offset: 0.2em;
+  --et-link-underline-thickness: 2px;
+
+  --et-separator-color: var(--et-theme-ink);
+
+  --et-avatar-size: 2.75rem;
+  --et-avatar-bg: var(--et-theme-paper);
+  --et-avatar-fg: var(--et-theme-ink);
+  --et-avatar-border: var(--et-theme-rule) solid var(--et-theme-ink);
+
+  --et-kbd-bg: var(--et-theme-paper);
+  --et-kbd-fg: var(--et-theme-ink);
+  --et-kbd-border: var(--et-theme-rule) solid var(--et-theme-ink);
+  --et-kbd-shadow: none;
+
+  --et-code-bg: var(--et-subtle);
+  --et-code-border: var(--et-theme-rule) solid var(--et-theme-ink);
+  /* A block of code is read as closely as the text around it: not smaller than the smallest
+     text here, and its comments not greyed past 7:1. */
+  --et-code-font-size: var(--et-text-xs);
+
+  --et-skeleton-bg: var(--et-emphasis);
+  --et-skeleton-shine: transparent;
+
+  --et-spinner-size: 1.5rem;
+  --et-spinner-color: var(--et-accent);
+  --et-spinner-track: var(--et-emphasis);
+  --et-spinner-thickness: 4px;
+
+  /* An alert is its tone's dark (or pale) colour, solid, in a three-pixel line of the tone
+     whose pattern is the tone's too (alert.css). */
+  --et-alert-border-width: var(--et-theme-edge);
+  --et-alert-tint: 1;
+  --et-alert-icon-size: 1.75rem;
+
+  /* Stars: the accent when given, an outline of ink when not (rating.css). */
+  --et-rating-color: var(--et-accent);
+  --et-rating-empty-color: var(--et-theme-ink);
+
+  /* A colour picker's area, strips and swatches are edged in ink, not a thin wash of it. */
+  --et-color-picker-edge: var(--et-theme-ink);
+  --et-color-picker-swatch-selected-color: var(--et-theme-ink);
+
+  /* Text you can click to edit is lit by the hover fill, not by the accent its own text
+     would vanish on. */
+  --et-editable-hover-bg: var(--et-muted);
+
+  /* A dropzone keeps a solid edge: a dashed one, here, is a disabled one. */
+  --et-file-upload-border-style: solid;
+  --et-file-upload-border-width: var(--et-theme-edge);
+
+  /* Plain and at full strength: an ink thumb in a grey trough. No arrow buttons: a button
+     stands in the very corner of a box, this theme's boxes have round corners, and a round
+     corner cuts a button. The trough stops short of the corners instead. */
+  --et-scrollbar-inset: 2px;
+  --et-scrollbar-radius: var(--et-radius-sm);
+  --et-scrollbar-thumb: var(--et-theme-ink);
+  --et-scrollbar-thumb-hover: var(--et-theme-ink);
+  --et-scrollbar-track: var(--et-muted);
+  --et-scrollbar-track-radius: var(--et-radius-sm);
+  --et-scrollbar-margin: 0.625rem;
+}
+
+:where(
+  [data-et-page],
+  [data-et-page] *,
+  [data-empty-tortilla-component-name],
+  [data-empty-tortilla-component-name] *
+)::selection {
+  background: var(--et-accent);
+  color: var(--et-on-accent);
+}
+
+/* ── States told by shape, in every component at once ───────────────────────────────────
+   Not a rule about one component: two states every field-like box has, said once. Only
+   custom properties are set, and on the element that has the state, so each component's own
+   rule still draws its box, from them.
+   - In error, a field's edge grows a thick bar of the danger colour along its start (the
+     border's width is the one thing that is not a colour).
+   - Disabled, every edge drawn from the contract's border styles is dashed. */
+:where(
+  [data-empty-tortilla-component-name][data-state~='invalid'],
+  [data-empty-tortilla-component-name] [data-state~='invalid'],
+  [data-empty-tortilla-component-name] [aria-invalid='true']
+) {
+  --et-field-border-width: var(--et-theme-edge) var(--et-theme-edge) var(--et-theme-edge)
+    var(--et-theme-flag);
+
+  &:dir(rtl) {
+    --et-field-border-width: var(--et-theme-edge) var(--et-theme-flag) var(--et-theme-edge)
+      var(--et-theme-edge);
+  }
+}
+/* A whole form in error holds fields that are not: whatever says it is in another state
+   takes the plain edge back for itself and what it holds. */
+:where([data-empty-tortilla-component-name] [data-state]:not([data-state~='invalid'])) {
+  --et-field-border-width: var(--et-theme-edge);
+}
+:where(
+  [data-empty-tortilla-component-name][data-state~='disabled'],
+  [data-empty-tortilla-component-name] [data-state~='disabled'],
+  [data-empty-tortilla-component-name] [aria-disabled='true'],
+  [data-empty-tortilla-component-name] :disabled
+) {
+  --et-border-style: dashed;
+  --et-field-border-style: dashed;
+  --et-button-border-style: dashed;
+}
+
+/* A reader who asked for more contrast gets the last of the greys taken out. */
+@media (prefers-contrast: more) {
+  :root,
+  [data-et-scope] {
+    --et-fg-muted: light-dark(#000000, #ffffff);
+    --et-fg-subtle: light-dark(#000000, #ffffff);
+    --et-fg-hover: light-dark(#000000, #ffffff);
+  }
+}
+
+/* A reader who asked for less motion gets none: a spinner stands still as a ring with a gap
+   (the sign of waiting, not a motion), and an unknown progress is a hatched bar
+   (progress.css). Every other timing is the contract's, which it already sets to nothing. */
+@media (prefers-reduced-motion: reduce) {
+  :root,
+  [data-et-scope] {
+    --et-spinner-duration: 0s;
+    --et-progress-duration: 0s;
+  }
+}
+
+/* Forced colours: the reader's own colours win, and this theme's lines are real borders, so
+   they stay. What a fill told (a selected row, a pressed toggle, a checked box) is given back
+   in the system's highlight. Text over such a fill is the canvas's text colour: the browser
+   lays a plate of the canvas colour behind every run of text, and the highlight's own text
+   colour would vanish on that plate. */
+@media (forced-colors: active) {
+  :root,
+  [data-et-scope] {
+    --et-ring: Highlight;
+    --et-button-border-color: ButtonText;
+    --et-button-primary-border-color: ButtonText;
+    --et-button-danger-border-color: ButtonText;
+    --et-button-soft-border-color: ButtonText;
+    --et-field-border-color: ButtonText;
+    --et-field-focus-border-color: Highlight;
+    --et-check-border-color: ButtonText;
+    --et-check-checked-bg: Highlight;
+    --et-check-checked-border-color: Highlight;
+    --et-check-checked-fg: HighlightText;
+    --et-toggle-on-bg: Highlight;
+    --et-toggle-on-fg: CanvasText;
+    --et-toggle-on-border-color: Highlight;
+    --et-item-hover-bg: Highlight;
+    --et-item-hover-fg: CanvasText;
+    --et-item-active-bg: Highlight;
+    --et-item-active-fg: CanvasText;
+    --et-item-selected-active-bg: Highlight;
+    --et-item-selected-active-fg: CanvasText;
+    --et-fill-bg: Highlight;
+    --et-track-bg: Canvas;
+  }
+}

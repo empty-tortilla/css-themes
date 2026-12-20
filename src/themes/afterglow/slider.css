@@ -1,0 +1,16 @@
+/* The fill between the start and the thumb is the sunset, glowing (`--et-fill-bg` stays a
+   colour, for the knob's conic gradient). Its first half-thumb (a
+   ::before that inherits the fill) would start the gradient again: it is the sun's first
+   colour instead. */
+[data-empty-tortilla-component-name='slider'] {
+  > [data-part='control'] > [data-part='track'] > [data-part='range'] {
+    background: var(--et-theme-sunset-fill);
+    box-shadow: var(--et-theme-glow-pink);
+  }
+  &:not([data-range]) > [data-part='control'] > [data-part='track'] > [data-part='range']::before {
+    background: var(--et-theme-sun-first);
+  }
+  &[data-state~='disabled'] > [data-part='control'] > [data-part='track'] > [data-part='range'] {
+    box-shadow: none;
+  }
+}

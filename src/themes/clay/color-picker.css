@@ -1,0 +1,10 @@
+/* A strip paints its own ramp: the slider in it keeps no groove of its own (slider.css gives
+   every other slider's track one, which would stand out past the ends of the strip). */
+[data-empty-tortilla-component-name='color-picker']
+  :is([data-part='hue-slider'], [data-part='alpha-slider'])
+  > empty-tortilla-slider
+  > [data-empty-tortilla-component-name='slider']
+  > [data-part='control']
+  > [data-part='track']::before {
+  box-shadow: none;
+}

@@ -1,0 +1,74 @@
+<section class="demo-section">
+  <h2 class="demo-title">Default</h2>
+  <div class="demo-row start">
+    <empty-tortilla-knob
+      label="Griddle"
+      value="65"
+      show-output
+      value-text="{value}%"
+    ></empty-tortilla-knob>
+    <empty-tortilla-knob label="Fryer" value="20" step="5">
+      <span id="demo-knob-fryer">20</span>
+    </empty-tortilla-knob>
+    <empty-tortilla-knob
+      label="Salsa heat"
+      min="0"
+      max="10"
+      value="8"
+      show-output
+    ></empty-tortilla-knob>
+    <empty-tortilla-knob aria-label="Music volume" value="0"></empty-tortilla-knob>
+    <empty-tortilla-knob aria-label="Fan speed" value="100"></empty-tortilla-knob>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Read-only and disabled</h2>
+  <div class="demo-row start">
+    <empty-tortilla-knob
+      label="Walk-in"
+      value="35"
+      readonly
+      show-output
+      value-text="{value}%"
+    ></empty-tortilla-knob>
+    <empty-tortilla-knob
+      label="Patio heater"
+      value="50"
+      disabled
+      show-output
+      value-text="{value}%"
+    ></empty-tortilla-knob>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">A full turn, and a larger dial</h2>
+  <div
+    class="demo-row start"
+    style="--et-knob-start-angle: 0deg; --et-knob-sweep: 360deg; --et-knob-size: 6rem"
+  >
+    <empty-tortilla-knob
+      label="Spit rotation"
+      min="0"
+      max="359"
+      step="15"
+      value="120"
+      start-angle="0"
+      sweep="360"
+    >
+      <span id="demo-knob-spit">120°</span>
+    </empty-tortilla-knob>
+  </div>
+</section>
+<script type="module">
+  // The readouts in the centre follow the dials.
+  const follow = (id, format) => {
+    const readout = document.getElementById(id);
+    readout.closest('empty-tortilla-knob').addEventListener('emptyTortillaKnobInput', (event) => {
+      readout.textContent = format(event.detail);
+    });
+  };
+  follow('demo-knob-fryer', (value) => String(value));
+  follow('demo-knob-spit', (value) => `${value}°`);
+</script>

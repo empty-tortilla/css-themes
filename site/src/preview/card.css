@@ -1,0 +1,45 @@
+/* The specimen's own layout: a fixed 480 × 320 page (the gallery scales it), laid out with the
+   theme's own spacing. Nothing here gives a component its look. */
+html,
+body {
+  width: 480px;
+  height: 320px;
+  overflow: hidden;
+}
+/* A specimen shorter than the frame sits in the middle of it. */
+body {
+  display: grid;
+  align-content: center;
+  margin: 0;
+}
+.spec {
+  display: block;
+  padding: 16px 20px;
+}
+.spec-tabs {
+  display: block;
+}
+.spec-body {
+  display: grid;
+  gap: 12px;
+  padding-top: 14px;
+}
+.spec-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.spec-title {
+  margin-inline-end: auto;
+}
+.spec-cols {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 12px;
+}
+.spec-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}

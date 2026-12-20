@@ -1,0 +1,54 @@
+<section class="demo-section">
+  <h2 class="demo-title">Empty, half typed and complete</h2>
+  <div class="demo-row start">
+    <empty-tortilla-input-otp
+      label="Pickup code"
+      length="6"
+      helper-text="The six digits we sent to the phone on the order."
+    ></empty-tortilla-input-otp>
+    <empty-tortilla-input-otp label="Half typed" length="6" value="482"></empty-tortilla-input-otp>
+    <empty-tortilla-input-otp label="Complete" length="6" value="482915"></empty-tortilla-input-otp>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Masked and lettered</h2>
+  <div class="demo-row start">
+    <empty-tortilla-input-otp
+      label="Register PIN"
+      value="27"
+      mask
+      helper-text="Each digit shows as a dot."
+    ></empty-tortilla-input-otp>
+    <empty-tortilla-input-otp
+      label="Gift card"
+      length="5"
+      input-mode="text"
+      value="TACO7"
+      placeholder="·"
+    ></empty-tortilla-input-otp>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">States</h2>
+  <div class="demo-row start">
+    <empty-tortilla-input-otp
+      label="Invalid"
+      value="1234"
+      invalid
+      error-text="That code has expired. Ask for a new one."
+    ></empty-tortilla-input-otp>
+    <empty-tortilla-input-otp label="Read-only" value="9041" readonly></empty-tortilla-input-otp>
+    <empty-tortilla-input-otp label="Disabled" value="90" disabled></empty-tortilla-input-otp>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Sizes</h2>
+  <div class="demo-row end">
+    <empty-tortilla-input-otp data-size="sm" label="Small" value="12"></empty-tortilla-input-otp>
+    <empty-tortilla-input-otp label="Medium" value="12"></empty-tortilla-input-otp>
+    <empty-tortilla-input-otp data-size="lg" label="Large" value="12"></empty-tortilla-input-otp>
+  </div>
+</section>

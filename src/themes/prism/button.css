@@ -1,0 +1,25 @@
+/* Disabled is not a faded button but a grey one: a filled button loses its colour to the
+   muted grey, an outlined or a quiet one keeps its shape in a lighter grey, and neither is
+   see-through. */
+[data-empty-tortilla-component-name='button'] {
+  &[data-state='disabled'] {
+    opacity: 1;
+    border-color: var(--et-muted);
+    background: transparent;
+    color: var(--et-fg-disabled);
+  }
+}
+
+empty-tortilla-button {
+  &[data-variant='primary'],
+  &[data-variant='danger'],
+  &[data-variant='soft'] {
+    > [data-empty-tortilla-component-name='button'][data-state='disabled'] {
+      border-color: transparent;
+      background: var(--et-muted);
+    }
+  }
+  &[data-variant='ghost'] > [data-empty-tortilla-component-name='button'][data-state='disabled'] {
+    border-color: transparent;
+  }
+}

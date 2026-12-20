@@ -1,0 +1,123 @@
+<section class="demo-section">
+  <h2 class="demo-title">At rest, being dragged, and disabled</h2>
+  <div
+    style="
+      block-size: 9rem;
+      box-sizing: border-box;
+      border: var(--et-card-border);
+      border-radius: var(--et-card-radius);
+      background: var(--et-card-bg);
+      overflow: hidden;
+    "
+  >
+    <empty-tortilla-resizable-group>
+      <empty-tortilla-resizable-panel default-size="25" min-size="15">
+        <div style="padding: var(--et-space-4)"><p class="demo-text">Tortillas</p></div>
+      </empty-tortilla-resizable-panel>
+      <empty-tortilla-resizable-handle
+        resize-label="Resize tortillas"
+      ></empty-tortilla-resizable-handle>
+      <empty-tortilla-resizable-panel default-size="25" min-size="15">
+        <div style="padding: var(--et-space-4)"><p class="demo-text">Fillings</p></div>
+      </empty-tortilla-resizable-panel>
+      <empty-tortilla-resizable-handle
+        dragging
+        resize-label="Resize fillings"
+      ></empty-tortilla-resizable-handle>
+      <empty-tortilla-resizable-panel default-size="25" min-size="15">
+        <div style="padding: var(--et-space-4)"><p class="demo-text">Salsas</p></div>
+      </empty-tortilla-resizable-panel>
+      <empty-tortilla-resizable-handle
+        disabled
+        resize-label="Resize salsas"
+      ></empty-tortilla-resizable-handle>
+      <empty-tortilla-resizable-panel default-size="25" min-size="15">
+        <div style="padding: var(--et-space-4)">
+          <p class="demo-text">Drinks: this one stays as it is</p>
+        </div>
+      </empty-tortilla-resizable-panel>
+    </empty-tortilla-resizable-group>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Between stacked panels</h2>
+  <div class="demo-grid">
+    <div
+      style="
+        block-size: 12rem;
+        box-sizing: border-box;
+        border: var(--et-card-border);
+        border-radius: var(--et-card-radius);
+        background: var(--et-card-bg);
+        overflow: hidden;
+      "
+    >
+      <empty-tortilla-resizable-group orientation="vertical">
+        <empty-tortilla-resizable-panel default-size="50" min-size="25">
+          <div style="padding: var(--et-space-4)"><p class="demo-text">Lunch service</p></div>
+        </empty-tortilla-resizable-panel>
+        <empty-tortilla-resizable-handle
+          resize-label="Resize lunch"
+        ></empty-tortilla-resizable-handle>
+        <empty-tortilla-resizable-panel min-size="25">
+          <div style="padding: var(--et-space-4)"><p class="demo-text">Dinner service</p></div>
+        </empty-tortilla-resizable-panel>
+      </empty-tortilla-resizable-group>
+    </div>
+    <div
+      style="
+        block-size: 12rem;
+        box-sizing: border-box;
+        border: var(--et-card-border);
+        border-radius: var(--et-card-radius);
+        background: var(--et-card-bg);
+        overflow: hidden;
+      "
+    >
+      <empty-tortilla-resizable-group orientation="vertical">
+        <empty-tortilla-resizable-panel default-size="50" min-size="25">
+          <div style="padding: var(--et-space-4)"><p class="demo-text">Being dragged</p></div>
+        </empty-tortilla-resizable-panel>
+        <empty-tortilla-resizable-handle
+          dragging
+          resize-label="Resize the first half"
+        ></empty-tortilla-resizable-handle>
+        <empty-tortilla-resizable-panel min-size="25">
+          <div style="padding: var(--et-space-4)">
+            <p class="demo-text">The line is thicker and the grip filled</p>
+          </div>
+        </empty-tortilla-resizable-panel>
+      </empty-tortilla-resizable-group>
+    </div>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">With the page's own grip</h2>
+  <div
+    class="demo-medium"
+    style="
+      block-size: 9rem;
+      box-sizing: border-box;
+      border: var(--et-card-border);
+      border-radius: var(--et-card-radius);
+      background: var(--et-card-bg);
+      overflow: hidden;
+    "
+  >
+    <empty-tortilla-resizable-group>
+      <empty-tortilla-resizable-panel default-size="40" min-size="20">
+        <div style="padding: var(--et-space-4)"><p class="demo-text">The menu</p></div>
+      </empty-tortilla-resizable-panel>
+      <empty-tortilla-resizable-handle resize-label="Resize the menu">
+        <empty-tortilla-icon icon="lucide:grip-vertical" size="16"></empty-tortilla-icon>
+      </empty-tortilla-resizable-handle>
+      <empty-tortilla-resizable-panel min-size="20">
+        <div style="padding: var(--et-space-4)">
+          <p class="demo-text">An icon slotted into the handle replaces the drawn grip.</p>
+        </div>
+      </empty-tortilla-resizable-panel>
+    </empty-tortilla-resizable-group>
+  </div>
+</section>

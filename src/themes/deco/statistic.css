@@ -1,0 +1,5 @@
+/* A figure is set in the titles' thin capitals, but closer: figures that roll (a rolling
+   number is a column per figure) would otherwise stand apart from one another. */
+[data-empty-tortilla-component-name='statistic'] > [data-part='value'] {
+  letter-spacing: 0.04em;
+}

@@ -1,0 +1,11 @@
+/* A list box is a field, and a field is white in both schemes: its rows take the field's
+   black type, and the chosen one is a cobalt bar. */
+[data-empty-tortilla-component-name='select'] {
+  [data-part='select-wrapper']:has(> [data-part='select'][size]:not([size='0'], [size='1'])) {
+    --et-item-fg: var(--et-field-fg);
+    --et-item-hover-bg: #e4e6eb;
+    --et-item-disabled-fg: #8a8c91;
+    --et-select-listbox-selected-bg: var(--et-accent);
+    --et-select-listbox-selected-fg: var(--et-on-accent);
+  }
+}

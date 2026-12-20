@@ -1,0 +1,132 @@
+/* Alert dialog: a question the reader has to answer before anything else. It is a dialog
+   with safer defaults (no close button, no way out but its own actions), so dialog.css draws
+   all of it: the scrim, the panel (narrower for `role="alertdialog"`; a theme sets
+   `--et-dialog-alert-width`), the title, the description and the footer.
+
+     empty-tortilla-alert-dialog[…component-name="alert-dialog"]   the tag is the outer element
+       empty-tortilla-dialog
+         [dialog]
+           [data-part="trigger-wrapper"]
+           [data-part="overlay"]
+             [data-part="panel"]            role="alertdialog"
+               focus-trap                   no box
+                 [data-part="header"]       title; close-button only when the page asks for it
+                 [data-part="description"]
+                 …the page's content…
+                 [data-part="footer"]       the actions: the only way out
+
+   What is here is the one thing an alert adds: with a tone, a mark before the title says what
+   kind of question it is, so that is never told by the colour of a button alone.
+
+   On the tag:
+     data-tone="danger | warning | info | success | accent"   (none: no mark) */
+empty-tortilla-alert-dialog {
+  /* The trigger stands in the page as if nothing were around it; the rest is out of flow. */
+  display: contents;
+}
+
+[data-empty-tortilla-component-name='alert-dialog'][data-tone]
+  > empty-tortilla-dialog
+  > [data-empty-tortilla-component-name='dialog']
+  > [data-part='overlay']
+  > [data-part='panel']
+  > empty-tortilla-focus-trap
+  > [data-empty-tortilla-component-name='focus-trap']
+  > [data-part='header'] {
+  /* What the tones below change. `--_et-mark` is a clip-path: an exclamation mark. */
+  --_et-tone: var(--et-danger);
+  --_et-on-tone: var(--et-on-danger);
+  --_et-mark: polygon(40% 4%, 60% 4%, 60% 62%, 40% 62%, 40% 76%, 60% 76%, 60% 96%, 40% 96%);
+  /* The title's first line, which the mark is sized by and centred on. */
+  --_et-line: calc(var(--et-title-font-size) * var(--et-leading-tight));
+  --_et-size: var(--et-alert-dialog-icon-size, calc(var(--_et-line) * 1.1));
+
+  position: relative;
+
+  /* A disc in the tone's colour, and over it the mark, cut out of the tone's text colour.
+     The disc's block margins take back what it is taller than the title's line by, as the
+     close button's do. The mark is a box of the same size taken out of the line and given no
+     place of its own: it then stands where the header would put its first item, which is the
+     disc, whatever padding and alignment a theme gives its headers. */
+  &::before,
+  &::after {
+    content: '';
+    flex: none;
+    inline-size: var(--_et-size);
+    block-size: var(--_et-size);
+    margin-block: calc((var(--_et-line) - var(--_et-size)) / 2);
+  }
+  &::before {
+    border-radius: var(--et-radius-full);
+    background: var(--_et-tone);
+  }
+  &::after {
+    position: absolute;
+    background: var(--_et-on-tone);
+    clip-path: var(--_et-mark);
+    scale: 0.55;
+  }
+  /* Forced colours drop fills: the disc in the system's text colour, the mark cut from the
+     page's. */
+  @media (forced-colors: active) {
+    &::before {
+      background: CanvasText;
+      forced-color-adjust: none;
+    }
+    &::after {
+      background: Canvas;
+      forced-color-adjust: none;
+    }
+  }
+}
+
+/* The tones, said on the tag. A notice reads "i", something that went well a check. */
+[data-empty-tortilla-component-name='alert-dialog'] {
+  &[data-tone='warning']
+    > empty-tortilla-dialog
+    > [data-empty-tortilla-component-name='dialog']
+    > [data-part='overlay']
+    > [data-part='panel']
+    > empty-tortilla-focus-trap
+    > [data-empty-tortilla-component-name='focus-trap']
+    > [data-part='header'] {
+    --_et-tone: var(--et-warning);
+    --_et-on-tone: var(--et-on-warning);
+  }
+  &[data-tone='info']
+    > empty-tortilla-dialog
+    > [data-empty-tortilla-component-name='dialog']
+    > [data-part='overlay']
+    > [data-part='panel']
+    > empty-tortilla-focus-trap
+    > [data-empty-tortilla-component-name='focus-trap']
+    > [data-part='header'] {
+    --_et-tone: var(--et-info);
+    --_et-on-tone: var(--et-on-info);
+    --_et-mark: polygon(40% 4%, 60% 4%, 60% 24%, 40% 24%, 40% 38%, 60% 38%, 60% 96%, 40% 96%);
+  }
+  &[data-tone='accent']
+    > empty-tortilla-dialog
+    > [data-empty-tortilla-component-name='dialog']
+    > [data-part='overlay']
+    > [data-part='panel']
+    > empty-tortilla-focus-trap
+    > [data-empty-tortilla-component-name='focus-trap']
+    > [data-part='header'] {
+    --_et-tone: var(--et-accent);
+    --_et-on-tone: var(--et-on-accent);
+    --_et-mark: polygon(40% 4%, 60% 4%, 60% 24%, 40% 24%, 40% 38%, 60% 38%, 60% 96%, 40% 96%);
+  }
+  &[data-tone='success']
+    > empty-tortilla-dialog
+    > [data-empty-tortilla-component-name='dialog']
+    > [data-part='overlay']
+    > [data-part='panel']
+    > empty-tortilla-focus-trap
+    > [data-empty-tortilla-component-name='focus-trap']
+    > [data-part='header'] {
+    --_et-tone: var(--et-success);
+    --_et-on-tone: var(--et-on-success);
+    --_et-mark: var(--et-check-mark);
+  }
+}

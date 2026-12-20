@@ -1,0 +1,7 @@
+/* A tinted badge (the plain one and `soft`) is edged in a light stroke of its tone; a filled
+   one and a ghost keep theirs. */
+empty-tortilla-badge:not([data-variant='primary'], [data-variant='ghost'])
+  > [data-empty-tortilla-component-name='badge'] {
+  --_et-border: var(--et-border-width) var(--et-border-style)
+    color-mix(in srgb, var(--_et-edge) 30%, transparent);
+}

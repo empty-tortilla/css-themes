@@ -1,0 +1,13 @@
+{
+  "name": "Streak",
+  "summary": "Chunky and cheerful: everything stands on a thick ledge it sinks onto when pressed, green buttons with bold capitals, sky-blue choices, fat round bars.",
+  "inspiredBy": "A language-learning app's design language",
+  "group": "Design systems",
+  "tags": ["chunky", "playful", "rounded", "ledges", "green"],
+  "fonts": ["https://fonts.googleapis.com/css2?family=Baloo+2:wght@400..800&display=swap"],
+  "fontNote": "Baloo 2, under the SIL Open Font License.",
+  "order": 119,
+  "contrastNotes": {
+    "check-checked-bg on bg": "A checked box is a pale tint drawn by its two-pixel sky-blue edge (over 3:1 on the page in both schemes) on a deeper blue ledge, with a blue mark and blue, bold words beside it."
+  }
+}

@@ -1,0 +1,22 @@
+/* A busy bar is five dots crossing the line: fast in, slow through the middle, fast out.
+   It has to keep moving to mean anything, so under reduced motion it keeps the shared
+   rule's slower pace rather than stopping. */
+[data-empty-tortilla-component-name='progress'] {
+  > [data-part='track'] > [data-part='bar'][data-state='indeterminate'] {
+    &::before {
+      inline-size: 100%;
+      background: repeating-linear-gradient(
+          90deg,
+          var(--_et-fill) 0 var(--_et-size),
+          transparent var(--_et-size) calc(var(--_et-size) * 3)
+        ) -4rem
+        0 / calc(var(--_et-size) * 14) 100% no-repeat;
+      animation-name: et-progress-tiles-dots;
+      animation-timing-function: cubic-bezier(0.15, 0.85, 0.85, 0.15);
+    }
+    &:dir(rtl)::before {
+      animation-name: et-progress-tiles-dots;
+      animation-direction: reverse;
+    }
+  }
+}

@@ -1,0 +1,33 @@
+/* With a tone, the mark is a hero icon: it stands over the headline, and the headline and
+   its supporting text are centred under it. */
+[data-empty-tortilla-component-name='alert-dialog'][data-tone]
+  > empty-tortilla-dialog
+  > [data-empty-tortilla-component-name='dialog']
+  > [data-part='overlay']
+  > [data-part='panel']
+  > empty-tortilla-focus-trap
+  > [data-empty-tortilla-component-name='focus-trap'] {
+  > [data-part='header'] {
+    --_et-size: 2rem;
+
+    flex-direction: column;
+    align-items: center;
+    gap: var(--et-space-4);
+    text-align: center;
+
+    &::before,
+    &::after {
+      margin-block: 0;
+    }
+    /* A close button, when the page asks for one, keeps to the corner. */
+    > [data-part='close-button'] {
+      position: absolute;
+      inset-block-start: calc(var(--et-space-2) * -1);
+      inset-inline-end: calc(var(--et-space-2) * -1);
+      margin: 0;
+    }
+  }
+  > [data-part='header'] + [data-part='description'] {
+    text-align: center;
+  }
+}

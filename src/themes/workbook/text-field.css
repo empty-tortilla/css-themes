@@ -1,0 +1,40 @@
+/* A text field shows focus as a blue line, two pixels, that grows out from the middle of its
+   darker bottom edge and shrinks back into it on blur. theme.css gives every other field the
+   same line at once through the focus properties; here the wrapper draws it as a
+   pseudo-element so that it can grow, and the bottom edge itself stays grey.
+
+   The line is as thick as twice the field's border, so a text field inside a box that wears
+   the border for it (an input group, a composer: border width 0) draws none of its own. */
+[data-empty-tortilla-component-name='text-field'] {
+  [data-part='input-wrapper'] {
+    position: relative;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset-inline: calc(var(--et-field-border-width) * -1);
+      inset-block-end: calc(var(--et-field-border-width) * -1);
+      box-sizing: border-box;
+      block-size: max(calc(var(--et-field-border-width) * 2), var(--et-field-radius));
+      border-block-end: calc(var(--et-field-border-width) * 2) solid var(--et-accent);
+      border-end-start-radius: var(--et-field-radius);
+      border-end-end-radius: var(--et-field-radius);
+      /* Only the bottom two pixels: the rounded corners curve the ends up. */
+      clip-path: inset(calc(100% - var(--et-field-border-width) * 2) 0 0 0);
+      scale: 0 1;
+      pointer-events: none;
+      transition: scale var(--et-duration-fast) var(--et-ease);
+    }
+    &:focus-within {
+      box-shadow: var(--et-field-shadow);
+    }
+    &:focus-within:not([data-state='invalid']) {
+      border-color: var(--et-theme-stroke) var(--et-theme-stroke) var(--et-line-strong);
+    }
+    &:focus-within::after {
+      scale: 1 1;
+      transition-duration: var(--et-duration);
+      transition-timing-function: var(--et-ease-out);
+    }
+  }
+}

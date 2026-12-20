@@ -1,0 +1,9 @@
+/* A button is a key (the properties shape it: a round cap in a dark ring on a small drop,
+   that sinks by the drop's height when struck). Here, what a property cannot say: a key
+   that is out of use has its word struck through, as well as faded. */
+[data-empty-tortilla-component-name='button'] {
+  &[data-state='disabled'] > [data-part='label'] {
+    text-decoration: line-through;
+    text-decoration-thickness: 2px;
+  }
+}

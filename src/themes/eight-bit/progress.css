@@ -1,0 +1,39 @@
+/* A progress bar is a gauge of blocks: a framed slot, black inside, filled with square blocks
+   of the tone's colour with a pixel of black between them. The blocks come in whole, and an
+   empty bar crosses in jumps. */
+[data-empty-tortilla-component-name='progress'] {
+  /* A pixel of black round the blocks and between them; the blocks are square. */
+  --_et-pad: clamp(2px, calc(var(--_et-size) / 4), 4px);
+  --_et-block: calc(var(--_et-size) - 2 * var(--_et-pad));
+  --_et-blocks: repeating-linear-gradient(
+    90deg,
+    #000000 0 var(--_et-block),
+    transparent 0 calc(var(--_et-block) + var(--_et-pad))
+  );
+
+  > [data-part='track'] {
+    /* The frame is a shadow: four pixels clear of the box's edge. */
+    margin-inline: 4px;
+    padding: var(--_et-pad);
+    box-shadow: var(--et-theme-frame);
+    background: var(--et-surface);
+
+    @media (forced-colors: active) {
+      border: 2px solid CanvasText;
+    }
+  }
+  > [data-part='track'] > [data-part='bar'] {
+    mask: var(--_et-blocks);
+  }
+  > [data-part='track'] > [data-part='bar'][data-state='indeterminate'] {
+    mask: none;
+
+    &::before {
+      mask: var(--_et-blocks);
+      animation-timing-function: steps(12, end);
+    }
+  }
+  > [data-part='label'] + [data-part='track'][data-state='determinate']::after {
+    inset-inline-end: -4px;
+  }
+}

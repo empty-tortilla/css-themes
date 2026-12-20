@@ -1,0 +1,27 @@
+/* A floating panel is a small stepped window. Its bar keeps inside the double frame (the
+   inset, in theme.css), and its title is centred in spaced capitals, cut short rather than
+   wrapped, with no ornaments: a tool window's bar has no room for them. */
+[data-empty-tortilla-component-name='floating-panel']
+  > empty-tortilla-dialog
+  > [data-empty-tortilla-component-name='dialog']
+  > [data-part='overlay']
+  > [data-part='panel']
+  > empty-tortilla-focus-trap
+  > [data-empty-tortilla-component-name='focus-trap']
+  > [data-part='header'] {
+  border-block-end-color: var(--et-theme-gold-soft);
+
+  > [data-part='title'] {
+    display: block;
+    font-size: var(--et-text-lg);
+    text-align: center;
+
+    &::before,
+    &::after {
+      content: none;
+    }
+  }
+  > [data-part='close-button'] {
+    position: static;
+  }
+}

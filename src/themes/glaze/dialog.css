@@ -1,0 +1,97 @@
+/* A dialog is a window: a white pane set in a frame of glass. The panel's own background
+   is the glass, blurring the page behind it, with the pane laid over it a frame's width in
+   from three sides and a caption's height down from the top, in a darker hairline. The
+   header is the caption: it stands on the glass, its title dark with a white haze, and the
+   close button hangs from the top edge at its end, a red glossy tab. A window with no title
+   keeps its empty caption of glass. The footer is the grey strip a window's buttons stood
+   on. Sheets, alert dialogs, the command palette and floating panels are this panel too. */
+[data-empty-tortilla-component-name='dialog'] > [data-part='overlay'] > [data-part='panel'] {
+  --_et-frame: 0.5rem;
+  --_et-caption: 1.875rem;
+  --_et-pane-edge: light-dark(rgb(35 61 89 / 0.45), rgb(0 0 0 / 0.7));
+
+  padding: calc(var(--_et-caption) + var(--et-modal-padding))
+    calc(var(--_et-frame) + var(--et-modal-padding))
+    calc(var(--_et-frame) + var(--et-modal-padding));
+  background:
+    linear-gradient(var(--et-modal-bg), var(--et-modal-bg)) var(--_et-frame) var(--_et-caption) /
+      calc(100% - var(--_et-frame) * 2) calc(100% - var(--_et-caption) - var(--_et-frame)) no-repeat,
+    linear-gradient(var(--_et-pane-edge), var(--_et-pane-edge)) calc(var(--_et-frame) - 1px)
+      calc(var(--_et-caption) - 1px) / calc(100% - var(--_et-frame) * 2 + 2px)
+      calc(100% - var(--_et-caption) - var(--_et-frame) + 2px) no-repeat,
+    var(--et-theme-glass);
+  backdrop-filter: var(--et-theme-glass-blur);
+
+  > empty-tortilla-focus-trap > [data-empty-tortilla-component-name='focus-trap'] {
+    > [data-part='header'] {
+      align-items: center;
+      gap: var(--et-space-2);
+      block-size: var(--_et-caption);
+      margin: calc((var(--_et-caption) + var(--et-modal-padding)) * -1)
+        calc((var(--_et-frame) + var(--et-modal-padding)) * -1) var(--et-modal-padding);
+      padding-inline: calc(var(--_et-frame) + 0.125rem) calc(var(--_et-frame) - 0.125rem);
+      color: var(--et-theme-glass-fg);
+
+      > [data-part='title'] {
+        font-size: var(--et-text-md);
+        text-shadow: var(--et-theme-glass-glow);
+        overflow: hidden;
+        overflow-wrap: normal;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      > [data-part='close-button'] {
+        align-self: flex-start;
+        inline-size: 2.75rem;
+        block-size: 1.1875rem;
+        margin: 0;
+        border: 1px solid rgb(61 8 6 / 0.75);
+        border-block-start: 0;
+        border-radius: 0 0 4px 4px;
+        background: var(--et-theme-close);
+        box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.35);
+        color: #ffffff;
+        filter: drop-shadow(0 0 1px rgb(0 0 0 / 0.4));
+
+        &:hover {
+          background: var(--et-theme-close-hot);
+          box-shadow:
+            inset 0 0 0 1px rgb(255 255 255 / 0.45),
+            0 0 8px 1px rgb(254 119 104 / 0.7);
+          color: #ffffff;
+        }
+        &:active {
+          background: var(--et-theme-close);
+          box-shadow: inset 0 1px 3px rgb(0 0 0 / 0.5);
+        }
+        &:focus-visible {
+          outline-color: var(--et-theme-glass-fg);
+          outline-offset: 1px;
+        }
+        > slot-fb:not([hidden]) {
+          inline-size: 0.625rem;
+          block-size: 0.625rem;
+        }
+      }
+    }
+
+    /* Under the caption the description is the pane's first line, not the title's
+       second. */
+    > [data-part='header'] + [data-part='description'] {
+      margin-block-start: 0;
+    }
+
+    > [data-part='footer'] {
+      margin: var(--et-modal-padding) calc(var(--et-modal-padding) * -1)
+        calc(var(--et-modal-padding) * -1);
+      padding: 0.625rem var(--et-modal-padding);
+      border-block-start: 1px solid var(--et-theme-command-line);
+      background: var(--et-theme-command);
+    }
+  }
+
+  @media (forced-colors: active) {
+    backdrop-filter: none;
+  }
+}

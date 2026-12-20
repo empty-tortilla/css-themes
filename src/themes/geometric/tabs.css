@@ -1,0 +1,25 @@
+/* The strip is a row of yellow blocks, each ruled off from the next by a black line, in a
+   black frame; the selected block is black with white capitals (the properties). Down the
+   side of the panels the rules run across instead. */
+[data-empty-tortilla-component-name='tabs'] {
+  > [data-part='list'] [data-part='tab'] + [data-part='tab'] {
+    border-inline-start: var(--et-theme-rule);
+  }
+  > [data-part='list'][aria-orientation='vertical'] [data-part='tab'] {
+    justify-content: flex-start;
+  }
+  > [data-part='list'][aria-orientation='vertical'] [data-part='tab'] + [data-part='tab'] {
+    border-inline-start: 0;
+    border-block-start: var(--et-theme-rule);
+  }
+
+  /* Forced colours paint over the black block, and over the indicator a theme would draw (it
+     is a background too): the picked tab is in the system's colours for what is selected. */
+  @media (forced-colors: active) {
+    > [data-part='list'] [data-part='tab'][aria-selected='true'] {
+      forced-color-adjust: none;
+      background: Highlight;
+      color: HighlightText;
+    }
+  }
+}

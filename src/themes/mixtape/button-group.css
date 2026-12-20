@@ -1,0 +1,6 @@
+/* Side by side, a button group is one pill. Stacked, a pill's ends would take half the first
+   and the last button: the column keeps smaller round corners instead
+   (toggle-group.css does the same). */
+[data-empty-tortilla-component-name='button-group'][data-orientation='vertical'] {
+  --et-button-radius: calc(var(--et-control-height) / 2.5);
+}

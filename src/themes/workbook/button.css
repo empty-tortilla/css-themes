@@ -1,0 +1,47 @@
+/* A button with words in it is never narrower than three times its height, up to ninety-six
+   pixels: short labels sit in a wide box (not the ghost one, which toolbars and bars of
+   actions are made of). Focus is drawn on its edge, inside it: two pixels in the text colour
+   over the stroke, and a pixel of the opposite inside that, so it shows on a blue fill as on
+   a white one. Disabled, every variant but the ghost one is the same flat grey in a faint
+   stroke, never a faded colour. */
+empty-tortilla-button:not([data-variant='ghost'])
+  > [data-empty-tortilla-component-name='button']:not(:has(> [data-part='label']:empty)) {
+  min-inline-size: min(6rem, calc(var(--_et-height) * 3));
+
+  /* Named apart (`aria-label`) with an icon in the label: an icon alone, square again. */
+  &[aria-label]:has(> [data-part='label'] :is(empty-tortilla-icon, svg)) {
+    min-inline-size: var(--_et-height);
+  }
+}
+
+[data-empty-tortilla-component-name='button'] {
+  /* With the state's own specificity, so the pointer over a focused button keeps the line. */
+  &[data-state]:focus-visible {
+    outline-offset: calc(var(--et-ring-width) * -1);
+    box-shadow: inset 0 0 0 calc(var(--et-ring-width) + 1px) var(--et-theme-focus-inner);
+  }
+}
+
+empty-tortilla-button {
+  &:not([data-variant])
+    > [data-empty-tortilla-component-name='button'][data-state='default']:active {
+    border-color: var(--et-theme-stroke-press);
+  }
+  /* The ghost button turns from grey to the text colour under the pointer. */
+  &[data-variant='ghost'] > [data-empty-tortilla-component-name='button'] {
+    --_et-hover-fg: var(--et-fg);
+  }
+  /* Over every variant's fill (the same weight as theirs, and later). */
+  & > [data-empty-tortilla-component-name='button']:is([data-state='disabled'], :disabled) {
+    --_et-bg: var(--et-theme-disabled-bg);
+    --_et-fg: var(--et-fg-disabled);
+    --_et-border-color: var(--et-theme-disabled-stroke);
+
+    opacity: 1;
+  }
+  &[data-variant='ghost']
+    > [data-empty-tortilla-component-name='button']:is([data-state='disabled'], :disabled) {
+    --_et-bg: transparent;
+    --_et-border-color: transparent;
+  }
+}

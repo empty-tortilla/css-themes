@@ -1,0 +1,22 @@
+/* Where the reader is. The title of the current page's section is a yellow slab in ink, as
+   a selected tab is; a link in a panel is the yellow row, as a menu's row under the
+   pointer is. (With no tab indicator and only a bolder weight, neither said much here.) */
+[data-empty-tortilla-component-name='navigation-menu-item'] {
+  --et-item-selected-bg: var(--et-accent);
+  --et-item-selected-fg: var(--et-on-accent);
+  --et-item-selected-active-bg: var(--et-accent-hover);
+  --et-item-selected-active-fg: var(--et-on-accent);
+  --et-navigation-menu-current-fg: var(--et-on-accent);
+
+  > empty-tortilla-collapsible
+    > [data-empty-tortilla-component-name='collapsible']
+    > [data-part='heading']
+    > [data-part='trigger'],
+  > [data-part='trigger'] a {
+    &[aria-current]:not([aria-current='false']),
+    &[aria-current]:not([aria-current='false']):hover:not(:disabled) {
+      background: var(--et-accent);
+      box-shadow: inset 0 0 0 3px var(--et-theme-ink);
+    }
+  }
+}

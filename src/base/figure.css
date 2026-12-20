@@ -1,0 +1,174 @@
+/* Figure: a frame around something to look at (a chart, a diagram, a photograph), with the
+   words that make it legible. A <figure>, drawn as a card:
+
+     [data-part='header']        only when there is a title or a description
+       [data-part='title']
+       [data-part='description']
+     [data-part='content']       the graphic; `data-state="loading | empty | loaded"`
+     [data-part='legend']        only when the `legend` slot is filled
+     [data-part='table']         the numbers as a <table>, from `tableData`. The component hides
+                                 it itself (inline) unless `table-visible` is set
+     [data-part='caption']       a <figcaption>, only when there is one
+
+   The content draws through other components, each with its own stylesheet: an
+   `empty-tortilla-aspect-ratio` when `ratio` is set, a spinner while `loading`, an empty state
+   when `empty`. Here they are only set flush in the content's box and centred in it. */
+empty-tortilla-figure {
+  display: block;
+  min-inline-size: 0;
+}
+
+[data-empty-tortilla-component-name='figure'] {
+  --_et-radius: var(--et-figure-content-radius, var(--et-radius));
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--et-space-3);
+  min-inline-size: 0;
+  padding: var(--et-card-padding);
+  border: var(--et-card-border);
+  border-radius: var(--et-card-radius);
+  background: var(--et-card-bg);
+  box-shadow: var(--et-card-shadow);
+  color: var(--et-card-fg);
+  font-size: var(--et-font-size);
+  line-height: var(--et-leading);
+
+  /* Child combinators throughout: the empty state the content composes has a title and a
+     description of its own. */
+  > [data-part='header'] {
+    display: flex;
+    flex-direction: column;
+    gap: var(--et-space-1);
+
+    > [data-part='title'] {
+      margin: 0;
+      color: inherit;
+      font-family: var(--et-title-font);
+      font-size: var(--et-title-font-size);
+      font-weight: var(--et-title-font-weight);
+      line-height: var(--et-leading-tight);
+      letter-spacing: var(--et-title-tracking);
+      text-transform: var(--et-title-transform);
+    }
+    > [data-part='description'] {
+      margin: 0;
+      color: var(--et-description-fg);
+      font-size: var(--et-description-font-size);
+      line-height: var(--et-leading);
+    }
+  }
+
+  > [data-part='content'] {
+    /* What the content draws through takes the content's corner, not its own. */
+    --et-aspect-ratio-radius: var(--_et-radius);
+    --et-image-radius: var(--_et-radius);
+
+    min-inline-size: 0;
+
+    /* A graphic slotted straight in is as wide as the figure and keeps its shape; in a ratio
+       box it fills the box. Not clipped: a chart's tooltip may leave the plot. */
+    > :where(svg, img, canvas, video) {
+      display: block;
+      max-inline-size: 100%;
+      block-size: auto;
+      border-radius: var(--_et-radius);
+    }
+    > :where(svg) {
+      inline-size: 100%;
+    }
+    > empty-tortilla-aspect-ratio
+      > [data-empty-tortilla-component-name='aspect-ratio']
+      > :where(svg) {
+      display: block;
+      inline-size: 100%;
+      block-size: 100%;
+    }
+
+    /* Loading or empty: a well where the graphic will be, with the spinner or the empty
+       state in the middle of it. */
+    &[data-state='loading'],
+    &[data-state='empty'] {
+      border-radius: var(--_et-radius);
+      background: var(--et-figure-placeholder-bg, var(--et-subtle));
+    }
+    /* With a ratio the well has its shape already, and the ratio's box does the centring. An
+       empty state taller than the shape is not cut: the box grows instead. */
+    &[data-state='loading']
+      > empty-tortilla-aspect-ratio
+      > [data-empty-tortilla-component-name='aspect-ratio'],
+    &[data-state='empty']
+      > empty-tortilla-aspect-ratio
+      > [data-empty-tortilla-component-name='aspect-ratio'] {
+      display: grid;
+      place-items: center;
+      overflow: visible;
+    }
+    &[data-state='loading']:not(:has(> empty-tortilla-aspect-ratio)),
+    &[data-state='empty']:not(:has(> empty-tortilla-aspect-ratio)) {
+      display: grid;
+      place-items: center;
+      min-block-size: var(--et-figure-placeholder-height, 10rem);
+    }
+    [data-empty-tortilla-component-name='empty-state'] {
+      padding: var(--et-space-4);
+    }
+  }
+
+  > [data-part='legend'] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--et-space-1) var(--et-space-4);
+    color: var(--et-fg-muted);
+    font-size: var(--et-text-xs);
+  }
+
+  /* The numbers, when they are shown. The table scrolls sideways in its own box. */
+  > [data-part='table'] {
+    --et-scrollbar-round: var(--_et-radius);
+
+    overflow-x: auto;
+    border: var(--et-border-width) var(--et-border-style) var(--et-table-border-color);
+    border-radius: var(--_et-radius);
+
+    > table {
+      inline-size: 100%;
+      border-collapse: collapse;
+      font-size: var(--et-font-size);
+    }
+    caption {
+      padding: var(--et-table-cell-padding);
+      color: var(--et-fg-subtle);
+      font-size: var(--et-text-xs);
+      text-align: start;
+    }
+    th,
+    td {
+      padding: var(--et-table-cell-padding);
+      border-block-start: var(--et-border-width) var(--et-border-style) var(--et-table-border-color);
+      text-align: start;
+    }
+    thead th {
+      background: var(--et-table-header-bg);
+      color: var(--et-table-header-fg);
+      font-size: var(--et-table-header-font-size);
+      font-weight: var(--et-table-header-font-weight);
+      letter-spacing: var(--et-table-header-tracking);
+      text-transform: var(--et-table-header-transform);
+      white-space: nowrap;
+    }
+    tbody th {
+      font-weight: var(--et-weight-medium);
+    }
+    tbody td {
+      color: var(--et-fg-muted);
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  > [data-part='caption'] {
+    color: var(--et-helper-fg);
+    font-size: var(--et-helper-font-size);
+    line-height: var(--et-leading);
+  }
+}

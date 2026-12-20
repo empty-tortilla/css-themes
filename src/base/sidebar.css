@@ -1,0 +1,259 @@
+/* Sidebar: a panel that stays beside the page and folds down to a rail.
+
+     aside[sidebar]             data-state="expanded | collapsed", data-side="start | end"
+       [data-part="header"]     the page's `header` slot, then the toggle; `hidden` when it
+                                would hold neither
+         button[data-part="toggle"]   `aria-expanded`; an arrow of its own (a <slot-fb>
+                                      holding a character) unless the page slots `toggle`
+       [data-part="content"]    whatever the page puts in it; it scrolls
+       [data-part="footer"]     `hidden` with nothing slotted
+
+   The tag is the box the page's layout places (a flex or a grid item): it is as wide as the
+   panel, and the panel is as tall as the tag.
+
+   The content is the page's. Its plain links are drawn as rows of a list (the item family),
+   `aria-current` marking where the reader is; a component put there (a vertical navigation
+   menu, a tree) keeps the rows its own stylesheet draws.
+
+   Collapsed is a width, not a removal: everything stays in the tab order. The rail is as
+   wide as one row's icon and its padding, so a row that starts with an icon shows the icon
+   and keeps its text, clipped, as its name. What is slotted in the header leaves the rail to
+   the toggle; the footer stays, clipped as the rows are, so what is in it is still in reach. */
+empty-tortilla-sidebar {
+  display: flex;
+  flex: none;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+}
+
+[data-empty-tortilla-component-name='sidebar'] {
+  /* What a row's text keeps clear of the panel's edge: the content's padding and a row's. */
+  --_et-gutter: calc(var(--et-space-2) + var(--et-item-padding));
+  /* How far the toggle's chevron is turned: this far it points left, half a turn more, right. */
+  --_et-arrow: 45deg;
+
+  display: flex;
+  flex-direction: column;
+  inline-size: var(--et-sidebar-width, 15rem);
+  max-inline-size: var(--et-sidebar-max-width, 50vw);
+  overflow: hidden;
+  border: 0 var(--et-border-style) var(--et-sidebar-border-color, var(--et-line));
+  background: var(--et-sidebar-bg, var(--et-subtle));
+  color: var(--et-sidebar-fg, var(--et-fg));
+  font-size: var(--et-font-size);
+  line-height: var(--et-leading);
+  transition: inline-size var(--et-duration-slow) var(--et-ease);
+
+  /* The edge that faces the page. */
+  &[data-side='start'] {
+    border-inline-end-width: var(--et-border-width);
+  }
+  &[data-side='end'] {
+    border-inline-start-width: var(--et-border-width);
+  }
+  /* The rail: an icon, a row's padding and the content's, on each side of it. */
+  &[data-state='collapsed'] {
+    inline-size: var(
+      --et-sidebar-collapsed-width,
+      calc(var(--_et-gutter) * 2 + var(--et-sidebar-icon-size, 1rem) + var(--et-border-width))
+    );
+  }
+  /* The arrow points the way the panel will move: to its own edge to fold, away to open. */
+  &[data-side='start'][data-state='collapsed'],
+  &[data-side='end'][data-state='expanded'] {
+    --_et-arrow: 225deg;
+  }
+
+  > [data-part='header'] {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--et-space-2);
+    min-block-size: calc(var(--et-icon-button-size) + var(--et-space-2) * 2);
+    padding: var(--et-space-2) var(--_et-gutter);
+    white-space: nowrap;
+
+    /* What the page slots: one line, cut short before it pushes the toggle out. */
+    > :not([data-part='toggle']) {
+      min-inline-size: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* The toggle: an icon button, set in the rows' padding so it stands over their icons
+       when the panel is a rail. */
+    > [data-part='toggle'] {
+      display: inline-grid;
+      place-items: center;
+      flex: none;
+      inline-size: var(--et-icon-button-size);
+      block-size: var(--et-icon-button-size);
+      margin: 0;
+      margin-inline-end: calc(var(--et-item-padding) * -1);
+      padding: 0;
+      border: var(--et-icon-button-border);
+      border-radius: var(--et-icon-button-radius);
+      background: var(--et-icon-button-bg);
+      box-shadow: var(--et-icon-button-shadow);
+      color: var(--et-icon-button-fg);
+      font: inherit;
+      line-height: 1;
+      cursor: pointer;
+      transition:
+        background-color var(--et-duration-fast) var(--et-ease),
+        color var(--et-duration-fast) var(--et-ease);
+
+      &:hover {
+        background: var(--et-icon-button-hover-bg);
+        color: var(--et-icon-button-hover-fg);
+      }
+      &:active {
+        background: var(--et-icon-button-active-bg);
+        box-shadow: var(--et-icon-button-active-shadow);
+        color: var(--et-icon-button-hover-fg);
+      }
+
+      /* Its own arrow is a character: the stylesheet draws a chevron in its place, two
+         borders of a small box turned to point the way the character did (the other way
+         when the page reads from the right). */
+      > slot-fb {
+        display: grid;
+        place-items: center;
+        font-size: 0;
+
+        &::before {
+          content: '';
+          inline-size: 0.4375rem;
+          block-size: 0.4375rem;
+          border: solid currentColor;
+          border-width: 0 0 0.09375rem 0.09375rem;
+          rotate: var(--_et-arrow);
+        }
+        &:dir(rtl)::before {
+          rotate: calc(var(--_et-arrow) + 180deg);
+        }
+      }
+    }
+  }
+  /* A rail: the toggle alone, in the middle of it. */
+  &[data-state='collapsed'] > [data-part='header'] {
+    justify-content: center;
+    padding-inline: 0;
+
+    > :not([data-part='toggle']) {
+      display: none;
+    }
+    > [data-part='toggle'] {
+      margin-inline: 0;
+    }
+  }
+
+  > [data-part='content'] {
+    flex: 1;
+    min-block-size: 0;
+    padding: var(--et-space-2);
+    overflow: hidden auto;
+
+    /* A list of links is a list of rows. (A nested selector that names `&` anywhere is no
+       longer taken as relative to it: these two say `&` at the start as well.) */
+    & :is(ul, ol):not(& [data-empty-tortilla-component-name] *) {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    /* The page's own links, but not those inside a component it put here: rows of a list. */
+    & a:not([data-empty-tortilla-component-name], & [data-empty-tortilla-component-name] *) {
+      position: relative;
+      display: flex;
+      /* Said here because the <a> is the page's: the foundation sized only the parts. */
+      box-sizing: border-box;
+      align-items: center;
+      gap: var(--et-item-gap);
+      min-block-size: var(--et-item-height);
+      padding: var(--et-space-1) var(--et-item-padding);
+      overflow: hidden;
+      border-width: var(--et-item-border-width);
+      border-style: var(--et-border-style);
+      border-color: var(--et-item-border-color);
+      border-radius: var(--et-item-radius);
+      color: var(--et-item-fg);
+      font-size: var(--et-item-font-size);
+      line-height: var(--et-leading-tight);
+      text-decoration-line: none;
+      white-space: nowrap;
+      transition: background-color var(--et-duration-fast) var(--et-ease);
+
+      /* An icon keeps its size while the panel narrows around it. */
+      > * {
+        flex: none;
+      }
+      &:hover {
+        border-color: var(--et-item-active-border-color);
+        background: var(--et-item-hover-bg);
+        color: var(--et-item-hover-fg);
+      }
+      /* The ring inside the row, in the colour a theme with strong fills gives it. */
+      &:focus-visible {
+        border-color: var(--et-item-active-border-color);
+        outline-color: var(--et-item-ring, var(--et-ring));
+        outline-offset: calc(var(--et-ring-width) * -1);
+        background: var(--et-item-active-bg);
+        color: var(--et-item-active-fg);
+      }
+      /* Where the reader is: the selected row, and a bar at its start drawn as the
+         indicator of a selected tab is (a theme with no indicator has none here either). */
+      &[aria-current]:not([aria-current='false']) {
+        border-color: var(--et-item-selected-border-color);
+        background: var(--et-item-selected-bg);
+        color: var(--et-item-selected-fg);
+        font-weight: var(--et-item-selected-font-weight);
+      }
+      &[aria-current]:not([aria-current='false']):hover,
+      &[aria-current]:not([aria-current='false']):focus-visible {
+        border-color: var(--et-item-active-border-color);
+        background: var(--et-item-selected-active-bg);
+        color: var(--et-item-selected-active-fg);
+      }
+      &[aria-current]:not([aria-current='false'])::after {
+        content: '';
+        position: absolute;
+        inset-block: var(--et-space-1);
+        inset-inline-start: 0;
+        inline-size: var(--et-tab-indicator-size);
+        border-radius: var(--et-tab-indicator-radius);
+        background: var(--et-tab-indicator-bg);
+
+        /* Forced colours drop the fill the bar is: it is painted in the system's selection
+           colour, which they keep. */
+        @media (forced-colors: active) {
+          background: Highlight;
+        }
+      }
+    }
+  }
+  /* A rail: the text starts past the row's far padding, where the row clips it. */
+  &[data-state='collapsed']
+    > [data-part='content']
+    a:not([data-empty-tortilla-component-name], & [data-empty-tortilla-component-name] *) {
+    gap: calc(var(--et-item-padding) * 2);
+  }
+
+  > [data-part='footer'] {
+    flex: none;
+    padding: var(--et-space-3) var(--_et-gutter);
+    overflow: hidden;
+    border-block-start: var(--et-border-width) var(--et-border-style)
+      var(--et-sidebar-border-color, var(--et-line));
+    color: var(--et-sidebar-footer-fg, var(--et-fg-subtle));
+    font-size: var(--et-text-xs);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  /* A rail keeps the footer, clipped to its width as the rows are: what an app puts there (an
+     account menu) stays in reach. */
+  &[data-state='collapsed'] > [data-part='footer'] {
+    text-overflow: clip;
+  }
+}

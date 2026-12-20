@@ -1,0 +1,91 @@
+/* Link: an <a> in a line of text. The tag and the <a> both stay inline, so a long link wraps
+   with the sentence it is in. Around the text the <a> holds two wrappers, always rendered:
+     [data-part='start-icon']   [data-part='end-icon']
+
+   - `external` (anything with `target="_blank"`): an arrow is drawn after the text, unless
+     the page slotted an end icon of its own.
+   - `aria-current`: the link for where the reader already is.
+   - `disabled`: a <span role="link" aria-disabled="true">.
+   - No usable `href` and not disabled: a plain <span>, which is not a link and does not look
+     like one. */
+[data-empty-tortilla-component-name='link'] {
+  border-radius: var(--et-radius-sm);
+
+  /* The wrappers are inline boxes: the underline does not run under an icon. */
+  > [data-part='start-icon'],
+  > [data-part='end-icon'] {
+    display: inline-flex;
+    vertical-align: middle;
+  }
+  > [data-part='start-icon'] {
+    margin-inline-end: 0.3em;
+  }
+  > [data-part='end-icon'] {
+    margin-inline-start: 0.3em;
+  }
+  > [data-part='start-icon']:empty,
+  > [data-part='end-icon']:empty {
+    display: none;
+  }
+
+  /* A link: an <a> with an `href`. */
+  &:any-link {
+    color: var(--et-link-fg);
+    font-weight: var(--et-link-font-weight);
+    text-decoration-line: var(--et-link-decoration);
+    text-decoration-thickness: var(--et-link-underline-thickness);
+    text-underline-offset: var(--et-link-underline-offset);
+    cursor: pointer;
+    transition: color var(--et-duration-fast) var(--et-ease);
+
+    /* Hover is not the colour alone: the underline gets heavier too. */
+    &:hover {
+      color: var(--et-link-hover-fg);
+      text-decoration-line: var(--et-link-hover-decoration);
+      text-decoration-thickness: calc(var(--et-link-underline-thickness) * 2);
+    }
+    /* Where the reader is: the text's own colour, heavier, and no underline to follow. */
+    &[aria-current]:not([aria-current='false']) {
+      color: var(--et-link-current-fg, var(--et-fg));
+      font-weight: var(--et-link-current-font-weight, var(--et-weight-bold));
+      text-decoration-line: none;
+    }
+    &[aria-current]:not([aria-current='false']):hover {
+      text-decoration-line: var(--et-link-hover-decoration);
+    }
+
+    /* Opens somewhere else: an arrow pointing out, in the empty end wrapper. Set
+       `--et-link-external-size` to 0 for none. It is painted with a border (one, as thick as
+       the box), not a fill: forced-colors mode drops fills. */
+    &[target='_blank'] > [data-part='end-icon']:empty {
+      display: inline-block;
+      inline-size: var(--et-link-external-size, 0.6em);
+      block-size: var(--et-link-external-size, 0.6em);
+      margin-inline-start: calc(var(--et-link-external-size, 0.6em) * 0.4);
+      border-block-start: var(--et-link-external-size, 0.6em) solid currentColor;
+      clip-path: polygon(
+        30% 0,
+        100% 0,
+        100% 70%,
+        86% 70%,
+        86% 24%,
+        10% 100%,
+        0 90%,
+        76% 14%,
+        30% 14%
+      );
+      vertical-align: 0.05em;
+
+      &:dir(rtl) {
+        scale: -1 1;
+      }
+    }
+  }
+
+  &[data-state='disabled'] {
+    color: var(--et-link-fg);
+    font-weight: var(--et-link-font-weight);
+    opacity: var(--et-disabled-opacity);
+    cursor: not-allowed;
+  }
+}

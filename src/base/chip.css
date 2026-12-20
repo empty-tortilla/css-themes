@@ -1,0 +1,149 @@
+/* Chip: a short label in a pill, one value among several (a filter, a tag, a picked option).
+   The rendered element is a <span> holding the text, or whatever is slotted, and, with
+   `removable`, a small <button data-part="close-button"> at its end.
+
+   On the tag:
+     data-tone="accent | success | warning | danger | info"   (none: neutral)
+
+   Tag input, combobox and file upload draw their values with this component, the tag set to
+   `display: contents`: every rule here is on the rendered element, so they keep the look. */
+empty-tortilla-chip {
+  display: inline-block;
+  max-inline-size: 100%;
+  vertical-align: middle;
+
+  &[hidden] {
+    display: none;
+  }
+
+  &[data-tone='accent'] > [data-empty-tortilla-component-name='chip'] {
+    --_et-bg: var(--et-accent-soft);
+    --_et-fg: var(--et-accent-fg);
+  }
+  &[data-tone='success'] > [data-empty-tortilla-component-name='chip'] {
+    --_et-bg: var(--et-success-soft);
+    --_et-fg: var(--et-success-fg);
+  }
+  &[data-tone='warning'] > [data-empty-tortilla-component-name='chip'] {
+    --_et-bg: var(--et-warning-soft);
+    --_et-fg: var(--et-warning-fg);
+  }
+  &[data-tone='danger'] > [data-empty-tortilla-component-name='chip'] {
+    --_et-bg: var(--et-danger-soft);
+    --_et-fg: var(--et-danger-fg);
+  }
+  &[data-tone='info'] > [data-empty-tortilla-component-name='chip'] {
+    --_et-bg: var(--et-info-soft);
+    --_et-fg: var(--et-info-fg);
+  }
+}
+
+[data-empty-tortilla-component-name='chip'] {
+  /* What the tones above change. */
+  --_et-bg: var(--et-chip-bg);
+  --_et-fg: var(--et-chip-fg);
+  /* The close button: a square that leaves the same room above, below and after itself. */
+  --_et-close-size: var(--et-chip-close-size, calc(var(--et-chip-height) - var(--et-space-2)));
+  --_et-close-inset: calc((var(--et-chip-height) - var(--_et-close-size)) / 2);
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--et-space-1);
+  max-inline-size: 100%;
+  min-block-size: var(--et-chip-height);
+  /* One line fills the height exactly; the block padding is for a label that had to wrap. */
+  padding: var(--et-space-1) var(--et-chip-padding, var(--et-space-3));
+  border: var(--et-chip-border);
+  border-radius: var(--et-chip-radius);
+  background: var(--_et-bg);
+  color: var(--_et-fg);
+  font-size: var(--et-chip-font-size);
+  font-weight: var(--et-chip-font-weight, var(--et-weight-medium));
+  line-height: var(--et-leading-tight);
+  /* A file name has no spaces: it breaks rather than push its container wider. */
+  overflow-wrap: anywhere;
+  cursor: default;
+
+  /* With a close button the end padding is the button's own margin. */
+  &:has(> [data-part='close-button']) {
+    padding-inline-end: var(--_et-close-inset);
+  }
+  &[data-state='disabled'] {
+    opacity: var(--et-disabled-opacity);
+    cursor: not-allowed;
+  }
+  /* A slotted icon is a flex box, so its <svg> sits on the centre line, not on a baseline. */
+  > empty-tortilla-icon {
+    display: flex;
+    flex: none;
+  }
+
+  /* A small icon button. It takes the chip's colour, so it reads on every tone, and tints
+     itself with that colour when hovered: the family's hover fill is the neutral chip's own. */
+  > [data-part='close-button'] {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    inline-size: var(--_et-close-size);
+    block-size: var(--_et-close-size);
+    /* It may be taller than the line of text: it must not make the chip any taller. */
+    margin: calc(var(--et-space-1) * -1) 0;
+    padding: 0;
+    border: var(--et-icon-button-border);
+    /* The chip's corner, moved in by the room between them. */
+    border-radius: max(0px, calc(var(--et-chip-radius) - var(--_et-close-inset)));
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color var(--et-duration-fast) var(--et-ease);
+
+    /* The component writes a "✕" character, whose weight and size change with the font. It
+       is `aria-hidden` already; the mark is drawn here instead. It is painted with a border
+       (one, as thick as the box), not a fill: forced-colors mode drops fills. */
+    > [aria-hidden='true'] {
+      display: none;
+    }
+    &::before {
+      content: '';
+      inline-size: var(--et-chip-close-mark-size, 0.5625rem);
+      block-size: var(--et-chip-close-mark-size, 0.5625rem);
+      border-block-start: var(--et-chip-close-mark-size, 0.5625rem) solid currentColor;
+      clip-path: polygon(
+        0 11%,
+        11% 0,
+        50% 39%,
+        89% 0,
+        100% 11%,
+        61% 50%,
+        100% 89%,
+        89% 100%,
+        50% 61%,
+        11% 100%,
+        0 89%,
+        39% 50%
+      );
+    }
+    /* The square stays small; this grows what the pointer can hit to 24px. */
+    &::after {
+      content: '';
+      position: absolute;
+      inset: min(0px, calc((var(--_et-close-size) - 1.5rem) / 2));
+    }
+    /* The ring hugs the button: it stays inside the chip, clear of the label. */
+    &:focus-visible {
+      outline-offset: 0;
+    }
+    &:hover:not(:disabled) {
+      background: color-mix(in srgb, currentColor 14%, transparent);
+    }
+    &:active:not(:disabled) {
+      background: color-mix(in srgb, currentColor 24%, transparent);
+    }
+    &:disabled {
+      cursor: not-allowed;
+    }
+  }
+}

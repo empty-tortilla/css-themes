@@ -1,0 +1,12 @@
+{
+  "name": "Phosphor",
+  "summary": "A green CRT terminal: glowing text on black and scanlines, [ BRACKETED ] buttons, [x] and (*) ticks, inverse-video hover; green-bar fanfold paper by day.",
+  "inspiredBy": "Green-screen video terminals of the late 1970s, and the fanfold green-bar paper their printers ran on",
+  "group": "Movements",
+  "tags": ["retro", "terminal", "monospace", "glow"],
+  "fonts": [
+    "https://fonts.googleapis.com/css2?family=VT323&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap"
+  ],
+  "fontNote": "VT323 for display sizes and IBM Plex Mono for text, both under the SIL Open Font License.",
+  "order": 409
+}

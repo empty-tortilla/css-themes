@@ -1,0 +1,6 @@
+/* A chip is a puffed lilac pill that casts a little lilac shadow. */
+[data-empty-tortilla-component-name='chip'] {
+  box-shadow:
+    var(--et-theme-puff-sm),
+    var(--et-theme-lift-sm) var(--et-theme-cast-lilac);
+}

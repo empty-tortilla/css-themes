@@ -1,0 +1,8 @@
+/* The label beside a radio is a line of text, not a heading over a field: it keeps the text
+   face's own case and size (the box is centred on it by the same values). */
+[data-empty-tortilla-component-name='radio'] {
+  --et-label-fg: var(--et-fg);
+  --et-label-font-size: var(--et-font-size);
+  --et-label-transform: none;
+  --et-label-tracking: var(--et-tracking);
+}

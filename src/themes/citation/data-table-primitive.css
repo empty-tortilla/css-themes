@@ -1,0 +1,8 @@
+/* A full grid: every cell is ruled on all sides, not only between rows. */
+[data-empty-tortilla-component-name='data-table-primitive']
+  > [data-part='wrapper']
+  > [data-part='table'] {
+  > :is(thead, tbody, tfoot) > tr > :is(th, td) + :is(th, td) {
+    border-inline-start: var(--et-border-width) var(--et-border-style) var(--et-table-border-color);
+  }
+}

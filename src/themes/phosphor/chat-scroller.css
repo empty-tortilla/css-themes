@@ -1,0 +1,6 @@
+/* Pointed at, the way back down is shown in inverse video, its words turned dark with the
+   fill (the shared rule fills it and leaves the text the fill's colour). */
+[data-empty-tortilla-component-name='chat-scroller'] > [data-part='jump']:hover {
+  color: var(--et-button-hover-fg);
+  text-shadow: none;
+}

@@ -1,0 +1,14 @@
+/* Each pane is a white card on the faint shadow rather than a framed box. The frame stays,
+   transparent, for forced colours and for the accent edge a pane takes while a row is
+   dragged over it. */
+[data-empty-tortilla-component-name='transfer'] {
+  > [data-part='source-pane'],
+  > [data-part='target-pane'] {
+    border-color: transparent;
+    box-shadow: var(--et-card-shadow);
+
+    @media (forced-colors: active) {
+      border-color: CanvasText;
+    }
+  }
+}

@@ -1,0 +1,18 @@
+/* A boxed notice: a hairline box with a thick rule over it in the tone's colour, and the
+   heading set as a kicker, in bold spaced capitals of the text face. */
+[data-empty-tortilla-component-name='alert'] {
+  --_et-line: calc(0.75rem * var(--et-leading-tight));
+  border-block-start-width: var(--et-theme-rule-thick);
+  border-block-start-color: var(--_et-tone);
+
+  > [data-part='title'] {
+    font-family: var(--et-font);
+    font-size: 0.75rem;
+    font-weight: var(--et-weight-bold);
+    letter-spacing: var(--et-theme-caps-tracking);
+    text-transform: uppercase;
+  }
+  > [data-part='description'] {
+    color: var(--et-fg);
+  }
+}

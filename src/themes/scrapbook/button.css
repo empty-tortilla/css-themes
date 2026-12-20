@@ -1,0 +1,26 @@
+/* Pressed, a button gives a little under the finger. Disabled, it is a grey pill with grey
+   words whatever its variant was, and not see-through. */
+[data-empty-tortilla-component-name='button'] {
+  transition:
+    background-color var(--et-duration-fast) var(--et-ease),
+    border-color var(--et-duration-fast) var(--et-ease),
+    color var(--et-duration-fast) var(--et-ease),
+    box-shadow var(--et-duration-fast) var(--et-ease),
+    translate var(--et-duration-fast) var(--et-ease),
+    scale var(--et-duration-fast) var(--et-ease);
+
+  &[data-state='default']:active {
+    scale: 0.96;
+  }
+  &[data-state='disabled'] {
+    opacity: 1;
+    border-color: transparent;
+    background: var(--et-muted);
+    color: var(--et-fg-disabled);
+  }
+}
+
+empty-tortilla-button[data-variant='ghost']
+  > [data-empty-tortilla-component-name='button'][data-state='disabled'] {
+  background: transparent;
+}

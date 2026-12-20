@@ -1,0 +1,432 @@
+/* Select: one value picked from a list (or several, with `multiple`), in a box that looks
+   like a text field. It is drawn through a field (label, helper, error), and has two modes.
+
+   Native (the default): a `select-wrapper` around the browser's own <select>. The wrapper is
+   the field box and wears the border and the focus ring; the <select> loses its own look
+   (`appearance: none`), so the chevron is drawn here, on the wrapper. The list that opens is
+   the platform's. With `size`, the <select> is a list box that is always open: no chevron,
+   and the rows are the browser's <option>s.
+
+   Custom (`native="false"`, and always with `multiple`): a popover whose trigger is the
+   `trigger-button` (the field box, holding the `trigger-label` and the `chevron`) and whose
+   panel holds a listbox, under a `select-all-row` (a checkbox) when `multiple`. The rows are
+   the listbox's own `[data-part='option']` and `[data-part='group']`. Their stylesheets are
+   theirs; what is here is the box and what those do differently inside it. With `multiple`
+   every row starts with a box, in line with the select-all row's, in place of the tick at
+   its end.
+
+   `data-state` on the root, the wrapper and the trigger: `default`, `focused`, `invalid`,
+   `readonly`, `disabled`. Open is `aria-expanded` on the trigger, and `data-open` on the
+   chevron.
+
+   Its own properties: `--et-select-chevron-size`, `--et-select-list-height` (the most the
+   custom list takes before it scrolls), and for the native list box
+   `--et-select-listbox-selected-bg` and `--et-select-listbox-selected-fg`. */
+empty-tortilla-select {
+  display: block;
+  min-inline-size: 0;
+}
+
+[data-empty-tortilla-component-name='select'] {
+  /* The chevron: the box it sits in, in both modes. */
+  --_et-chevron: var(--et-select-chevron-size, 1rem);
+
+  min-inline-size: 0;
+
+  /* ── Native: the field box ──────────────────────────────────────────────────────────── */
+  [data-part='select-wrapper'] {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-block-size: var(--et-field-height);
+    border-width: var(--et-field-border-width);
+    border-style: var(--et-field-border-style);
+    border-color: var(--et-field-border-color);
+    border-radius: var(--et-field-radius);
+    background: var(--et-field-bg);
+    box-shadow: var(--et-field-shadow);
+    color: var(--et-field-fg);
+    transition:
+      background-color var(--et-duration-fast) var(--et-ease),
+      border-color var(--et-duration-fast) var(--et-ease),
+      box-shadow var(--et-duration-fast) var(--et-ease);
+
+    /* The chevron: two borders of a small box, turned 45 degrees, in the place and at the
+       size of the custom trigger's. Moved up a little: the point of a chevron is not its
+       middle. */
+    &::after {
+      content: '';
+      position: absolute;
+      inset-block-start: calc(50% - var(--_et-chevron) * 0.1875);
+      inset-inline-end: calc(var(--et-field-padding) + var(--_et-chevron) * 0.3125);
+      inline-size: calc(var(--_et-chevron) * 0.375);
+      block-size: calc(var(--_et-chevron) * 0.375);
+      border: 0 solid var(--et-field-adornment-fg);
+      border-block-end-width: calc(var(--_et-chevron) * 0.09375);
+      border-inline-end-width: calc(var(--_et-chevron) * 0.09375);
+      translate: 0 -25%;
+      rotate: 45deg;
+      pointer-events: none;
+    }
+    &:dir(rtl)::after {
+      rotate: -45deg;
+    }
+
+    &[data-state='default']:hover,
+    &[data-state='focused']:hover,
+    &[data-state='invalid']:hover {
+      border-color: var(--et-field-hover-border-color);
+      background: var(--et-field-hover-bg);
+    }
+    &:focus-within {
+      border-color: var(--et-field-focus-border-color);
+      background: var(--et-field-focus-bg);
+      box-shadow: var(--et-field-focus-shadow);
+    }
+    /* The ring, when the keyboard brought the focus. */
+    &:has(> [data-part='select']:focus-visible) {
+      outline: var(--et-field-focus-outline);
+      outline-offset: var(--et-field-focus-outline-offset);
+    }
+    &[data-state='invalid'],
+    &[data-state='invalid']:hover {
+      border-color: var(--et-field-invalid-border-color);
+    }
+    &[data-state='readonly'] {
+      background: var(--et-field-readonly-bg);
+    }
+    &[data-state='disabled'] {
+      opacity: var(--et-disabled-opacity);
+      cursor: not-allowed;
+    }
+  }
+
+  [data-part='select'] {
+    appearance: none;
+    flex: 1;
+    align-self: stretch;
+    inline-size: 100%;
+    min-inline-size: 0;
+    margin: 0;
+    /* Room for the chevron, and the gap a control keeps before its icon. */
+    padding-block: 0;
+    padding-inline: var(--et-field-padding)
+      calc(var(--et-field-padding) + var(--_et-chevron) + var(--et-control-gap));
+    border: 0;
+    border-radius: inherit;
+    /* The wrapper wears the ring: a real outline, which forced-colors mode keeps. */
+    outline: none;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: var(--et-control-font-size);
+    line-height: var(--et-leading-tight);
+    letter-spacing: inherit;
+    text-overflow: ellipsis;
+    cursor: pointer;
+
+    &:disabled {
+      cursor: not-allowed;
+    }
+    &[aria-readonly='true'] {
+      cursor: default;
+    }
+    /* Nothing chosen yet: the placeholder is a disabled first <option>, shown selected. */
+    &:has(> option[value='']:disabled:checked) {
+      color: var(--et-field-placeholder);
+    }
+    /* Where the platform's list takes colours from the page, it takes the popup's. */
+    option,
+    optgroup {
+      background: var(--et-popup-bg);
+      color: var(--et-popup-fg);
+    }
+    option:disabled {
+      color: var(--et-item-disabled-fg);
+    }
+  }
+
+  /* With `size`: a list box, always open. No chevron; the box pads its rows as a popup does,
+     and grows with them. */
+  [data-part='select-wrapper']:has(> [data-part='select'][size]:not([size='0'], [size='1'])) {
+    display: block;
+    padding: var(--et-popup-padding);
+
+    &::after {
+      content: none;
+    }
+    > [data-part='select'] {
+      --et-scrollbar-round: var(--et-field-radius);
+
+      display: block;
+      padding: 0;
+      overflow: auto;
+      cursor: default;
+    }
+    option {
+      padding: var(--et-space-1) var(--et-item-padding);
+      border-radius: var(--et-item-radius);
+      background: transparent;
+      color: var(--et-item-fg);
+      font-size: var(--et-item-font-size);
+    }
+    option:hover:not(:disabled) {
+      background: var(--et-item-hover-bg);
+      color: var(--et-item-hover-fg);
+    }
+    /* The chosen row. A focused list box paints it in the platform's selection colours, which
+       a background colour cannot beat: the tint goes on as an image, and the text as a fill
+       colour. Tinted and heavier, so it never rests on colour alone. */
+    option:checked {
+      background: linear-gradient(
+        var(--et-select-listbox-selected-bg, var(--et-accent-soft)),
+        var(--et-select-listbox-selected-bg, var(--et-accent-soft))
+      );
+      color: var(--et-select-listbox-selected-fg, var(--et-accent-fg));
+      font-weight: var(--et-item-selected-font-weight);
+      -webkit-text-fill-color: var(--et-select-listbox-selected-fg, var(--et-accent-fg));
+    }
+    option:disabled {
+      color: var(--et-item-disabled-fg);
+    }
+  }
+
+  /* ── Custom: the trigger ────────────────────────────────────────────────────────────────
+     The popover is the anchor of the panel, and here it is the field: it fills the line, and
+     the panel measures its width against it. */
+  [data-part='control'] > empty-tortilla-popover {
+    display: block;
+
+    > [data-empty-tortilla-component-name='popover'] {
+      position: relative;
+    }
+    > [data-empty-tortilla-component-name='popover'] > [data-part='trigger'] {
+      display: block;
+    }
+  }
+
+  [data-part='trigger-button'] {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--et-control-gap);
+    inline-size: 100%;
+    min-block-size: var(--et-field-height);
+    margin: 0;
+    padding: 0 var(--et-field-padding);
+    border-width: var(--et-field-border-width);
+    border-style: var(--et-field-border-style);
+    border-color: var(--et-field-border-color);
+    border-radius: var(--et-field-radius);
+    background: var(--et-field-bg);
+    box-shadow: var(--et-field-shadow);
+    color: var(--et-field-fg);
+    font: inherit;
+    font-size: var(--et-control-font-size);
+    line-height: var(--et-leading-tight);
+    letter-spacing: inherit;
+    text-align: start;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      background-color var(--et-duration-fast) var(--et-ease),
+      border-color var(--et-duration-fast) var(--et-ease),
+      box-shadow var(--et-duration-fast) var(--et-ease);
+
+    &[data-state='default']:hover,
+    &[data-state='focused']:hover,
+    &[data-state='invalid']:hover {
+      border-color: var(--et-field-hover-border-color);
+      background: var(--et-field-hover-bg);
+    }
+    /* Focused, or open: the focused field's edge, for as long as the list is. */
+    &:focus,
+    &[aria-expanded='true'],
+    &[aria-expanded='true']:hover {
+      border-color: var(--et-field-focus-border-color);
+      background: var(--et-field-focus-bg);
+      box-shadow: var(--et-field-focus-shadow);
+    }
+    /* The ring, when the keyboard brought the focus. */
+    &:focus-visible {
+      outline: var(--et-field-focus-outline);
+      outline-offset: var(--et-field-focus-outline-offset);
+    }
+    &[data-state='invalid'],
+    &[data-state='invalid']:hover {
+      border-color: var(--et-field-invalid-border-color);
+    }
+    &[data-state='readonly'] {
+      background: var(--et-field-readonly-bg);
+      cursor: default;
+    }
+    &[data-state='disabled'] {
+      opacity: var(--et-disabled-opacity);
+      cursor: not-allowed;
+    }
+
+    /* What is chosen (or how many are), on one line; the placeholder while nothing is. */
+    > [data-part='trigger-label'] {
+      flex: 1;
+      min-inline-size: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+
+      &[data-state='empty'] {
+        color: var(--et-field-placeholder);
+      }
+    }
+    /* The chevron turns over while the list is open. */
+    > [data-part='chevron'] {
+      display: block;
+      flex: none;
+      inline-size: var(--_et-chevron);
+      block-size: var(--_et-chevron);
+      color: var(--et-field-adornment-fg);
+      transition: rotate var(--et-duration) var(--et-ease);
+
+      &[data-open='true'] {
+        rotate: 180deg;
+      }
+    }
+  }
+
+  /* ── Custom: the list ───────────────────────────────────────────────────────────────────
+     At least as wide as the field (not when the panel is `fixed`: its 100% is the window's);
+     the list fills it and scrolls in it. */
+  [data-part='control']
+    > empty-tortilla-popover
+    > [data-empty-tortilla-component-name='popover']
+    > [data-part='panel'] {
+    padding: var(--et-popup-inset);
+    overflow: hidden;
+
+    &:not([style*='fixed']) {
+      min-inline-size: 100%;
+    }
+  }
+  [data-part='panel'] > empty-tortilla-listbox > [data-empty-tortilla-component-name='listbox'] {
+    max-block-size: var(--et-select-list-height, 18rem);
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+
+    /* The list takes the focus while it is open, and the panel clips: its own ring is kept
+       for forced-colors mode only. The keyboard's cursor is the ringed row (listbox.css). */
+    &:focus-visible {
+      outline-color: transparent;
+      outline-offset: calc(var(--et-ring-width) * -1);
+    }
+  }
+
+  /* ── Custom, multiple ───────────────────────────────────────────────────────────────────
+     Select all (or deselect all): a checkbox in a row of its own over the list, drawn as one
+     more item. The whole row is the target. */
+  [data-part='panel'] > [data-part='select-all-row'] {
+    padding: var(--et-popup-padding);
+    border-block-end: var(--et-border-width) var(--et-border-style) var(--et-line);
+    cursor: pointer;
+
+    [data-empty-tortilla-component-name='checkbox'] [data-part='field'] {
+      align-items: center;
+      gap: var(--et-item-gap);
+      min-block-size: var(--et-item-height);
+      padding: var(--et-space-1) var(--et-item-padding);
+      border-radius: var(--et-item-radius);
+    }
+    /* Filled under the pointer, as a row is: the row's text colour, and the box's edge in
+       the colour a theme with strong fills gives it (`--et-item-check-border-color`). */
+    &:hover [data-part='field']:not([data-state='disabled']) {
+      background: var(--et-item-hover-bg);
+      color: var(--et-item-hover-fg);
+
+      [data-empty-tortilla-component-name='label'] {
+        color: inherit;
+      }
+      [data-part='input'] {
+        border-color: var(--et-item-check-border-color, var(--et-check-border-color));
+      }
+      [data-part='input']:hover:not(:disabled) {
+        border-color: var(--et-item-check-border-color, var(--et-check-hover-border-color));
+      }
+      [data-part='input']:is(:checked, :indeterminate) {
+        border-color: var(--et-item-check-border-color, var(--et-check-checked-border-color));
+      }
+    }
+    /* The row centres the box: it no longer sits on a first line of text. */
+    [data-empty-tortilla-component-name='checkbox'] [data-part='input'] {
+      margin-block-start: 0;
+    }
+    [data-empty-tortilla-component-name='checkbox'] [data-empty-tortilla-component-name='label'] {
+      flex: 1;
+      font-size: var(--et-item-font-size);
+      font-weight: var(--et-weight-medium);
+    }
+  }
+  /* Every row starts with a box, like the one above: drawn from the check's properties, with
+     the listbox's own tick moved from the end of the row into it. On a filled row (the
+     pointer's, the keyboard's, a checked one) its edge takes the colour a theme with strong
+     fills gives it (`--et-item-check-border-color`). */
+  [data-part='panel']
+    > empty-tortilla-listbox
+    > [data-empty-tortilla-component-name='listbox'][aria-multiselectable='true']
+    [data-part='option'] {
+    position: relative;
+
+    &::before {
+      content: '';
+      flex: none;
+      inline-size: var(--et-check-size);
+      block-size: var(--et-check-size);
+      border: var(--et-check-border-width) var(--et-border-style) var(--et-check-border-color);
+      border-radius: var(--et-check-radius);
+      background: var(--et-check-bg);
+      box-shadow: var(--et-check-shadow);
+      transition:
+        background-color var(--et-duration-fast) var(--et-ease),
+        border-color var(--et-duration-fast) var(--et-ease);
+    }
+    &[data-state~='active']::before {
+      border-color: var(--et-item-check-border-color, var(--et-check-border-color));
+    }
+    &:hover:not([aria-disabled='true'])::before {
+      border-color: var(--et-item-check-border-color, var(--et-check-hover-border-color));
+    }
+    &[aria-selected='true']::before,
+    &[aria-selected='true']:hover::before {
+      border-color: var(--et-item-check-border-color, var(--et-check-checked-border-color));
+      background: var(--et-check-checked-bg);
+    }
+    &[aria-disabled='true']::before {
+      opacity: var(--et-disabled-opacity);
+    }
+    &::after {
+      --_et-mark: calc(var(--et-check-size) * var(--et-check-mark-scale, 0.62));
+
+      position: absolute;
+      inset-block-start: calc(50% - var(--_et-mark) / 2);
+      inset-inline-start: calc(
+        var(--et-item-padding) + (var(--et-check-size) - var(--_et-mark)) / 2
+      );
+      inline-size: var(--_et-mark);
+      block-size: var(--_et-mark);
+      margin: 0;
+      background: var(--et-check-checked-fg);
+      clip-path: var(--et-check-mark);
+    }
+    /* Forced colours drop fills, and the fill is what says a row is checked: the system's
+       own selection colours are asked for by name. */
+    @media (forced-colors: active) {
+      &[aria-selected='true']::before {
+        border-color: Highlight;
+        background: Highlight;
+        forced-color-adjust: none;
+      }
+      &::after {
+        background: HighlightText;
+        forced-color-adjust: none;
+      }
+    }
+  }
+}

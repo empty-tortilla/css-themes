@@ -1,0 +1,72 @@
+<section class="demo-section">
+  <h2 class="demo-title">Text only: the panel itself takes the keyboard's focus</h2>
+  <empty-tortilla-tabs class="demo-medium" default-value="story" aria-label="About the taquería">
+    <button slot="tabs" data-tab-id="story">Our story</button>
+    <button slot="tabs" data-tab-id="book">Book a table</button>
+    <empty-tortilla-tab-panel tab-id="story">
+      <p>
+        We opened on Calle Regina in 1987 with one trompo and four stools. The trompo is still the
+        same one.
+      </p>
+      <p>The stools have been replaced twice.</p>
+    </empty-tortilla-tab-panel>
+    <empty-tortilla-tab-panel tab-id="book">
+      <p>Only for six or more.</p>
+    </empty-tortilla-tab-panel>
+  </empty-tortilla-tabs>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Holding a form: focus goes straight to the first field</h2>
+  <empty-tortilla-tabs class="demo-medium" default-value="book" aria-label="Reservations">
+    <button slot="tabs" data-tab-id="story">Our story</button>
+    <button slot="tabs" data-tab-id="book">Book a table</button>
+    <empty-tortilla-tab-panel tab-id="story">
+      <p>We opened on Calle Regina in 1987.</p>
+    </empty-tortilla-tab-panel>
+    <empty-tortilla-tab-panel tab-id="book">
+      <div class="demo-stack">
+        <empty-tortilla-text-field
+          label="Name"
+          placeholder="Who is the table for?"
+        ></empty-tortilla-text-field>
+        <empty-tortilla-text-field
+          label="Guests"
+          type="number"
+          value="6"
+          helper-text="We take bookings for six or more."
+        ></empty-tortilla-text-field>
+        <div class="demo-row">
+          <empty-tortilla-button
+            data-variant="primary"
+            label="Ask for the table"
+          ></empty-tortilla-button>
+        </div>
+      </div>
+    </empty-tortilla-tab-panel>
+  </empty-tortilla-tabs>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Beside a column of tabs, and kept for find-in-page</h2>
+  <empty-tortilla-tabs
+    class="demo-medium"
+    orientation="vertical"
+    hidden-until-found
+    default-value="tacos"
+    aria-label="The menu"
+  >
+    <button slot="tabs" data-tab-id="tacos">Tacos</button>
+    <button slot="tabs" data-tab-id="soups">Soups</button>
+    <button slot="tabs" data-tab-id="drinks">Drinks</button>
+    <empty-tortilla-tab-panel tab-id="tacos">
+      <p>Al pastor, carnitas, barbacoa, nopales and rajas con crema.</p>
+    </empty-tortilla-tab-panel>
+    <empty-tortilla-tab-panel tab-id="soups">
+      <p>Pozole rojo, sopa de tortilla and caldo tlalpeño.</p>
+    </empty-tortilla-tab-panel>
+    <empty-tortilla-tab-panel tab-id="drinks">
+      <p>Agua de jamaica, horchata and tamarindo.</p>
+    </empty-tortilla-tab-panel>
+  </empty-tortilla-tabs>
+</section>

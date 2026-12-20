@@ -1,0 +1,27 @@
+/* Where the reader is. A title in the bar is underlined twice over (a double rule, since the
+   tab indicator here is none); a link in an open section is inverted, as a chosen row is. */
+[data-empty-tortilla-component-name='navigation-menu-item'] {
+  > empty-tortilla-collapsible
+    > [data-empty-tortilla-component-name='collapsible']
+    > [data-part='heading']
+    > [data-part='trigger'],
+  > [data-part='trigger'] a {
+    &[aria-current]:not([aria-current='false']) {
+      text-decoration-line: underline;
+      text-decoration-style: double;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.2em;
+    }
+  }
+  > empty-tortilla-collapsible
+    > [data-empty-tortilla-component-name='collapsible']
+    > [data-part='content']
+    a:not([data-empty-tortilla-component-name]) {
+    &[aria-current]:not([aria-current='false']),
+    &[aria-current]:not([aria-current='false']):hover,
+    &[aria-current]:not([aria-current='false']):focus-visible {
+      background: var(--et-theme-ink);
+      color: var(--et-theme-paper);
+    }
+  }
+}

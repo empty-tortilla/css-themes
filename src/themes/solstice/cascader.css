@@ -1,0 +1,29 @@
+/* The field box, as a text field's: a value that does not pass is linted with the squiggle
+   in place of the line under the well (forced colours keep the straight line), and a
+   read-only one has a dashed line and no well. */
+[data-empty-tortilla-component-name='cascader'] {
+  [data-part='trigger-button'] {
+    position: relative;
+  }
+  [data-part='trigger-button'][data-state='invalid'],
+  [data-part='trigger-button'][data-state='invalid']:hover {
+    border-block-end-color: transparent;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset-inline: 0;
+      inset-block-end: -2px;
+      block-size: 3px;
+      background: var(--et-danger);
+      mask: var(--et-theme-squiggle) 0 0 / 6px 3px repeat-x;
+      pointer-events: none;
+    }
+    @media (forced-colors: active) {
+      border-block-end-color: CanvasText;
+    }
+  }
+  [data-part='trigger-button'][data-state='readonly'] {
+    border-block-end-style: dashed;
+  }
+}

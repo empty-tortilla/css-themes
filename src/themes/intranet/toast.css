@@ -1,0 +1,12 @@
+/* A notification is not tinted as an alert on the page is: it is a white card that floats,
+   its colour only in the icon, with room round the text. */
+[data-empty-tortilla-component-name='toast']
+  > empty-tortilla-alert
+  > [data-empty-tortilla-component-name='alert'] {
+  --et-alert-bg: var(--et-popup-bg);
+  --et-alert-tint: 0;
+  --et-alert-border-color: transparent;
+  --et-alert-icon-size: 1.5rem;
+
+  padding: var(--et-space-5) var(--et-space-6);
+}

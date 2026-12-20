@@ -1,0 +1,16 @@
+/* A statistic is a large light figure in the wide cut, set close, and its unit a small
+   tracked capital beside it, as on a data sheet. */
+[data-empty-tortilla-component-name='statistic'] {
+  > [data-part='value'] {
+    gap: 0.5rem;
+    font-weight: var(--et-heading-weight);
+    letter-spacing: var(--et-heading-tracking);
+  }
+  > [data-part='value'] > [data-part='suffix'] {
+    font-family: var(--et-font-heading);
+    font-size: var(--et-text-xs);
+    font-weight: var(--et-weight-medium);
+    letter-spacing: var(--et-theme-caps);
+    text-transform: uppercase;
+  }
+}

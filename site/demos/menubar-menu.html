@@ -1,0 +1,81 @@
+<section class="demo-section demo-room tall">
+  <h2 class="demo-title">A title and its menu: icons, shortcuts, items that are checked</h2>
+  <div class="demo-row">
+    <empty-tortilla-menubar id="demo-menubar-menu-open" aria-label="Kitchen display">
+      <empty-tortilla-menubar-menu value="tickets" trigger-text="Tickets">
+        <empty-tortilla-menu-item value="bump">
+          <empty-tortilla-icon
+            slot="icon"
+            icon="lucide:check-check"
+            size="16"
+          ></empty-tortilla-icon>
+          Bump the ticket
+          <kbd slot="shortcut">Space</kbd>
+        </empty-tortilla-menu-item>
+        <empty-tortilla-menu-item value="recall">
+          <empty-tortilla-icon slot="icon" icon="lucide:undo-2" size="16"></empty-tortilla-icon>
+          Recall the last one
+          <kbd slot="shortcut">⌘Z</kbd>
+        </empty-tortilla-menu-item>
+        <empty-tortilla-menu-item value="rush">
+          <empty-tortilla-icon slot="icon" icon="lucide:flame" size="16"></empty-tortilla-icon>
+          Mark as a rush
+        </empty-tortilla-menu-item>
+        <empty-tortilla-menu-item value="reprint" disabled>
+          <empty-tortilla-icon slot="icon" icon="lucide:printer" size="16"></empty-tortilla-icon>
+          Print it again
+        </empty-tortilla-menu-item>
+        <empty-tortilla-separator decorative="false"></empty-tortilla-separator>
+        <empty-tortilla-menu-item value="void" data-variant="danger">
+          <empty-tortilla-icon slot="icon" icon="lucide:trash-2" size="16"></empty-tortilla-icon>
+          Void the ticket
+        </empty-tortilla-menu-item>
+      </empty-tortilla-menubar-menu>
+      <empty-tortilla-menubar-menu value="stations" trigger-text="Stations">
+        <empty-tortilla-menu-item value="grill" type="menuitemcheckbox" checked
+          >Grill</empty-tortilla-menu-item
+        >
+        <empty-tortilla-menu-item value="fryer" type="menuitemcheckbox" checked
+          >Fryer</empty-tortilla-menu-item
+        >
+        <empty-tortilla-menu-item value="bar" type="menuitemcheckbox">Bar</empty-tortilla-menu-item>
+      </empty-tortilla-menubar-menu>
+    </empty-tortilla-menubar>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">A title with an icon slotted in, and a menu that is disabled</h2>
+  <div class="demo-row">
+    <empty-tortilla-menubar aria-label="Back office">
+      <empty-tortilla-menubar-menu value="stock">
+        <empty-tortilla-icon slot="trigger" icon="lucide:package" size="16"></empty-tortilla-icon>
+        <span slot="trigger">Stock</span>
+        <empty-tortilla-menu-item value="count">Count the walk-in</empty-tortilla-menu-item>
+        <empty-tortilla-menu-item value="order">Order from the supplier</empty-tortilla-menu-item>
+      </empty-tortilla-menubar-menu>
+      <empty-tortilla-menubar-menu value="staff">
+        <empty-tortilla-icon slot="trigger" icon="lucide:users" size="16"></empty-tortilla-icon>
+        <span slot="trigger">Staff</span>
+        <empty-tortilla-menu-item value="rota">This week's rota</empty-tortilla-menu-item>
+        <empty-tortilla-menu-item value="tips">Share the tips</empty-tortilla-menu-item>
+      </empty-tortilla-menubar-menu>
+      <empty-tortilla-menubar-menu value="payroll" trigger-text="Payroll" disabled>
+        <empty-tortilla-menu-item value="run">Run the payroll</empty-tortilla-menu-item>
+      </empty-tortilla-menubar-menu>
+    </empty-tortilla-menubar>
+  </div>
+</section>
+
+<script type="module">
+  // Opened once the bar and its menus are ready, as a click on "Tickets" would.
+  const menubar = document.getElementById('demo-menubar-menu-open');
+  await customElements.whenDefined('empty-tortilla-menubar-menu');
+  await menubar.componentOnReady?.();
+  await Promise.all(
+    [...menubar.querySelectorAll('empty-tortilla-menubar-menu')].map((menu) =>
+      menu.componentOnReady?.(),
+    ),
+  );
+  menubar.value = 'tickets';
+</script>

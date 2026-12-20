@@ -1,0 +1,29 @@
+/* Tabs stand on a two-pixel grey line the width of the list; the selected one's blue line
+   lies over it, under the label. A count in a tab is a badge, not a status label: a grey pill
+   in plain figures. */
+[data-empty-tortilla-component-name='tabs'] {
+  /* A line drawn inside the box, not a border: the indicator lies over it, and the list
+     clips what is outside it. */
+  > [data-part='list']:not([aria-orientation='vertical']) {
+    box-shadow: inset 0 -2px 0 var(--et-theme-tab-line);
+  }
+  /* In a column, the same line runs down the side the panels are on. */
+  > [data-part='list'][aria-orientation='vertical']::before {
+    inline-size: 2px;
+    background: var(--et-theme-tab-line);
+  }
+
+  > [data-part='list']
+    [data-part='tab']
+    empty-tortilla-badge
+    > [data-empty-tortilla-component-name='badge'] {
+    --_et-bg: var(--et-theme-neutral);
+    --_et-fg: var(--et-fg);
+
+    padding-inline: 0.375rem;
+    border-radius: var(--et-radius-full);
+    font-size: var(--et-text-xs);
+    font-weight: var(--et-weight-normal);
+    text-transform: none;
+  }
+}

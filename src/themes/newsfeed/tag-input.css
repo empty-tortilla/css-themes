@@ -1,0 +1,10 @@
+/* Tags fill the box's lines: one line is a pill, and once they wrap the corners stay at half
+   a field's height (a pill's, measured once), not a stadium's. */
+[data-empty-tortilla-component-name='tag-input'] [data-part='tags-wrapper'] {
+  border-radius: calc(var(--et-field-height) / 2);
+}
+
+/* Its tags are white pills on the grey fill: grey on the same grey would not be seen. */
+[data-empty-tortilla-component-name='tag-input'] {
+  --et-chip-bg: var(--et-surface);
+}

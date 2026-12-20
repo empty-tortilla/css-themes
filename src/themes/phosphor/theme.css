@@ -1,0 +1,501 @@
+/* Phosphor: a video terminal of the late seventies. One colour, the green of P1 phosphor,
+   on black glass: the text glows a little, scanlines run across the page, and nothing has a
+   fill but what is shown in inverse video (what is pointed at, what is selected, the primary
+   button). Controls are drawn with characters where they can be: a button is its label in
+   square brackets, a box is [x], a radio is (*), progress is a row of blocks, a rule is a
+   row of dashes, the spinner turns through | / - \. One monospace for everything, a pixel
+   terminal face for the big sizes. Tones keep to green, but for danger (red) and warning (amber).
+
+   The light scheme is the same machine's printout: fanfold green-bar paper with its sprocket
+   holes, in dark green ink. */
+:where(:root, [data-et-scope]) {
+  /* ── The beam ───────────────────────────────────────────────────────────────────────────
+     The glow round lit text and lines (none on paper), and half intensity: the dim green a
+     terminal shows what is chosen but not under the cursor with. */
+  --et-theme-glow: light-dark(transparent, rgb(51 255 102 / 0.5));
+  --et-theme-glow-faint: light-dark(transparent, rgb(51 255 102 / 0.2));
+  --et-theme-glow-text: light-dark(transparent, rgb(51 255 102 / 0.32));
+  --et-theme-dim: light-dark(#d5ecd0, #0c3318);
+  /* A bar is drawn as a row of character cells between brackets: solid blocks where it is
+     full (progress.css, meter.css), a shaded dither where it is not. */
+  --et-theme-shade: radial-gradient(circle, var(--et-line) 0.75px, transparent 1.1px) 0 0 / 3px 3px;
+  --et-theme-brackets:
+    linear-gradient(var(--et-fg), var(--et-fg)) 0 0 / 1px 100% no-repeat,
+    linear-gradient(var(--et-fg), var(--et-fg)) 0 0 / 0.25rem 1px no-repeat,
+    linear-gradient(var(--et-fg), var(--et-fg)) 0 100% / 0.25rem 1px no-repeat,
+    linear-gradient(var(--et-fg), var(--et-fg)) 100% 0 / 1px 100% no-repeat,
+    linear-gradient(var(--et-fg), var(--et-fg)) 100% 0 / 0.25rem 1px no-repeat,
+    linear-gradient(var(--et-fg), var(--et-fg)) 100% 100% / 0.25rem 1px no-repeat;
+  /* The page's texture: scanlines on the glass; the paper's green bars and sprocket holes.
+     Each is transparent in the scheme it does not belong to. */
+  --et-theme-scanline: light-dark(transparent, rgb(51 255 102 / 0.045));
+  --et-theme-bar: light-dark(#e0f0db, transparent);
+  --et-theme-hole: light-dark(#d9e2d3, transparent);
+
+  /* ── Colour ─────────────────────────────────────────────────────────────────────────── */
+  --et-bg: light-dark(#f5f9f0, #030a05);
+  --et-surface: light-dark(#fbfdf8, #04100a);
+  --et-subtle: light-dark(#eaf4e6, #06180c);
+  --et-muted: light-dark(#dcecd7, #0a2612);
+  --et-emphasis: light-dark(#c9e3c3, #0f3a1c);
+
+  --et-fg: light-dark(#0b3d19, #33ff66);
+  --et-fg-muted: light-dark(#1d5a2f, #2bd957);
+  --et-fg-subtle: light-dark(#2f6a43, #22b04a);
+  --et-fg-disabled: light-dark(#8aab93, #1a7a36);
+  --et-fg-hover: light-dark(#0b3d19, #66ff8c);
+
+  --et-line: light-dark(#4d8a5f, #1c9441);
+  --et-line-strong: light-dark(#0b3d19, #33ff66);
+
+  --et-accent: light-dark(#0b5d24, #33ff66);
+  --et-accent-hover: light-dark(#127a33, #66ff8c);
+  --et-on-accent: light-dark(#f5fbf1, #021006);
+  --et-accent-fg: light-dark(#0b5d24, #33ff66);
+  --et-accent-soft: light-dark(#d0ebcc, #0c3318);
+  --et-ring: light-dark(#0b3d19, #33ff66);
+
+  --et-danger: light-dark(#b8141c, #ff5050);
+  --et-danger-hover: light-dark(#d32a31, #ff7a7a);
+  --et-on-danger: light-dark(#fff6f5, #140202);
+  --et-danger-fg: light-dark(#a8121a, #ff6b6b);
+  --et-danger-soft: light-dark(#f8dcda, #2e0a0a);
+
+  --et-success: light-dark(#0f6b2c, #33ff66);
+  --et-success-hover: light-dark(#158a3a, #66ff8c);
+  --et-on-success: light-dark(#f5fbf1, #021006);
+  --et-success-fg: light-dark(#0b5d24, #33ff66);
+  --et-success-soft: light-dark(#d0ebcc, #0c3318);
+
+  --et-warning: light-dark(#8a5700, #ffb000);
+  --et-warning-hover: light-dark(#a66a00, #ffc640);
+  --et-on-warning: light-dark(#fffaf0, #140c00);
+  --et-warning-fg: light-dark(#7a4b00, #ffbf40);
+  --et-warning-soft: light-dark(#f6e6c4, #2e2000);
+
+  --et-info: light-dark(#1b5e4c, #a6ffc4);
+  --et-info-hover: light-dark(#227560, #ccffdd);
+  --et-on-info: light-dark(#f5fbf1, #021006);
+  --et-info-fg: light-dark(#1b5e4c, #a6ffc4);
+  --et-info-soft: light-dark(#d4ebe3, #0f2e1c);
+
+  --et-highlight: light-dark(#c4e6ba, #0f3a1c);
+
+  --et-cat-1: light-dark(#0b5d24, #33ff66);
+  --et-cat-2: light-dark(#8a5700, #ffb000);
+  --et-cat-3: light-dark(#1b5e4c, #a6ffc4);
+  --et-cat-4: light-dark(#b8141c, #ff5050);
+  --et-cat-5: light-dark(#4d6b00, #ccff33);
+  --et-cat-6: light-dark(#2f6a43, #1fbf4f);
+  --et-cat-7: light-dark(#006b5e, #33ffcc);
+  --et-cat-8: light-dark(#0b3d19, #e6ffe9);
+
+  --et-overlay: light-dark(rgb(11 61 25 / 0.35), rgb(0 6 2 / 0.8));
+  --et-overlay-backdrop: none;
+
+  /* ── Elevation: nothing floats on glass; it glows (and on paper, nothing at all). ───── */
+  --et-shadow-color: var(--et-theme-glow-faint);
+  --et-shadow-sm: 0 0 0.375rem var(--et-theme-glow-faint);
+  --et-shadow: 0 0 0.75rem var(--et-theme-glow-faint);
+  --et-shadow-up: 0 0 0.75rem var(--et-theme-glow-faint);
+  --et-shadow-lg: 0 0 1.5rem var(--et-theme-glow-faint);
+
+  /* ── Shape: a character grid has no corners to round. ───────────────────────────────── */
+  --et-radius-sm: 0px;
+  --et-radius: 0px;
+  --et-radius-lg: 0px;
+  --et-radius-xl: 0px;
+  --et-radius-full: 0px;
+  --et-border-width: 1px;
+
+  /* ── Type: one monospace; the pixel face at the sizes it was drawn for. ────────────── */
+  --et-font: 'IBM Plex Mono', ui-monospace, monospace;
+  --et-font-heading: 'VT323', 'IBM Plex Mono', ui-monospace, monospace;
+  --et-font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --et-text-xl: 1.375rem;
+  --et-text-2xl: 1.75rem;
+  --et-text-3xl: 2.25rem;
+  --et-text-4xl: 2.75rem;
+  --et-weight-medium: 500;
+  --et-weight-bold: 600;
+  --et-heading-weight: 400;
+  --et-heading-tracking: 0.02em;
+  --et-heading-transform: uppercase;
+
+  /* ── Motion: the screen redraws, it does not ease. ─────────────────────────────────── */
+  --et-duration-fast: 60ms;
+  --et-duration: 120ms;
+  --et-duration-slow: 200ms;
+  --et-ease: steps(2, end);
+  --et-ease-out: steps(3, end);
+  --et-ease-spring: steps(2, end);
+
+  /* ── Focus: a solid line, and on the controls drawn as text, the cursor's inverse block
+     (button.css, checkbox.css, radio.css); a field's cursor is a block (text-field.css). ── */
+  --et-ring-width: 2px;
+  --et-ring-style: solid;
+  --et-ring-offset: 2px;
+  --et-disabled-opacity: 0.45;
+
+  /* ── Controls ───────────────────────────────────────────────────────────────────────── */
+  --et-control-height-sm: 2rem;
+  --et-control-height: 2.375rem;
+  --et-control-height-lg: 2.875rem;
+  --et-control-padding: 0.625rem;
+  --et-control-radius: 0px;
+  --et-control-font-weight: 500;
+
+  /* A button is its label in brackets (button.css), lit on black; pointed at, it is shown
+     in inverse video. The primary button is inverse all the time; a soft or a ghost one,
+     pointed at, goes to half intensity. */
+  --et-button-bg: transparent;
+  --et-button-fg: var(--et-fg);
+  --et-button-border-color: transparent;
+  --et-button-shadow: none;
+  --et-button-font-weight: 500;
+  --et-button-transform: uppercase;
+  --et-button-tracking: 0.06em;
+  --et-button-hover-bg: var(--et-fg);
+  --et-button-hover-fg: var(--et-bg);
+  --et-button-hover-border-color: var(--et-fg);
+  --et-button-hover-shadow: 0 0 0.75rem var(--et-theme-glow-faint);
+  --et-button-hover-translate: 0 0;
+  --et-button-active-bg: var(--et-fg-muted);
+  --et-button-active-shadow: none;
+  --et-button-active-translate: 0 0;
+  --et-button-primary-bg: var(--et-accent);
+  --et-button-primary-fg: var(--et-on-accent);
+  --et-button-primary-border-color: var(--et-accent);
+  --et-button-primary-shadow: 0 0 0.625rem var(--et-theme-glow-faint);
+  --et-button-primary-hover-bg: var(--et-accent-hover);
+  --et-button-primary-hover-shadow: 0 0 1rem var(--et-theme-glow);
+  --et-button-primary-active-bg: var(--et-fg-muted);
+  --et-button-primary-active-shadow: none;
+  --et-button-danger-bg: var(--et-danger);
+  --et-button-danger-fg: var(--et-on-danger);
+  --et-button-danger-border-color: var(--et-danger);
+  --et-button-danger-hover-bg: var(--et-danger-hover);
+  --et-button-soft-bg: transparent;
+  --et-button-soft-fg: var(--et-fg-muted);
+  --et-button-soft-border-color: transparent;
+  --et-button-soft-hover-bg: var(--et-theme-dim);
+  --et-button-ghost-fg: var(--et-fg);
+  --et-button-ghost-hover-bg: var(--et-theme-dim);
+
+  --et-icon-button-bg: transparent;
+  --et-icon-button-fg: var(--et-fg);
+  --et-icon-button-border: 1px solid transparent;
+  --et-icon-button-radius: 0px;
+  --et-icon-button-shadow: none;
+  --et-icon-button-hover-bg: var(--et-fg);
+  --et-icon-button-hover-fg: var(--et-bg);
+  --et-icon-button-active-bg: var(--et-fg-muted);
+  --et-icon-button-active-shadow: none;
+
+  --et-toggle-on-bg: var(--et-fg);
+  --et-toggle-on-fg: var(--et-bg);
+  --et-toggle-on-border-color: var(--et-fg);
+  --et-toggle-on-shadow: 0 0 0.625rem var(--et-theme-glow-faint);
+  --et-toggle-on-hover-bg: var(--et-fg-hover);
+  --et-toggle-on-translate: 0 0;
+
+  /* A field is a box ruled in dim green with a prompt before the text (text-field.css);
+     typed in, its rule doubles and glows. */
+  --et-field-bg: var(--et-surface);
+  --et-field-fg: var(--et-fg);
+  --et-field-border-color: var(--et-line);
+  --et-field-radius: 0px;
+  --et-field-shadow: none;
+  --et-field-placeholder: var(--et-fg-subtle);
+  --et-field-hover-bg: var(--et-surface);
+  --et-field-hover-border-color: var(--et-fg);
+  --et-field-focus-bg: var(--et-surface);
+  --et-field-focus-border-color: var(--et-fg);
+  --et-field-focus-shadow: 0 0 0 1px var(--et-fg), 0 0 0.75rem var(--et-theme-glow-faint);
+  --et-field-focus-outline: 2px solid transparent;
+  --et-field-invalid-border-color: var(--et-danger-fg);
+  --et-field-readonly-bg: var(--et-subtle);
+  --et-field-adornment-fg: var(--et-fg-muted);
+
+  --et-label-fg: var(--et-fg);
+  --et-label-font-size: 0.75rem;
+  --et-label-font-weight: 500;
+  --et-label-transform: uppercase;
+  --et-label-tracking: 0.08em;
+  --et-helper-fg: var(--et-fg-subtle);
+  --et-error-fg: var(--et-danger-fg);
+
+  /* Boxes drawn as boxes (in a tree, a table, a list) are ruled squares, filled when ticked
+     and marked with an x; the checkbox and radio themselves are text (checkbox.css). */
+  --et-check-size: 1.125rem;
+  --et-check-radius: 0px;
+  --et-check-bg: transparent;
+  --et-check-border-width: 1px;
+  --et-check-border-color: var(--et-line-strong);
+  --et-check-shadow: none;
+  --et-check-hover-border-color: var(--et-fg);
+  --et-check-checked-bg: var(--et-fg);
+  --et-check-checked-border-color: var(--et-fg);
+  --et-check-checked-fg: var(--et-bg);
+  --et-check-mark: polygon(
+    18% 6%,
+    50% 38%,
+    82% 6%,
+    94% 18%,
+    62% 50%,
+    94% 82%,
+    82% 94%,
+    50% 62%,
+    18% 94%,
+    6% 82%,
+    38% 50%,
+    6% 18%
+  );
+  --et-check-mark-scale: 0.7;
+  --et-radio-dot-size: 50%;
+
+  /* A switch is a ruled slot with a block in it, and its state written beside the block
+     (switch.css); on, the slot is shown in inverse video. */
+  --et-switch-width: 3.5rem;
+  --et-switch-height: 1.375rem;
+  --et-switch-padding: 3px;
+  --et-switch-radius: 0px;
+  --et-switch-bg: transparent;
+  --et-switch-border: 1px solid var(--et-line-strong);
+  --et-switch-shadow: none;
+  --et-switch-checked-bg: var(--et-fg);
+  --et-switch-checked-border-color: var(--et-fg);
+  --et-switch-thumb-bg: var(--et-fg);
+  --et-switch-thumb-checked-bg: var(--et-bg);
+  --et-switch-thumb-radius: 0px;
+  --et-switch-thumb-shadow: none;
+
+  --et-track-size: 0.875rem;
+  --et-track-bg: transparent;
+  --et-track-border: 1px solid var(--et-line);
+  --et-track-radius: 0px;
+  --et-fill-bg: var(--et-fg);
+  --et-thumb-size: 1.125rem;
+  --et-thumb-bg: var(--et-fg);
+  --et-thumb-border: 2px solid var(--et-bg);
+  --et-thumb-radius: 0px;
+  --et-thumb-shadow: 0 0 0.5rem var(--et-theme-glow);
+
+  --et-card-bg: var(--et-surface);
+  --et-card-fg: var(--et-fg);
+  --et-card-border: 1px solid var(--et-line);
+  --et-card-radius: 0px;
+  --et-card-shadow: none;
+  --et-card-padding: var(--et-space-4);
+  --et-card-divider: 1px dashed var(--et-line);
+
+  /* What opens over the page is framed in a double rule, the way a terminal's window is. */
+  --et-popup-bg: var(--et-surface);
+  --et-popup-fg: var(--et-fg);
+  --et-popup-border: 3px double var(--et-line-strong);
+  --et-popup-radius: 0px;
+  --et-popup-shadow: 0 0 1rem var(--et-theme-glow-faint);
+  --et-popup-padding: 0.25rem;
+  --et-popup-backdrop: none;
+  --et-item-height: 2rem;
+  --et-item-padding: 0.625rem;
+  --et-item-radius: 0px;
+  --et-item-hover-bg: var(--et-fg);
+  --et-item-hover-fg: var(--et-bg);
+  --et-item-active-bg: var(--et-fg-muted);
+  --et-item-active-fg: var(--et-bg);
+  --et-item-selected-bg: var(--et-theme-dim);
+  --et-item-selected-fg: var(--et-fg);
+  --et-item-selected-font-weight: 600;
+  --et-item-selected-active-bg: var(--et-fg);
+  --et-item-selected-active-fg: var(--et-bg);
+  --et-item-disabled-fg: var(--et-fg-disabled);
+  --et-group-label-fg: var(--et-fg-subtle);
+  --et-group-label-transform: uppercase;
+  --et-group-label-tracking: 0.1em;
+
+  --et-modal-bg: var(--et-surface);
+  --et-modal-fg: var(--et-fg);
+  --et-modal-border: 3px double var(--et-line-strong);
+  --et-modal-radius: 0px;
+  --et-modal-shadow: 0 0 2rem var(--et-theme-glow-faint);
+  --et-modal-padding: var(--et-space-5);
+
+  --et-title-font: var(--et-font-heading);
+  --et-title-font-size: 1.75rem;
+  --et-title-font-weight: 400;
+  --et-title-tracking: 0.02em;
+  --et-title-transform: uppercase;
+  --et-description-fg: var(--et-fg-muted);
+
+  --et-tooltip-bg: var(--et-fg);
+  --et-tooltip-fg: var(--et-bg);
+  --et-tooltip-border: 1px solid transparent;
+  --et-tooltip-radius: 0px;
+  --et-tooltip-shadow: 0 0 0.75rem var(--et-theme-glow-faint);
+  --et-tooltip-padding: 0.25rem 0.5rem;
+
+  --et-badge-bg: transparent;
+  --et-badge-fg: var(--et-fg);
+  --et-badge-border: 1px solid currentColor;
+  --et-badge-radius: 0px;
+  --et-badge-padding: 0 0.375rem;
+  --et-badge-font-weight: 600;
+  --et-badge-transform: uppercase;
+  --et-badge-tracking: 0.06em;
+  --et-chip-bg: transparent;
+  --et-chip-fg: var(--et-fg);
+  --et-chip-border: 1px dashed var(--et-line-strong);
+  --et-chip-radius: 0px;
+  --et-chip-height: 1.75rem;
+
+  --et-tabs-gap: 0;
+  --et-tabs-list-bg: transparent;
+  --et-tabs-list-padding: 0;
+  --et-tabs-list-radius: 0px;
+  --et-tabs-list-border-width: 0 0 1px;
+  --et-tabs-list-border-color: var(--et-line);
+  --et-tab-radius: 0px;
+  --et-tab-padding: 0.875rem;
+  --et-tab-fg: var(--et-fg-muted);
+  --et-tab-font-weight: 500;
+  --et-tab-transform: uppercase;
+  --et-tab-tracking: 0.08em;
+  --et-tab-hover-bg: transparent;
+  --et-tab-hover-fg: var(--et-fg);
+  --et-tab-selected-bg: var(--et-fg);
+  --et-tab-selected-fg: var(--et-bg);
+  --et-tab-selected-shadow: 0 0 0.75rem var(--et-theme-glow-faint);
+  --et-tab-indicator-size: 0px;
+
+  /* A table is a listing: ruled in dashes, its rows banded like the paper it was printed on. */
+  --et-table-bg: var(--et-surface);
+  --et-table-border-color: var(--et-line);
+  --et-table-radius: 0px;
+  --et-table-header-bg: var(--et-surface);
+  --et-table-header-fg: var(--et-fg);
+  --et-table-header-font-size: 0.75rem;
+  --et-table-header-font-weight: 600;
+  --et-table-header-transform: uppercase;
+  --et-table-header-tracking: 0.08em;
+  --et-table-row-hover-bg: var(--et-theme-dim);
+  --et-table-row-selected-bg: var(--et-accent-soft);
+  --et-table-stripe-bg: var(--et-subtle);
+
+  --et-day-radius: 0px;
+  --et-day-hover-bg: var(--et-theme-dim);
+  --et-day-today-fg: var(--et-fg);
+  --et-day-today-border-color: var(--et-fg);
+  --et-day-selected-bg: var(--et-fg);
+  --et-day-selected-fg: var(--et-bg);
+  --et-day-range-bg: var(--et-accent-soft);
+  --et-day-outside-fg: var(--et-fg-disabled);
+
+  --et-link-fg: var(--et-fg);
+  --et-link-hover-fg: var(--et-fg-hover);
+  --et-link-underline-thickness: 1px;
+  --et-link-underline-offset: 0.2em;
+  --et-link-font-weight: 500;
+
+  --et-separator-color: var(--et-line);
+  --et-separator-style: dashed;
+
+  --et-avatar-bg: transparent;
+  --et-avatar-fg: var(--et-fg);
+  --et-avatar-border: 1px solid var(--et-line-strong);
+  --et-avatar-radius: 0px;
+
+  --et-kbd-bg: transparent;
+  --et-kbd-fg: var(--et-fg);
+  --et-kbd-border: 1px solid var(--et-line-strong);
+  --et-kbd-radius: 0px;
+  --et-kbd-shadow: none;
+
+  --et-code-bg: var(--et-subtle);
+  --et-code-fg: var(--et-fg);
+  --et-code-border: 1px solid var(--et-line);
+  --et-code-radius: 0px;
+
+  --et-skeleton-bg: var(--et-muted);
+  --et-skeleton-radius: 0px;
+
+  --et-spinner-color: var(--et-fg);
+  --et-spinner-track: transparent;
+  --et-spinner-thickness: 2px;
+
+  /* An alert is a ruled box in its tone, with nothing behind it. */
+  --et-alert-bg: transparent;
+  --et-alert-border-width: 1px;
+  --et-alert-radius: 0px;
+  --et-alert-shadow: none;
+  --et-alert-tint: 0;
+
+  /* A terminal's: a shaded column, a solid block in it, and arrows that go inverse when
+     pressed. */
+  /* A terminal's: a shaded column, a solid block in it, and arrows that go inverse when
+     pressed. */
+  --et-scrollbar-inset: 0px;
+  --et-scrollbar-radius: 0px;
+  --et-scrollbar-thumb: var(--et-fg-subtle);
+  --et-scrollbar-thumb-hover: var(--et-fg);
+  --et-scrollbar-track: var(--et-subtle);
+  --et-scrollbar-track-image: var(--et-theme-shade);
+  --et-scrollbar-button-size: var(--et-scrollbar-size);
+  --et-scrollbar-button-bg: var(--et-subtle);
+  --et-scrollbar-button-bg-active: var(--et-fg);
+  --et-scrollbar-arrow: var(--et-fg);
+  --et-scrollbar-arrow-active: var(--et-bg);
+  --et-scrollbar-arrow-size: 0.3125rem;
+}
+
+/* The glass: a faint glow round all lit text, scanlines across the page. The paper: green
+   bars three lines deep and a column of sprocket holes down each edge. Each layer is transparent in the scheme it does not belong to. */
+:where([data-et-page]) {
+  background:
+    repeating-linear-gradient(to bottom, transparent 0 2px, var(--et-theme-scanline) 2px 3px),
+    radial-gradient(circle, var(--et-theme-hole) 0 0.3rem, transparent 0.33rem) 0.125rem 0 / 1.25rem
+      1.5rem repeat-y,
+    radial-gradient(circle, var(--et-theme-hole) 0 0.3rem, transparent 0.33rem) right 0.125rem top
+      0 / 1.25rem 1.5rem repeat-y,
+    repeating-linear-gradient(to bottom, var(--et-theme-bar) 0 4.5rem, transparent 4.5rem 9rem),
+    var(--et-bg);
+  text-shadow: 0 0 0.3em var(--et-theme-glow-text);
+}
+
+:where(
+  [data-et-page],
+  [data-et-page] *,
+  [data-empty-tortilla-component-name],
+  [data-empty-tortilla-component-name] *
+)::selection {
+  background: var(--et-fg);
+  color: var(--et-bg);
+  text-shadow: none;
+}
+
+/* Forced colours drop the inverse video that tells what is pointed at, selected or on: the
+   inverse things get a border of their own, and the brackets and marks drawn as text stay
+   text, in the system's colours. */
+@media (forced-colors: active) {
+  :root,
+  [data-et-scope] {
+    --et-tooltip-border: 1px solid CanvasText;
+    --et-button-primary-border-color: ButtonText;
+  }
+}
+
+/* The spinner turns through the four strokes of an ASCII spinner, one frame at a time. */
+@keyframes et-theme-phosphor-spin {
+  0% {
+    content: '|' / '';
+  }
+  25% {
+    content: '/' / '';
+  }
+  50% {
+    content: '-' / '';
+  }
+  75% {
+    content: '\\' / '';
+  }
+}

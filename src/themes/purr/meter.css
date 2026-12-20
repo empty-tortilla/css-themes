@@ -1,0 +1,20 @@
+/* A meter is the same pill in a pill as a progress bar. */
+[data-empty-tortilla-component-name='meter'] {
+  --_et-size: calc(var(--et-track-size) * 1.25);
+
+  > [data-part='meter'] > [data-part='track'] {
+    padding: 3px;
+  }
+  > [data-part='meter'] > [data-part='track'] > [data-part='fill'] {
+    border-radius: var(--et-radius-full);
+  }
+}
+
+empty-tortilla-meter {
+  &[data-size='sm'] > [data-empty-tortilla-component-name='meter'] {
+    --_et-size: var(--et-track-size);
+  }
+  &[data-size='lg'] > [data-empty-tortilla-component-name='meter'] {
+    --_et-size: calc(var(--et-track-size) * 1.75);
+  }
+}

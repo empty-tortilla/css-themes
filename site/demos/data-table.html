@@ -1,0 +1,243 @@
+<section class="demo-section">
+  <h2 class="demo-title">Sort, search, select and page</h2>
+  <empty-tortilla-data-table
+    id="demo-data-table-orders"
+    label="Tonight's orders"
+    columns='[
+      { "key": "order", "header": "Order", "type": "number" },
+      { "key": "table", "header": "Table" },
+      { "key": "items", "header": "Items", "sortable": false },
+      { "key": "station", "header": "Station" },
+      { "key": "total", "header": "Total (MXN)", "type": "number" },
+      { "key": "paid", "header": "Paid", "type": "boolean" }
+    ]'
+    row-id="order"
+    sortable
+    filterable
+    filter-placeholder="Search orders…"
+    selection-mode="multiple"
+    selected-keys="213,216"
+    paginate
+    page-size="5"
+    page-size-options="5,10,20"
+  ></empty-tortilla-data-table>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Grouped by station, one group closed</h2>
+  <empty-tortilla-data-table
+    id="demo-data-table-groups"
+    label="Orders by station"
+    columns='[
+      { "key": "order", "header": "Order", "type": "number" },
+      { "key": "table", "header": "Table" },
+      { "key": "items", "header": "Items" },
+      { "key": "total", "header": "Total (MXN)", "type": "number" }
+    ]'
+    group-by="station"
+    group-order="count-desc"
+    selection-mode="single"
+    row-id="order"
+    selected-keys="214"
+  ></empty-tortilla-data-table>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Rows that open</h2>
+  <empty-tortilla-data-table
+    id="demo-data-table-tree"
+    class="demo-medium"
+    label="Suppliers and what they bring"
+    columns='[
+      { "key": "name", "header": "Supplier" },
+      { "key": "day", "header": "Delivers" },
+      { "key": "amount", "header": "This week" }
+    ]'
+    row-id="name"
+    children-key="goods"
+    default-expanded="Mercado Central"
+  ></empty-tortilla-data-table>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Grouped headers, columns to resize and to move</h2>
+  <empty-tortilla-data-table
+    id="demo-data-table-columns"
+    label="Stock"
+    columns='[
+      { "key": "item", "header": "Item", "width": 190 },
+      { "key": "supplier", "header": "Supplier", "width": 180 },
+      { "key": "stock", "header": "In stock", "type": "number" },
+      { "key": "par", "header": "Par", "type": "number" },
+      { "key": "counted", "header": "Counted", "type": "date" }
+    ]'
+    column-groups='[{ "header": "Levels (kg)", "keys": ["stock", "par"] }]'
+    sortable
+    resizable
+    reorderable
+  ></empty-tortilla-data-table>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Two thousand rows, only the ones in view rendered</h2>
+  <div style="--et-table-max-height: 16rem">
+    <empty-tortilla-data-table
+      id="demo-data-table-tickets"
+      label="Every ticket this month"
+      columns='[
+        { "key": "ticket", "header": "Ticket", "type": "number" },
+        { "key": "day", "header": "Day", "type": "date" },
+        { "key": "station", "header": "Station" },
+        { "key": "total", "header": "Total (MXN)", "type": "number" }
+      ]'
+      row-id="ticket"
+      virtualize
+      row-height="41"
+      sortable
+    ></empty-tortilla-data-table>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">No rows</h2>
+  <div class="demo-grid">
+    <empty-tortilla-data-table
+      label="Refunds"
+      columns='[{ "key": "order", "header": "Order" }, { "key": "reason", "header": "Reason" }, { "key": "amount", "header": "Amount" }]'
+      empty-text="No refunds today."
+    ></empty-tortilla-data-table>
+    <empty-tortilla-data-table
+      label="Complaints"
+      columns='[{ "key": "table", "header": "Table" }, { "key": "about", "header": "About" }]'
+    >
+      <empty-tortilla-empty-state
+        slot="empty"
+        heading="Not one complaint"
+        description="The salsa macha is doing its job."
+      >
+        <empty-tortilla-icon slot="icon" icon="lucide:party-popper" size="24"></empty-tortilla-icon>
+      </empty-tortilla-empty-state>
+    </empty-tortilla-data-table>
+  </div>
+</section>
+
+<script type="module">
+  // The rows are data: set as properties, where a JSON attribute would run to pages.
+  const orders = [
+    [212, 'Patio 4', 'Three carnitas, one horchata', 'Plancha', 145, true],
+    [213, 'Bar 2', 'Six al pastor, two quesadillas', 'Trompo', 310, false],
+    [214, 'Counter', 'Two barbacoa, agua de jamaica', 'Plancha', 128, true],
+    [215, 'Delivery', 'Family box, salsa macha', 'Trompo', 420, true],
+    [216, 'Patio 1', 'Tlayuda, two mezcales', 'Comal', 265, false],
+    [217, 'Bar 5', 'Four al pastor, michelada', 'Trompo', 190, true],
+    [218, 'Patio 2', 'Quesadilla de flor, pozole', 'Comal', 175, true],
+    [219, 'Counter', 'Two suadero, one flan', 'Plancha', 120, false],
+    [220, 'Delivery', 'Twelve al pastor, guacamole', 'Trompo', 395, true],
+    [221, 'Patio 4', 'Sopes, agua de horchata', 'Comal', 110, true],
+    [222, 'Bar 1', 'Three micheladas', 'Bar', 180, false],
+    [223, 'Patio 3', 'Birria, consommé, two tortillas', 'Plancha', 160, true],
+  ].map(([order, table, items, station, total, paid]) => ({
+    order,
+    table,
+    items,
+    station,
+    total,
+    paid,
+  }));
+
+  const filled = async (id, rows) => {
+    const table = document.getElementById(id);
+    await customElements.whenDefined('empty-tortilla-data-table');
+    table.data = rows;
+    await table.componentOnReady?.();
+    return table;
+  };
+  // The part a state is shown through, once the table has rendered it.
+  const part = (table, selector) =>
+    new Promise((resolve) => {
+      const look = () => {
+        const found = table.querySelectorAll(selector);
+        if (found.length > 0) resolve(found);
+        else requestAnimationFrame(look);
+      };
+      look();
+    });
+
+  // Sorted by total, the larger first: two presses of its header.
+  filled('demo-data-table-orders', orders).then(async (table) => {
+    const sort = '[data-column="total"] [data-part="sort-button"]';
+    (await part(table, `${sort}[data-state="none"]`))[0].click();
+    (await part(table, `${sort}[data-state="ascending"]`))[0].click();
+  });
+
+  // The second group is closed. The table hears the press a moment after it has drawn the row.
+  filled('demo-data-table-groups', orders).then(async (table) => {
+    const second = (await part(table, '[data-part="group-button"]'))[1];
+    const press = () => {
+      if (second.isConnected && second.getAttribute('aria-expanded') === 'true') {
+        second.click();
+        setTimeout(press, 100);
+      }
+    };
+    press();
+  });
+
+  filled('demo-data-table-tree', [
+    {
+      name: 'Mercado Central',
+      day: 'Every morning',
+      amount: 'Five crates',
+      goods: [
+        { name: 'Pineapple', day: 'Monday, Thursday', amount: '24' },
+        { name: 'Guajillo chile', day: 'Monday', amount: '3 kg' },
+        { name: 'White onion', day: 'Every morning', amount: '9 kg' },
+      ],
+    },
+    {
+      name: 'Molino San Pedro',
+      day: 'Tuesday, Friday',
+      amount: '36 kg',
+      goods: [
+        { name: 'Masa, blue corn', day: 'Tuesday', amount: '18 kg' },
+        { name: 'Masa, white corn', day: 'Friday', amount: '18 kg' },
+      ],
+    },
+    { name: 'Huerta Lola', day: 'Wednesday', amount: 'Herbs and limes' },
+  ]);
+
+  filled('demo-data-table-columns', [
+    {
+      item: 'Masa, blue corn',
+      supplier: 'Molino San Pedro',
+      stock: 18,
+      par: 12,
+      counted: '2026-03-14',
+    },
+    { item: 'Pork shoulder', supplier: 'Carnes Ruiz', stock: 24, par: 30, counted: '2026-03-14' },
+    {
+      item: 'Guajillo chile',
+      supplier: 'Mercado Central',
+      stock: 3,
+      par: 2,
+      counted: '2026-03-12',
+    },
+    {
+      item: 'Queso Oaxaca',
+      supplier: 'Lácteos del Valle',
+      stock: 5,
+      par: 6,
+      counted: '2026-03-13',
+    },
+  ]);
+
+  const stations = ['Trompo', 'Plancha', 'Comal', 'Bar'];
+  filled(
+    'demo-data-table-tickets',
+    Array.from({ length: 2000 }, (_, index) => ({
+      ticket: 4000 + index,
+      day: `2026-03-${String(1 + Math.floor(index / 67)).padStart(2, '0')}`,
+      station: stations[(index * 7) % 4],
+      total: 90 + ((index * 37) % 340),
+    })),
+  );
+</script>

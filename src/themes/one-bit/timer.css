@@ -1,0 +1,19 @@
+/* Paused, the figures are grey: drawn through a 50% dither. Time up (or overdue), they are
+   inverted, as the alarm's window was. */
+[data-empty-tortilla-component-name='timer'] {
+  &[data-state='paused'] > [data-part='display'] {
+    background: var(--et-theme-dither);
+    background-clip: text;
+    color: transparent;
+  }
+  &[data-state='complete'] > [data-part='display'],
+  &[data-mode='relative'] > [data-part='display'][data-direction='overdue'] {
+    padding-inline: 0.25em;
+    background: var(--et-theme-ink);
+
+    &,
+    > [data-part] {
+      color: var(--et-theme-paper);
+    }
+  }
+}

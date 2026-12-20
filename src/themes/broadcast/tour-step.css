@@ -1,0 +1,15 @@
+/* A step of a tour wears the black bar a dialog's title does (dialog.css): its title runs
+   across the top of the card, out to its edges, in white. The card holds one step at a time,
+   the step first. */
+[data-empty-tortilla-component-name='tour-step'] {
+  > [data-part='title']:first-child {
+    margin: calc(var(--et-tour-padding, var(--et-space-4)) * -1)
+      calc(var(--et-tour-padding, var(--et-space-4)) * -1) var(--et-space-3);
+    padding: var(--et-space-3) var(--et-tour-padding, var(--et-space-4));
+    background: var(--et-theme-bar);
+    color: var(--et-theme-on-bar);
+  }
+  > [data-part='title']:first-child + [data-part='description'] {
+    margin-block-start: 0;
+  }
+}

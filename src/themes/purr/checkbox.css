@@ -1,0 +1,23 @@
+/* A soft square: the tick is rounded (theme.css), the bar for "some" is a short round
+   pill, and the box gives a little when pressed, as a button does. */
+[data-empty-tortilla-component-name='checkbox'] [data-part='input'] {
+  transition:
+    background-color var(--et-duration-fast) var(--et-ease),
+    border-color var(--et-duration-fast) var(--et-ease),
+    scale var(--et-duration-slow) var(--et-ease-spring);
+
+  &:active:not(:disabled) {
+    scale: 0.88;
+    transition-duration: var(--et-duration-fast);
+    transition-timing-function: var(--et-ease);
+  }
+  &:indeterminate::before {
+    inline-size: calc(var(--et-check-size) * 0.5);
+    block-size: 0.1875rem;
+    border-radius: var(--et-radius-full);
+  }
+  /* The tick springs in, and takes its time to settle. */
+  &::before {
+    transition-duration: var(--et-duration-slow);
+  }
+}

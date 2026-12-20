@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 4 56 56" width="56" height="56">
+  <title>empty-tortilla</title>
+  <!-- A tortilla with one edge folded over, corn side up. Ink on a light page, flour on a
+       dark one, where a seam along the fold keeps the corn apart from the light round. -->
+  <style>
+    .ink { fill: #1e241f }
+    .fold { fill: #e9b824 }
+    @media (prefers-color-scheme: dark) {
+      .ink { fill: #edebe3 }
+      .mark { mask: url(#seam) }
+    }
+  </style>
+  <mask id="seam" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
+    <rect width="64" height="64" fill="#fff" />
+    <path d="M23.9 8.35A25 25 0 0 0 55.65 40.1Z" fill="none" stroke="#000" stroke-width="2" stroke-linejoin="round" />
+  </mask>
+  <g class="mark">
+    <path class="ink" d="M55.65 40.1A25 25 0 1 1 23.9 8.35L24.94 12.22A23 23 0 0 0 51.78 39.06Z" />
+    <path class="fold" d="M23.9 8.35A25 25 0 0 0 55.65 40.1Z" />
+  </g>
+</svg>

@@ -1,0 +1,18 @@
+/* A table is a listing, as a query prints one: no lines between rows or columns, every
+   other row on the well, and a dashed rule under the header and over the totals. */
+[data-empty-tortilla-component-name='data-table-primitive']
+  > [data-part='wrapper']
+  > [data-part='table'] {
+  > thead > tr > th,
+  > thead > tr > td {
+    border-block-end: 1px dashed var(--et-line-strong);
+  }
+  > tbody > tr > td,
+  > tbody > tr > th {
+    border-block-end-color: transparent;
+  }
+  > tfoot > tr > td,
+  > tfoot > tr > th {
+    border-block-start: 1px dashed var(--et-line-strong);
+  }
+}

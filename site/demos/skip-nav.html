@@ -1,0 +1,28 @@
+<section class="demo-section">
+  <h2 class="demo-title">
+    Hidden until the keyboard reaches it: press Tab, and it floats over the top corner of the page
+  </h2>
+  <empty-tortilla-skip-nav
+    target="#demo-skip-nav-menu"
+    label="Skip to the menu"
+  ></empty-tortilla-skip-nav>
+  <div class="demo-row">
+    <empty-tortilla-button data-variant="ghost" label="Home"></empty-tortilla-button>
+    <empty-tortilla-button data-variant="ghost" label="Locations"></empty-tortilla-button>
+    <empty-tortilla-button data-variant="ghost" label="Catering"></empty-tortilla-button>
+    <empty-tortilla-button data-variant="ghost" label="Gift cards"></empty-tortilla-button>
+  </div>
+  <div class="demo-box" id="demo-skip-nav-menu">
+    The menu: where the link takes the keyboard's focus
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Always on the page: a link in its place</h2>
+  <empty-tortilla-skip-nav
+    hide-until-focus="false"
+    target="#demo-skip-nav-order"
+    label="Skip to your order"
+  ></empty-tortilla-skip-nav>
+  <div class="demo-box" id="demo-skip-nav-order">Your order</div>
+</section>

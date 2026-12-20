@@ -1,0 +1,92 @@
+<section class="demo-section">
+  <h2 class="demo-title">Drag a handle, or focus it and press the arrow keys</h2>
+  <div class="demo-row start">
+    <empty-tortilla-reorder class="demo-narrow" aria-label="Order of the salsas on the bar">
+      <empty-tortilla-reorder-item value="verde" label="Salsa verde"></empty-tortilla-reorder-item>
+      <empty-tortilla-reorder-item value="roja" label="Salsa roja"></empty-tortilla-reorder-item>
+      <empty-tortilla-reorder-item value="macha" label="Salsa macha"></empty-tortilla-reorder-item>
+      <empty-tortilla-reorder-item
+        value="habanero"
+        label="Habanero (locked in last place)"
+        disabled
+      ></empty-tortilla-reorder-item>
+    </empty-tortilla-reorder>
+
+    <empty-tortilla-reorder class="demo-narrow" aria-label="Tonight's specials">
+      <empty-tortilla-reorder-item value="birria" label="Birria de res">
+        <div class="demo-stack" style="gap: 0">
+          <strong>Birria de res</strong>
+          <span class="demo-text">With its consommé, 42 portions</span>
+        </div>
+      </empty-tortilla-reorder-item>
+      <empty-tortilla-reorder-item value="pozole" label="Pozole rojo" drag-state="dragging">
+        <div class="demo-stack" style="gap: 0">
+          <strong>Pozole rojo</strong>
+          <span class="demo-text">Being dragged</span>
+        </div>
+      </empty-tortilla-reorder-item>
+      <empty-tortilla-reorder-item value="chiles" label="Chiles en nogada" drag-state="drag-over">
+        <div class="demo-stack" style="gap: 0">
+          <strong>Chiles en nogada</strong>
+          <span class="demo-text">Where it would land</span>
+        </div>
+      </empty-tortilla-reorder-item>
+    </empty-tortilla-reorder>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">With buttons to move by, for whoever cannot drag</h2>
+  <empty-tortilla-reorder class="demo-medium" move-buttons aria-label="Stations on the line">
+    <empty-tortilla-reorder-item value="plancha" label="Plancha"></empty-tortilla-reorder-item>
+    <empty-tortilla-reorder-item value="trompo" label="Trompo"></empty-tortilla-reorder-item>
+    <empty-tortilla-reorder-item
+      value="salsas"
+      label="Salsas and garnish"
+    ></empty-tortilla-reorder-item>
+  </empty-tortilla-reorder>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Horizontal</h2>
+  <empty-tortilla-reorder orientation="horizontal" move-buttons aria-label="Courses">
+    <empty-tortilla-reorder-item value="botana" label="Botana"></empty-tortilla-reorder-item>
+    <empty-tortilla-reorder-item value="sopa" label="Sopa"></empty-tortilla-reorder-item>
+    <empty-tortilla-reorder-item value="tacos" label="Tacos"></empty-tortilla-reorder-item>
+    <empty-tortilla-reorder-item value="postre" label="Postre"></empty-tortilla-reorder-item>
+  </empty-tortilla-reorder>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Between two lists, and disabled</h2>
+  <div class="demo-grid">
+    <empty-tortilla-reorder group="demo-tickets" aria-label="In the kitchen">
+      <empty-tortilla-reorder-item
+        value="2048"
+        label="Order 2048 · table 7"
+      ></empty-tortilla-reorder-item>
+      <empty-tortilla-reorder-item
+        value="2047"
+        label="Order 2047 · terrace"
+      ></empty-tortilla-reorder-item>
+    </empty-tortilla-reorder>
+    <empty-tortilla-reorder
+      id="demo-reorder-target"
+      group="demo-tickets"
+      aria-label="Ready to serve"
+    >
+      <empty-tortilla-reorder-item
+        value="2046"
+        label="Order 2046 · to go"
+      ></empty-tortilla-reorder-item>
+    </empty-tortilla-reorder>
+    <empty-tortilla-reorder disabled aria-label="Yesterday's order of service">
+      <empty-tortilla-reorder-item value="a" label="Disabled list"></empty-tortilla-reorder-item>
+      <empty-tortilla-reorder-item value="b" label="Nothing moves"></empty-tortilla-reorder-item>
+    </empty-tortilla-reorder>
+  </div>
+</section>
+<script type="module">
+  // The list a drag from the other one hovers: the component marks it so while it lasts.
+  document.getElementById('demo-reorder-target').setAttribute('data-drag-over', 'true');
+</script>

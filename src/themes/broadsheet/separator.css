@@ -1,0 +1,13 @@
+/* Between two blocks, a short rule in ink centred in the column, with room above and below
+   it, as between two items on a page. Upright in a row it stays a plain hairline, and so does
+   a separator that a menu, a menubar or a toolbar lays across itself. */
+empty-tortilla-separator:not(
+    [data-empty-tortilla-component-name='menu'] > *,
+    [data-empty-tortilla-component-name='menubar'] *,
+    [data-empty-tortilla-component-name='toolbar'] > *
+  )
+  > [data-empty-tortilla-component-name='separator']:not([data-orientation='vertical']) {
+  inline-size: min(4.5rem, 40%);
+  margin: var(--et-space-2) auto;
+  border-block-start-color: var(--et-theme-ink);
+}

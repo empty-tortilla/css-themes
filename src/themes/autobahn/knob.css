@@ -1,0 +1,55 @@
+/* A knob is a dial on an instrument panel: the thin ring and its white fill, fine ticks round
+   the outside of the ring (a tenth of the sweep apart, in the room the ring keeps round
+   itself), and for a thumb the red needle, turning with the value from the ring towards the
+   centre. The reading in the centre is in the wide cut. */
+[data-empty-tortilla-component-name='knob'] {
+  > [data-part='dial'] {
+    font-family: var(--et-font-heading);
+    font-weight: var(--et-weight-normal);
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: repeating-conic-gradient(
+        from calc(var(--_et-start) - 0.6deg),
+        var(--et-theme-tick) 0deg 1.2deg,
+        transparent 1.2deg calc(var(--_et-sweep) / 10)
+      );
+      mask-image:
+        radial-gradient(
+          farthest-side,
+          transparent calc(100% - var(--_et-inset) + 2px),
+          #000 calc(100% - var(--_et-inset) + 2.5px)
+        ),
+        conic-gradient(
+          from calc(var(--_et-start) - 1deg),
+          #000 calc(var(--_et-sweep) + 2deg),
+          transparent 0
+        );
+      mask-composite: intersect;
+      pointer-events: none;
+    }
+  }
+  [data-part='dial'] > [data-part='indicator']::before {
+    inset-block-start: max(0px, calc(var(--_et-inset) - 0.1875rem));
+    inset-inline-start: calc(50% - 1px);
+    inline-size: 2px;
+    block-size: calc(var(--_et-size) * 0.22);
+    border: 0;
+    border-radius: 0;
+    background: var(--et-theme-needle);
+    box-shadow: none;
+    rotate: 0deg;
+  }
+  [data-part='dial'][data-dragging='true'] > [data-part='indicator']::before {
+    scale: 1;
+  }
+  /* Forced colours keep the needle as a line in the text colour. */
+  @media (forced-colors: active) {
+    [data-part='dial'] > [data-part='indicator']::before {
+      background: CanvasText;
+    }
+  }
+}

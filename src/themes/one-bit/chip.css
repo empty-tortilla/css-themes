@@ -1,0 +1,12 @@
+/* The little close box of a chip is inverted under the pointer, as every button is when
+   pressed, rather than tinted grey. */
+[data-empty-tortilla-component-name='chip'] > [data-part='close-button'] {
+  &:hover:not(:disabled),
+  &:active:not(:disabled) {
+    background: currentColor;
+
+    &::before {
+      filter: invert(1);
+    }
+  }
+}

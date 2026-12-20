@@ -1,0 +1,28 @@
+/* No value yet: the whole track is a barber pole, diagonal ink and paper turning a pixel at a
+   time, as the original's was while it counted. (The shared sliding piece moves on the theme's
+   ease, a single step here, and would never be seen.) It stands still under reduced motion:
+   stripes across the whole track read as "working", not as an amount. */
+[data-empty-tortilla-component-name='progress']
+  > [data-part='track']
+  > [data-part='bar'][data-state='indeterminate'] {
+  background: linear-gradient(
+      -45deg,
+      var(--et-theme-ink) 25%,
+      var(--et-theme-paper) 0 50%,
+      var(--et-theme-ink) 0 75%,
+      var(--et-theme-paper) 0
+    )
+    0 0 / 8px 8px;
+  animation: et-theme-one-bit-pole 0.8s steps(8) infinite;
+
+  &::before {
+    content: none;
+  }
+  &:dir(rtl) {
+    animation-direction: reverse;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}

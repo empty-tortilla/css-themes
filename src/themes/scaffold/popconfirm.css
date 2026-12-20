@@ -1,0 +1,26 @@
+/* The question is a popover's header: a cap with a hairline under it, run to the
+   panel's edges (as a dialog's header is), and the words and buttons under it. */
+[data-empty-tortilla-component-name='popconfirm']
+  > empty-tortilla-popover
+  > [data-empty-tortilla-component-name='popover']
+  > [data-part='panel']
+  > [data-part='prompt']
+  > [data-part='heading'] {
+  margin: calc(var(--et-popconfirm-padding) * -1) calc(var(--et-popconfirm-padding) * -1) 0;
+  padding: var(--et-space-2) var(--et-popconfirm-padding);
+  border-block-end: var(--et-border-width) var(--et-border-style) var(--et-line);
+  border-start-start-radius: calc(var(--et-popup-radius) - var(--et-border-width));
+  border-start-end-radius: calc(var(--et-popup-radius) - var(--et-border-width));
+  background: var(--et-theme-cap);
+  font-size: var(--et-text-md);
+}
+
+[data-empty-tortilla-component-name='popconfirm']
+  > empty-tortilla-popover
+  > [data-empty-tortilla-component-name='popover']
+  > [data-part='panel']
+  > [data-part='prompt']
+  > [data-part='heading']
+  + [data-part='description'] {
+  margin-block-start: var(--et-popconfirm-padding);
+}

@@ -1,0 +1,16 @@
+/* The fill is yellow on white inside an ink border: its end is an ink line, so where the
+   value stops is drawn, not left to two pale colours to tell apart. The track does not clip:
+   the percentage over its end is drawn from it, and the bar keeps its line inside its own
+   width. */
+[data-empty-tortilla-component-name='progress'] {
+  > [data-part='track'] > [data-part='bar'][data-state='determinate'] {
+    border-inline-end: 3px solid var(--et-theme-ink);
+  }
+  > [data-part='track'][data-percent='0'] > [data-part='bar'],
+  > [data-part='track'][data-percent='100'] > [data-part='bar'] {
+    border-inline-end-width: 0;
+  }
+  > [data-part='track'] > [data-part='bar'][data-state='indeterminate']::before {
+    border-inline: 3px solid var(--et-theme-ink);
+  }
+}

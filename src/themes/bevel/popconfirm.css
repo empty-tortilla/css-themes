@@ -1,0 +1,21 @@
+/* The question is a small message box: its heading is the title bar, navy across the top
+   inside the edge, as a dialog's is (dialog.css), and the description is the box's text. */
+[data-empty-tortilla-component-name='popconfirm']
+  > empty-tortilla-popover
+  > [data-empty-tortilla-component-name='popover']
+  > [data-part='panel']
+  > [data-part='prompt'] {
+  > [data-part='heading'] {
+    /* Out to the panel's edge, less the edge itself and a pixel of face. */
+    margin: calc(3px - var(--et-popconfirm-padding, var(--et-space-4)))
+      calc(3px - var(--et-popconfirm-padding, var(--et-space-4))) var(--et-space-3);
+    padding: 0.1875rem 0.25rem;
+    background: var(--et-theme-title);
+    color: var(--et-theme-on-select);
+    font-size: var(--et-text-sm);
+    font-weight: var(--et-weight-bold);
+  }
+  > [data-part='description'] {
+    margin-block-start: 0;
+  }
+}

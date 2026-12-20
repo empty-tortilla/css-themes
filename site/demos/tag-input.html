@@ -1,0 +1,60 @@
+<section class="demo-section">
+  <h2 class="demo-title">Default</h2>
+  <div class="demo-grid">
+    <empty-tortilla-tag-input
+      label="Allergens on this ticket"
+      value="peanuts,soy"
+      placeholder="Add an allergen"
+      helper-text="Enter or a comma adds one. Backspace takes the last one back."
+    ></empty-tortilla-tag-input>
+    <empty-tortilla-tag-input
+      label="Specials board"
+      placeholder="Type a dish, then Enter"
+    ></empty-tortilla-tag-input>
+    <empty-tortilla-tag-input
+      label="Toppings (double-click to rename)"
+      value="onion,cilantro,grilled pineapple,salsa macha,radish,lime"
+      editable
+    ></empty-tortilla-tag-input>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">States</h2>
+  <div class="demo-grid">
+    <empty-tortilla-tag-input
+      label="Send the invoice to"
+      value="lupe@example.com,not-an-address"
+      required
+      invalid
+      error-text="not-an-address is not an email address."
+    ></empty-tortilla-tag-input>
+    <empty-tortilla-tag-input
+      label="Read-only"
+      value="corn,flour,blue corn"
+      readonly
+    ></empty-tortilla-tag-input>
+    <empty-tortilla-tag-input
+      label="Disabled"
+      value="pickup,delivery"
+      disabled
+    ></empty-tortilla-tag-input>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Sizes</h2>
+  <div class="demo-grid">
+    <empty-tortilla-tag-input
+      data-size="sm"
+      label="Small"
+      value="verde,roja"
+    ></empty-tortilla-tag-input>
+    <empty-tortilla-tag-input label="Medium" value="verde,roja"></empty-tortilla-tag-input>
+    <empty-tortilla-tag-input
+      data-size="lg"
+      label="Large"
+      value="verde,roja"
+    ></empty-tortilla-tag-input>
+  </div>
+</section>

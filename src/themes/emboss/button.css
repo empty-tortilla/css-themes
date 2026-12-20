@@ -1,0 +1,16 @@
+/* A ghost button lies flat in the grey until the pointer finds it: then it rises a little,
+   and pressed it sinks like the others. A disabled button cannot be pressed, so it does not
+   stand up at all: it is flat, with a faint line where its edge would be. */
+empty-tortilla-button {
+  &[data-variant='ghost'] > [data-empty-tortilla-component-name='button'] {
+    --_et-hover-shadow: var(--et-theme-raised-sm);
+    --_et-active-bg: var(--et-theme-face);
+    --_et-active-shadow: var(--et-theme-pressed);
+  }
+}
+
+[data-empty-tortilla-component-name='button'] {
+  &[data-state='disabled'] {
+    box-shadow: inset 0 0 0 1px var(--et-line);
+  }
+}

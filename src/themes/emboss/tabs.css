@@ -1,0 +1,9 @@
+/* The bar of tabs stands out of the grey; the selected tab is pressed into it. */
+[data-empty-tortilla-component-name='tabs'] {
+  > [data-part='list'] {
+    box-shadow: var(--et-theme-raised);
+  }
+  > [data-part='list'] [data-part='tab'][data-state='selected'] {
+    font-weight: var(--et-weight-bold);
+  }
+}

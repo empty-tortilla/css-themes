@@ -1,0 +1,187 @@
+<section class="demo-section demo-room tall">
+  <h2 class="demo-title">Open: one column per level</h2>
+  <div class="demo-row start">
+    <empty-tortilla-cascader
+      class="demo-narrow"
+      label="Deliver from"
+      placeholder="Pick a kitchen"
+      value="cdmx,centro,regina"
+      default-open
+    >
+      <empty-tortilla-cascader-option value="cdmx" label="Ciudad de México">
+        <empty-tortilla-cascader-option value="centro" label="Centro Histórico">
+          <empty-tortilla-cascader-option
+            value="regina"
+            label="Calle Regina"
+          ></empty-tortilla-cascader-option>
+          <empty-tortilla-cascader-option
+            value="madero"
+            label="Avenida Madero"
+          ></empty-tortilla-cascader-option>
+          <empty-tortilla-cascader-option
+            value="tacuba"
+            label="Calle de Tacuba"
+            disabled
+          ></empty-tortilla-cascader-option>
+        </empty-tortilla-cascader-option>
+        <empty-tortilla-cascader-option value="roma" label="Roma Norte">
+          <empty-tortilla-cascader-option
+            value="orizaba"
+            label="Calle Orizaba"
+          ></empty-tortilla-cascader-option>
+          <empty-tortilla-cascader-option
+            value="alvaro"
+            label="Álvaro Obregón"
+          ></empty-tortilla-cascader-option>
+        </empty-tortilla-cascader-option>
+        <empty-tortilla-cascader-option
+          value="coyoacan"
+          label="Coyoacán"
+        ></empty-tortilla-cascader-option>
+      </empty-tortilla-cascader-option>
+      <empty-tortilla-cascader-option value="jalisco" label="Jalisco">
+        <empty-tortilla-cascader-option value="gdl" label="Guadalajara">
+          <empty-tortilla-cascader-option
+            value="chapultepec"
+            label="Avenida Chapultepec"
+          ></empty-tortilla-cascader-option>
+        </empty-tortilla-cascader-option>
+        <empty-tortilla-cascader-option
+          value="tlaquepaque"
+          label="Tlaquepaque"
+        ></empty-tortilla-cascader-option>
+      </empty-tortilla-cascader-option>
+      <empty-tortilla-cascader-option value="oaxaca" label="Oaxaca">
+        <empty-tortilla-cascader-option
+          value="oaxaca-centro"
+          label="Oaxaca de Juárez"
+        ></empty-tortilla-cascader-option>
+      </empty-tortilla-cascader-option>
+      <empty-tortilla-cascader-option
+        value="yucatan"
+        label="Yucatán"
+        disabled
+      ></empty-tortilla-cascader-option>
+    </empty-tortilla-cascader>
+  </div>
+</section>
+
+<section class="demo-section demo-room tall">
+  <h2 class="demo-title">Vertical: the levels as a tree</h2>
+  <div class="demo-row start">
+    <empty-tortilla-cascader
+      class="demo-narrow"
+      label="Menu section"
+      orientation="vertical"
+      value="tacos,pastor"
+      default-open
+    >
+      <empty-tortilla-cascader-option value="tacos" label="Tacos">
+        <empty-tortilla-cascader-option
+          value="pastor"
+          label="Al pastor"
+        ></empty-tortilla-cascader-option>
+        <empty-tortilla-cascader-option
+          value="carnitas"
+          label="Carnitas"
+        ></empty-tortilla-cascader-option>
+        <empty-tortilla-cascader-option
+          value="barbacoa"
+          label="Barbacoa"
+          disabled
+        ></empty-tortilla-cascader-option>
+      </empty-tortilla-cascader-option>
+      <empty-tortilla-cascader-option value="antojitos" label="Antojitos">
+        <empty-tortilla-cascader-option
+          value="sopes"
+          label="Sopes"
+        ></empty-tortilla-cascader-option>
+        <empty-tortilla-cascader-option
+          value="tlacoyos"
+          label="Tlacoyos"
+        ></empty-tortilla-cascader-option>
+      </empty-tortilla-cascader-option>
+      <empty-tortilla-cascader-option
+        value="aguas"
+        label="Aguas frescas"
+      ></empty-tortilla-cascader-option>
+    </empty-tortilla-cascader>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">States</h2>
+  <div class="demo-grid">
+    <empty-tortilla-cascader
+      label="Nothing picked"
+      placeholder="Pick a kitchen"
+      helper-text="State, then neighbourhood, then street."
+    >
+      <empty-tortilla-cascader-option value="cdmx" label="Ciudad de México">
+        <empty-tortilla-cascader-option
+          value="centro"
+          label="Centro Histórico"
+        ></empty-tortilla-cascader-option>
+      </empty-tortilla-cascader-option>
+    </empty-tortilla-cascader>
+    <empty-tortilla-cascader
+      label="Invalid"
+      value="cdmx,centro"
+      invalid
+      error-text="That kitchen is closed on Mondays."
+    >
+      <empty-tortilla-cascader-option value="cdmx" label="Ciudad de México">
+        <empty-tortilla-cascader-option
+          value="centro"
+          label="Centro Histórico"
+        ></empty-tortilla-cascader-option>
+      </empty-tortilla-cascader-option>
+    </empty-tortilla-cascader>
+    <empty-tortilla-cascader label="Read-only" value="cdmx,centro" readonly>
+      <empty-tortilla-cascader-option value="cdmx" label="Ciudad de México">
+        <empty-tortilla-cascader-option
+          value="centro"
+          label="Centro Histórico"
+        ></empty-tortilla-cascader-option>
+      </empty-tortilla-cascader-option>
+    </empty-tortilla-cascader>
+    <empty-tortilla-cascader label="Disabled" value="cdmx,centro" disabled>
+      <empty-tortilla-cascader-option value="cdmx" label="Ciudad de México">
+        <empty-tortilla-cascader-option
+          value="centro"
+          label="Centro Histórico"
+        ></empty-tortilla-cascader-option>
+      </empty-tortilla-cascader-option>
+    </empty-tortilla-cascader>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Sizes</h2>
+  <div class="demo-grid">
+    <empty-tortilla-cascader data-size="sm" label="Small" value="cdmx,centro">
+      <empty-tortilla-cascader-option value="cdmx" label="Ciudad de México">
+        <empty-tortilla-cascader-option
+          value="centro"
+          label="Centro Histórico"
+        ></empty-tortilla-cascader-option>
+      </empty-tortilla-cascader-option>
+    </empty-tortilla-cascader>
+    <empty-tortilla-cascader label="Medium" value="cdmx,centro">
+      <empty-tortilla-cascader-option value="cdmx" label="Ciudad de México">
+        <empty-tortilla-cascader-option
+          value="centro"
+          label="Centro Histórico"
+        ></empty-tortilla-cascader-option>
+      </empty-tortilla-cascader-option>
+    </empty-tortilla-cascader>
+    <empty-tortilla-cascader data-size="lg" label="Large" value="cdmx,centro">
+      <empty-tortilla-cascader-option value="cdmx" label="Ciudad de México">
+        <empty-tortilla-cascader-option
+          value="centro"
+          label="Centro Histórico"
+        ></empty-tortilla-cascader-option>
+      </empty-tortilla-cascader-option>
+    </empty-tortilla-cascader>
+  </div>
+</section>

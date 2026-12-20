@@ -1,0 +1,15 @@
+/* An alert dialog's header is placed by alert-dialog.css itself (for its tone's disc and
+   mark): here it is the window's tab like any dialog's, standing on the frame (dialog.css),
+   and it is the tab that the mark is placed in. */
+[data-empty-tortilla-component-name='alert-dialog'][data-tone]
+  > empty-tortilla-dialog
+  > [data-empty-tortilla-component-name='dialog']
+  > [data-part='overlay']
+  > [data-part='panel']:not([data-side])
+  > empty-tortilla-focus-trap
+  > [data-empty-tortilla-component-name='focus-trap']
+  > [data-part='header'] {
+  position: absolute;
+  /* The disc is as tall as the tab's title line, not as the larger title it was sized by. */
+  --_et-line: calc(var(--et-text-sm) * var(--et-leading-tight));
+}

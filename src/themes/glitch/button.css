@@ -1,0 +1,53 @@
+/* A button is a plate with its bottom corner cut off. The plate and its edge are two
+   gradients inside a transparent border: the edge colour fills the whole box but the corner,
+   the face fills the padding box but a slightly larger corner, and what is left between them
+   is a one-pixel line that follows the cut. Nothing is clipped, so the focus ring is whole.
+
+   Pointed at, the label glitches once: a red and a cyan copy, two jumps, and it settles. */
+[data-empty-tortilla-component-name='button'] {
+  /* The cut grows with the button. */
+  --_et-cut: calc(var(--_et-height) * 0.22);
+  --_et-face: var(--_et-bg);
+  --_et-edge: var(--_et-border-color);
+  --_et-plate:
+    linear-gradient(315deg, transparent calc(var(--_et-cut) * 0.7071 - 0.4px), var(--_et-face) 0)
+      padding-box,
+    linear-gradient(315deg, transparent calc(var(--_et-cut) * 0.7071), var(--_et-edge) 0) border-box;
+
+  position: relative;
+  border-color: transparent;
+  background: var(--_et-plate);
+
+  &[data-state='default']:hover {
+    --_et-face: var(--_et-hover-bg);
+    --_et-edge: var(--_et-hover-border-color);
+
+    border-color: transparent;
+    background: var(--_et-plate);
+
+    > [data-part='label'] {
+      animation: et-theme-glitch var(--et-duration-slow) steps(1, end);
+    }
+  }
+  &[data-state='default']:active {
+    --_et-face: var(--_et-active-bg);
+
+    background: var(--_et-plate);
+  }
+
+  /* Focus: the outline, and a targeting box's heavy corners over its corners. */
+  &:focus-visible::after {
+    content: '';
+    position: absolute;
+    inset: calc((var(--et-ring-offset) + var(--et-ring-width)) * -1);
+    background: var(--et-theme-brackets);
+    color: var(--et-ring);
+    pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &[data-state='default']:hover > [data-part='label'] {
+      animation: none;
+    }
+  }
+}

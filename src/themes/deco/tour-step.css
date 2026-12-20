@@ -1,0 +1,9 @@
+/* A tour's step is titled as a dialog is: centred, in spaced capitals, a size down. */
+[data-empty-tortilla-component-name='tour-step'] {
+  --et-title-font-size: var(--et-text-lg);
+
+  > [data-part='title'],
+  > [data-part='description'] {
+    text-align: center;
+  }
+}

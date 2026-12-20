@@ -1,0 +1,51 @@
+/* Tabs are signs: mono capitals on one hairline. The selected one's line is a crisp pixel of
+   the accent with a soft glow of it rising off the line (the list scrolls and clips what
+   leaves it, so the light goes up, into the tab). */
+[data-empty-tortilla-component-name='tabs'] {
+  > [data-part='list'] [data-part='tab'] {
+    font-family: var(--et-font-mono);
+    font-size: max(0.625rem, calc(var(--et-control-font-size) - 0.125rem));
+  }
+  > [data-part='list']
+    [data-empty-tortilla-component-name='overflow-list']
+    [data-part='more']
+    > empty-tortilla-popover
+    > [data-empty-tortilla-component-name='popover']
+    > [data-part='trigger']
+    > [data-part='trigger-button'] {
+    font-family: var(--et-font-mono);
+    font-size: max(0.625rem, calc(var(--et-control-font-size) - 0.125rem));
+
+    &[data-selected='true']::before {
+      box-shadow:
+        0 0 5px 1px var(--et-theme-glow),
+        0 -4px 14px 2px var(--et-theme-glow);
+    }
+  }
+
+  > [data-part='list'] > [data-part='indicator'],
+  > [data-part='list'] [data-part='tab'][data-state='selected']::after {
+    box-shadow:
+      0 0 5px 1px var(--et-theme-glow),
+      0 -4px 14px 2px var(--et-theme-glow);
+  }
+  /* Down the side, the light spills both ways from the line. */
+  > [data-part='list'][aria-orientation='vertical'] > [data-part='indicator'],
+  > [data-part='list'][aria-orientation='vertical']
+    [data-part='tab'][data-state='selected']::after {
+    box-shadow:
+      0 0 5px 1px var(--et-theme-glow),
+      0 0 14px 2px var(--et-theme-glow);
+  }
+
+  /* Forced colours drop the line (a fill) and the glow: the selected tab keeps an edge. */
+  @media (forced-colors: active) {
+    > [data-part='list']:not([aria-orientation='vertical'])
+      [data-part='tab'][data-state='selected'] {
+      border-block-end: 2px solid Highlight;
+    }
+    > [data-part='list'][aria-orientation='vertical'] [data-part='tab'][data-state='selected'] {
+      border-inline-start: 2px solid Highlight;
+    }
+  }
+}

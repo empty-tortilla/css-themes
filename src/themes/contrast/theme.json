@@ -1,0 +1,12 @@
+{
+  "name": "Contrast",
+  "summary": "Black and white at full strength, yellow for action and focus, cyan links. Big type, thick edges, a ring you cannot miss, nothing said by colour alone.",
+  "inspiredBy": "The high-contrast colour schemes of operating systems, and WCAG AAA",
+  "group": "Movements",
+  "tags": ["accessible", "high contrast", "large", "bold"],
+  "fonts": [
+    "https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400..800;1,400..800&family=Atkinson+Hyperlegible+Mono:wght@400..700&display=swap"
+  ],
+  "fontNote": "Atkinson Hyperlegible Next and Atkinson Hyperlegible Mono, both under the SIL Open Font License; the system's sans-serif after them.",
+  "order": 417
+}

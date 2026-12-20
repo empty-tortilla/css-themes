@@ -1,0 +1,7 @@
+/* Combobox option: one option of a combobox, written as a tag. It only carries data (`value`,
+   `label`, `disabled`, `group`): the combobox reads it and draws the row itself, through its
+   listbox, so the row's look is in `listbox.css` and `combobox.css`. The span the tag renders
+   is hidden by the component (inline); the tag takes no room either. */
+empty-tortilla-combobox-option {
+  display: none;
+}

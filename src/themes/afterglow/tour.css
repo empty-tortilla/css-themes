@@ -1,0 +1,11 @@
+/* A step of a tour is a small window: the sunset along the top of its card. */
+[data-empty-tortilla-component-name='tour']
+  > empty-tortilla-popover
+  > [data-empty-tortilla-component-name='popover']
+  > [data-part='panel']
+  > div
+  > [data-part='step-panel'] {
+  background-image: var(--et-theme-sunset);
+  background-repeat: no-repeat;
+  background-size: 100% 3px;
+}

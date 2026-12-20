@@ -1,0 +1,361 @@
+/* Dispatch: black is the brand. Everything that is chosen, pressed, on or filled is black
+   (white in the dark scheme), and colour appears only where a tone has something to say.
+   Controls are big, square-shouldered and grey: forty-eight pixels tall, eight-pixel corners,
+   a grey fill for what you type in and for the plain button, no borders until something has
+   the focus. Type is a tight grotesque at sixteen pixels, heavy in titles. What the keyboard
+   reaches wears a blue ring, the one blue that is not a tone.
+
+   The dark scheme is a black page with two greys stacked on it (#131417, #1e1f22), and the
+   black of the light scheme turned to white. */
+:where(:root, [data-et-scope]) {
+  /* ── Helpers ────────────────────────────────────────────────────────────────────────── */
+  /* A button held down, one step past its hover. */
+  --et-theme-press: light-dark(#cacbce, #535457);
+  /* What floats over the page with the colours turned round: tooltips and toasts. */
+  --et-theme-inverse: light-dark(#000000, #323336);
+  --et-theme-on-inverse: #ffffff;
+  --et-theme-inverse-muted: light-dark(#cacbce, #d5d6d9);
+  /* The rail the tab bar stands on, as thick as its bar. */
+  --et-theme-rail: 0.3125rem;
+
+  /* ── Colour ─────────────────────────────────────────────────────────────────────────── */
+  --et-bg: light-dark(#ffffff, #000000);
+  --et-surface: light-dark(#ffffff, #131417);
+  --et-subtle: light-dark(#f5f6f9, #1e1f22);
+  --et-muted: light-dark(#edeef1, #28292c);
+  --et-emphasis: light-dark(#e1e2e5, #323336);
+
+  --et-fg: light-dark(#000000, #ffffff);
+  --et-fg-muted: light-dark(#535457, #cacbce);
+  --et-fg-subtle: light-dark(#656669, #aeafb2);
+  --et-fg-disabled: light-dark(#aeafb2, #6a6b6e);
+  --et-fg-hover: light-dark(#323336, #e1e2e5);
+
+  --et-line: light-dark(#e1e2e5, #323336);
+  --et-line-strong: light-dark(#747578, #898a8d);
+
+  --et-accent: light-dark(#000000, #ffffff);
+  --et-accent-hover: light-dark(#323336, #e1e2e5);
+  --et-on-accent: light-dark(#ffffff, #000000);
+  --et-accent-fg: light-dark(#000000, #ffffff);
+  --et-accent-soft: light-dark(#edeef1, #28292c);
+  /* The one blue that is not a tone: where the keyboard is. */
+  --et-ring: light-dark(#5766f2, #788bf5);
+
+  --et-danger: light-dark(#c34b04, #e56125);
+  --et-danger-hover: light-dark(#953702, #ee9c7e);
+  --et-on-danger: light-dark(#ffffff, #000000);
+  --et-danger-fg: light-dark(#953702, #ee9c7e);
+  --et-danger-soft: light-dark(#ffefec, #3b180b);
+
+  --et-success: light-dark(#0d8663, #11bf8a);
+  --et-success-hover: light-dark(#006f4f, #1cd1a3);
+  --et-on-success: light-dark(#ffffff, #000000);
+  --et-success-fg: light-dark(#006f4f, #50d2af);
+  --et-success-soft: light-dark(#e2f3ee, #0c2921);
+
+  --et-warning: light-dark(#b09029, #eec73e);
+  --et-warning-hover: light-dark(#8d7408, #f1d77a);
+  --et-on-warning: #000000;
+  --et-warning-fg: light-dark(#5f501b, #eec73e);
+  --et-warning-soft: light-dark(#f9f4d8, #38300e);
+
+  --et-info: light-dark(#5766f2, #788bf5);
+  --et-info-hover: light-dark(#414eb8, #9dacf7);
+  --et-on-info: light-dark(#ffffff, #000000);
+  --et-info-fg: light-dark(#414eb8, #afbbf9);
+  --et-info-soft: light-dark(#f2f2ff, #1d2241);
+
+  --et-highlight: light-dark(#f3e7a8, #544811);
+
+  --et-cat-1: light-dark(#5766f2, #788bf5);
+  --et-cat-2: light-dark(#0d8663, #11bf8a);
+  --et-cat-3: light-dark(#c34b04, #e56125);
+  --et-cat-4: light-dark(#b09029, #eec73e);
+  --et-cat-5: light-dark(#8450b7, #b285e2);
+  --et-cat-6: light-dark(#b66104, #f0a14a);
+  --et-cat-7: light-dark(#1c7a91, #43c3dc);
+  --et-cat-8: light-dark(#535457, #aeafb2);
+
+  --et-overlay: light-dark(rgb(0 0 0 / 0.5), rgb(0 0 0 / 0.72));
+
+  /* ── Elevation: only what floats has a shadow, soft and straight down. ──────────────── */
+  --et-shadow-color: light-dark(rgb(0 0 0 / 0.16), rgb(0 0 0 / 0.64));
+  --et-shadow-sm: 0 1px 4px var(--et-shadow-color);
+  --et-shadow: 0 4px 16px var(--et-shadow-color);
+  --et-shadow-up: 0 -4px 16px var(--et-shadow-color);
+  --et-shadow-lg: 0 8px 24px var(--et-shadow-color);
+
+  /* ── Shape ──────────────────────────────────────────────────────────────────────────── */
+  --et-radius-sm: 0.25rem;
+  --et-radius: 0.5rem;
+  --et-radius-lg: 0.75rem;
+  --et-radius-xl: 1rem;
+
+  /* ── Type: a tight grotesque, sixteen pixels, heavy in titles. ──────────────────────── */
+  --et-font: Inter, system-ui, sans-serif;
+  --et-font-heading: Inter, system-ui, sans-serif;
+  --et-font-mono: ui-monospace, monospace;
+  --et-text-xs: 0.8125rem;
+  --et-text-sm: 0.875rem;
+  --et-text-md: 1rem;
+  --et-text-lg: 1.125rem;
+  --et-text-xl: 1.25rem;
+  --et-text-2xl: 1.5rem;
+  --et-text-3xl: 2rem;
+  --et-text-4xl: 2.75rem;
+  --et-font-size: var(--et-text-md);
+  --et-leading: 1.5;
+  --et-leading-tight: 1.25;
+  --et-weight-bold: 700;
+  --et-heading-weight: 700;
+  --et-heading-tracking: -0.02em;
+
+  /* ── Motion: quick, eased out, never a bounce. ──────────────────────────────────────── */
+  --et-duration-fast: 100ms;
+  --et-duration: 200ms;
+  --et-duration-slow: 300ms;
+  --et-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --et-ease-out: cubic-bezier(0.2, 0.8, 0.4, 1);
+  --et-ease-spring: cubic-bezier(0.2, 0.8, 0.4, 1);
+
+  /* ── Focus: three pixels of blue against the edge. ──────────────────────────────────── */
+  --et-ring-width: 3px;
+  --et-ring-offset: 0px;
+
+  --et-disabled-opacity: 0.4;
+
+  /* ── Controls: big enough for a thumb. ──────────────────────────────────────────────── */
+  --et-control-height-sm: 2.25rem;
+  --et-control-height: 3rem;
+  --et-control-height-lg: 3.5rem;
+  --et-control-padding-sm: 0.75rem;
+  --et-control-padding: 1rem;
+  --et-control-padding-lg: 1.25rem;
+  --et-control-gap: 0.5rem;
+
+  /* The plain button is grey; primary is black; ghost is text until the pointer is on it;
+     soft is the outlined one. No button has an edge of its own but that one: the border is
+     kept, transparent, for forced colours. */
+  --et-button-bg: var(--et-muted);
+  --et-button-border-width: 2px;
+  --et-button-border-color: transparent;
+  --et-button-hover-bg: var(--et-emphasis);
+  --et-button-active-bg: var(--et-theme-press);
+  --et-button-primary-hover-bg: var(--et-accent-hover);
+  --et-button-primary-active-bg: light-dark(#535457, #cacbce);
+  --et-button-danger-hover-bg: var(--et-danger-hover);
+  --et-button-soft-bg: transparent;
+  --et-button-soft-fg: var(--et-fg);
+  --et-button-soft-border-color: var(--et-line);
+  --et-button-soft-hover-bg: var(--et-subtle);
+  --et-button-ghost-hover-bg: var(--et-muted);
+
+  /* Icon buttons are round. */
+  --et-icon-button-size: 2.25rem;
+  --et-icon-button-fg: var(--et-fg);
+  --et-icon-button-radius: var(--et-radius-full);
+  --et-icon-button-hover-bg: var(--et-muted);
+  --et-icon-button-active-bg: var(--et-emphasis);
+
+  /* A pressed toggle is black, as a chosen thing is. */
+  --et-toggle-on-bg: var(--et-accent);
+  --et-toggle-on-fg: var(--et-on-accent);
+  --et-toggle-on-border-color: transparent;
+  --et-toggle-on-hover-bg: var(--et-accent-hover);
+
+  /* A field is a grey box with a two-pixel edge that is not there until the field has the
+     focus; then it is black, and that is the whole of the focus. The black is an outline laid
+     over the border, so a field marked invalid (red) shows the focus as plainly, and forced
+     colours keep it. */
+  --et-field-bg: var(--et-muted);
+  --et-field-border-width: 2px;
+  --et-field-border-color: transparent;
+  --et-field-placeholder: light-dark(#656669, #aeafb2);
+  --et-field-hover-bg: var(--et-emphasis);
+  --et-field-hover-border-color: transparent;
+  --et-field-focus-bg: light-dark(#ffffff, #000000);
+  --et-field-focus-border-color: var(--et-accent);
+  --et-field-focus-outline: 2px solid var(--et-accent);
+  --et-field-focus-outline-offset: -2px;
+  /* Read-only is not filled: the grey only as a frame, the page inside it. */
+  --et-field-readonly-bg:
+    linear-gradient(var(--et-surface), var(--et-surface)) padding-box,
+    linear-gradient(var(--et-line), var(--et-line)) border-box;
+  --et-field-adornment-fg: var(--et-fg-muted);
+  --et-file-upload-border-width: 2px;
+
+  --et-label-font-size: var(--et-text-md);
+  --et-label-gap: 0.5rem;
+  --et-helper-fg: var(--et-fg-muted);
+  --et-helper-font-size: var(--et-text-sm);
+
+  /* Checkbox: twenty pixels in a three-pixel frame, black and ticked when on. A radio when
+     on is a black disc with a white middle. */
+  --et-check-size: 1.25rem;
+  --et-check-border-width: 3px;
+  --et-check-hover-border-color: var(--et-fg);
+  --et-check-mark-scale: 0.7;
+  --et-radio-dot-size: 0.5rem;
+
+  /* The toggle: a thin track and a big round thumb that hangs over both its edges. Off, the
+     thumb is white on grey; on, all of it is black. */
+  --et-switch-width: 2.75rem;
+  --et-switch-height: 1rem;
+  --et-switch-padding: -0.25rem;
+  --et-switch-bg: var(--et-line-strong);
+  --et-switch-thumb-bg: light-dark(#ffffff, #cacbce);
+  --et-switch-thumb-checked-bg: var(--et-accent);
+  --et-switch-thumb-shadow: 0 0 0 1px rgb(0 0 0 / 0.08), 0 2px 6px rgb(0 0 0 / 0.32);
+  --et-switch-gap: var(--et-space-3);
+
+  /* Tracks are a four-pixel line; the slider's thumb a white rounded square. */
+  --et-track-size: 0.25rem;
+  --et-track-bg: var(--et-line);
+  --et-thumb-size: 1.5rem;
+  --et-thumb-bg: #ffffff;
+  --et-thumb-border: 0 solid transparent;
+  --et-thumb-radius: var(--et-radius-sm);
+  --et-thumb-shadow: 0 0 0 1px rgb(0 0 0 / 0.1), 0 1px 4px rgb(0 0 0 / 0.28);
+  --et-slider-thumb-hover-shadow:
+    var(--et-thumb-shadow), 0 0 0 0.375rem color-mix(in srgb, var(--et-fg) 10%, transparent);
+  --et-slider-thumb-active-scale: 1;
+
+  /* A card is white in a two-pixel grey frame, open inside: no rules between its parts. */
+  --et-card-border: 2px solid var(--et-line);
+  --et-card-shadow: none;
+  --et-card-padding: 1.25rem;
+  --et-card-divider: 0 solid transparent;
+
+  /* What floats has no edge, only the shadow. */
+  --et-popup-bg: light-dark(#ffffff, #1e1f22);
+  --et-popup-border: 0 solid transparent;
+  --et-popup-radius: var(--et-radius-lg);
+  --et-popup-padding: 0.5rem;
+  --et-item-height: 2.5rem;
+  --et-item-padding: 0.75rem;
+  --et-item-gap: 0.75rem;
+  --et-item-radius: var(--et-radius-sm);
+  --et-item-hover-bg: var(--et-muted);
+  --et-item-active-bg: var(--et-muted);
+  --et-item-selected-fg: var(--et-fg);
+  --et-item-selected-font-weight: var(--et-weight-bold);
+  --et-item-check-size: 0.875rem;
+  --et-select-listbox-selected-bg: var(--et-muted);
+  --et-select-listbox-selected-fg: var(--et-fg);
+
+  /* A modal: twelve-pixel corners, room all round, and a title as big as a heading. */
+  --et-modal-bg: light-dark(#ffffff, #1e1f22);
+  --et-modal-border: 0 solid transparent;
+  --et-modal-radius: var(--et-radius-lg);
+  --et-modal-padding: 2rem;
+  --et-modal-width: 31.25rem;
+  --et-dialog-alert-width: 28rem;
+
+  --et-title-font-size: var(--et-text-xl);
+  --et-description-font-size: var(--et-text-md);
+
+  --et-tooltip-bg: var(--et-theme-inverse);
+  --et-tooltip-fg: var(--et-theme-on-inverse);
+  --et-tooltip-padding: 0.5rem 0.75rem;
+  --et-tooltip-font-size: var(--et-text-sm);
+  --et-tooltip-shadow: var(--et-shadow-sm);
+
+  /* Tags: twenty-four pixels, a rounded rectangle, a grey or a tone's tint. */
+  --et-badge-height: 1.5rem;
+  --et-badge-radius: 0.375rem;
+  --et-badge-padding: 0 0.5rem;
+  --et-badge-font-size: var(--et-text-sm);
+  /* A chip is white in a hairline: it stands out of a grey field as well as off the page. */
+  --et-chip-height: 2rem;
+  --et-chip-bg: var(--et-surface);
+  --et-chip-border: 1px solid var(--et-line);
+  --et-chip-radius: var(--et-radius);
+  --et-chip-font-size: var(--et-text-sm);
+
+  /* Tabs: a five-pixel black bar on a grey rail as thick (tabs.css lays the rail). */
+  --et-tabs-gap: 0px;
+  --et-tabs-list-border-width: 0px;
+  --et-tabs-list-border-color: var(--et-line);
+  --et-tab-padding: 1rem;
+  --et-tab-radius: 0px;
+  --et-tab-fg: var(--et-fg-muted);
+  --et-tab-indicator-size: var(--et-theme-rail);
+  --et-tab-indicator-bg: var(--et-accent);
+
+  /* Tables: a bold header on white, a grey line under every row. */
+  --et-table-radius: var(--et-radius-lg);
+  --et-table-cell-padding: 0.875rem 1rem;
+  --et-table-header-bg: var(--et-surface);
+  --et-table-header-fg: var(--et-fg);
+  --et-table-header-font-size: var(--et-text-sm);
+  --et-table-header-font-weight: var(--et-weight-bold);
+  --et-table-row-hover-bg: var(--et-subtle);
+  --et-table-row-selected-bg: var(--et-muted);
+
+  /* Days are round; the chosen one a black disc, a range a grey band. */
+  --et-day-size: 2.5rem;
+  --et-day-radius: var(--et-radius-full);
+  --et-day-today-fg: var(--et-fg);
+  --et-day-today-border-color: var(--et-fg);
+  --et-day-range-bg: var(--et-muted);
+
+  /* A link is black and underlined, greyer under the pointer. */
+  --et-link-fg: var(--et-fg);
+  --et-link-hover-fg: var(--et-fg-muted);
+  --et-link-underline-offset: 0.2em;
+  --et-link-font-weight: var(--et-weight-medium);
+
+  --et-avatar-bg: var(--et-accent);
+  --et-avatar-fg: var(--et-on-accent);
+
+  --et-kbd-bg: var(--et-muted);
+  --et-kbd-fg: var(--et-fg);
+  --et-kbd-border: 0 solid transparent;
+  --et-kbd-shadow: inset 0 -2px 0 var(--et-line);
+
+  --et-code-bg: var(--et-subtle);
+  --et-code-border: 0 solid transparent;
+  --et-code-radius: var(--et-radius);
+
+  --et-spinner-size: 1.5rem;
+  --et-spinner-color: var(--et-fg);
+  --et-spinner-thickness: 3px;
+
+  /* A banner: the tone's tint, no edge. */
+  --et-alert-border-width: 0px;
+  --et-alert-radius: var(--et-radius-lg);
+  --et-alert-padding: var(--et-space-4);
+  --et-alert-tint: 1;
+  --et-toast-shadow: var(--et-shadow-lg);
+
+  --et-rating-color: var(--et-fg);
+  --et-rating-empty-color: light-dark(#cacbce, #535457);
+
+  --et-scrollbar-thumb: light-dark(#aeafb2, #535457);
+}
+
+/* Forced colours drop the fills that draw buttons, fields and what floats: give them edges. */
+@media (forced-colors: active) {
+  :root,
+  [data-et-scope] {
+    --et-button-border-color: ButtonText;
+    --et-field-border-color: CanvasText;
+    --et-popup-border: 1px solid CanvasText;
+    --et-modal-border: 1px solid CanvasText;
+    --et-alert-border-width: 1px;
+    --et-thumb-border: 1px solid ButtonText;
+    --et-tooltip-border: 1px solid CanvasText;
+    --et-kbd-border: 1px solid CanvasText;
+  }
+}
+
+:where(
+  [data-et-page],
+  [data-et-page] *,
+  [data-empty-tortilla-component-name],
+  [data-empty-tortilla-component-name] *
+)::selection {
+  background: var(--et-accent);
+  color: var(--et-on-accent);
+}

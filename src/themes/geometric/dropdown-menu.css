@@ -1,0 +1,20 @@
+/* The built-in trigger's chevron is a triangle pointing down, not two borders turned. */
+[data-empty-tortilla-component-name='dropdown-menu'] {
+  > empty-tortilla-popover > [data-empty-tortilla-component-name='popover'] {
+    > [data-part='trigger'] > [data-part='trigger-button']::after {
+      inline-size: 0.625rem;
+      block-size: 0.5rem;
+      margin-block-start: 0;
+      border: 0;
+      background: currentColor;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      rotate: 0deg;
+
+      /* Forced colours would paint the block in the page's colour, and the triangle with it. */
+      @media (forced-colors: active) {
+        forced-color-adjust: none;
+        background: ButtonText;
+      }
+    }
+  }
+}

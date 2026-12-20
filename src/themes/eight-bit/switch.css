@@ -1,0 +1,16 @@
+/* The slot is framed and the block in it is one colour, square, with a pixel of shade; it
+   jumps from end to end in steps. Its own label is running text, as a checkbox's is. */
+[data-empty-tortilla-component-name='switch'] {
+  --et-label-font-size: var(--et-text-sm);
+  --et-label-transform: none;
+
+  > empty-tortilla-label > [data-empty-tortilla-component-name='label'] {
+    font-family: var(--et-font);
+  }
+  > [data-part='track'] {
+    margin-inline: 4px;
+  }
+  [data-part='thumb'] {
+    box-shadow: inset -2px -2px 0 0 rgb(0 0 0 / 0.32);
+  }
+}

@@ -1,0 +1,84 @@
+/* A button is a pill sticker. Pointed at, it hops (up, a little too far, and settles);
+   pressed, it squishes wide and flat. The primary one wears a butter sparkle on its corner.
+   A disabled one is outlined in dots. Under reduced motion nothing hops or squishes. */
+[data-empty-tortilla-component-name='button'] {
+  transition:
+    background-color var(--et-duration-fast) var(--et-ease),
+    border-color var(--et-duration-fast) var(--et-ease),
+    color var(--et-duration-fast) var(--et-ease),
+    box-shadow var(--et-duration-fast) var(--et-ease),
+    translate var(--et-duration-fast) var(--et-ease),
+    scale var(--et-duration-fast) var(--et-ease-spring);
+
+  &[data-state='default']:hover {
+    animation: et-button-hop var(--et-duration-slow) var(--et-ease-out);
+  }
+  &[data-state='default']:active {
+    scale: 1.05 0.9;
+  }
+  &[data-state='disabled'] {
+    border-style: dotted;
+    box-shadow: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &[data-state='default']:hover,
+    &[data-state='default']:active {
+      animation: none;
+      translate: none;
+      scale: none;
+    }
+  }
+}
+
+/* The sparkle: a four-pointed star on the top end corner, half outside the pill. It takes no
+   pointer, and turns a little when the button hops. */
+empty-tortilla-button[data-variant='primary'] > [data-empty-tortilla-component-name='button'] {
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset-block-start: -0.3125rem;
+    inset-inline-end: 0.25rem;
+    inline-size: 0.75rem;
+    block-size: 0.75rem;
+    background: var(--et-theme-butter-line);
+    clip-path: var(--et-theme-sparkle);
+    pointer-events: none;
+    transition: rotate var(--et-duration-slow) var(--et-ease-spring);
+  }
+  &[data-state='default']:hover::after {
+    rotate: 45deg;
+  }
+  &[data-state='disabled']::after {
+    background: var(--et-fg-disabled);
+  }
+  @media (forced-colors: active) {
+    &::after {
+      background: CanvasText;
+    }
+  }
+}
+
+/* Ghost buttons have no outline to dot: a disabled one keeps its plain look. */
+empty-tortilla-button[data-variant='ghost'] > [data-empty-tortilla-component-name='button'] {
+  &[data-state='disabled'] {
+    border-color: transparent;
+  }
+}
+
+@keyframes et-button-hop {
+  0% {
+    translate: 0 0;
+  }
+  45% {
+    translate: 0 -5px;
+  }
+  75% {
+    translate: 0 -1px;
+  }
+  100% {
+    translate: var(--et-button-hover-translate);
+  }
+}

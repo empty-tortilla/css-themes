@@ -1,0 +1,91 @@
+/* Avatar: a person, as a small picture, or as initials when there is none. The rendered
+   element is the circle. An `empty-tortilla-image` inside it draws the picture
+   ([data-part='image']), the initials or whatever is slotted ([data-part='fallback']) and,
+   with `showSkeleton`, a skeleton while the picture loads ([data-part='skeleton']).
+
+   With `labelPlacement` the name is written beside the circle, and both are wrapped:
+     empty-tortilla-avatar > [data-part='wrapper'][data-placement] > [data-part='label'] + the circle
+   The wrapper is around the rendered element, not in it, so it is anchored on the tag.
+
+   On the tag, or on anything around it:
+     data-size="sm | lg" */
+empty-tortilla-avatar {
+  display: inline-block;
+  max-inline-size: 100%;
+  vertical-align: middle;
+
+  &[hidden] {
+    display: none;
+  }
+
+  > [data-part='wrapper'] {
+    display: flex;
+    align-items: center;
+    gap: var(--et-space-2);
+    min-inline-size: 0;
+
+    /* The component puts the label first or last in the markup; this only stacks them. */
+    &[data-placement='top'],
+    &[data-placement='bottom'] {
+      flex-direction: column;
+      gap: var(--et-space-1);
+      text-align: center;
+    }
+    > [data-part='label'] {
+      min-inline-size: 0;
+      /* The size of the text in a control, so `data-size` moves it with the circle. */
+      font-size: var(--et-control-font-size);
+      font-weight: var(--et-weight-medium);
+      line-height: var(--et-leading-tight);
+    }
+  }
+}
+
+[data-empty-tortilla-component-name='avatar'] {
+  --_et-size: var(--et-avatar-size);
+
+  position: relative;
+  display: grid;
+  flex: none;
+  inline-size: var(--_et-size);
+  block-size: var(--_et-size);
+  overflow: hidden;
+  border: var(--et-avatar-border);
+  border-radius: var(--et-avatar-radius);
+  background: var(--et-avatar-bg);
+  color: var(--et-avatar-fg);
+  /* Two initials fill a little over half the circle, at any size. */
+  font-size: calc(var(--_et-size) * 0.4);
+  font-weight: var(--et-avatar-font-weight);
+  line-height: 1;
+  user-select: none;
+
+  /* `data-size` on the tag or on anything around several avatars. The third selector is a
+     small one inside a large group: the nearer attribute wins either way round. */
+  [data-size='sm'] &,
+  [data-size='lg'] [data-size='sm'] & {
+    --_et-size: var(--et-avatar-size-sm, calc(var(--et-avatar-size) * 0.8));
+  }
+  [data-size='lg'] & {
+    --_et-size: var(--et-avatar-size-lg, calc(var(--et-avatar-size) * 1.2));
+  }
+
+  /* The image inside has no shape or fill of its own here: the circle is both. */
+  > empty-tortilla-image > [data-empty-tortilla-component-name='image'] {
+    aspect-ratio: auto;
+    border-radius: 0;
+
+    > [data-part='fallback'] {
+      padding: 0;
+      background: transparent;
+      color: inherit;
+      font-size: inherit;
+      line-height: inherit;
+
+      /* An icon with no `size` of its own is half the circle. */
+      > empty-tortilla-icon {
+        font-size: 1.25em;
+      }
+    }
+  }
+}

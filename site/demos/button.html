@@ -1,0 +1,64 @@
+<section class="demo-section">
+  <h2 class="demo-title">Variants</h2>
+  <div class="demo-row">
+    <empty-tortilla-button label="Secondary"></empty-tortilla-button>
+    <empty-tortilla-button data-variant="primary" label="Primary"></empty-tortilla-button>
+    <empty-tortilla-button data-variant="soft" label="Soft"></empty-tortilla-button>
+    <empty-tortilla-button data-variant="ghost" label="Ghost"></empty-tortilla-button>
+    <empty-tortilla-button data-variant="danger" label="Danger"></empty-tortilla-button>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Sizes</h2>
+  <div class="demo-row">
+    <empty-tortilla-button
+      data-variant="primary"
+      data-size="sm"
+      label="Small"
+    ></empty-tortilla-button>
+    <empty-tortilla-button data-variant="primary" label="Medium"></empty-tortilla-button>
+    <empty-tortilla-button
+      data-variant="primary"
+      data-size="lg"
+      label="Large"
+    ></empty-tortilla-button>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">With icons</h2>
+  <div class="demo-row">
+    <empty-tortilla-button data-variant="primary" label="Add item">
+      <empty-tortilla-icon slot="start-icon" icon="lucide:plus" size="16"></empty-tortilla-icon>
+    </empty-tortilla-button>
+    <empty-tortilla-button label="Next">
+      <empty-tortilla-icon
+        slot="end-icon"
+        icon="lucide:arrow-right"
+        size="16"
+      ></empty-tortilla-icon>
+    </empty-tortilla-button>
+    <empty-tortilla-button aria-label="Settings">
+      <empty-tortilla-icon slot="start-icon" icon="lucide:settings" size="16"></empty-tortilla-icon>
+    </empty-tortilla-button>
+    <empty-tortilla-button data-variant="ghost" aria-label="More">
+      <empty-tortilla-icon slot="start-icon" icon="lucide:ellipsis" size="16"></empty-tortilla-icon>
+    </empty-tortilla-button>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Disabled</h2>
+  <div class="demo-row">
+    <empty-tortilla-button disabled label="Secondary"></empty-tortilla-button>
+    <empty-tortilla-button disabled data-variant="primary" label="Primary"></empty-tortilla-button>
+    <empty-tortilla-button
+      disabled
+      focusable-when-disabled
+      disabled-reason="Fill in the form first"
+      data-variant="primary"
+      label="Still focusable"
+    ></empty-tortilla-button>
+  </div>
+</section>

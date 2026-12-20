@@ -1,0 +1,24 @@
+/* The plain button is white inside a fine near-black line, and under the pointer it fills
+   near-black with white words (in the dark scheme, the other way round). Only the button
+   itself: the components that borrow a button's hover fill keep the pale grey. */
+empty-tortilla-button:not([data-variant]) > [data-empty-tortilla-component-name='button'] {
+  --_et-hover-bg: var(--et-fg);
+  --_et-hover-fg: var(--et-bg);
+  --_et-hover-border-color: var(--et-fg);
+  --_et-active-bg: var(--et-fg-hover);
+}
+
+/* The quiet button is bold words, underlined; under the pointer the line thickens on a pale
+   grey pill. */
+empty-tortilla-button[data-variant='ghost'] > [data-empty-tortilla-component-name='button'] {
+  --_et-active-bg: var(--et-emphasis);
+
+  > [data-part='label'] {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+  }
+  &[data-state='default']:hover > [data-part='label'] {
+    text-decoration-thickness: 2px;
+  }
+}

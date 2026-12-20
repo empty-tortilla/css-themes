@@ -1,0 +1,15 @@
+/* Badges are stickers slapped on a little crooked: one a couple of degrees one way, the next
+   the other way. The dot is a dot, outlined. */
+empty-tortilla-badge {
+  > [data-empty-tortilla-component-name='badge'] {
+    rotate: -2deg;
+  }
+  &:nth-of-type(even) > [data-empty-tortilla-component-name='badge'] {
+    rotate: 1.5deg;
+  }
+}
+
+[data-empty-tortilla-component-name='badge']:empty {
+  border: 1.5px solid var(--et-theme-ink);
+  border-radius: var(--et-radius-full);
+}

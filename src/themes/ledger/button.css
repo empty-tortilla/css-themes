@@ -1,0 +1,44 @@
+/* The primary button and the quiet (ghost) one end in a small arrow, cut from a box in the
+   label's colour, a little after the label; under the pointer it steps forward. Only on a
+   button of words alone (one with an icon of its own already says where it goes), and not on
+   a small one: those are the tools inside other components (a picker's "Done", a toast's
+   action), not a call to go on. A row of quiet buttons in an overflow list is navigation, the
+   actions on a selection are verbs, and a button joined to others in a group already has a
+   neighbour after it: all of these go without. */
+empty-tortilla-button:is([data-variant='primary'], [data-variant='ghost']):not(
+    [data-size='sm'],
+    [data-size='sm'] *,
+    [data-empty-tortilla-component-name='overflow-list'] *,
+    [data-empty-tortilla-component-name='button-group'] *,
+    [data-empty-tortilla-component-name='action-bar'] *
+  )
+  > [data-empty-tortilla-component-name='button']:has(> [data-part='label']:not(:empty)):has(
+    > [data-part='start-icon']:empty
+  ):has(> [data-part='end-icon']:empty) {
+  &::after {
+    content: '';
+    flex: none;
+    inline-size: 0.6875em;
+    block-size: 0.625em;
+    margin-inline-start: calc(var(--et-space-1) - var(--et-control-gap));
+    background: currentColor;
+    clip-path: polygon(0 41%, 80% 41%, 52% 12%, 63% 1%, 100% 50%, 63% 99%, 52% 88%, 80% 59%, 0 59%);
+    transition: translate var(--et-duration-fast) var(--et-ease);
+    pointer-events: none;
+  }
+  &[data-state='default']:hover::after {
+    translate: 0.1875rem 0;
+  }
+  &:dir(rtl)::after {
+    scale: -1 1;
+  }
+  &[data-state='default']:dir(rtl):hover::after {
+    translate: -0.1875rem 0;
+  }
+}
+
+/* The quiet button is words in the accent: no lift, a pale tint of the accent under the
+   pointer. */
+empty-tortilla-button[data-variant='ghost'] > [data-empty-tortilla-component-name='button'] {
+  --_et-active-bg: var(--et-accent-soft);
+}

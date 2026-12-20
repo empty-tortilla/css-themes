@@ -1,0 +1,33 @@
+/* What the properties cannot say about a button: the keyboard's button wears the default
+   button's blue glow as well as the dotted rectangle (inside the edge, as it was drawn), a
+   disabled one goes flat and grey instead of fading, and a toolbar button (ghost) shows its
+   edge only under the pointer. */
+[data-empty-tortilla-component-name='button'] {
+  &:focus-visible {
+    outline-offset: -4px;
+  }
+  &[data-state='default']:focus-visible:not(:hover, :active) {
+    box-shadow: var(--et-theme-glow-cool);
+  }
+  &[data-state='disabled'] {
+    box-shadow: none;
+    color: var(--et-fg-disabled);
+    opacity: 1;
+  }
+  &[data-state='disabled']:not(empty-tortilla-button[data-variant='ghost'] > *) {
+    border-color: light-dark(#c7c8b6, #545558);
+    background: light-dark(#f3f5e6, #323336);
+  }
+}
+
+empty-tortilla-button {
+  /* Ghost: a toolbar button, flat on the face until the pointer finds it. */
+  &[data-variant='ghost'] > [data-empty-tortilla-component-name='button'] {
+    --_et-hover-border-color: light-dark(#bfc1af, #696a6d);
+    --_et-active-bg: var(--et-theme-pressed);
+
+    &[data-state='default']:active {
+      border-color: light-dark(#999b89, #76777a);
+    }
+  }
+}

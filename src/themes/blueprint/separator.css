@@ -1,0 +1,39 @@
+/* A rule is a dimension line: near each end a short extension line across it and the
+   architect's oblique tick through the point where they cross, the line running on a little
+   past them as a draughtsman's does. Drawn by one box over the rule, a little taller than
+   it and no wider, taking no pointer. */
+[data-empty-tortilla-component-name='separator'] {
+  --_et-tick: 0.5625rem;
+  --_et-slash: linear-gradient(
+    45deg,
+    transparent calc(50% - 0.75px),
+    var(--et-separator-color) calc(50% - 0.75px) calc(50% + 0.75px),
+    transparent calc(50% + 0.75px)
+  );
+
+  position: relative;
+  overflow: visible;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    inset-block-start: calc(var(--_et-tick) / -2 - var(--et-separator-size) / 2);
+    block-size: var(--_et-tick);
+    background:
+      linear-gradient(var(--et-separator-color) 0 0) left calc(var(--_et-tick) / 2) center / 1px
+        100%,
+      linear-gradient(var(--et-separator-color) 0 0) right calc(var(--_et-tick) / 2) center / 1px
+        100%,
+      var(--_et-slash) left center / var(--_et-tick) var(--_et-tick),
+      var(--_et-slash) right center / var(--_et-tick) var(--_et-tick);
+    background-repeat: no-repeat;
+    pointer-events: none;
+  }
+
+  /* Stood upright between controls a rule is only a line or two tall, and ticks at both
+     ends would meet: it stays a plain line. */
+  &[data-orientation='vertical']::before {
+    content: none;
+  }
+}

@@ -1,0 +1,404 @@
+/* Tabs: a row of tabs over the panel of the selected one.
+
+     [tabs]
+       [data-part="list"]          role="tablist", `aria-orientation="horizontal | vertical"`
+         button[data-part="tab"]   the page's own buttons (`slot="tabs"`, `data-tab-id`): the
+                                   component writes the part, `aria-selected` and
+                                   data-state="default | selected | disabled" onto them
+         [data-part="indicator"]   an empty <span>, after the tabs
+       empty-tortilla-tab-panel    the page's panels (tab-panel.css); all but one `hidden`
+
+   The orientation is only published on the list (`aria-orientation`), so that is where it is
+   read from, and the root learns it through `:has()`.
+
+   One look, and the whole `--et-tab-*` family to change it:
+   - the list is a bar (`--et-tabs-list-*`): by default only a hairline under the tabs;
+   - a tab is quiet text; the selected one takes `--et-tab-selected-*`;
+   - the indicator is a bar of `--et-tab-indicator-size` along the edge of the list the
+     panels are on, under the selected tab, and it slides from tab to tab.
+   A theme makes pills, a segmented control or folder tabs of it with a fill for the list and
+   for the selected tab, and an indicator of size 0.
+
+   The indicator. The component renders the <span> and leaves it alone, so it is tied to the
+   selected tab with CSS anchor positioning: that tab is the anchor, and the <span> takes its
+   place along the list and its length. Where a browser has no anchor positioning the
+   selected tab draws the same bar itself (its ::after), and nothing slides.
+
+   More tabs than fit. A row of tabs never wraps: it scrolls sideways (the arrow keys bring
+   the focused tab into view), with no scrollbar drawn; where the browser can tie an
+   animation to the scroll position, the row fades out at each end that has more to show.
+   To fold the tabs into a menu instead, the page nests them in an
+   `empty-tortilla-overflow-list`; its "more" button is then drawn as a tab, selected while
+   the selected tab is in its menu.
+
+   What a row that scrolls cuts off. A box that scrolls clips what is in it to the inside of
+   its border, so the bar cuts off anything a theme draws past the tabs: a glow round the
+   selected tab, an indicator laid over the bar's own rule (its border is outside what it
+   shows). Room inside the bar would move its rule and widen its fill, so none is taken here.
+   A theme that draws past the tabs either keeps it inside the bar (`--et-tabs-list-padding`;
+   a rule drawn as an inset shadow or a background, under the indicator), or lets the row out
+   with `--et-tabs-list-overflow: visible`: the row then no longer scrolls, and a page with
+   more tabs than fit folds them into a menu as above.
+
+   On the tag: data-size="sm | lg".
+   Its own properties: `--et-tabs-list-width` (auto: the bar spans its container;
+   `fit-content` for a segmented control), `--et-tabs-list-overflow` (auto),
+   `--et-tabs-list-vertical-border-width` and `--et-tabs-list-vertical-hairline-width` (the
+   rule beside a column of tabs; 0 for none). */
+empty-tortilla-tabs {
+  display: block;
+  min-inline-size: 0;
+}
+
+[data-empty-tortilla-component-name='tabs'] {
+  min-inline-size: 0;
+
+  /* ── The list ───────────────────────────────────────────────────────────────────────── */
+  > [data-part='list'] {
+    /* The indicator is placed against this box, and looks for its anchor inside it only:
+       another set of tabs on the page has a selected tab of its own. */
+    position: relative;
+    anchor-scope: --et-tab-selected;
+    display: flex;
+    align-items: stretch;
+    gap: var(--et-tabs-gap);
+    inline-size: var(--et-tabs-list-width, auto);
+    max-inline-size: 100%;
+    padding: var(--et-tabs-list-padding);
+    overflow-x: var(--et-tabs-list-overflow, auto);
+    border-width: var(--et-tabs-list-border-width);
+    border-style: var(--et-border-style);
+    border-color: var(--et-tabs-list-border-color);
+    border-radius: var(--et-tabs-list-radius);
+    background: var(--et-tabs-list-bg);
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+  /* A row with more tabs than fit fades out at the end there are more at. The animation
+     runs on the row's own scroll position, so it does nothing to a row that fits (there is
+     nothing to scroll, and no timeline); and a tab brought into view by the keyboard stops
+     short of the fade. */
+  @supports (animation-timeline: scroll()) {
+    > [data-part='list']:not([aria-orientation='vertical']) {
+      scroll-padding-inline: var(--et-space-4);
+      animation: et-tabs-more linear both;
+      animation-timeline: scroll(self inline);
+
+      &:dir(rtl) {
+        animation-name: et-tabs-more-rtl;
+      }
+    }
+  }
+
+  /* ── A tab ──────────────────────────────────────────────────────────────────────────── */
+  > [data-part='list'] [data-part='tab'] {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    gap: var(--et-control-gap);
+    min-block-size: var(--et-tab-height);
+    margin: 0;
+    padding: 0 var(--et-tab-padding);
+    border: 0;
+    border-radius: var(--et-tab-radius);
+    background: transparent;
+    color: var(--et-tab-fg);
+    font: inherit;
+    font-family: var(--et-tab-font);
+    font-size: var(--et-control-font-size);
+    font-weight: var(--et-tab-font-weight);
+    line-height: var(--et-leading-tight);
+    letter-spacing: var(--et-tab-tracking);
+    text-decoration: none;
+    text-transform: var(--et-tab-transform);
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      background-color var(--et-duration-fast) var(--et-ease),
+      color var(--et-duration-fast) var(--et-ease),
+      box-shadow var(--et-duration-fast) var(--et-ease);
+
+    &[data-state='default']:hover {
+      background: var(--et-tab-hover-bg);
+      color: var(--et-tab-hover-fg);
+    }
+    &[data-state='selected'] {
+      anchor-name: --et-tab-selected;
+      background: var(--et-tab-selected-bg);
+      box-shadow: var(--et-tab-selected-shadow);
+      color: var(--et-tab-selected-fg);
+    }
+    &[data-state='disabled'] {
+      opacity: var(--et-disabled-opacity);
+      cursor: not-allowed;
+    }
+    /* The list clips what leaves it (it scrolls): the ring is pulled inside the tab. */
+    &:focus-visible {
+      outline-offset: calc(var(--et-ring-width) * -1);
+    }
+    /* A folded tab is `hidden`, whatever `display` says above. */
+    &[hidden] {
+      display: none;
+    }
+
+    /* Without anchor positioning the selected tab draws the indicator itself. */
+    &[data-state='selected']::after {
+      content: '';
+      position: absolute;
+      inset-inline: 0;
+      inset-block-end: 0;
+      block-size: var(--et-tab-indicator-size);
+      border-radius: var(--et-tab-indicator-radius);
+      background: var(--et-tab-indicator-bg);
+      pointer-events: none;
+    }
+  }
+
+  /* ── The indicator ──────────────────────────────────────────────────────────────────── */
+  > [data-part='list'] > [data-part='indicator'] {
+    display: none;
+  }
+  @supports (anchor-name: --et-tab-selected) and (anchor-scope: --et-tab-selected) {
+    > [data-part='list'] [data-part='tab'][data-state='selected']::after {
+      content: none;
+    }
+    /* With no selected tab in sight (none selected, or folded into a menu) there is no
+       anchor: the bar has no length, and shows nothing. */
+    > [data-part='list'] > [data-part='indicator'] {
+      position: absolute;
+      inset-block-end: 0;
+      inset-inline-start: anchor(--et-tab-selected start, 0px);
+      display: block;
+      inline-size: anchor-size(--et-tab-selected inline, 0px);
+      block-size: var(--et-tab-indicator-size);
+      border-radius: var(--et-tab-indicator-radius);
+      background: var(--et-tab-indicator-bg);
+      pointer-events: none;
+      transition:
+        inset var(--et-duration-slow) var(--et-ease),
+        inline-size var(--et-duration-slow) var(--et-ease),
+        block-size var(--et-duration-slow) var(--et-ease);
+    }
+  }
+
+  /* ── Vertical: the list beside the panels ───────────────────────────────────────────── */
+  &:has(> [data-part='list'][aria-orientation='vertical']) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+
+    > [data-part='list'] {
+      grid-area: 1 / 1;
+    }
+    /* Every panel in the one cell beside the list: only the selected one has any height. */
+    > empty-tortilla-tab-panel {
+      grid-area: 1 / 2;
+    }
+  }
+  > [data-part='list'][aria-orientation='vertical'] {
+    flex-direction: column;
+    inline-size: auto;
+    overflow-x: visible;
+    /* The contract's border is a row's (a line under it). A column is ruled along the side
+       its panels are on instead, by a hairline that is never wider than the indicator: a
+       theme that takes the indicator away (pills, boxes) has no rule left over. One that
+       boxes its list says so for the column too, with `--et-tabs-list-vertical-border-width`. */
+    border-width: var(--et-tabs-list-vertical-border-width, 0);
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset-block: 0;
+      inset-inline-end: 0;
+      inline-size: var(--et-tabs-list-vertical-hairline-width, var(--et-border-width));
+      max-inline-size: var(--et-tab-indicator-size);
+      background: var(--et-tabs-list-border-color);
+      pointer-events: none;
+
+      /* Forced colours drop the fill it is: a system colour they keep. */
+      @media (forced-colors: active) {
+        background: CanvasText;
+      }
+    }
+    [data-part='tab'] {
+      justify-content: flex-start;
+      text-align: start;
+    }
+    [data-part='tab'][data-state='selected']::after {
+      inset-block: 0;
+      inset-inline: auto 0;
+      inline-size: var(--et-tab-indicator-size);
+      block-size: auto;
+    }
+  }
+  @supports (anchor-name: --et-tab-selected) and (anchor-scope: --et-tab-selected) {
+    > [data-part='list'][aria-orientation='vertical'] > [data-part='indicator'] {
+      inset-block: anchor(--et-tab-selected start, 0px) auto;
+      inset-inline: auto 0;
+      inline-size: var(--et-tab-indicator-size);
+      block-size: anchor-size(--et-tab-selected block, 0px);
+    }
+  }
+
+  /* ── Tabs folded into a menu (an overflow list slotted as `tabs`) ───────────────────── */
+  /* Nothing is left to scroll, and the menu opens out of the list: a box that scrolls would
+     cut it off. */
+  > [data-part='list']:has(> empty-tortilla-overflow-list) {
+    overflow: visible;
+    animation: none;
+  }
+  > [data-part='list'] > empty-tortilla-overflow-list {
+    flex: 1 1 0;
+    min-inline-size: 0;
+  }
+  /* Its "more" button is one more tab: quiet, the tab's size, and selected while the
+     selected tab is in its menu (`data-selected`), with the indicator under it. The private
+     values are the ones dropdown-menu.css draws its button from. */
+  > [data-part='list']
+    [data-empty-tortilla-component-name='overflow-list']
+    [data-part='more']
+    > empty-tortilla-popover
+    > [data-empty-tortilla-component-name='popover']
+    > [data-part='trigger']
+    > [data-part='trigger-button'] {
+    --_et-bg: transparent;
+    --_et-fg: var(--et-tab-fg);
+    --_et-border-color: transparent;
+    --_et-shadow: none;
+    --_et-hover-bg: var(--et-tab-hover-bg);
+    --_et-hover-fg: var(--et-tab-hover-fg);
+    --_et-hover-border-color: transparent;
+    --_et-hover-shadow: none;
+    --_et-active-bg: var(--et-tab-hover-bg);
+    --_et-active-fg: var(--_et-fg);
+    --_et-active-shadow: none;
+
+    position: relative;
+    min-block-size: var(--et-tab-height);
+    padding: 0 var(--et-tab-padding);
+    /* Its edge's colour said apart from the button's border shorthand, which takes one: a
+       theme that boxes its tabs may give one for each side (`--_et-border-color`,
+       `--_et-hover-border-color`). None by default. */
+    border-width: 0;
+    border-color: var(--_et-border-color);
+    border-radius: var(--et-tab-radius);
+    font-family: var(--et-tab-font);
+    font-weight: var(--et-tab-font-weight);
+    letter-spacing: var(--et-tab-tracking);
+    text-transform: var(--et-tab-transform);
+
+    &:hover:not(:disabled) {
+      border-color: var(--_et-hover-border-color);
+    }
+    &:where(:disabled) {
+      border-color: var(--_et-disabled-border-color);
+    }
+    &:focus-visible {
+      outline-offset: calc(var(--et-ring-width) * -1);
+    }
+    &[data-selected='true'] {
+      --_et-bg: var(--et-tab-selected-bg);
+      --_et-fg: var(--et-tab-selected-fg);
+      --_et-shadow: var(--et-tab-selected-shadow);
+      --_et-hover-bg: var(--et-tab-selected-bg);
+      --_et-hover-fg: var(--et-tab-selected-fg);
+      --_et-hover-shadow: var(--et-tab-selected-shadow);
+      --_et-active-bg: var(--et-tab-selected-bg);
+      --_et-active-shadow: var(--et-tab-selected-shadow);
+    }
+    &[data-selected='true']::before {
+      content: '';
+      position: absolute;
+      inset-inline: 0;
+      inset-block-end: 0;
+      block-size: var(--et-tab-indicator-size);
+      border-radius: var(--et-tab-indicator-radius);
+      background: var(--et-tab-indicator-bg);
+      pointer-events: none;
+    }
+  }
+
+  /* ── Forced colours ─────────────────────────────────────────────────────────────────────
+     They drop fills, and the indicator is one (and a theme may have none, only a fill for the
+     selected tab): left in place it would be a bar of the page's colour over the tab's edge.
+     The selected tab draws its own bar instead, a border in the system's selection colour
+     along the side the panels are on. */
+  @media (forced-colors: active) {
+    > [data-part='list'] > [data-part='indicator'] {
+      display: none;
+    }
+    > [data-part='list'] [data-part='tab'][data-state='selected']::after,
+    > [data-part='list']
+      [data-empty-tortilla-component-name='overflow-list']
+      [data-part='more']
+      > empty-tortilla-popover
+      > [data-empty-tortilla-component-name='popover']
+      > [data-part='trigger']
+      > [data-part='trigger-button'][data-selected='true']::before {
+      content: none;
+    }
+    > [data-part='list'] [data-part='tab'][data-state='selected'] {
+      border-block-end: var(--et-ring-width) solid Highlight;
+    }
+    > [data-part='list'][aria-orientation='vertical'] [data-part='tab'][data-state='selected'] {
+      border-block-end: 0;
+      border-inline-end: var(--et-ring-width) solid Highlight;
+    }
+    > [data-part='list']
+      [data-empty-tortilla-component-name='overflow-list']
+      [data-part='more']
+      > empty-tortilla-popover
+      > [data-empty-tortilla-component-name='popover']
+      > [data-part='trigger']
+      > [data-part='trigger-button'][data-selected='true'] {
+      border-block-end: var(--et-ring-width) solid Highlight;
+    }
+  }
+}
+
+/* Three states and nothing between them: more after, more on both sides, more before. A
+   mask does not blend from one gradient to another, so each takes over at once, as soon as
+   the row leaves an end. */
+@keyframes et-tabs-more {
+  0% {
+    mask-image: linear-gradient(to right, #000 calc(100% - var(--et-space-4)), transparent);
+  }
+  1%,
+  99% {
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 var(--et-space-4),
+      #000 calc(100% - var(--et-space-4)),
+      transparent
+    );
+  }
+  100% {
+    mask-image: linear-gradient(to right, transparent, #000 var(--et-space-4));
+  }
+}
+@keyframes et-tabs-more-rtl {
+  0% {
+    mask-image: linear-gradient(to left, #000 calc(100% - var(--et-space-4)), transparent);
+  }
+  1%,
+  99% {
+    mask-image: linear-gradient(
+      to left,
+      transparent,
+      #000 var(--et-space-4),
+      #000 calc(100% - var(--et-space-4)),
+      transparent
+    );
+  }
+  100% {
+    mask-image: linear-gradient(to left, transparent, #000 var(--et-space-4));
+  }
+}

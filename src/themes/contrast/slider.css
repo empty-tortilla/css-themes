@@ -1,0 +1,28 @@
+/* The thumb under the pointer is filled with the accent instead of throwing a halo (there is
+   no translucency here). A disabled slider is dashed and drawn in the disabled colour, not
+   faded: its fill and its thumb stay where they were, legible. */
+[data-empty-tortilla-component-name='slider'] {
+  &[data-state='default'] > [data-part='control']:hover > [data-part='track'] {
+    > [data-part='thumb']:not([data-thumb]),
+    > [data-part='thumb'][data-active='true'] {
+      background: var(--et-accent);
+    }
+  }
+
+  &[data-state='disabled'] {
+    > [data-part='control'] {
+      opacity: 1;
+    }
+    > [data-part='control'] > [data-part='track']::before {
+      border-style: dashed;
+      border-color: var(--et-fg-disabled);
+    }
+    > [data-part='control'] > [data-part='track'] > [data-part='range'] {
+      background: var(--et-fg-disabled);
+    }
+    > [data-part='control'] > [data-part='track'] > [data-part='thumb'] {
+      border-style: dashed;
+      border-color: var(--et-fg-disabled);
+    }
+  }
+}

@@ -1,0 +1,58 @@
+/* Breadcrumb item: one crumb of a breadcrumb. The tag itself is the outer element (it
+   carries the name and `role="listitem"`); inside it, in this order:
+
+     [data-part='separator']   what stands before the crumb; the first crumb has none
+     [data-part='link']        an <a>, or a <span> for the current page (`data-state="active"`)
+                               and for a crumb with no `href`
+
+   The component's own separator is the text " / ". It is replaced here by a glyph a theme
+   chooses, `--et-breadcrumb-separator` (a `content` value); a separator the page slots in is
+   left as it is. A crumb the breadcrumb collapses is hidden by the component, inline. */
+[data-empty-tortilla-component-name='breadcrumb-item'] {
+  display: inline-flex;
+  align-items: center;
+  min-inline-size: 0;
+
+  > [data-part='separator'] {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    margin-inline: var(--et-breadcrumb-gap, var(--et-space-2));
+    color: var(--et-breadcrumb-separator-fg, var(--et-fg-subtle));
+    user-select: none;
+
+    > slot-fb {
+      display: none;
+    }
+    &:has(> slot-fb:not([hidden]))::before {
+      content: var(--et-breadcrumb-separator, '/');
+    }
+    /* A slotted <svg> or icon sits on the centre line, not on a baseline. */
+    > [slot='separator'] {
+      display: flex;
+    }
+  }
+
+  > [data-part='link'] {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--et-space-1);
+    min-block-size: var(--et-breadcrumb-height, 1.5rem);
+    border-radius: var(--et-radius-sm);
+    color: var(--et-breadcrumb-fg, var(--et-fg-muted));
+    text-decoration: none;
+    transition: color var(--et-duration-fast) var(--et-ease);
+
+    &[data-state='active'] {
+      color: var(--et-breadcrumb-current-fg, var(--et-fg));
+      font-weight: var(--et-breadcrumb-current-font-weight, var(--et-weight-medium));
+    }
+  }
+  /* Quieter than a link in a sentence: the trail is a row of them, and says so already. */
+  > a[data-part='link']:hover {
+    color: var(--et-breadcrumb-hover-fg, var(--et-fg));
+    text-decoration: var(--et-link-hover-decoration);
+    text-decoration-thickness: var(--et-link-underline-thickness);
+    text-underline-offset: var(--et-link-underline-offset);
+  }
+}

@@ -1,0 +1,7 @@
+/* The day numbers of a month are squares: nothing here is round. */
+[data-empty-tortilla-component-name='scheduler']
+  > [data-part='month']
+  [data-part='day-cell']
+  > [data-part='day-button'] {
+  border-radius: 0;
+}

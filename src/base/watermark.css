@@ -1,0 +1,22 @@
+/* Watermark: the page's own content, and over it an `overlay` the component tiles with the
+   mark. The tile is an image the component draws (an SVG, with the text, its font and its
+   colour inside): the stylesheet cannot reach into it, and has no need to. The overlay is
+   placed inline, with `pointer-events: none`, so what is under it stays usable.
+
+   One thing is the theme's business. The mark's colour is a prop, and its default is a faint
+   black, which no dark surface shows. So in the dark scheme the mark is lifted: a light copy
+   of it is laid under it (a `drop-shadow` with no offset and no blur follows the text exactly).
+   In the light scheme that copy is transparent, and the mark is as the page gave it. A page
+   that sets a `color` made for the dark turns the lift off: `--et-watermark-lift: transparent`. */
+empty-tortilla-watermark {
+  display: block;
+  min-inline-size: 0;
+}
+
+[data-empty-tortilla-component-name='watermark'] {
+  > [data-part='overlay'] {
+    /* Twice: one copy of a faint mark is fainter still. */
+    filter: drop-shadow(0 0 0 var(--et-watermark-lift, light-dark(transparent, var(--et-fg))))
+      drop-shadow(0 0 0 var(--et-watermark-lift, light-dark(transparent, var(--et-fg))));
+  }
+}

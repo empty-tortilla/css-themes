@@ -1,0 +1,31 @@
+/* Field: a label, a control, and the helper and error text under it. Most form controls draw
+   themselves through one, so this is where their vertical rhythm comes from. */
+empty-tortilla-field {
+  display: block;
+  min-inline-size: 0;
+}
+
+[data-empty-tortilla-component-name='field'] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--et-label-gap);
+  min-inline-size: 0;
+
+  > [data-part='control'] {
+    display: flex;
+    flex-direction: column;
+    gap: var(--et-label-gap);
+    min-inline-size: 0;
+  }
+  > [data-part='helper'],
+  > [data-part='error'] {
+    font-size: var(--et-helper-font-size);
+    line-height: var(--et-leading);
+  }
+  > [data-part='helper'] {
+    color: var(--et-helper-fg);
+  }
+  > [data-part='error'] {
+    color: var(--et-error-fg);
+  }
+}

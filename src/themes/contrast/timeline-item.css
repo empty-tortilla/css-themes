@@ -1,0 +1,10 @@
+/* The chosen event is bold, not only tinted; under the pointer it is filled with the accent,
+   so its text takes the fill's text colour (the shared rule sets the fill alone). */
+[data-empty-tortilla-component-name='timeline-item'] > [data-part='item'] {
+  &[data-state='selected'] {
+    font-weight: var(--et-item-selected-font-weight);
+  }
+  &[data-state='selected']:hover {
+    color: var(--et-item-selected-active-fg);
+  }
+}

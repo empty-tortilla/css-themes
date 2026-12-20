@@ -1,0 +1,23 @@
+/* A dialog (and the alert dialog, the sheet and the floating panel, which are dialogs) is a
+   white panel on the large lift. Its title is medium and tight; its actions stand on a pale
+   band across the foot of the panel, out to its edges, under a hairline. */
+[data-empty-tortilla-component-name='dialog']
+  > [data-part='overlay']
+  > [data-part='panel']
+  > empty-tortilla-focus-trap
+  > [data-empty-tortilla-component-name='focus-trap'] {
+  > [data-part='header'] > [data-part='title'] {
+    font-size: var(--et-text-xl);
+  }
+  > [data-part='header'] > [data-part='close-button'] {
+    margin-block: calc(
+      (var(--et-text-xl) * var(--et-leading-tight) - var(--et-icon-button-size)) / 2
+    );
+  }
+  > [data-part='footer'] {
+    margin: var(--et-space-6) calc(var(--et-modal-padding) * -1) calc(var(--et-modal-padding) * -1);
+    padding: var(--et-space-4) var(--et-modal-padding);
+    border-block-start: var(--et-border-width) var(--et-border-style) var(--et-line);
+    background: var(--et-bg);
+  }
+}

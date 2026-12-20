@@ -1,0 +1,42 @@
+/* A button is a lozenge of gel. The gradient (theme.css) gives the depth; here the gloss is
+   laid over its top half, a pill of light inset from the ends, under the label. The default
+   button breathes, its blue slowly brightening and dimming, as the original's did while it
+   waited for Return; it holds still under reduced motion, and while it is pressed. A clear or
+   soft button pressed sinks a shade deeper. */
+[data-empty-tortilla-component-name='button'] {
+  position: relative;
+  isolation: isolate;
+
+  &::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 1px 0.4375rem 52%;
+    border-radius: var(--et-radius-full);
+    background: var(--et-theme-gloss);
+    pointer-events: none;
+  }
+}
+
+empty-tortilla-button {
+  &[data-variant='primary'] > [data-empty-tortilla-component-name='button'][data-state='default'] {
+    animation: et-theme-gel-pulse 2.2s ease-in-out infinite;
+
+    &:active {
+      animation: none;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
+  }
+  &[data-variant='danger'] > [data-empty-tortilla-component-name='button'] {
+    --_et-active-bg: var(--et-theme-gel-danger-pressed);
+  }
+  &[data-variant='soft'] > [data-empty-tortilla-component-name='button'] {
+    --_et-active-bg: var(--et-theme-gel-soft-pressed);
+  }
+  /* A ghost has no gel to shine. */
+  &[data-variant='ghost'] > [data-empty-tortilla-component-name='button']::before {
+    content: none;
+  }
+}

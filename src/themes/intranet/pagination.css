@@ -1,0 +1,6 @@
+/* The current page is not tinted as a pressed toggle is: it is a white box in a blue border,
+   its number blue and semibold. */
+[data-empty-tortilla-component-name='pagination'] [data-part='page-button'][aria-current='page'] {
+  background: var(--et-surface);
+  font-weight: var(--et-weight-bold);
+}

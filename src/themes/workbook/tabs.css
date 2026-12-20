@@ -1,0 +1,66 @@
+/* Tabs: the selected label is semibold and stands over a short blue bar with round ends, as
+   long as the label and not the tab; under the pointer an unselected tab shows a grey bar of
+   the same shape. In a column the bar stands at the side, as short. */
+[data-empty-tortilla-component-name='tabs'] {
+  > [data-part='list'] [data-part='tab'] {
+    &[data-state='selected'] {
+      font-weight: var(--et-weight-bold);
+    }
+    /* Where there is no anchor positioning, the selected tab's own bar. */
+    &[data-state='selected']::after {
+      inset-inline: var(--et-tab-padding);
+    }
+    &[data-state='default']:hover::after {
+      content: '';
+      position: absolute;
+      inset-inline: var(--et-tab-padding);
+      inset-block-end: 0;
+      block-size: var(--et-tab-indicator-size);
+      border-radius: var(--et-tab-indicator-radius);
+      background: var(--et-theme-stroke-hover);
+      pointer-events: none;
+    }
+  }
+  > [data-part='list'][aria-orientation='vertical'] [data-part='tab'] {
+    &[data-state='selected']::after,
+    &[data-state='default']:hover::after {
+      inset-block: var(--et-space-2);
+      inset-inline: auto 0;
+      inline-size: var(--et-tab-indicator-size);
+      block-size: auto;
+    }
+  }
+
+  @supports (anchor-name: --et-tab-selected) and (anchor-scope: --et-tab-selected) {
+    > [data-part='list'] > [data-part='indicator'] {
+      inset-inline-start: calc(anchor(--et-tab-selected start, 0px) + var(--et-tab-padding));
+      inline-size: max(
+        0px,
+        calc(anchor-size(--et-tab-selected inline, 0px) - var(--et-tab-padding) * 2)
+      );
+    }
+    > [data-part='list'][aria-orientation='vertical'] > [data-part='indicator'] {
+      inset-block: calc(anchor(--et-tab-selected start, 0px) + var(--et-space-2)) auto;
+      inset-inline: auto 0;
+      inline-size: var(--et-tab-indicator-size);
+      block-size: max(0px, calc(anchor-size(--et-tab-selected block, 0px) - var(--et-space-2) * 2));
+    }
+  }
+
+  /* The "more" button of tabs folded into a menu: the same short bar while it holds the
+     selected tab, and the same semibold. */
+  > [data-part='list']
+    [data-empty-tortilla-component-name='overflow-list']
+    [data-part='more']
+    > empty-tortilla-popover
+    > [data-empty-tortilla-component-name='popover']
+    > [data-part='trigger']
+    > [data-part='trigger-button'] {
+    &[data-selected='true'] {
+      font-weight: var(--et-weight-bold);
+    }
+    &[data-selected='true']::before {
+      inset-inline: var(--et-tab-padding);
+    }
+  }
+}

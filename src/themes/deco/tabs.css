@@ -1,0 +1,21 @@
+/* Tabs are spaced capitals over a gold hairline. The selected one is gold, a gold line runs
+   under it (the indicator), and a small diamond stands on that line, under the middle of the label. */
+[data-empty-tortilla-component-name='tabs'] {
+  > [data-part='list'] [data-part='tab'][data-state='selected']::before {
+    content: '';
+    position: absolute;
+    inset-block-end: var(--et-tab-indicator-size);
+    inset-inline-start: calc(50% - 0.21875rem);
+    inline-size: 0.4375rem;
+    block-size: 0.4375rem;
+    background: var(--et-theme-gold);
+    clip-path: var(--et-theme-diamond);
+    pointer-events: none;
+  }
+  /* In a column the diamond stands beside the label, at the end the panels are on. */
+  > [data-part='list'][aria-orientation='vertical']
+    [data-part='tab'][data-state='selected']::before {
+    inset-block: calc(50% - 0.21875rem) auto;
+    inset-inline: auto 0.5rem;
+  }
+}

@@ -1,0 +1,123 @@
+/* The frame's own layout. Everything a component looks like comes from the theme; these few
+   rules only arrange a demo on the page, with the theme's own properties, the way an app's
+   layout would. A demo uses these classes on plain elements, never on a component. */
+html {
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  min-block-size: 100%;
+}
+.stage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--et-space-8);
+  padding: var(--et-space-6);
+}
+/* One group of a demo: a small caption, then what it is about. */
+.demo-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--et-space-3);
+  min-inline-size: 0;
+}
+.demo-title {
+  margin: 0;
+  color: var(--et-fg-subtle);
+  font-family: var(--et-font);
+  font-size: var(--et-text-xs);
+  font-weight: var(--et-weight-medium);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+/* Things side by side, wrapping. */
+.demo-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--et-space-3);
+}
+.demo-row.start {
+  align-items: flex-start;
+}
+.demo-row.end {
+  align-items: flex-end;
+}
+/* Things one under the other. */
+.demo-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--et-space-4);
+}
+/* Equal columns that wrap. */
+.demo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(16rem, 100%), 1fr));
+  gap: var(--et-space-4);
+  align-items: start;
+}
+/* A measure for form controls, which would otherwise fill the frame. */
+.demo-narrow {
+  inline-size: min(22rem, 100%);
+}
+.demo-medium {
+  inline-size: min(34rem, 100%);
+}
+/* Room for something that opens: a menu under its button, a panel beside its trigger. */
+.demo-room {
+  min-block-size: 18rem;
+}
+.demo-room.tall {
+  min-block-size: 26rem;
+}
+/* A stand-in for content: a block of the theme's muted surface. */
+.demo-box {
+  display: grid;
+  place-items: center;
+  min-block-size: 5rem;
+  padding: var(--et-space-4);
+  border: var(--et-border-width) dashed var(--et-line-strong);
+  border-radius: var(--et-radius);
+  background: var(--et-subtle);
+  color: var(--et-fg-subtle);
+  font-size: var(--et-text-sm);
+}
+.demo-text {
+  margin: 0;
+  color: var(--et-fg-muted);
+  font-size: var(--et-text-sm);
+}
+.demo-missing {
+  margin: 0;
+  color: var(--et-fg-subtle);
+}
+
+/* ── A contact sheet (`?c=a,b,c`): demos side by side, each under its name. ─────────────── */
+.stage.sheet {
+  display: block;
+  columns: 26rem;
+  column-gap: var(--et-space-6);
+}
+.sheet-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--et-space-5);
+  min-inline-size: 0;
+  margin-block-end: var(--et-space-6);
+  padding: var(--et-space-4);
+  border: var(--et-border-width) dashed var(--et-line);
+  border-radius: var(--et-radius);
+  break-inside: avoid;
+}
+.sheet-name {
+  margin: 0;
+  color: var(--et-fg);
+  font-family: var(--et-font-mono);
+  font-size: var(--et-text-sm);
+  font-weight: var(--et-weight-bold);
+}
+/* A demo makes room for what it opens; on a sheet that room is kept small, except where
+   something stands open from the start and would land on the next demo. */
+.sheet-item .demo-room:not(.tall) {
+  min-block-size: 12rem;
+}

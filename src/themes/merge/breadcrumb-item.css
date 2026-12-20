@@ -1,0 +1,8 @@
+/* A crumb that goes somewhere is a link, in the links' blue; the page you are on, and a step
+   that is not a link, keep the text's colour. */
+[data-empty-tortilla-component-name='breadcrumb-item'] {
+  > a[data-part='link']:not([data-state='active']),
+  > a[data-part='link']:not([data-state='active']):hover {
+    color: var(--et-link-fg);
+  }
+}

@@ -1,0 +1,7 @@
+/* A slider's fill is the gradient, as a progress bar's is; its thumb glows (`--et-thumb-shadow`). */
+[data-empty-tortilla-component-name='slider']
+  > [data-part='control']
+  > [data-part='track']
+  > [data-part='range'] {
+  background: var(--et-theme-gradient);
+}

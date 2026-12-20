@@ -1,0 +1,74 @@
+/* A dialog is a frame with two corners cut (top end deep, bottom start shallow), edged in the
+   ink colour. Its header is a yellow bar across the top, cut with the frame, with a serial
+   number in small type over the title. */
+[data-empty-tortilla-component-name='dialog'] > [data-part='overlay'] > [data-part='panel'] {
+  --_et-cut: var(--et-theme-cut-lg);
+  --_et-cut-end: var(--et-theme-cut);
+
+  border-color: transparent;
+  background:
+    linear-gradient(
+        225deg,
+        transparent calc(var(--_et-cut) * 0.7071 - 0.4px),
+        var(--et-modal-bg) 0 calc(100% - var(--_et-cut-end) * 0.7071 + 0.4px),
+        transparent 0
+      )
+      padding-box,
+    linear-gradient(
+        225deg,
+        transparent calc(var(--_et-cut) * 0.7071),
+        var(--et-theme-ink) 0 calc(100% - var(--_et-cut-end) * 0.7071),
+        transparent 0
+      )
+      border-box;
+
+  /* A drawer touches its edge of the window: no cuts, the edge only where it faces in. */
+  &[data-side] {
+    background: var(--et-modal-bg);
+    border-color: var(--et-theme-ink);
+  }
+
+  > empty-tortilla-focus-trap > [data-empty-tortilla-component-name='focus-trap'] {
+    > [data-part='header'] {
+      flex-wrap: wrap;
+      align-items: center;
+      row-gap: 0.125rem;
+      margin: calc(var(--et-modal-padding) * -1) calc(var(--et-modal-padding) * -1)
+        var(--et-space-5);
+      padding: var(--et-space-2) var(--et-modal-padding) var(--et-space-3);
+      background: linear-gradient(
+        225deg,
+        transparent calc(var(--_et-cut) * 0.7071 - 0.4px),
+        var(--et-theme-yellow) 0
+      );
+      color: var(--et-theme-on-yellow);
+
+      /* The serial: decoration, so it is given no words to read out. */
+      &::before {
+        content: '// SYS.DLG \2014  0x2F4A' / '';
+        flex-basis: 100%;
+        font-family: var(--et-font-mono);
+        font-size: 0.6875rem;
+        letter-spacing: 0.12em;
+        line-height: 1.2;
+      }
+      > [data-part='close-button'] {
+        color: var(--et-theme-on-yellow);
+
+        &:hover {
+          background: var(--et-theme-on-yellow);
+          color: var(--et-theme-yellow);
+        }
+      }
+    }
+    > [data-part='header'] + [data-part='description'] {
+      margin-block-start: 0;
+    }
+  }
+  &[data-side]
+    > empty-tortilla-focus-trap
+    > [data-empty-tortilla-component-name='focus-trap']
+    > [data-part='header'] {
+    background: var(--et-theme-yellow);
+  }
+}

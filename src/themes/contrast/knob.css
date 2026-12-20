@@ -1,0 +1,16 @@
+/* The ring a knob turns in has no edge to draw it, so its two colours must each stand off
+   the page as well as off each other: the fill is ink, the groove the one grey that is 4.5:1
+   to both ink and paper. The thumb, paper in a line of ink, says the value as well. Disabled,
+   it is not faded: its fill is the disabled colour and its thumb's edge is dashed. */
+[data-empty-tortilla-component-name='knob'] {
+  --et-fill-bg: var(--et-theme-ink);
+  --et-track-bg: var(--et-theme-groove);
+
+  &[data-state='disabled'] {
+    --et-fill-bg: var(--et-fg-disabled);
+    --et-thumb-border: var(--et-theme-edge) dashed var(--et-fg-disabled);
+  }
+  > [data-part='dial'][data-state='disabled'] {
+    opacity: 1;
+  }
+}

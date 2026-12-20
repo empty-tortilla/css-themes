@@ -1,0 +1,11 @@
+/* An accordion is not a box here: its sections are stacked between hairlines, the first with
+   one above it and the last with one below, flush with the text around them. */
+[data-empty-tortilla-component-name='accordion'] {
+  --et-collapsible-padding: 0px;
+
+  border: 0;
+  border-block: 1px solid var(--et-line);
+  border-radius: 0px;
+  background: transparent;
+  box-shadow: none;
+}

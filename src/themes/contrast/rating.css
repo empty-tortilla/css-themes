@@ -1,0 +1,36 @@
+/* A star not given is an outline, not a paler star: a smaller star of the page's colour is
+   laid in the middle of it, cut from the same mark, so filled and empty differ in shape. */
+[data-empty-tortilla-component-name='rating'] [data-part='item'] {
+  &::before {
+    grid-area: 1 / 1;
+  }
+  &[data-state='empty']::after {
+    content: '';
+    grid-area: 1 / 1;
+    inline-size: calc(var(--_et-size) * 0.52);
+    block-size: calc(var(--_et-size) * 0.52);
+    translate: 0 calc(var(--_et-size) * 0.024);
+    background: var(--et-theme-paper);
+    clip-path: var(
+      --et-rating-mark,
+      polygon(
+        50% 2.4%,
+        64.2% 35.4%,
+        100% 38.8%,
+        73% 62.5%,
+        80.9% 97.5%,
+        50% 79.2%,
+        19.1% 97.5%,
+        27% 62.5%,
+        0 38.8%,
+        35.8% 35.4%
+      )
+    );
+    pointer-events: none;
+
+    @media (forced-colors: active) {
+      background: Canvas;
+      forced-color-adjust: none;
+    }
+  }
+}

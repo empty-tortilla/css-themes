@@ -1,0 +1,43 @@
+/* The track's ink border is drawn by the track; the fill lies over it. So the fill carries
+   the same border itself, along its length and around the end it starts from: yellow never
+   touches the page without ink between them. */
+[data-empty-tortilla-component-name='slider'] {
+  > [data-part='control'] > [data-part='track'] > [data-part='range'] {
+    box-shadow:
+      inset 0 3px 0 var(--et-theme-ink),
+      inset 0 -3px 0 var(--et-theme-ink);
+  }
+  &:not([data-range]) > [data-part='control'] > [data-part='track'] > [data-part='range']::before {
+    box-shadow:
+      inset 0 3px 0 var(--et-theme-ink),
+      inset 0 -3px 0 var(--et-theme-ink),
+      inset 3px 0 0 var(--et-theme-ink);
+  }
+  &:not([data-range]):dir(rtl)
+    > [data-part='control']
+    > [data-part='track']
+    > [data-part='range']::before {
+    box-shadow:
+      inset 0 3px 0 var(--et-theme-ink),
+      inset 0 -3px 0 var(--et-theme-ink),
+      inset -3px 0 0 var(--et-theme-ink);
+  }
+
+  /* A fader: the same, turned. It fills from the bottom. */
+  &[data-orientation='vertical'] {
+    > [data-part='control'] > [data-part='track'] > [data-part='range'] {
+      box-shadow:
+        inset 3px 0 0 var(--et-theme-ink),
+        inset -3px 0 0 var(--et-theme-ink);
+    }
+    &:not([data-range])
+      > [data-part='control']
+      > [data-part='track']
+      > [data-part='range']::before {
+      box-shadow:
+        inset 3px 0 0 var(--et-theme-ink),
+        inset -3px 0 0 var(--et-theme-ink),
+        inset 0 -3px 0 var(--et-theme-ink);
+    }
+  }
+}

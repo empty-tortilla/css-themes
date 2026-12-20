@@ -1,0 +1,65 @@
+/* The track is white with violet polka dots in its outline, like a progress bar's. The fill
+   lies over the outline, so it carries the outline itself along its length and around the
+   end it starts from; and it is candy-striped. */
+[data-empty-tortilla-component-name='slider'] {
+  --_et-edge: 2px;
+
+  > [data-part='control'] > [data-part='track']::before {
+    background:
+      radial-gradient(circle, var(--et-theme-violet) 0 1.5px, transparent 2px) 0 50% / 0.5rem 0.5rem
+        repeat-x,
+      var(--et-track-bg);
+  }
+  > [data-part='control'] > [data-part='track'] > [data-part='range'] {
+    background:
+      repeating-linear-gradient(
+        -45deg,
+        transparent 0 0.3125rem,
+        color-mix(in srgb, var(--et-theme-on-bright) 18%, transparent) 0.3125rem 0.625rem
+      ),
+      var(--et-fill-bg);
+    box-shadow:
+      inset 0 var(--_et-edge) 0 var(--et-theme-ink),
+      inset 0 calc(var(--_et-edge) * -1) 0 var(--et-theme-ink);
+  }
+  &:not([data-range]) > [data-part='control'] > [data-part='track'] > [data-part='range']::before {
+    background: var(--et-fill-bg);
+    box-shadow:
+      inset 0 var(--_et-edge) 0 var(--et-theme-ink),
+      inset 0 calc(var(--_et-edge) * -1) 0 var(--et-theme-ink),
+      inset var(--_et-edge) 0 0 var(--et-theme-ink);
+  }
+  &:not([data-range]):dir(rtl)
+    > [data-part='control']
+    > [data-part='track']
+    > [data-part='range']::before {
+    box-shadow:
+      inset 0 var(--_et-edge) 0 var(--et-theme-ink),
+      inset 0 calc(var(--_et-edge) * -1) 0 var(--et-theme-ink),
+      inset calc(var(--_et-edge) * -1) 0 0 var(--et-theme-ink);
+  }
+
+  /* A fader: the same, turned. It fills from the bottom. */
+  &[data-orientation='vertical'] {
+    > [data-part='control'] > [data-part='track']::before {
+      background:
+        radial-gradient(circle, var(--et-theme-violet) 0 1.5px, transparent 2px) 50% 0 / 0.5rem
+          0.5rem repeat-y,
+        var(--et-track-bg);
+    }
+    > [data-part='control'] > [data-part='track'] > [data-part='range'] {
+      box-shadow:
+        inset var(--_et-edge) 0 0 var(--et-theme-ink),
+        inset calc(var(--_et-edge) * -1) 0 0 var(--et-theme-ink);
+    }
+    &:not([data-range])
+      > [data-part='control']
+      > [data-part='track']
+      > [data-part='range']::before {
+      box-shadow:
+        inset var(--_et-edge) 0 0 var(--et-theme-ink),
+        inset calc(var(--_et-edge) * -1) 0 0 var(--et-theme-ink),
+        inset 0 calc(var(--_et-edge) * -1) 0 var(--et-theme-ink);
+    }
+  }
+}

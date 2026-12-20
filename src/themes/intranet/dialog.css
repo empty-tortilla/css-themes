@@ -1,0 +1,23 @@
+/* A modal zooms up from a fifth of its size as it opens, and goes back down as it closes (a
+   drawer still slides). Its title sits close over the content and its buttons close under it. */
+[data-empty-tortilla-component-name='dialog']
+  > [data-part='overlay']
+  > [data-part='panel']:not([data-side]) {
+  --_et-from-scale: 0.2;
+  --_et-from-translate: 0 0;
+}
+[data-empty-tortilla-component-name='dialog']
+  > [data-part='overlay']
+  > [data-part='panel']
+  > empty-tortilla-focus-trap
+  > [data-empty-tortilla-component-name='focus-trap'] {
+  > [data-part='header'] {
+    margin-block-end: var(--et-space-2);
+  }
+  > [data-part='header'] + [data-part='description'] {
+    margin-block-start: 0;
+  }
+  > [data-part='footer'] {
+    margin-block-start: var(--et-space-3);
+  }
+}

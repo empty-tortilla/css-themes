@@ -1,0 +1,11 @@
+/* The box says its state with its frame, as a text field's does: doubled when invalid,
+   dotted (a line of 50% grey) when read-only. */
+[data-empty-tortilla-component-name='chat-composer'] {
+  &[data-state='invalid']::before,
+  &:has(> [data-part='field'] [data-part='control'][data-state='invalid'])::before {
+    box-shadow: var(--et-theme-double);
+  }
+  &[data-state='readonly']::before {
+    border-style: dotted;
+  }
+}

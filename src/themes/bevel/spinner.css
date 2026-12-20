@@ -1,0 +1,4 @@
+/* The hourglass had eight positions. */
+[data-empty-tortilla-component-name='spinner'] {
+  animation-timing-function: steps(8, end);
+}

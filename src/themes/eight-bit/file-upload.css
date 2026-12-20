@@ -1,0 +1,13 @@
+/* The dropzone is a dashed frame in ink (a field's own border is the fill's colour here, and
+   a dropzone has no frame but its border). Under the pointer the dashes turn the accent. */
+[data-empty-tortilla-component-name='file-upload'] [data-part='dropzone'] {
+  border-color: var(--et-theme-ink);
+
+  &[data-state='default']:hover {
+    border-color: var(--et-accent-fg);
+  }
+  &[data-state='invalid'],
+  &[data-state='invalid']:hover {
+    border-color: var(--et-field-invalid-border-color);
+  }
+}

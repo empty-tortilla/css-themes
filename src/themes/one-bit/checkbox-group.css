@@ -1,0 +1,10 @@
+/* A group with nothing ticked that must have something: every box is doubled, as an invalid
+   box is. */
+[data-empty-tortilla-component-name='checkbox-group'] {
+  [data-empty-tortilla-component-name='fieldset'][data-state='invalid']
+    > [data-part='items']
+    [data-empty-tortilla-component-name='checkbox']
+    [data-part='input']:not(:checked, :indeterminate, :disabled) {
+    box-shadow: var(--et-theme-double);
+  }
+}

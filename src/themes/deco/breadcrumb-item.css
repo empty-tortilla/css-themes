@@ -1,0 +1,16 @@
+/* Between two crumbs, a small gold diamond instead of a slash: the ornament every rule here
+   is strung with. A separator the page slots in stays the page's. */
+[data-empty-tortilla-component-name='breadcrumb-item']
+  > [data-part='separator']:has(> slot-fb:not([hidden]))::before {
+  content: '';
+  inline-size: 0.4375rem;
+  block-size: 0.4375rem;
+  background: var(--et-theme-gold);
+  clip-path: var(--et-theme-diamond);
+
+  /* Forced colours would paint the diamond in the page's own colour: it keeps the text's. */
+  @media (forced-colors: active) {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+}

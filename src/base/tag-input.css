@@ -1,0 +1,239 @@
+/* Tag input: a field that holds a list of short texts. What is typed becomes a tag on Enter,
+   on the delimiter or on leaving the field; each tag sits in the field as a chip, before the
+   text. It is drawn through a field (label, helper, error).
+
+   The field box is the `tags-wrapper`: it wears the border and the focus ring, and wraps.
+   Inside it the `tags` part (a grid for assistive tech, `display: contents` to the eye) holds
+   one `tag` per value, which is a chip's tag set to `display: contents`: the pill is the
+   chip's own rendered element, holding the `tag-text` and, unless the field is read-only, a
+   `close-button`. With `editable`, a tag being edited gives way to a `tag-edit-input`. Then
+   the text `input`. The chip's stylesheet is its own; what is here is the box and what a chip
+   does differently inside it. A combobox with `multiple` draws its values the same way.
+
+   `data-state` on the root and the box: `default`, `focused`, `invalid`, `readonly`,
+   `disabled`. */
+empty-tortilla-tag-input {
+  display: block;
+  min-inline-size: 0;
+}
+
+[data-empty-tortilla-component-name='tag-input'] {
+  min-inline-size: 0;
+
+  /* ── The field box ──────────────────────────────────────────────────────────────────────
+     It wraps: tags fill its lines and the text takes what is left of the last one. A line is
+     a little lower than the box, so one line of tags is exactly a field. */
+  [data-part='tags-wrapper'] {
+    --_et-line: calc(var(--et-field-height) - var(--et-space-2));
+    --_et-chip-height: calc(var(--et-field-height) - var(--et-space-3));
+
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: var(--et-space-1);
+    min-block-size: var(--et-field-height);
+    padding-block: calc(var(--et-space-1) / 2);
+    padding-inline: var(--et-space-1);
+    border-width: var(--et-field-border-width);
+    border-style: var(--et-field-border-style);
+    border-color: var(--et-field-border-color);
+    border-radius: var(--et-field-radius);
+    background: var(--et-field-bg);
+    box-shadow: var(--et-field-shadow);
+    color: var(--et-field-fg);
+    /* A click anywhere in the box goes to the text. */
+    cursor: text;
+    transition:
+      background-color var(--et-duration-fast) var(--et-ease),
+      border-color var(--et-duration-fast) var(--et-ease),
+      box-shadow var(--et-duration-fast) var(--et-ease);
+
+    &[data-state='default']:hover,
+    &[data-state='focused']:hover,
+    &[data-state='invalid']:hover {
+      border-color: var(--et-field-hover-border-color);
+      background: var(--et-field-hover-bg);
+    }
+    &:focus-within {
+      border-color: var(--et-field-focus-border-color);
+      background: var(--et-field-focus-bg);
+      box-shadow: var(--et-field-focus-shadow);
+      outline: var(--et-field-focus-outline);
+      outline-offset: var(--et-field-focus-outline-offset);
+    }
+    &[data-state='invalid'],
+    &[data-state='invalid']:hover {
+      border-color: var(--et-field-invalid-border-color);
+    }
+    &[data-state='readonly'] {
+      background: var(--et-field-readonly-bg);
+      cursor: default;
+    }
+    &[data-state='disabled'] {
+      opacity: var(--et-disabled-opacity);
+      cursor: not-allowed;
+    }
+  }
+
+  [data-part='tags-wrapper'] > [data-part='input'] {
+    flex: 1 1 5rem;
+    min-inline-size: 0;
+    min-block-size: var(--_et-line);
+    margin: 0;
+    /* With the box's own padding, the text starts where a text field's does. */
+    padding-block: 0;
+    padding-inline: calc(var(--et-field-padding) - var(--et-space-1)) var(--et-space-1);
+    border: 0;
+    border-radius: inherit;
+    /* The wrapper wears the ring; forced-colors mode still shows this one. */
+    outline: 2px solid transparent;
+    outline-offset: -2px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: var(--et-control-font-size);
+    line-height: var(--et-leading-tight);
+    letter-spacing: inherit;
+
+    &::placeholder {
+      color: var(--et-field-placeholder);
+      opacity: 1;
+    }
+    &:disabled {
+      cursor: not-allowed;
+    }
+    &:read-only {
+      cursor: inherit;
+    }
+  }
+  /* Nothing can be typed: the text does not ask for a line of its own after the tags. */
+  [data-part='tags-wrapper']:is([data-state='disabled'], [data-state='readonly']):has(
+      > [data-part='tags']
+    )
+    > [data-part='input'] {
+    flex-basis: 0;
+  }
+
+  /* ── A tag ──────────────────────────────────────────────────────────────────────────────
+     A chip in the field: lower than one on the page, and it follows the field's type. */
+  [data-part='tag'] > [data-empty-tortilla-component-name='chip'] {
+    --_et-close-size: var(--et-chip-close-size, calc(var(--_et-chip-height) - var(--et-space-1)));
+    --_et-close-inset: calc((var(--_et-chip-height) - var(--_et-close-size)) / 2);
+
+    min-block-size: var(--_et-chip-height);
+    margin-block: calc(var(--et-space-1) / 2);
+    padding-block: 0;
+    padding-inline: var(--et-chip-padding, var(--et-space-2));
+    font-size: min(var(--et-chip-font-size), var(--et-control-font-size));
+    /* The box fades as a whole when the field is disabled. */
+    opacity: 1;
+    cursor: inherit;
+
+    /* Its remove button is the tag input's own, one level deeper than a chip's. */
+    &:has([data-part='close-button']) {
+      padding-inline-end: var(--_et-close-inset);
+    }
+    /* The arrow keys walk onto a tag: the ring is the whole chip's, drawn inside it so it
+       never touches the next one. */
+    &:has(> [data-part='tag-text']:focus-visible) {
+      outline: var(--et-ring-width) var(--et-ring-style) var(--et-ring);
+      outline-offset: calc(var(--et-ring-width) * -1);
+    }
+    > [data-part='tag-text'] {
+      /* The chip wears the ring; forced-colors mode still shows this one. */
+      outline: 2px solid transparent;
+    }
+  }
+  /* The chip's close button, as the chip draws its own. */
+  [data-part='tag'] [data-part='close-button'] {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    inline-size: var(--_et-close-size);
+    block-size: var(--_et-close-size);
+    margin: 0;
+    padding: 0;
+    border: var(--et-icon-button-border);
+    border-radius: max(0px, calc(var(--et-chip-radius) - var(--_et-close-inset)));
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color var(--et-duration-fast) var(--et-ease);
+
+    /* The component writes a "✕" character, whose weight and size change with the font. It
+       is `aria-hidden` already; the mark is drawn here instead, painted with a border (one,
+       as thick as the box), not a fill: forced-colors mode drops fills. */
+    > [aria-hidden='true'] {
+      display: none;
+    }
+    &::before {
+      content: '';
+      inline-size: var(--et-chip-close-mark-size, 0.5625rem);
+      block-size: var(--et-chip-close-mark-size, 0.5625rem);
+      border-block-start: var(--et-chip-close-mark-size, 0.5625rem) solid currentColor;
+      clip-path: polygon(
+        0 11%,
+        11% 0,
+        50% 39%,
+        89% 0,
+        100% 11%,
+        61% 50%,
+        100% 89%,
+        89% 100%,
+        50% 61%,
+        11% 100%,
+        0 89%,
+        39% 50%
+      );
+    }
+    /* The square stays small; this grows what the pointer can hit to 24px. */
+    &::after {
+      content: '';
+      position: absolute;
+      inset: min(0px, calc((var(--_et-close-size) - 1.5rem) / 2));
+    }
+    &:focus-visible {
+      outline-offset: 0;
+    }
+    &:hover:not(:disabled) {
+      background: color-mix(in srgb, currentColor 14%, transparent);
+    }
+    &:active:not(:disabled) {
+      background: color-mix(in srgb, currentColor 24%, transparent);
+    }
+    &:disabled {
+      cursor: not-allowed;
+    }
+  }
+
+  /* A tag being edited (`editable`: a double click, Enter or F2 on it): a small field in the
+     chip's place, with the chip's height and corner, as wide as its text where the browser
+     can size a field to its content. */
+  [data-part='tags'] [data-part='tag-edit-input'] {
+    field-sizing: content;
+    min-inline-size: 3rem;
+    max-inline-size: 100%;
+    block-size: var(--_et-chip-height);
+    margin-block: calc(var(--et-space-1) / 2);
+    margin-inline: 0;
+    padding: 0 var(--et-chip-padding, var(--et-space-2));
+    border-width: var(--et-border-width);
+    border-style: var(--et-border-style);
+    border-color: var(--et-field-focus-border-color);
+    border-radius: var(--et-chip-radius);
+    background: var(--et-field-bg);
+    color: var(--et-field-fg);
+    font: inherit;
+    font-size: min(var(--et-chip-font-size), var(--et-control-font-size));
+    line-height: var(--et-leading-tight);
+    letter-spacing: inherit;
+
+    /* Drawn inside it, so it never touches the tags beside it. */
+    &:focus-visible {
+      outline-offset: calc(var(--et-ring-width) * -1);
+    }
+  }
+}

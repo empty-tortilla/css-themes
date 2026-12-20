@@ -1,0 +1,26 @@
+/* A floating panel is a dialog's frame (dialog.css) with a title bar to drag it by: the same
+   yellow bar, one line high, cut with the frame's top end corner. A window has no room for
+   the serial. */
+[data-empty-tortilla-component-name='floating-panel']
+  > empty-tortilla-dialog
+  > [data-empty-tortilla-component-name='dialog']
+  > [data-part='overlay']
+  > [data-part='panel']
+  > empty-tortilla-focus-trap
+  > [data-empty-tortilla-component-name='focus-trap']
+  > [data-part='header'] {
+  flex-wrap: nowrap;
+  border-block-end: 0;
+  background: linear-gradient(
+    225deg,
+    transparent calc(var(--et-theme-cut-lg) * 0.7071 - 0.4px),
+    var(--et-floating-panel-header-bg) 0
+  );
+
+  &::before {
+    content: none;
+  }
+  > [data-part='move-handle'] {
+    color: var(--et-floating-panel-header-fg);
+  }
+}

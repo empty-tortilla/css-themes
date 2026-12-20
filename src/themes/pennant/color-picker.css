@@ -1,0 +1,24 @@
+/* The hue and opacity strips are sliders painted by the colour picker: they keep the shared
+   look (the ramp and a framed square thumb), not this theme's groove and triangle. */
+[data-empty-tortilla-component-name='color-picker']
+  :is([data-part='hue-slider'], [data-part='alpha-slider'])
+  > empty-tortilla-slider
+  > [data-empty-tortilla-component-name='slider']
+  > [data-part='control']
+  > [data-part='track'] {
+  &::before {
+    background: var(--et-track-bg);
+    box-shadow: none;
+  }
+  > [data-part='thumb'] {
+    border: var(--et-thumb-border);
+    border-radius: var(--et-thumb-radius);
+    background: var(--et-thumb-bg);
+    box-shadow: var(--et-thumb-shadow);
+
+    &::before,
+    &::after {
+      content: none;
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "Tonal",
+  "summary": "Lavender surfaces mixed from one violet seed, pill buttons, underlined filled fields, washes instead of hover colours, 28px dialogs.",
+  "inspiredBy": "A mobile platform's tonal design language",
+  "group": "Design systems",
+  "tags": ["tonal", "pills", "violet", "soft shadows"],
+  "fonts": [
+    "https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..1000&family=Roboto+Mono:wght@400;500&display=swap"
+  ],
+  "fontNote": "Roboto Flex and Roboto Mono, both under the SIL Open Font License.",
+  "order": 100
+}

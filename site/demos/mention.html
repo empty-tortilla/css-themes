@@ -1,0 +1,82 @@
+<section class="demo-section demo-room tall">
+  <h2 class="demo-title">Open (type @ for the crew, # for an order)</h2>
+  <div class="demo-medium">
+    <empty-tortilla-mention
+      id="demo-mention-open"
+      label="Note for the kitchen"
+      triggers="@,#"
+      rows="3"
+      helper-text="@ mentions someone on shift, # links an order."
+    ></empty-tortilla-mention>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">One line, and states</h2>
+  <div class="demo-grid">
+    <empty-tortilla-mention
+      id="demo-mention-line"
+      label="Hand over to"
+      multiline="false"
+      placeholder="@ someone on the next shift"
+    ></empty-tortilla-mention>
+    <empty-tortilla-mention
+      id="demo-mention-invalid"
+      label="Who closes tonight?"
+      rows="2"
+      value="Nobody yet"
+      required
+      invalid
+      error-text="Mention whoever has the keys."
+    ></empty-tortilla-mention>
+    <empty-tortilla-mention
+      label="Yesterday's note"
+      rows="2"
+      value="@lupe covered the grill, @memo ran the till."
+      readonly
+    ></empty-tortilla-mention>
+    <empty-tortilla-mention
+      label="Notes are closed"
+      rows="2"
+      value="See you on Tuesday."
+      disabled
+    ></empty-tortilla-mention>
+  </div>
+</section>
+<script type="module">
+  const crew = [
+    { value: 'lupe', label: 'Lupe Ortiz', description: 'Grill' },
+    { value: 'memo', label: 'Memo Salas', description: 'Till' },
+    { value: 'chayo', label: 'Chayo Ruiz', description: 'Tortillas' },
+    { value: 'beto', label: 'Beto Luna', description: 'Off today', disabled: true },
+    { value: 'nacho', label: 'Nacho Vega', description: 'Delivery' },
+  ];
+  // Once each field is on the page: a property set on a tag that is not defined yet is lost.
+  await customElements.whenDefined('empty-tortilla-mention');
+  const rendered = (mention) =>
+    new Promise((resolve) => {
+      const look = () => {
+        const field = mention.querySelector("[data-part='input']");
+        if (field) resolve(field);
+        else requestAnimationFrame(look);
+      };
+      look();
+    });
+  const fields = {};
+  for (const id of ['demo-mention-open', 'demo-mention-line', 'demo-mention-invalid']) {
+    const mention = document.getElementById(id);
+    fields[id] = await rendered(mention);
+    mention.options = crew;
+  }
+
+  // The first one is shown as it is while someone types: the text ends with a trigger, so
+  // the list is open at the caret.
+  const field = fields['demo-mention-open'];
+  const text = 'Table 6 wants the salsa macha on the side, @';
+  requestAnimationFrame(() => {
+    field.focus({ preventScroll: true });
+    field.value = text;
+    field.setSelectionRange(text.length, text.length);
+    field.dispatchEvent(new InputEvent('input', { bubbles: true }));
+  });
+</script>

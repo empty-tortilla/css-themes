@@ -1,0 +1,21 @@
+/* On, the slot fills with the sunset and glows, and the puck is dark. The label is the
+   reader's own words: no capitals. */
+[data-empty-tortilla-component-name='switch'] {
+  --et-label-fg: var(--et-fg);
+  --et-label-font-size: var(--et-text-sm);
+  --et-label-font-weight: var(--et-weight-normal);
+  --et-label-transform: none;
+  --et-label-tracking: normal;
+
+  > [data-part='track'] > [data-empty-tortilla-component-name='toggle'] {
+    &[aria-checked='true'] {
+      box-shadow: var(--et-theme-glow-sun);
+    }
+    &[aria-checked='true']:disabled {
+      box-shadow: none;
+    }
+    &:focus-visible {
+      box-shadow: var(--et-theme-focus-glow);
+    }
+  }
+}

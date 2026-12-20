@@ -1,0 +1,26 @@
+/* A chosen radio is a ring: its edge thickens to a quarter of the circle, in blue, around a
+   white middle. The dot is painted in the middle's colour, so it shows only where forced
+   colours repaint it. */
+[data-empty-tortilla-component-name='radio'] {
+  [data-part='input'] {
+    transition:
+      background-color var(--et-duration-fast) var(--et-ease),
+      border-color var(--et-duration-fast) var(--et-ease),
+      border-width var(--et-duration-fast) var(--et-ease);
+
+    &:checked,
+    &:checked:hover:not(:disabled) {
+      border-width: calc(var(--et-check-size) * 0.3);
+      background: var(--et-check-bg);
+    }
+    &:checked:hover:not(:disabled) {
+      border-color: var(--et-accent-hover);
+    }
+    &::before {
+      background: var(--et-check-bg);
+    }
+  }
+  [data-part='field'] [data-empty-tortilla-component-name='label'] {
+    color: var(--et-fg);
+  }
+}

@@ -1,0 +1,5 @@
+/* The thumb hangs over both ends of its thin track: the track keeps that much room beside it,
+   so the thumb never leaves the switch's box nor touches the label. */
+[data-empty-tortilla-component-name='switch'] > [data-part='track'] {
+  margin-inline: calc(var(--et-switch-padding) * -1);
+}

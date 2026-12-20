@@ -1,0 +1,41 @@
+/* Context menu: an area of the page that opens a menu where it is right-clicked (or, from
+   the keyboard, with the Menu key or Shift+F10; on a touch screen, with a long press). It is
+   a dropdown menu opened another way, so the panel and its rows are already drawn:
+   popover.css (the panel that floats), dropdown-menu.css (how the panel and the menu meet),
+   menu.css and menu-item.css (the rows).
+
+     empty-tortilla-context-menu
+       [context-menu]
+         empty-tortilla-dropdown-menu        data-state="open | closed"
+           popover
+             [data-part="trigger"]           role="group", a Tab stop: what the page slots as
+                                             `trigger`, and a hint the component keeps hidden
+             [data-part="panel"]             placed at the pointer by the component
+               menu, holding the page's menu items
+
+   What is left for here is the area itself. */
+empty-tortilla-context-menu {
+  display: block;
+  min-inline-size: 0;
+}
+
+[data-empty-tortilla-component-name='context-menu'] {
+  /* The area fills the tag, whatever the page slots into it: around a button, a dropdown
+     menu and its popover are boxes in a line of text. */
+  > empty-tortilla-dropdown-menu,
+  > empty-tortilla-dropdown-menu > empty-tortilla-popover {
+    display: block;
+  }
+
+  /* It carries the part name of a popover's own trigger, which is an inline box too. And it
+     takes focus, so that the keyboard can open the menu: the ring goes round it with a
+     control's corners, and the pointer says there is a menu to be had. */
+  > empty-tortilla-dropdown-menu
+    > empty-tortilla-popover
+    > [data-empty-tortilla-component-name='popover']
+    > [data-part='trigger'] {
+    display: block;
+    border-radius: var(--et-context-menu-trigger-radius, var(--et-control-radius));
+    cursor: context-menu;
+  }
+}

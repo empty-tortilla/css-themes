@@ -1,0 +1,21 @@
+/* A page is a control, so it has an edge: a line of ink under its number, the accent's
+   under the pointer, as a ghost button has. The current page is a solid block of the accent,
+   a shape the others do not have. A disabled arrow is dashed and in the disabled colour, not
+   faded. */
+[data-empty-tortilla-component-name='pagination']
+  :is([data-part='page-button'], [data-part='previous-button'], [data-part='next-button']):not(
+    [aria-current='page']
+  ) {
+  border-radius: 0;
+  border-block-end-color: var(--et-theme-ink);
+
+  &:hover:not(:disabled) {
+    border-block-end-color: var(--et-accent);
+  }
+  &:disabled {
+    border-block-end-style: dashed;
+    border-block-end-color: var(--et-fg-disabled);
+    color: var(--et-fg-disabled);
+    opacity: 1;
+  }
+}

@@ -1,0 +1,36 @@
+/* Tabs are the cells of a ruled strip, lettered, standing on the line the panels hang from;
+   the selected cell is hatched. In a column the cells are stacked down the side instead. */
+[data-empty-tortilla-component-name='tabs'] {
+  > [data-part='list'] [data-part='tab'] {
+    border: 1px solid var(--et-theme-ink);
+    font-family: var(--et-theme-hand);
+  }
+  > [data-part='list']:not([aria-orientation='vertical']) [data-part='tab'] {
+    border-block-end: 0;
+
+    & + [data-part='tab'] {
+      margin-inline-start: -1px;
+    }
+  }
+  > [data-part='list'][aria-orientation='vertical'] [data-part='tab'] {
+    & + [data-part='tab'] {
+      margin-block-start: -1px;
+    }
+  }
+  > [data-part='list'] [data-part='tab'][data-state='selected'] {
+    z-index: 1;
+  }
+  /* The "more" button of tabs folded into a menu is one more cell. */
+  > [data-part='list']
+    [data-empty-tortilla-component-name='overflow-list']
+    [data-part='more']
+    > empty-tortilla-popover
+    > [data-empty-tortilla-component-name='popover']
+    > [data-part='trigger']
+    > [data-part='trigger-button'] {
+    margin-inline-start: -1px;
+    border: 1px solid var(--et-theme-ink);
+    border-block-end: 0;
+    font-family: var(--et-theme-hand);
+  }
+}

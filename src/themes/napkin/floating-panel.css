@@ -1,0 +1,19 @@
+/* A floating panel is a window that is dragged about, so it is not taped down (dialog.css
+   tapes every other dialog). Its title is swiped as every window's is, so it is only as wide
+   as its words: the close button keeps to the far end of the bar by itself. */
+[data-empty-tortilla-component-name='floating-panel']
+  > empty-tortilla-dialog
+  > [data-empty-tortilla-component-name='dialog']
+  > [data-part='overlay']
+  > [data-part='panel'] {
+  &::before {
+    content: none;
+  }
+
+  > empty-tortilla-focus-trap
+    > [data-empty-tortilla-component-name='focus-trap']
+    > [data-part='header']
+    > [data-part='close-button'] {
+    margin-inline-start: auto;
+  }
+}

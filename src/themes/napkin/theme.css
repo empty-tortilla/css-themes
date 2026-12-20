@@ -1,0 +1,439 @@
+/* Napkin: an interface sketched in pencil on a paper napkin over coffee. Off-white paper,
+   graphite lines two pixels wide, every box drawn by hand: corners that wobble (each kind of
+   box wobbles its own way), outlines a degree off true that straighten when pointed at
+   (button.css), a second faint stroke where the hand went round twice (card.css). Words are
+   handwritten; titles in a quicker hand, swiped with a highlighter. Yellow highlighter is the
+   only colour that fills: the primary button, a checked box, a switch that is on, the row and
+   the day that are chosen. A link is underlined with a wavy line, a bar is hatched, a rule is
+   ruled by hand. Blue ballpoint marks what is live: links, the focus ring.
+
+   Dark is the same sketch on a chalkboard: slate green-grey, chalk-white lines and words,
+   yellow chalk where the highlighter was, pastel chalks for the tones. */
+:where(:root, [data-et-scope]) {
+  /* ── The hand ───────────────────────────────────────────────────────────────────────────
+     Graphite (chalk on the board), a fainter stroke of it, the highlighter (yellow chalk),
+     and a paler swipe of it for what is only touched. */
+  --et-theme-pencil: light-dark(#3f3f44, #dfe4d8);
+  --et-theme-pencil-faint: light-dark(#9a978e, #7d8c84);
+  --et-theme-highlighter: light-dark(#ffe14a, #f3e27a);
+  --et-theme-highlighter-hover: light-dark(#ffd61f, #f7ea9c);
+  --et-theme-highlighter-pale: light-dark(#fff3b0, #48492f);
+  --et-theme-on-highlighter: light-dark(#2a2a2d, #1e2824);
+  /* The swipe across a word: solid on paper; on the board a thin smear of yellow chalk, so
+     the chalk-white word over it still reads. */
+  --et-theme-swipe: light-dark(#ffe14a, rgb(243 226 122 / 0.3));
+  /* Corners drawn by hand. On big boxes, big uneven radii, clamped by the browser to the
+     box, give the long sweeps and tight turns of a line drawn without a ruler; on controls,
+     corners of four different sizes. Each kind of box gets its own, so no two wobble alike.
+     The blob is a circle drawn freehand. */
+  --et-theme-wobble: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  --et-theme-wobble-alt: 15px 255px 15px 225px / 225px 15px 255px 15px;
+  --et-theme-wobble-soft: 185px 22px 160px 28px / 26px 170px 22px 190px;
+  --et-theme-wobble-control: 14px 20px 11px 22px / 20px 12px 22px 14px;
+  --et-theme-wobble-control-alt: 22px 12px 18px 14px / 12px 20px 14px 22px;
+  --et-theme-wobble-field: 6px 16px 7px 14px / 14px 6px 16px 7px;
+  --et-theme-wobble-small: 4px 9px 5px 10px / 9px 4px 10px 5px;
+  --et-theme-blob: 54% 46% 52% 48% / 47% 55% 45% 53%;
+
+  /* ── Colour ─────────────────────────────────────────────────────────────────────────── */
+  --et-bg: light-dark(#faf7ee, #2b3a35);
+  --et-surface: light-dark(#fffdf7, #31413b);
+  --et-subtle: light-dark(#f5f1e5, #283632);
+  --et-muted: light-dark(#ede7d6, #3a4a44);
+  --et-emphasis: light-dark(#e1d9c2, #46574f);
+
+  --et-fg: light-dark(#2a2a2d, #eef0e6);
+  --et-fg-muted: light-dark(#46464b, #d4d9cd);
+  --et-fg-subtle: light-dark(#5c5c61, #b8c0b3);
+  --et-fg-disabled: light-dark(#a5a299, #74837b);
+  --et-fg-hover: light-dark(#151517, #ffffff);
+
+  --et-line: light-dark(#cfcabb, #52635c);
+  --et-line-strong: var(--et-theme-pencil);
+
+  /* Blue ballpoint: what can be followed or is in hand. The highlighter is a helper above:
+     it fills, it never writes. */
+  --et-accent: light-dark(#2754a8, #9ccbf0);
+  --et-accent-hover: light-dark(#1d4088, #bddcf5);
+  --et-on-accent: light-dark(#ffffff, #1e2824);
+  --et-accent-fg: light-dark(#24509f, #a9d2f2);
+  --et-accent-soft: var(--et-theme-highlighter-pale);
+  --et-ring: light-dark(#2754a8, #f3e27a);
+
+  /* Red pen, green and orange pencils, a blue crayon; pastel chalks on the board. */
+  --et-danger: light-dark(#c22d2d, #f19a8f);
+  --et-danger-hover: light-dark(#a02222, #f5b3aa);
+  --et-on-danger: light-dark(#ffffff, #2b1a18);
+  --et-danger-fg: light-dark(#b02525, #f4a79d);
+  --et-danger-soft: light-dark(#fbe1dc, #503833);
+
+  --et-success: light-dark(#2e7d32, #9fd89a);
+  --et-success-hover: light-dark(#236227, #b9e4b5);
+  --et-on-success: light-dark(#ffffff, #1d2a1c);
+  --et-success-fg: light-dark(#276b2b, #a8dca3);
+  --et-success-soft: light-dark(#e1f0da, #354f3a);
+
+  --et-warning: light-dark(#b55a00, #f3bd78);
+  --et-warning-hover: light-dark(#934900, #f6cf9c);
+  --et-on-warning: light-dark(#ffffff, #2d2112);
+  --et-warning-fg: light-dark(#9a4b00, #f5c58a);
+  --et-warning-soft: light-dark(#fde8cc, #544631);
+
+  --et-info: light-dark(#2f6f9f, #8fd0d8);
+  --et-info-hover: light-dark(#245780, #b1dfe4);
+  --et-on-info: light-dark(#ffffff, #18292b);
+  --et-info-fg: light-dark(#285f89, #9ad6dd);
+  --et-info-soft: light-dark(#dcebf5, #31504f);
+
+  --et-highlight: light-dark(#ffe86b, #5d5a33);
+
+  /* A box of coloured pencils (chalks on the board). */
+  --et-cat-1: light-dark(#2754a8, #9ccbf0);
+  --et-cat-2: light-dark(#c22d2d, #f19a8f);
+  --et-cat-3: light-dark(#2e7d32, #9fd89a);
+  --et-cat-4: light-dark(#b55a00, #f3bd78);
+  --et-cat-5: light-dark(#7a3f9a, #d1b0ea);
+  --et-cat-6: light-dark(#2f6f9f, #8fd0d8);
+  --et-cat-7: light-dark(#8a6d00, #f3e27a);
+  --et-cat-8: light-dark(#46464b, #d4d9cd);
+
+  --et-overlay: light-dark(rgb(42 42 45 / 0.32), rgb(12 18 16 / 0.62));
+
+  /* ── Depth: no soft light on a napkin. What lifts is smudged: a flat grey offset, the
+     shade a pencil leaves when the side of the hand drags through it. ───────────────── */
+  --et-shadow-color: light-dark(rgb(42 42 45 / 0.16), rgb(0 0 0 / 0.3));
+  --et-shadow-sm: 1px 2px 0 var(--et-shadow-color);
+  --et-shadow: 3px 4px 0 var(--et-shadow-color);
+  --et-shadow-up: 0 -3px 0 var(--et-shadow-color);
+  --et-shadow-lg: 6px 8px 0 var(--et-shadow-color);
+
+  /* ── Shape. The radii shared stylesheets do sums with stay single lengths; the wobbles
+     go on the boxes that are only drawn. ───────────────────────────────────────────── */
+  --et-radius-sm: 5px;
+  --et-radius: 9px;
+  --et-radius-lg: var(--et-theme-wobble);
+  --et-radius-xl: var(--et-theme-wobble-alt);
+  --et-border-width: 2px;
+
+  /* ── Type: a neat hand for words, a quicker one for titles. ─────────────────────────── */
+  --et-font: 'Patrick Hand', system-ui, sans-serif;
+  --et-font-heading: 'Caveat', 'Patrick Hand', cursive;
+  --et-text-xs: 0.875rem;
+  --et-text-sm: 1rem;
+  --et-text-md: 1.125rem;
+  --et-text-lg: 1.25rem;
+  --et-text-xl: 1.5rem;
+  --et-text-2xl: 1.875rem;
+  --et-text-3xl: 2.375rem;
+  --et-text-4xl: 3rem;
+  --et-leading: 1.4;
+  --et-leading-tight: 1.15;
+  /* The text face has one weight: medium is written as normal; bold is pressed harder. */
+  --et-weight-medium: 400;
+  --et-weight-bold: 700;
+  --et-tracking: 0.01em;
+  --et-heading-weight: 700;
+  --et-heading-tracking: 0;
+
+  /* ── Motion: a hand that settles, quickly. ──────────────────────────────────────────── */
+  --et-duration-fast: 120ms;
+  --et-duration: 200ms;
+  --et-duration-slow: 320ms;
+  --et-ease-spring: cubic-bezier(0.3, 1.3, 0.6, 1);
+
+  /* ── Focus: ringed in blue ballpoint (yellow chalk on the board), off the line. ──────── */
+  --et-ring-width: 2px;
+  --et-ring-offset: 3px;
+
+  --et-disabled-opacity: 0.5;
+
+  /* ── Controls ───────────────────────────────────────────────────────────────────────── */
+  --et-control-height-sm: 2rem;
+  --et-control-height: 2.5rem;
+  --et-control-height-lg: 3rem;
+  --et-control-padding-sm: 0.75rem;
+  --et-control-padding: 1rem;
+  --et-control-padding-lg: 1.375rem;
+  --et-control-font-weight: 400;
+
+  /* A button: its outline is drawn by hand, a degree off true (button.css); the box itself
+     only holds the fill. Primary is a highlighter swipe, danger is written in red pen. */
+  --et-button-bg: transparent;
+  --et-button-border-width: 2px;
+  --et-button-radius: 14px 5px;
+  --et-button-hover-bg: light-dark(#f0ebdd, #3a4a44);
+  --et-button-active-bg: var(--et-muted);
+  --et-button-primary-bg: var(--et-theme-highlighter);
+  --et-button-primary-fg: var(--et-theme-on-highlighter);
+  --et-button-primary-border-color: var(--et-theme-pencil);
+  --et-button-primary-hover-bg: var(--et-theme-highlighter-hover);
+  --et-button-primary-active-bg: var(--et-theme-highlighter-hover);
+  --et-button-danger-bg: var(--et-danger-soft);
+  --et-button-danger-fg: var(--et-danger-fg);
+  --et-button-danger-border-color: var(--et-danger-fg);
+  --et-button-danger-hover-bg: light-dark(#f8cec7, #5f413b);
+  --et-button-soft-bg: var(--et-theme-highlighter-pale);
+  --et-button-soft-fg: var(--et-fg);
+  --et-button-soft-border-color: var(--et-theme-pencil-faint);
+  --et-button-soft-hover-bg: light-dark(#ffeb8a, #55573a);
+  --et-button-ghost-fg: var(--et-accent-fg);
+  --et-button-ghost-hover-bg: light-dark(#f0ebdd, #3a4a44);
+
+  --et-icon-button-size: 2.25rem;
+  --et-icon-button-fg: var(--et-fg-muted);
+  --et-icon-button-radius: var(--et-theme-blob);
+  --et-icon-button-hover-bg: light-dark(#ede7d6, #3a4a44);
+
+  --et-toggle-on-bg: var(--et-theme-highlighter);
+  --et-toggle-on-fg: var(--et-theme-on-highlighter);
+  --et-toggle-on-border-color: var(--et-theme-pencil);
+  --et-toggle-on-hover-bg: var(--et-theme-highlighter-hover);
+
+  /* A field: a box drawn round the words, its label written above. */
+  --et-field-bg: var(--et-surface);
+  --et-field-border-width: 2px;
+  --et-field-radius: var(--et-theme-wobble-field);
+  --et-field-placeholder: var(--et-fg-subtle);
+  --et-field-hover-border-color: var(--et-fg);
+  --et-field-focus-border-color: var(--et-accent);
+  --et-field-invalid-border-color: var(--et-danger);
+  --et-field-readonly-bg: var(--et-subtle);
+  --et-field-adornment-fg: var(--et-fg-muted);
+
+  --et-label-font-size: var(--et-text-sm);
+  --et-label-font-weight: 400;
+  --et-label-gap: 0.3125rem;
+  --et-helper-font-size: var(--et-text-xs);
+
+  /* A checkbox is a box drawn quickly; checked, it is highlighted and ticked with a stroke
+     that runs past the box (checkbox.css): a pencil tick on yellow, or on the board a yellow
+     chalk tick in a smudged box, so the stroke shows on both sides of the line. A radio is a
+     freehand circle. */
+  --et-check-size: 1.25rem;
+  --et-check-radius: var(--et-theme-wobble-small);
+  --et-check-border-width: 2px;
+  --et-check-hover-border-color: var(--et-accent);
+  --et-check-checked-bg: light-dark(#ffe14a, #48492f);
+  --et-check-checked-border-color: var(--et-theme-pencil);
+  --et-check-checked-fg: light-dark(#2a2a2d, #f3e27a);
+  --et-check-mark: polygon(0 58%, 16% 46%, 38% 70%, 88% 0, 100% 9%, 41% 100%);
+  --et-check-mark-scale: 1.05;
+  --et-radio-radius: var(--et-theme-blob);
+  --et-radio-dot-size: 50%;
+
+  /* A switch: a drawn pill, highlighted when on, a scribbled pencil knob. */
+  --et-switch-width: 2.75rem;
+  --et-switch-height: 1.5rem;
+  --et-switch-padding: 0.1875rem;
+  --et-switch-radius: var(--et-theme-wobble-control);
+  --et-switch-bg: var(--et-surface);
+  --et-switch-border: 2px solid var(--et-theme-pencil);
+  --et-switch-checked-bg: var(--et-theme-highlighter);
+  --et-switch-checked-border-color: var(--et-theme-pencil);
+  --et-switch-thumb-bg: var(--et-theme-pencil);
+  --et-switch-thumb-checked-bg: var(--et-theme-on-highlighter);
+  --et-switch-thumb-radius: var(--et-theme-blob);
+  --et-switch-thumb-shadow: none;
+
+  /* A track is a drawn tube; what fills it is hatched (progress.css, meter.css, slider.css).
+     The fill's colour is the pencil's. */
+  --et-track-size: 0.75rem;
+  --et-track-bg: var(--et-surface);
+  --et-track-border: 2px solid var(--et-theme-pencil);
+  --et-track-radius: 10px 4px;
+  --et-fill-bg: var(--et-theme-pencil);
+  --et-thumb-size: 1.375rem;
+  --et-thumb-bg: var(--et-theme-highlighter);
+  --et-thumb-border: 2px solid var(--et-theme-pencil);
+  --et-thumb-radius: var(--et-theme-blob);
+  --et-thumb-shadow: none;
+
+  /* A card: a box drawn round twice (card.css). */
+  --et-card-border: 2px solid var(--et-theme-pencil);
+  --et-card-radius: var(--et-theme-wobble);
+  --et-card-shadow: none;
+  --et-card-padding: var(--et-space-5);
+  --et-card-divider: 2px dashed var(--et-line);
+
+  --et-popup-border: 2px solid var(--et-theme-pencil);
+  --et-popup-radius: 10px;
+  --et-popup-padding: 0.375rem;
+
+  /* Rows: shaded in pencil under the hand; the chosen one is highlighted. */
+  --et-item-height: 2.25rem;
+  --et-item-padding: 0.75rem;
+  --et-item-radius: var(--et-theme-wobble-small);
+  --et-item-hover-bg: light-dark(#efeadb, #3d4d47);
+  --et-item-active-bg: light-dark(#efeadb, #3d4d47);
+  --et-item-selected-bg: var(--et-theme-highlighter-pale);
+  --et-item-selected-fg: var(--et-fg);
+  --et-item-selected-font-weight: 700;
+  --et-item-selected-active-bg: light-dark(#ffe97a, #56583a);
+  --et-item-selected-active-fg: var(--et-fg);
+  --et-group-label-fg: var(--et-fg-subtle);
+  --et-group-label-font-size: var(--et-text-sm);
+
+  /* A window: a big box drawn round, taped down at the top (dialog.css). */
+  --et-modal-border: 2px solid var(--et-theme-pencil);
+  --et-modal-radius: var(--et-theme-wobble-alt);
+  --et-modal-padding: var(--et-space-6);
+  /* No frame is drawn inside the edge, but the edge itself wobbles in by this much: what
+     scrolls in a panel keeps its bar that far off it. */
+  --et-modal-inset: 6px;
+  --et-modal-width: 30rem;
+
+  --et-title-font-size: var(--et-text-2xl);
+  --et-description-fg: var(--et-fg-muted);
+  --et-description-font-size: var(--et-text-sm);
+
+  /* A tooltip is a sticky note (on the board, a stroke of white chalk). */
+  --et-tooltip-bg: light-dark(#fff4a8, #eef0e6);
+  --et-tooltip-fg: light-dark(#2a2a2d, #1e2824);
+  --et-tooltip-border: 0 solid transparent;
+  --et-tooltip-radius: 2px 3px 2px 6px;
+  --et-tooltip-shadow: var(--et-shadow-sm);
+  --et-tooltip-padding: 0.3125rem 0.75rem;
+  --et-tooltip-font-size: var(--et-text-sm);
+
+  --et-badge-bg: transparent;
+  --et-badge-fg: var(--et-fg);
+  --et-badge-border: 1.5px solid currentColor;
+  --et-badge-radius: var(--et-theme-wobble-control-alt);
+  --et-badge-padding: 0 0.5rem;
+  --et-badge-font-size: var(--et-text-xs);
+  --et-chip-height: 1.875rem;
+  --et-chip-bg: var(--et-surface);
+  --et-chip-fg: var(--et-fg);
+  --et-chip-border: 2px dashed var(--et-theme-pencil-faint);
+  --et-chip-radius: 12px;
+
+  /* Tabs: written words on a drawn line; the chosen one is highlighted and underlined. */
+  --et-tabs-list-border-width: 0 0 2px;
+  --et-tabs-list-border-color: var(--et-theme-pencil-faint);
+  --et-tab-padding: 0.875rem;
+  --et-tab-fg: var(--et-fg-muted);
+  --et-tab-hover-fg: var(--et-fg);
+  --et-tab-selected-fg: var(--et-fg);
+  --et-tab-font-weight: 400;
+  --et-tab-indicator-size: 3px;
+  --et-tab-indicator-bg: var(--et-theme-pencil);
+  --et-tab-indicator-radius: 3px 1px;
+
+  --et-table-bg: var(--et-surface);
+  --et-table-border-color: var(--et-line);
+  --et-table-radius: var(--et-theme-wobble-soft);
+  --et-table-header-bg: transparent;
+  --et-table-header-fg: var(--et-fg);
+  --et-table-header-font-size: var(--et-text-sm);
+  --et-table-header-font-weight: 700;
+  --et-table-row-hover-bg: light-dark(#f5f1e5, #3a4a44);
+  --et-table-row-selected-bg: var(--et-theme-highlighter-pale);
+
+  --et-day-radius: 48% 52%;
+  --et-day-hover-bg: light-dark(#efeadb, #3d4d47);
+  --et-day-today-fg: var(--et-accent-fg);
+  --et-day-today-border-color: var(--et-accent);
+  --et-day-selected-bg: var(--et-theme-highlighter);
+  --et-day-selected-fg: var(--et-theme-on-highlighter);
+  --et-day-range-bg: var(--et-theme-highlighter-pale);
+
+  /* Links: ballpoint, underlined with a wave (link.css). */
+  --et-link-fg: var(--et-accent-fg);
+  --et-link-hover-fg: var(--et-fg);
+  --et-link-underline-offset: 0.2em;
+  --et-link-underline-thickness: 1.5px;
+
+  /* A rule is drawn by hand, a little off level, twice (separator.css). */
+  --et-separator-color: var(--et-theme-pencil-faint);
+  --et-separator-size: 2px;
+
+  --et-avatar-radius: 50%;
+  --et-avatar-bg: var(--et-theme-highlighter-pale);
+  --et-avatar-fg: var(--et-fg);
+  --et-avatar-border: 2px solid var(--et-theme-pencil);
+
+  --et-kbd-bg: var(--et-surface);
+  --et-kbd-fg: var(--et-fg);
+  --et-kbd-border: 1.5px solid var(--et-theme-pencil);
+  --et-kbd-radius: var(--et-theme-wobble-small);
+  --et-kbd-shadow: 1px 2px 0 var(--et-theme-pencil-faint);
+
+  --et-code-bg: var(--et-subtle);
+  --et-code-border: 2px dashed var(--et-line);
+  --et-code-radius: 6px;
+
+  --et-skeleton-bg: var(--et-muted);
+  --et-skeleton-radius: var(--et-theme-wobble-small);
+
+  --et-spinner-color: var(--et-theme-pencil);
+  --et-spinner-track: var(--et-line);
+  --et-spinner-thickness: 2.5px;
+  --et-spinner-duration: 1.1s;
+
+  --et-alert-bg: var(--et-surface);
+  --et-alert-border-width: 2px;
+  --et-alert-radius: var(--et-theme-wobble-soft);
+
+  --et-rating-color: light-dark(#d9a400, #f3e27a);
+
+  /* The corners wobble, and a wobble's long curve reaches well down a side: every bar stops
+     short of its ends. */
+  --et-scrollbar-margin: 1rem;
+  --et-scrollbar-thumb: var(--et-theme-pencil-faint);
+}
+
+/* The page. On paper: a napkin's pressed pattern, faint, and the ring a cup left in one
+   corner. On the board: the cloudy wipe of an eraser. */
+:where([data-et-page]) {
+  background:
+    radial-gradient(
+        circle at calc(100% - 7rem) 9rem,
+        transparent 4.1rem,
+        light-dark(rgb(150 104 52 / 0.13), rgb(255 255 255 / 0)) 4.25rem,
+        light-dark(rgb(150 104 52 / 0.06), rgb(255 255 255 / 0)) 4.6rem,
+        transparent 4.75rem
+      )
+      no-repeat,
+    radial-gradient(
+        ellipse 40rem 22rem at 18% 12%,
+        light-dark(rgb(255 255 255 / 0), rgb(255 255 255 / 0.045)),
+        transparent
+      )
+      no-repeat,
+    radial-gradient(
+        ellipse 34rem 26rem at 85% 70%,
+        light-dark(rgb(255 255 255 / 0), rgb(255 255 255 / 0.035)),
+        transparent
+      )
+      no-repeat,
+    repeating-linear-gradient(
+      45deg,
+      transparent 0 1.75rem,
+      light-dark(rgb(120 110 90 / 0.045), rgb(255 255 255 / 0)) 1.75rem 1.8125rem
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      transparent 0 1.75rem,
+      light-dark(rgb(120 110 90 / 0.045), rgb(255 255 255 / 0)) 1.75rem 1.8125rem
+    ),
+    var(--et-bg);
+}
+
+:where(
+  [data-et-page],
+  [data-et-page] *,
+  [data-empty-tortilla-component-name],
+  [data-empty-tortilla-component-name] *
+)::selection {
+  background: var(--et-theme-highlighter);
+  color: var(--et-theme-on-highlighter);
+}
+
+/* Forced colours: the hand-drawn outlines are pseudo-elements and fills; the real borders,
+   straight, are what is kept (button.css hides its drawn one). */
+@media (forced-colors: active) {
+  :root,
+  [data-et-scope] {
+    --et-tooltip-border: 1px solid CanvasText;
+  }
+}

@@ -1,0 +1,16 @@
+/* A dense table: the bold header stands on a two-pixel rule, the rows are parted by
+   hairlines, and a chosen row is the pale blue with a blue edge down its start. */
+[data-empty-tortilla-component-name='data-table-primitive']
+  > [data-part='wrapper']
+  > [data-part='table'] {
+  > thead > tr > :is(th, td) {
+    border-block-end: 2px var(--et-border-style) var(--et-line-strong);
+  }
+  > tbody > tr[aria-selected='true'] > :first-child {
+    box-shadow: inset 3px 0 0 var(--et-accent);
+
+    &:dir(rtl) {
+      box-shadow: inset -3px 0 0 var(--et-accent);
+    }
+  }
+}

@@ -1,0 +1,26 @@
+/* In a column the menu is a list of links, and where the reader is takes the blue bar of one
+   (sidebar.css); in a row it keeps the coral line of the tabs. */
+[data-empty-tortilla-component-name='navigation-menu'][data-orientation='vertical']
+  > [data-part='list']
+  > empty-tortilla-navigation-menu-item
+  > [data-empty-tortilla-component-name='navigation-menu-item'] {
+  > empty-tortilla-collapsible
+    > [data-empty-tortilla-component-name='collapsible']
+    > [data-part='heading']
+    > [data-part='trigger'],
+  > [data-part='trigger'] a {
+    &[aria-current]:not([aria-current='false']) {
+      background: var(--et-item-selected-bg);
+      color: var(--et-item-selected-fg);
+      font-weight: var(--et-item-selected-font-weight);
+    }
+    &[aria-current]:not([aria-current='false'])::after {
+      inset-block: 0;
+      inline-size: 4px;
+      block-size: min(1.5rem, 100%);
+      margin-block: auto;
+      border-radius: 6px;
+      background: var(--et-accent);
+    }
+  }
+}

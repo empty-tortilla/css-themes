@@ -1,0 +1,13 @@
+/* Progress is a hairline with a 2px fill along it: the track paints only a 1px line through
+   its middle, and the bar is as thick as the track. The percentage is a small tracked figure
+   at the end of the label's line. */
+[data-empty-tortilla-component-name='progress'] {
+  > [data-part='track'] {
+    background: linear-gradient(var(--et-track-bg), var(--et-track-bg)) center / 100%
+      var(--et-border-width) no-repeat;
+  }
+  > [data-part='label'] + [data-part='track'][data-state='determinate']::after {
+    font-family: var(--et-font-heading);
+    letter-spacing: 0.08em;
+  }
+}

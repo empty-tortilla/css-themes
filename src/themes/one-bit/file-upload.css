@@ -1,0 +1,12 @@
+/* Files over the drop zone: its dashes close into a thick line and it is inverted, as a
+   folder was when a file was held over it. Invalid, its dashed frame is doubled. */
+[data-empty-tortilla-component-name='file-upload'] [data-part='dropzone'] {
+  &[data-state='drag-over'] {
+    background: var(--et-theme-ink);
+    color: var(--et-theme-paper);
+  }
+  &[data-state='invalid'],
+  &[data-state='invalid']:hover {
+    box-shadow: var(--et-theme-double);
+  }
+}

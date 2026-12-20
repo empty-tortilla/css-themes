@@ -1,0 +1,78 @@
+<section class="demo-section">
+  <h2 class="demo-title">At rest, picked up, where it would land, and locked</h2>
+  <empty-tortilla-reorder class="demo-narrow" aria-label="Tonight's tickets, in order">
+    <empty-tortilla-reorder-item
+      value="2048"
+      label="Order 2048 · table 7"
+    ></empty-tortilla-reorder-item>
+    <empty-tortilla-reorder-item
+      value="2049"
+      label="Order 2049 · being dragged"
+      drag-state="dragging"
+    ></empty-tortilla-reorder-item>
+    <empty-tortilla-reorder-item
+      value="2050"
+      label="Order 2050 · it would land here"
+      drag-state="drag-over"
+    ></empty-tortilla-reorder-item>
+    <empty-tortilla-reorder-item
+      value="2051"
+      label="Order 2051 · already served"
+      disabled
+    ></empty-tortilla-reorder-item>
+  </empty-tortilla-reorder>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">With content of its own, and buttons to move by</h2>
+  <empty-tortilla-reorder class="demo-medium" move-buttons aria-label="The specials board">
+    <empty-tortilla-reorder-item value="birria" label="Birria de res">
+      <div class="demo-stack" style="gap: 0">
+        <strong>Birria de res</strong>
+        <span class="demo-text">With its consommé · 42 portions left</span>
+      </div>
+    </empty-tortilla-reorder-item>
+    <empty-tortilla-reorder-item value="chiles" label="Chiles en nogada">
+      <div class="demo-stack" style="gap: 0">
+        <strong>Chiles en nogada</strong>
+        <span class="demo-text">Only while the pomegranates last</span>
+      </div>
+    </empty-tortilla-reorder-item>
+    <empty-tortilla-reorder-item value="pozole" label="Pozole rojo">
+      <div class="demo-stack" style="gap: 0">
+        <strong>Pozole rojo</strong>
+        <span class="demo-text">Thursdays · the big pot</span>
+      </div>
+    </empty-tortilla-reorder-item>
+  </empty-tortilla-reorder>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">A handle of your own, and a long label</h2>
+  <empty-tortilla-reorder class="demo-narrow" aria-label="Prep list">
+    <empty-tortilla-reorder-item value="masa" label="Press the masa">
+      <empty-tortilla-icon
+        slot="handle"
+        icon="lucide:arrow-up-down"
+        size="16"
+      ></empty-tortilla-icon>
+    </empty-tortilla-reorder-item>
+    <empty-tortilla-reorder-item
+      value="salsa"
+      label="Roast the tomatillos, the serranos and the garlic for the salsa verde, then let them cool"
+    >
+      <empty-tortilla-icon
+        slot="handle"
+        icon="lucide:arrow-up-down"
+        size="16"
+      ></empty-tortilla-icon>
+    </empty-tortilla-reorder-item>
+    <empty-tortilla-reorder-item value="limes" label="Cut the limes">
+      <empty-tortilla-icon
+        slot="handle"
+        icon="lucide:arrow-up-down"
+        size="16"
+      ></empty-tortilla-icon>
+    </empty-tortilla-reorder-item>
+  </empty-tortilla-reorder>
+</section>

@@ -1,0 +1,19 @@
+/* A fieldset is a group box, as a card is (card.css): its legend stands on the rounded
+   line at the top, in blue, in a gap cut out of the line by the face behind it. The groups
+   of radios and checkboxes that are built on a fieldset take no frame, and keep their
+   legend inside. */
+empty-tortilla-fieldset:not(empty-tortilla-radio-group > *, empty-tortilla-checkbox-group > *)
+  > [data-empty-tortilla-component-name='fieldset']
+  > empty-tortilla-label
+  > [data-empty-tortilla-component-name='label'] {
+  align-self: flex-start;
+  margin-block-start: calc(var(--et-fieldset-padding) * -1 - 0.5lh);
+  margin-inline-start: -0.25rem;
+  padding-inline: 0.25rem;
+  background: var(--et-theme-face);
+  color: var(--et-accent-fg);
+
+  &[data-state='disabled'] {
+    color: var(--et-fg-disabled);
+  }
+}

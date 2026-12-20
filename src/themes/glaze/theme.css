@@ -1,0 +1,669 @@
+/* Glaze: the desktop of 2007. A window is a white pane set in a frame of pale blue glass you
+   can see the page through, blurred, with a streak of light across it; its title is dark
+   text with a white glow on the glass, and its close button is a red glossy tab. Buttons
+   are two-tone, a lighter top half over a darker one, and turn sky blue under the pointer;
+   the default one breathes a blue glow. What is picked or pointed at sits in a pale blue
+   rounded box with a blue edge, its text still black. Fields are white with a grey edge
+   that turns blue; a progress bar is glossy green with a glint running along it.
+
+   The dark scheme is smoked glass: the same frames tinted charcoal, charcoal panes, the
+   gloss kept, and the sky blue turned to a deep one. */
+:where(:root, [data-et-scope]) {
+  /* ── The pieces ─────────────────────────────────────────────────────────────────────────
+     Gradients cannot be light-dark() pairs, so each is built from stops that are. */
+
+  /* Glass: a pale blue that the page shows through, lighter at the top, with two streaks
+     of light across it (dialog.css blurs what is behind it). */
+  --et-theme-glass:
+    linear-gradient(
+      112deg,
+      transparent 0 16%,
+      light-dark(rgb(255 255 255 / 0.32), rgb(255 255 255 / 0.07)) 22%,
+      transparent 30% 56%,
+      light-dark(rgb(255 255 255 / 0.24), rgb(255 255 255 / 0.05)) 62%,
+      transparent 70%
+    ),
+    linear-gradient(
+      180deg,
+      light-dark(rgb(227 243 255 / 0.8), rgb(67 79 88 / 0.8)),
+      light-dark(rgb(183 213 236 / 0.7), rgb(28 34 46 / 0.86))
+    );
+  --et-theme-glass-blur: blur(14px) saturate(1.6);
+  /* The hairline of light just inside a pane of glass, and the dark one outside it. */
+  --et-theme-glass-light: inset 0 0 0 1px
+    light-dark(rgb(255 255 255 / 0.7), rgb(255 255 255 / 0.16));
+  --et-theme-glass-edge: light-dark(rgb(0 0 0 / 0.5), rgb(0 0 0 / 0.85));
+  /* A title on glass: dark, with a white haze behind it so the page under it cannot muddy
+     it. */
+  --et-theme-glass-fg: light-dark(#000000, #ffffff);
+  --et-theme-glass-glow:
+    0 0 8px light-dark(rgb(255 255 255 / 0.95), rgb(0 0 0 / 0.9)),
+    0 0 3px light-dark(rgb(255 255 255 / 0.95), rgb(0 0 0 / 0.9));
+
+  /* A button: grey, lighter in its top half than in its bottom one, with a line of light
+     inside its edge. Sky blue under the pointer, a deeper blue held down. */
+  --et-theme-gloss: linear-gradient(
+    180deg,
+    light-dark(#f4f6fb, #55616c) 0%,
+    light-dark(#e9ebf0, #47525c) 49%,
+    light-dark(#dadce1, #3b414c) 50%,
+    light-dark(#cdcfd4, #313742) 100%
+  );
+  --et-theme-gloss-hot: linear-gradient(
+    180deg,
+    light-dark(#e6f7fe, #347495) 0%,
+    light-dark(#d6f1fa, #2a6580) 49%,
+    light-dark(#bce7f8, #16516f) 50%,
+    light-dark(#a4daf1, #0f4662) 100%
+  );
+  --et-theme-gloss-pressed: linear-gradient(
+    180deg,
+    light-dark(#e1f5fd, #18415b) 0%,
+    light-dark(#c1e6f3, #153c55) 49%,
+    light-dark(#92d3e9, #0f324a) 50%,
+    light-dark(#63b7d8, #0c2c41) 100%
+  );
+  --et-theme-edge: light-dark(#6c7172, #0c1316);
+  --et-theme-edge-hot: light-dark(#2d81ad, #5cb1e0);
+  --et-theme-edge-pressed: light-dark(#1e6487, #3d97c9);
+  --et-theme-shine: inset 0 0 0 1px light-dark(rgb(255 255 255 / 0.8), rgb(255 255 255 / 0.1));
+  --et-theme-sunk:
+    inset 1px 1px 1px light-dark(rgb(0 0 0 / 0.22), rgb(0 0 0 / 0.55)),
+    inset 0 0 0 1px light-dark(rgb(255 255 255 / 0.3), rgb(255 255 255 / 0.04));
+  /* The default button's blue glow, at the two ends of its breath (button.css). */
+  --et-theme-glow-low:
+    inset 0 0 0 1px light-dark(rgb(255 255 255 / 0.8), rgb(255 255 255 / 0.12)),
+    inset 0 0 3px 1px light-dark(rgb(21 164 241 / 0.25), rgb(65 184 247 / 0.2));
+  --et-theme-glow-high:
+    inset 0 0 0 1px light-dark(rgb(255 255 255 / 0.8), rgb(255 255 255 / 0.12)),
+    inset 0 0 6px 2px light-dark(rgb(21 164 241 / 0.6), rgb(65 184 247 / 0.5));
+  --et-theme-default-edge: light-dark(#1092db, #4cb3f0);
+
+  /* Picked, and pointed at: a pale blue rounded box with a blue line. The line is the
+     outer layer and the gradient a pixel inside it, so one property draws both. */
+  --et-theme-hot:
+    linear-gradient(180deg, light-dark(#f5fcfe, #2c3c47), light-dark(#e1f1ff, #253540)) 1px 1px /
+      calc(100% - 2px) calc(100% - 2px) no-repeat,
+    light-dark(#b1d8f8, #3c7195);
+  --et-theme-pick:
+    linear-gradient(180deg, light-dark(#d9ecfa, #214f6e), light-dark(#bfddf9, #194563)) 1px 1px /
+      calc(100% - 2px) calc(100% - 2px) no-repeat,
+    light-dark(#76a4ca, #4f95c4);
+  --et-theme-pick-hot:
+    linear-gradient(180deg, light-dark(#e0f1fb, #295c7f), light-dark(#c6e2fa, #1f5174)) 1px 1px /
+      calc(100% - 2px) calc(100% - 2px) no-repeat,
+    light-dark(#4e9ad4, #70b2e3);
+
+  /* The close button: a red glossy tab, darker below its middle. */
+  --et-theme-close: linear-gradient(
+    180deg,
+    #e8a39f 0%,
+    #d86e6b 45%,
+    #c54042 50%,
+    #cb494a 80%,
+    #e28477 100%
+  );
+  --et-theme-close-hot: linear-gradient(
+    180deg,
+    #fcc1b8 0%,
+    #f07b73 45%,
+    #e33e42 50%,
+    #e9504a 80%,
+    #fda68e 100%
+  );
+
+  /* The glint that runs along a progress bar (progress.css). */
+  --et-theme-glint: radial-gradient(
+    closest-side,
+    rgb(255 255 255 / 0.75),
+    rgb(255 255 255 / 0.25) 55%,
+    rgb(255 255 255 / 0)
+  );
+  /* A slot that a bar or a switch sits in. */
+  --et-theme-slot: linear-gradient(
+    180deg,
+    light-dark(#d8dadf, #1b1e24),
+    light-dark(#eef0f5, #282d36) 40%,
+    light-dark(#f4f6fb, #2c313b)
+  );
+  /* A tip: white shading to a pale lilac grey. */
+  --et-theme-tip: linear-gradient(
+    180deg,
+    light-dark(#ffffff, #383e49),
+    light-dark(#e2e5f5, #282d37)
+  );
+  /* The blue of an instruction: the line that says what a pane is for. */
+  --et-theme-instruction: light-dark(#003684, #82c6fb);
+  /* A checkbox's inner square and a radio's well, and the sky blue they turn under the
+     pointer (checkbox.css, radio.css). */
+  --et-theme-check-hot:
+    linear-gradient(135deg, light-dark(#99d5ec, #114c6a), light-dark(#e3f4fb, #317194)) 2px 2px /
+      calc(100% - 4px) calc(100% - 4px) no-repeat,
+    light-dark(#e6f7fe, #264053);
+  --et-theme-radio: radial-gradient(
+    circle at 50% 40%,
+    light-dark(#ffffff, #505b66),
+    light-dark(#d0d5df, #2a2f39)
+  );
+  --et-theme-radio-hot: radial-gradient(
+    circle at 50% 40%,
+    light-dark(#ffffff, #317194),
+    light-dark(#a6d9f1, #114c6a)
+  );
+  /* The gloss laid over a progress bar's colour: lit in its top half (progress.css). */
+  --et-theme-bar-gloss: linear-gradient(
+    180deg,
+    rgb(255 255 255 / 0.7) 0%,
+    rgb(255 255 255 / 0.35) 46%,
+    rgb(255 255 255 / 0) 52%,
+    rgb(0 0 0 / 0.06) 80%,
+    rgb(255 255 255 / 0.25) 100%
+  );
+  /* The line round a tab and the page under it. */
+  --et-theme-tab-line: light-dark(#878c9a, #55616d);
+  /* The grey strip a window's buttons stand on (dialog.css). */
+  --et-theme-command: light-dark(#eef0f5, #1d2026);
+  --et-theme-command-line: light-dark(#dddfe4, #323741);
+
+  /* ── Colour ─────────────────────────────────────────────────────────────────────────── */
+  --et-bg: light-dark(#e9f3fb, #1a1d23);
+  --et-surface: light-dark(#ffffff, #25282f);
+  --et-subtle: light-dark(#f3f7ff, #2a2f38);
+  --et-muted: light-dark(#e1ecf5, #323741);
+  --et-emphasis: light-dark(#cedcea, #414753);
+
+  --et-fg: light-dark(#1d1e21, #f0f2f7);
+  --et-fg-muted: light-dark(#393f49, #d2d6df);
+  --et-fg-subtle: light-dark(#57636e, #a2aebb);
+  --et-fg-disabled: light-dark(#898e8f, #67727d);
+  --et-fg-hover: light-dark(#000000, #ffffff);
+
+  --et-line: light-dark(#d0deea, #3a404c);
+  --et-line-strong: light-dark(#7f8d98, #7a8794);
+
+  --et-accent: light-dark(#0074bd, #2fa7ee);
+  --et-accent-hover: light-dark(#0262a0, #5db7f3);
+  --et-on-accent: light-dark(#ffffff, #000000);
+  --et-accent-fg: light-dark(#03619f, #6fc0f3);
+  --et-accent-soft: light-dark(#d9ecfa, #1b3b54);
+  --et-ring: light-dark(#0b80c7, #5db7f3);
+
+  --et-danger: light-dark(#c42d44, #ff6977);
+  --et-danger-hover: light-dark(#a82237, #fe8b96);
+  --et-on-danger: light-dark(#ffffff, #000000);
+  --et-danger-fg: light-dark(#b32338, #fe8992);
+  --et-danger-soft: light-dark(#fae3e4, #462025);
+
+  --et-success: light-dark(#3e8206, #71cf49);
+  --et-success-hover: light-dark(#306b05, #8ddb75);
+  --et-on-success: light-dark(#ffffff, #000000);
+  --et-success-fg: light-dark(#327107, #8add70);
+  --et-success-soft: light-dark(#e2f3dc, #23391d);
+
+  --et-warning: light-dark(#a75b19, #fdb44b);
+  --et-warning-hover: light-dark(#8a4a14, #fdc985);
+  --et-on-warning: light-dark(#ffffff, #000000);
+  --et-warning-fg: light-dark(#904d14, #fdc882);
+  --et-warning-soft: light-dark(#fff0d6, #47381d);
+
+  --et-info: light-dark(#0074bd, #2fa7ee);
+  --et-info-hover: light-dark(#0262a0, #5db7f3);
+  --et-on-info: light-dark(#ffffff, #000000);
+  --et-info-fg: light-dark(#03619f, #6fc0f3);
+  --et-info-soft: light-dark(#d9ecfa, #1b3b54);
+
+  --et-highlight: light-dark(#ffefc4, #634b13);
+
+  --et-cat-1: light-dark(#0074bd, #2fa7ee);
+  --et-cat-2: light-dark(#3e8206, #71cf49);
+  --et-cat-3: light-dark(#c56624, #fdb44b);
+  --et-cat-4: light-dark(#c42d44, #ff6977);
+  --et-cat-5: light-dark(#5c50c7, #aea5f9);
+  --et-cat-6: light-dark(#098084, #47ccce);
+  --et-cat-7: light-dark(#ac3d8a, #e98ecf);
+  --et-cat-8: light-dark(#57636e, #afbbc8);
+
+  /* What is behind a dialog dims a little, and the glass blurs the rest. */
+  --et-overlay: light-dark(rgb(9 37 63 / 0.22), rgb(0 0 0 / 0.5));
+
+  /* ── Elevation: windows cast a wide soft shadow, menus a short one. ─────────────────── */
+  --et-shadow-color: light-dark(rgb(0 0 0 / 0.25), rgb(0 0 0 / 0.6));
+  --et-shadow-sm: 0 1px 2px light-dark(rgb(0 0 0 / 0.08), rgb(0 0 0 / 0.4));
+  --et-shadow: 1px 2px 5px var(--et-shadow-color);
+  --et-shadow-up: 0 -2px 8px var(--et-shadow-color);
+  --et-shadow-lg: 0 8px 28px light-dark(rgb(0 0 0 / 0.35), rgb(0 0 0 / 0.7));
+
+  /* ── Shape: soft corners, never round. ──────────────────────────────────────────────── */
+  --et-radius-sm: 2px;
+  --et-radius: 3px;
+  --et-radius-lg: 5px;
+  --et-radius-xl: 8px;
+
+  /* ── Type: the system's sans at nine points; headings regular, not bold. ────────────── */
+  --et-font: 'Noto Sans', sans-serif;
+  --et-font-heading: var(--et-font);
+  --et-font-mono: ui-monospace, monospace;
+  --et-text-xs: 0.6875rem;
+  --et-text-sm: 0.75rem;
+  --et-text-md: 0.8125rem;
+  --et-text-lg: 0.9375rem;
+  --et-text-xl: 1.125rem;
+  --et-text-2xl: 1.375rem;
+  --et-text-3xl: 1.75rem;
+  --et-text-4xl: 2.25rem;
+  --et-page-font-size: var(--et-text-sm);
+  --et-leading: 1.45;
+  --et-leading-tight: 1.25;
+  --et-weight-medium: 400;
+  --et-weight-bold: 600;
+  --et-heading-weight: 400;
+  --et-heading-tracking: 0;
+
+  /* ── Motion: glows fade in and out, a little slowly; nothing moves far. ─────────────── */
+  --et-duration-fast: 120ms;
+  --et-duration: 200ms;
+  --et-duration-slow: 320ms;
+  --et-ease: ease;
+  --et-ease-out: ease-out;
+  --et-ease-spring: ease-out;
+
+  /* ── Focus: a blue ring just outside the edge. ──────────────────────────────────────── */
+  --et-ring-width: 2px;
+  --et-ring-style: solid;
+  --et-ring-offset: 1px;
+
+  /* ── Controls: twenty-three pixels, as a dialog's buttons were. ─────────────────────── */
+  --et-control-height-sm: 1.25rem;
+  --et-control-height: 1.4375rem;
+  --et-control-height-lg: 1.875rem;
+  --et-control-padding-sm: 0.5rem;
+  --et-control-padding: 0.875rem;
+  --et-control-padding-lg: 1.125rem;
+  --et-control-gap: 0.375rem;
+  --et-control-radius: 3px;
+
+  --et-button-bg: var(--et-theme-gloss);
+  --et-button-border-color: var(--et-theme-edge);
+  --et-button-shadow: var(--et-theme-shine);
+  --et-button-hover-bg: var(--et-theme-gloss-hot);
+  --et-button-hover-border-color: var(--et-theme-edge-hot);
+  --et-button-hover-shadow: var(--et-theme-shine);
+  --et-button-active-bg: var(--et-theme-gloss-pressed);
+  --et-button-active-shadow: var(--et-theme-sunk);
+  /* The default button: the same glass, in a blue line, glowing blue inside (button.css
+     makes the glow breathe). */
+  --et-button-primary-bg: var(--et-theme-gloss);
+  --et-button-primary-fg: var(--et-fg);
+  --et-button-primary-border-color: var(--et-theme-default-edge);
+  --et-button-primary-shadow: var(--et-theme-glow-high);
+  --et-button-primary-hover-bg: var(--et-theme-gloss-hot);
+  --et-button-primary-hover-shadow: var(--et-theme-shine);
+  --et-button-primary-active-bg: var(--et-theme-gloss-pressed);
+  --et-button-primary-active-shadow: var(--et-theme-sunk);
+  /* Danger is the close button's red glass. */
+  --et-button-danger-bg: linear-gradient(
+    180deg,
+    light-dark(#cb5150, #c65050) 0%,
+    light-dark(#c14145, #b54143) 49%,
+    light-dark(#a92631, #9b292d) 50%,
+    light-dark(#9d202c, #8d2227) 100%
+  );
+  --et-button-danger-fg: #ffffff;
+  --et-button-danger-border-color: light-dark(#6f171e, #2b0908);
+  --et-button-danger-hover-bg: linear-gradient(
+    180deg,
+    light-dark(#d45956, #ce5755) 0%,
+    light-dark(#ca494a, #bc4848) 49%,
+    light-dark(#b23236, #a42f32) 50%,
+    light-dark(#a42a30, #96272a) 100%
+  );
+  /* Soft: a command link, pale blue glass. */
+  --et-button-soft-bg: var(--et-theme-hot);
+  --et-button-soft-fg: light-dark(#045489, #a2d5f7);
+  --et-button-soft-border-color: light-dark(#b1d8f8, #3c7195);
+  --et-button-soft-hover-bg: var(--et-theme-pick);
+  --et-button-ghost-hover-bg: var(--et-theme-hot);
+
+  --et-icon-button-size: 1.4375rem;
+  --et-icon-button-fg: var(--et-fg);
+  --et-icon-button-radius: 3px;
+  --et-icon-button-hover-bg: var(--et-theme-hot);
+  --et-icon-button-hover-fg: var(--et-fg);
+  --et-icon-button-active-bg: var(--et-theme-pick);
+
+  /* A pressed toggle is held down: the deeper blue glass, sunk. */
+  --et-toggle-on-bg: var(--et-theme-gloss-pressed);
+  --et-toggle-on-fg: var(--et-fg);
+  --et-toggle-on-border-color: var(--et-theme-edge-pressed);
+  --et-toggle-on-shadow: var(--et-theme-sunk);
+  --et-toggle-on-hover-bg: var(--et-theme-gloss-pressed);
+
+  /* A field: white, in a grey line that turns blue under the pointer, and glows blue
+     with the focus. */
+  --et-field-padding: 0.3125rem;
+  --et-field-bg: var(--et-surface);
+  --et-field-border-color: var(--et-line-strong);
+  --et-field-radius: 2px;
+  --et-field-shadow: inset 0 1px 0 light-dark(rgb(0 0 0 / 0.06), rgb(0 0 0 / 0.3));
+  --et-field-placeholder: light-dark(#6a757f, #95a2ae);
+  --et-field-hover-border-color: light-dark(#4e96ba, #5cb1e0);
+  --et-field-focus-border-color: light-dark(#2f7da9, #5db7f3);
+  --et-field-focus-shadow: 0 0 0 2px light-dark(rgb(10 158 239 / 0.3), rgb(47 167 238 / 0.4));
+  --et-field-focus-outline: 1px solid transparent;
+  --et-field-focus-outline-offset: 0px;
+  --et-field-invalid-border-color: var(--et-danger);
+  --et-field-readonly-bg: var(--et-subtle);
+  --et-field-adornment-fg: light-dark(#4c5761, #afbbc8);
+
+  --et-label-font-weight: 400;
+  --et-label-gap: 0.3125rem;
+
+  /* A checkbox: a white square with a shaded square inside, ticked in dark blue. */
+  --et-check-size: 0.8125rem;
+  --et-check-radius: 1px;
+  --et-check-bg:
+    linear-gradient(135deg, light-dark(#c7ccd6, #282d37), light-dark(#f5f7fc, #48535d)) 2px 2px /
+      calc(100% - 4px) calc(100% - 4px) no-repeat,
+    light-dark(#f2f4f9, #383e49);
+  --et-check-border-width: 1px;
+  --et-check-border-color: light-dark(#7b8389, #85919d);
+  --et-check-hover-border-color: light-dark(#2d81ad, #5cb1e0);
+  --et-check-checked-bg: var(--et-check-bg);
+  --et-check-checked-border-color: light-dark(#5a606a, #9ba7b3);
+  --et-check-checked-fg: light-dark(#073c6a, #9fd4fb);
+  --et-check-mark: polygon(0 52%, 16% 38%, 38% 58%, 84% 8%, 100% 22%, 38% 90%);
+  --et-check-mark-scale: 0.74;
+  --et-radio-dot-size: 50%;
+
+  /* A switch: a sunk slot, blue glass once it is on, with a small glossy button. */
+  --et-switch-width: 2.375rem;
+  --et-switch-height: 1.1875rem;
+  --et-switch-padding: 0.125rem;
+  --et-switch-radius: 3px;
+  --et-switch-bg: var(--et-theme-slot);
+  --et-switch-border: 1px solid light-dark(#88949f, #65727f);
+  --et-switch-shadow: inset 0 1px 2px light-dark(rgb(0 0 0 / 0.18), rgb(0 0 0 / 0.5));
+  --et-switch-checked-bg: linear-gradient(
+    180deg,
+    light-dark(#84caf2, #46adeb) 0%,
+    light-dark(#46adeb, #0992d9) 49%,
+    light-dark(#068ad1, #0074bd) 50%,
+    light-dark(#0d80c3, #0166a9) 100%
+  );
+  --et-switch-checked-border-color: light-dark(#086094, #84caf2);
+  --et-switch-thumb-bg: var(--et-theme-gloss);
+  --et-switch-thumb-checked-bg: var(--et-theme-gloss);
+  --et-switch-thumb-radius: 2px;
+  --et-switch-thumb-shadow:
+    0 0 0 1px var(--et-theme-edge),
+    inset 0 0 0 1px light-dark(rgb(255 255 255 / 0.8), rgb(255 255 255 / 0.1));
+
+  /* A slider's groove is thin and sunk; its fill is the progress green, and its thumb a
+     small glossy button (slider.css). */
+  --et-track-size: 0.3125rem;
+  --et-track-bg: var(--et-theme-slot);
+  --et-track-border: 1px solid light-dark(#9ea9b4, #596571);
+  --et-track-radius: 3px;
+  --et-fill-bg: light-dark(#50a101, #66c139);
+  --et-thumb-size: 1.3125rem;
+  --et-thumb-bg: var(--et-theme-gloss);
+  --et-thumb-border: 1px solid var(--et-theme-edge);
+  --et-thumb-radius: 3px;
+  --et-thumb-shadow:
+    var(--et-theme-shine), 0 1px 2px light-dark(rgb(0 0 0 / 0.2), rgb(0 0 0 / 0.5));
+  --et-slider-thumb-hover-shadow: var(--et-theme-shine), 0 0 0 1px var(--et-theme-edge-hot);
+  --et-slider-thumb-active-scale: 1;
+
+  /* A card is a white pane with a hairline and a breath of shadow; its title is a blue
+     instruction, not a bold one (card.css). */
+  --et-card-bg: var(--et-surface);
+  --et-card-border: 1px solid light-dark(#cbd9e6, #3a404c);
+  --et-card-radius: 4px;
+  --et-card-shadow: 0 1px 3px light-dark(rgb(17 62 97 / 0.1), rgb(0 0 0 / 0.4));
+  --et-card-padding: 0.875rem;
+
+  /* A group box: a pale hairline with its legend on it. */
+  --et-fieldset-border: 1px solid light-dark(#d1e0e6, #404b55);
+  --et-fieldset-radius: 3px;
+  --et-fieldset-legend-font-size: var(--et-text-sm);
+  --et-fieldset-legend-font-weight: 400;
+
+  /* A menubar and a toolbar are a strip of pale glass-blue, a light line along their top. */
+  --et-toolbar-bg: linear-gradient(
+    180deg,
+    light-dark(#fafcff, #2a353d),
+    light-dark(#dfedfa, #242a34)
+  );
+  --et-toolbar-border: 1px solid light-dark(#c2d2dc, #3a404c);
+  --et-toolbar-radius: 3px;
+  --et-toolbar-shadow: inset 0 1px 0 light-dark(#ffffff, rgb(255 255 255 / 0.06));
+  --et-toolbar-padding: 2px;
+  --et-menubar-trigger-hover-bg: var(--et-theme-hot);
+  --et-menubar-trigger-open-bg: var(--et-theme-pick);
+  --et-menubar-trigger-open-fg: var(--et-fg);
+
+  /* A menu: white, a grey line, a soft shadow; the row under the pointer is the pale blue
+     box. */
+  --et-popup-bg: var(--et-surface);
+  --et-popup-border: 1px solid light-dark(#939899, #55616d);
+  --et-popup-radius: 3px;
+  --et-popup-shadow: 2px 3px 6px light-dark(rgb(0 0 0 / 0.22), rgb(0 0 0 / 0.6));
+  --et-popup-padding: 2px;
+
+  --et-item-height: 1.5rem;
+  --et-item-padding: 0.5rem;
+  --et-item-gap: 0.5rem;
+  --et-item-radius: 3px;
+  --et-item-hover-bg: var(--et-theme-hot);
+  --et-item-hover-fg: var(--et-fg);
+  --et-item-active-bg: var(--et-theme-hot);
+  --et-item-active-fg: var(--et-fg);
+  --et-item-selected-bg: var(--et-theme-pick);
+  --et-item-selected-fg: var(--et-fg);
+  --et-item-selected-font-weight: 400;
+  --et-item-selected-active-bg: var(--et-theme-pick-hot);
+  --et-item-selected-active-fg: var(--et-fg);
+  --et-group-label-fg: light-dark(#003684, #83bbec);
+  --et-group-label-font-size: var(--et-text-sm);
+
+  /* A window: a white pane in its frame of glass, under its title (dialog.css). */
+  --et-modal-bg: var(--et-surface);
+  --et-modal-border: 1px solid var(--et-theme-glass-edge);
+  --et-modal-radius: 7px;
+  --et-modal-shadow: var(--et-theme-glass-light), var(--et-shadow-lg);
+  --et-modal-padding: 0.875rem;
+  --et-modal-inset: 1px;
+  --et-modal-width: 27rem;
+
+  /* A floating panel's bar is the caption on its glass (floating-panel.css). */
+  --et-floating-panel-header-bg: transparent;
+  --et-floating-panel-header-fg: var(--et-theme-glass-fg);
+
+  --et-title-font-size: var(--et-text-md);
+  --et-title-font-weight: 400;
+  --et-description-fg: var(--et-fg-muted);
+
+  --et-tooltip-bg: var(--et-theme-tip);
+  --et-tooltip-fg: light-dark(#484d4e, #e0e2e7);
+  --et-tooltip-border: 1px solid light-dark(#727778, #85909b);
+  --et-tooltip-radius: 3px;
+  --et-tooltip-shadow: 1px 2px 4px light-dark(rgb(0 0 0 / 0.25), rgb(0 0 0 / 0.6));
+  --et-tooltip-padding: 0.25rem 0.5rem;
+  --et-tooltip-font-weight: 400;
+
+  --et-badge-bg: linear-gradient(
+    180deg,
+    light-dark(#ffffff, #3a404c),
+    light-dark(#e4eff8, #2e333e)
+  );
+  --et-badge-fg: var(--et-fg-muted);
+  --et-badge-border: 1px solid light-dark(#b6c4cd, #515d69);
+  --et-badge-radius: 3px;
+  --et-badge-padding: 0 0.375rem;
+  --et-badge-font-weight: 400;
+  --et-badge-height: 1.125rem;
+  --et-chip-height: 1.375rem;
+  --et-chip-bg: var(--et-theme-gloss);
+  --et-chip-border: 1px solid light-dark(#95a2ae, #0c1316);
+  --et-chip-radius: 3px;
+
+  /* Tabs are glossy like buttons, sky blue under the pointer; the one in front is white,
+     a little taller, and open into its page (tabs.css, tab-panel.css). */
+  --et-tabs-gap: 0px;
+  --et-tabs-list-border-width: 0;
+  --et-tab-height: 1.375rem;
+  --et-tab-padding: 0.625rem;
+  --et-tab-radius: 3px 3px 0 0;
+  --et-tab-fg: var(--et-fg);
+  --et-tab-font-weight: 400;
+  --et-tab-hover-bg: var(--et-theme-gloss-hot);
+  --et-tab-hover-fg: var(--et-fg);
+  --et-tab-selected-bg: var(--et-surface);
+  --et-tab-selected-fg: var(--et-fg);
+  --et-tab-selected-shadow: none;
+  --et-tab-indicator-size: 0;
+  --et-tab-panel-gap: 0px;
+
+  /* A details view: white, under headers that shade to grey, parted by hairlines. */
+  --et-table-bg: var(--et-surface);
+  --et-table-border-color: light-dark(#e9f2f9, #2e333e);
+  --et-table-radius: 2px;
+  --et-table-cell-padding: 0.25rem 0.5rem;
+  --et-table-header-bg: linear-gradient(
+    180deg,
+    light-dark(#ffffff, #313742),
+    light-dark(#eff3fb, #292e38)
+  );
+  --et-table-header-fg: light-dark(#486179, #b6c7d4);
+  --et-table-header-font-size: var(--et-text-sm);
+  --et-table-header-font-weight: 400;
+  --et-table-row-hover-bg: light-dark(#eaf6fe, #29363e);
+  --et-table-row-selected-bg: light-dark(#d1e6f9, #214763);
+
+  /* The month calendar: days are pale blue boxes when pointed at or picked. */
+  --et-day-size: 1.5rem;
+  --et-day-radius: 3px;
+  --et-day-hover-bg: var(--et-theme-hot);
+  --et-day-today-fg: var(--et-accent-fg);
+  --et-day-today-border-color: var(--et-accent);
+  --et-day-selected-bg: var(--et-theme-pick);
+  --et-day-selected-fg: var(--et-fg);
+  --et-day-range-bg: light-dark(#e6f4fe, #203748);
+
+  --et-link-fg: light-dark(#016cb0, #6fc0f3);
+  --et-link-hover-fg: light-dark(#03619f, #9fd4fb);
+  --et-link-decoration: none;
+  --et-link-hover-decoration: underline;
+
+  --et-separator-color: light-dark(#d1e0e6, #3a404c);
+
+  /* A user's picture: a rounded tile in a light frame. */
+  --et-avatar-size: 2.25rem;
+  --et-avatar-radius: 5px;
+  --et-avatar-bg: linear-gradient(
+    180deg,
+    light-dark(#e5f4fe, #2b475e),
+    light-dark(#c6dff4, #1f394d)
+  );
+  --et-avatar-fg: light-dark(#003684, #d1e7f9);
+  --et-avatar-border: 1px solid light-dark(#9cb3c6, #5a6c7a);
+
+  --et-kbd-bg: var(--et-theme-gloss);
+  --et-kbd-fg: var(--et-fg);
+  --et-kbd-border: 1px solid light-dark(#898e8f, #0c1316);
+  --et-kbd-shadow: 0 1px 0 light-dark(#b5b7bc, #000000);
+  --et-kbd-radius: 3px;
+
+  --et-code-bg: var(--et-subtle);
+  --et-code-border: 1px solid var(--et-line);
+  --et-code-radius: 3px;
+
+  --et-skeleton-bg: light-dark(#deeaf4, #30353f);
+  --et-skeleton-shine: light-dark(rgb(255 255 255 / 0.8), rgb(255 255 255 / 0.07));
+  --et-skeleton-radius: 3px;
+
+  --et-spinner-color: light-dark(#0d8ed9, #4cb3f0);
+  --et-spinner-track: light-dark(#d1e7f6, #273b4a);
+  --et-spinner-thickness: 3px;
+
+  --et-alert-bg: var(--et-surface);
+  --et-alert-radius: 4px;
+  --et-alert-padding: 0.625rem 0.75rem;
+  --et-alert-shadow: 0 1px 3px light-dark(rgb(17 62 97 / 0.1), rgb(0 0 0 / 0.4));
+
+  /* A two-tone glossy knob that turns sky blue under the pointer, in a shaded slot. */
+  /* A two-tone glossy knob that turns sky blue under the pointer, in a shaded slot, and an
+     arrow at each end. */
+  --et-scrollbar-inset: 1px;
+  --et-scrollbar-radius: 3px;
+  --et-scrollbar-thumb: light-dark(#bdc9d4, #56626e);
+  --et-scrollbar-thumb-hover: light-dark(#a9d7f2, #3f7fa6);
+  --et-scrollbar-thumb-active: light-dark(#8cc6ea, #356f93);
+  --et-scrollbar-thumb-image: linear-gradient(
+    90deg,
+    rgb(255 255 255 / 0.75) 0%,
+    rgb(255 255 255 / 0.4) 49%,
+    rgb(255 255 255 / 0) 50%,
+    rgb(0 0 0 / 0.06) 100%
+  );
+  --et-scrollbar-thumb-image-x: linear-gradient(
+    180deg,
+    rgb(255 255 255 / 0.75) 0%,
+    rgb(255 255 255 / 0.4) 49%,
+    rgb(255 255 255 / 0) 50%,
+    rgb(0 0 0 / 0.06) 100%
+  );
+  --et-scrollbar-thumb-shadow:
+    inset 0 0 0 1px var(--et-theme-edge),
+    inset 0 0 0 2px light-dark(rgb(255 255 255 / 0.7), rgb(255 255 255 / 0.12));
+  --et-scrollbar-track: light-dark(#e7f0f7, #21242b);
+  --et-scrollbar-track-image: linear-gradient(90deg, rgb(0 0 0 / 0.08), rgb(0 0 0 / 0) 45%);
+  --et-scrollbar-track-image-x: linear-gradient(180deg, rgb(0 0 0 / 0.08), rgb(0 0 0 / 0) 45%);
+  --et-scrollbar-button-size: var(--et-scrollbar-size);
+  --et-scrollbar-button-bg-active: light-dark(#a9d7f2, #3f7fa6);
+  --et-scrollbar-arrow: light-dark(#4a5560, #c4cdd6);
+  --et-scrollbar-arrow-size: 0.3125rem;
+}
+
+/* Forced colours drop every gradient and shadow: the glass frame and the selection boxes
+   are drawn with them, so windows and switches get real borders back. */
+@media (forced-colors: active) {
+  :root,
+  [data-et-scope] {
+    --et-modal-border: 1px solid CanvasText;
+    --et-switch-border: 1px solid ButtonText;
+  }
+}
+
+/* The default button breathes: its blue glow swells and fades (button.css). */
+@keyframes et-theme-glaze-breathe {
+  from {
+    box-shadow: var(--et-theme-glow-low);
+  }
+  to {
+    box-shadow: var(--et-theme-glow-high);
+  }
+}
+/* The glint that runs along a progress bar (progress.css). */
+@keyframes et-theme-glaze-glint {
+  from {
+    background-position:
+      -70% 0,
+      0 0;
+  }
+  to {
+    background-position:
+      170% 0,
+      0 0;
+  }
+}
+
+:where(
+  [data-et-page],
+  [data-et-page] *,
+  [data-empty-tortilla-component-name],
+  [data-empty-tortilla-component-name] *
+)::selection {
+  background: light-dark(#0b80c7, #0083c7);
+  color: #ffffff;
+}

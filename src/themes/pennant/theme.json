@@ -1,0 +1,13 @@
+{
+  "name": "Pennant",
+  "summary": "Light grey windows on thin one-pixel bevels, each dialog under a yellow tab only as wide as its title, with gradient buttons and triangle slider thumbs.",
+  "inspiredBy": "A media operating system of the 1990s",
+  "group": "Desktops",
+  "tags": ["retro", "bevelled", "grey", "yellow"],
+  "fonts": ["https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&display=swap"],
+  "fontNote": "Noto Sans, an open stand-in for the original's own typeface, under the SIL Open Font License 1.1.",
+  "order": 207,
+  "contrastNotes": {
+    "check-checked-bg on bg": "A checkbox is a white well (near-black in the dark scheme) whose grey edge is over 3.4:1 on either page; checked or not the well is the same, and the bold tick on it is over 4.5:1."
+  }
+}

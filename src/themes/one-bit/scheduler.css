@@ -1,0 +1,17 @@
+/* An event is a small window: paper, framed in ink, with its own colour kept for the bar at
+   its start (the page's, it says which kind of event it is). Pointed at, it inverts. */
+[data-empty-tortilla-component-name='scheduler'] [data-part='event'] {
+  &,
+  &[data-color] {
+    --_et-event-bg: var(--et-theme-paper);
+    --_et-event-fg: var(--et-theme-ink);
+  }
+
+  border: 1px solid var(--et-theme-ink);
+  border-inline-start: var(--et-scheduler-event-bar, 0.1875rem) solid var(--_et-event);
+
+  &:hover:not(:disabled) {
+    background: var(--et-theme-ink);
+    color: var(--et-theme-paper);
+  }
+}

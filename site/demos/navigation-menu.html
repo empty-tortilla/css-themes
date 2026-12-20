@@ -1,0 +1,120 @@
+<section class="demo-section demo-room tall">
+  <h2 class="demo-title">
+    A section open, the section of the current page, a plain link, a disabled section
+  </h2>
+  <empty-tortilla-navigation-menu id="demo-navigation-menu-open" aria-label="Taquería">
+    <empty-tortilla-navigation-menu-item value="menu">
+      <span slot="trigger">Menu</span>
+      <div slot="content">
+        <a href="#tacos">Tacos</a>
+        <a href="#quesadillas">Quesadillas</a>
+        <a href="#aguas-frescas">Aguas frescas</a>
+        <a href="#desserts">Desserts</a>
+      </div>
+    </empty-tortilla-navigation-menu-item>
+    <empty-tortilla-navigation-menu-item value="catering">
+      <span slot="trigger">Catering</span>
+      <div slot="content">
+        <a href="#offices">For offices</a>
+        <a href="#weddings" aria-current="page">For weddings</a>
+        <a href="#taco-cart">The taco cart</a>
+      </div>
+    </empty-tortilla-navigation-menu-item>
+    <empty-tortilla-navigation-menu-item value="locations">
+      <a slot="trigger" href="#locations">Locations</a>
+    </empty-tortilla-navigation-menu-item>
+    <empty-tortilla-navigation-menu-item value="book">
+      <a slot="trigger" href="#book">Book a table</a>
+    </empty-tortilla-navigation-menu-item>
+    <empty-tortilla-navigation-menu-item value="gift-cards" disabled>
+      <span slot="trigger">Gift cards</span>
+      <div slot="content">
+        <a href="#buy">Buy a card</a>
+      </div>
+    </empty-tortilla-navigation-menu-item>
+  </empty-tortilla-navigation-menu>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Vertical: a section opens in place, under its title</h2>
+  <div class="demo-narrow">
+    <empty-tortilla-navigation-menu
+      id="demo-navigation-menu-vertical"
+      orientation="vertical"
+      aria-label="Back office"
+    >
+      <empty-tortilla-navigation-menu-item value="orders">
+        <a slot="trigger" href="#orders" aria-current="page">Orders</a>
+      </empty-tortilla-navigation-menu-item>
+      <empty-tortilla-navigation-menu-item value="menu">
+        <span slot="trigger">Menu</span>
+        <div slot="content">
+          <a href="#dishes">Dishes</a>
+          <a href="#prices">Prices</a>
+          <a href="#photos">Photos</a>
+        </div>
+      </empty-tortilla-navigation-menu-item>
+      <empty-tortilla-navigation-menu-item value="staff">
+        <span slot="trigger">Staff</span>
+        <div slot="content">
+          <a href="#rota">Rota</a>
+          <a href="#tips">Tips</a>
+        </div>
+      </empty-tortilla-navigation-menu-item>
+      <empty-tortilla-navigation-menu-item value="reports">
+        <a slot="trigger" href="#reports">Reports</a>
+      </empty-tortilla-navigation-menu-item>
+    </empty-tortilla-navigation-menu>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Sizes</h2>
+  <div class="demo-stack">
+    <empty-tortilla-navigation-menu data-size="sm" aria-label="Small">
+      <empty-tortilla-navigation-menu-item value="menu">
+        <span slot="trigger">Menu</span>
+        <div slot="content">
+          <a href="#tacos">Tacos</a>
+          <a href="#drinks">Drinks</a>
+        </div>
+      </empty-tortilla-navigation-menu-item>
+      <empty-tortilla-navigation-menu-item value="locations">
+        <a slot="trigger" href="#locations">Locations</a>
+      </empty-tortilla-navigation-menu-item>
+      <empty-tortilla-navigation-menu-item value="book">
+        <a slot="trigger" href="#book" aria-current="page">Book a table</a>
+      </empty-tortilla-navigation-menu-item>
+    </empty-tortilla-navigation-menu>
+    <empty-tortilla-navigation-menu data-size="lg" aria-label="Large">
+      <empty-tortilla-navigation-menu-item value="menu">
+        <span slot="trigger">Menu</span>
+        <div slot="content">
+          <a href="#tacos">Tacos</a>
+          <a href="#drinks">Drinks</a>
+        </div>
+      </empty-tortilla-navigation-menu-item>
+      <empty-tortilla-navigation-menu-item value="locations">
+        <a slot="trigger" href="#locations">Locations</a>
+      </empty-tortilla-navigation-menu-item>
+      <empty-tortilla-navigation-menu-item value="book">
+        <a slot="trigger" href="#book" aria-current="page">Book a table</a>
+      </empty-tortilla-navigation-menu-item>
+    </empty-tortilla-navigation-menu>
+  </div>
+</section>
+
+<script type="module">
+  // Opened once the menus and their items are ready, as a click on "Menu" would.
+  await customElements.whenDefined('empty-tortilla-navigation-menu-item');
+  for (const id of ['demo-navigation-menu-open', 'demo-navigation-menu-vertical']) {
+    const nav = document.getElementById(id);
+    await nav.componentOnReady?.();
+    await Promise.all(
+      [...nav.querySelectorAll('empty-tortilla-navigation-menu-item')].map((item) =>
+        item.componentOnReady?.(),
+      ),
+    );
+    await nav.show?.('menu');
+  }
+</script>

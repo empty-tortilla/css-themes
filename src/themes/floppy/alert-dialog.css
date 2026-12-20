@@ -1,0 +1,19 @@
+/* With a tone, the mark before the title stands on the drag bar where the stacking box would
+   (dialog.css draws the bar): a square box in the tone's pen, raised, a step in from the
+   edge. The mark cut into it is placed where the bar puts its first item, so the step is the
+   bar's padding, not the square's margin. */
+[data-empty-tortilla-component-name='alert-dialog'][data-tone]
+  > empty-tortilla-dialog
+  > [data-empty-tortilla-component-name='dialog']
+  > [data-part='overlay']
+  > [data-part='panel']
+  > empty-tortilla-focus-trap
+  > [data-empty-tortilla-component-name='focus-trap']
+  > [data-part='header'] {
+  padding-inline-start: 0.25rem;
+
+  &::before {
+    border-radius: 0;
+    box-shadow: var(--et-theme-raised);
+  }
+}

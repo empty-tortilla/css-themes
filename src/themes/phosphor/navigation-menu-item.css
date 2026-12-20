@@ -1,0 +1,37 @@
+/* A title pointed at, or held open while its panel floats under it, is shown in inverse video
+   with its text turned dark (the shared rules fill it and leave the text the colour it has at
+   rest, which on this fill would not show). */
+[data-empty-tortilla-component-name='navigation-menu-item'] {
+  > empty-tortilla-collapsible
+    > [data-empty-tortilla-component-name='collapsible']
+    > [data-part='heading']
+    > [data-part='trigger'],
+  > [data-part='trigger'] a {
+    &:hover:not(:disabled) {
+      color: var(--et-item-hover-fg);
+      text-shadow: none;
+    }
+  }
+}
+
+/* In a row, pointed at, a title is only lit (the ghost button's fill): its text stays lit. */
+[data-empty-tortilla-component-name='navigation-menu'][data-orientation='horizontal']
+  > [data-part='list']
+  > empty-tortilla-navigation-menu-item
+  > [data-empty-tortilla-component-name='navigation-menu-item'] {
+  > empty-tortilla-collapsible
+    > [data-empty-tortilla-component-name='collapsible']
+    > [data-part='heading']
+    > [data-part='trigger'],
+  > [data-part='trigger'] a {
+    &:hover:not(:disabled) {
+      color: inherit;
+    }
+    &[aria-expanded='true'],
+    &[aria-expanded='true']:hover {
+      background: var(--et-fg);
+      color: var(--et-bg);
+      text-shadow: none;
+    }
+  }
+}

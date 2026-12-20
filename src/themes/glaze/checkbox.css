@@ -1,0 +1,8 @@
+/* Under the pointer the box's inner square turns sky blue, ticked or not. */
+[data-empty-tortilla-component-name='checkbox'] [data-part='input'] {
+  &:hover:not(:disabled),
+  &:checked:hover:not(:disabled),
+  &:indeterminate:hover:not(:disabled) {
+    background: var(--et-theme-check-hot);
+  }
+}

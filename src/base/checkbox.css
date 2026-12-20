@@ -1,0 +1,126 @@
+/* Checkbox: the native <input type="checkbox">, redrawn. The box is the input itself
+   (`appearance: none`), so the keyboard, the form value and the screen reader's "checked" stay
+   the browser's; the mark is its ::before, cut from `--et-check-mark`.
+
+   The mark is centred by the box's grid on its own size, so a percentage size on it (a
+   theme's ::before, the indeterminate bar) works out to 0: size it from the box instead,
+   `calc(var(--et-check-size) * 0.5)`.
+
+   The text beside the box is a label, and takes the label's properties (`--et-label-*`)
+   unless these say otherwise; radio.css and switch.css read them too:
+     --et-choice-label-fg, -font, -font-size, -font-weight, -transform, -tracking
+   (the weight's default is the normal one, not a field label's). Set where the box stands,
+   `--et-label-*` reach the text as well: they are taken there, and handed down. */
+empty-tortilla-checkbox {
+  display: block;
+  min-inline-size: 0;
+}
+
+[data-empty-tortilla-component-name='checkbox'] {
+  /* The label's values where the checkbox stands, handed to the text beside the box below. */
+  --_et-label-fg: var(--et-label-fg);
+  --_et-label-font: var(--et-label-font);
+  --_et-label-font-size: var(--et-label-font-size);
+  --_et-label-transform: var(--et-label-transform);
+  --_et-label-tracking: var(--et-label-tracking);
+
+  /* The box and its label, on one line; helper and error text go under, from the field. */
+  [data-part='field'] {
+    --et-label-fg: var(--et-choice-label-fg, var(--_et-label-fg));
+    --et-label-font: var(--et-choice-label-font, var(--_et-label-font));
+    --et-label-font-size: var(--et-choice-label-font-size, var(--_et-label-font-size));
+    --et-label-transform: var(--et-choice-label-transform, var(--_et-label-transform));
+    --et-label-tracking: var(--et-choice-label-tracking, var(--_et-label-tracking));
+    /* One line of the text, and how far past that line the box stands at either end beyond
+       the pixel it may (the house box, 18px beside a 16.8px line, stands 0.6px past it): the
+       text moves down by that much, and the row grows with the box. */
+    --_et-line: calc(var(--et-label-font-size) * var(--et-leading-tight));
+    --_et-past: max(0px, calc((var(--et-check-size) - var(--_et-line)) / 2 - 1px));
+
+    display: flex;
+    align-items: flex-start;
+    gap: var(--et-space-2);
+  }
+
+  [data-part='input'] {
+    appearance: none;
+    display: grid;
+    flex: none;
+    place-content: center;
+    inline-size: var(--et-check-size);
+    block-size: var(--et-check-size);
+    margin: 0;
+    /* Centred on the first line of the label, whatever the label's size. */
+    margin-block-start: calc((var(--_et-line) - var(--et-check-size)) / 2 + var(--_et-past));
+    border: var(--et-check-border-width) var(--et-border-style) var(--et-check-border-color);
+    border-radius: var(--et-check-radius);
+    background: var(--et-check-bg);
+    box-shadow: var(--et-check-shadow);
+    color: var(--et-check-checked-fg);
+    cursor: pointer;
+    transition:
+      background-color var(--et-duration-fast) var(--et-ease),
+      border-color var(--et-duration-fast) var(--et-ease);
+
+    &::before {
+      content: '';
+      inline-size: calc(var(--et-check-size) * var(--et-check-mark-scale, 0.62));
+      block-size: calc(var(--et-check-size) * var(--et-check-mark-scale, 0.62));
+      background: currentColor;
+      clip-path: var(--et-check-mark);
+      scale: 0;
+      transition: scale var(--et-duration-fast) var(--et-ease-spring);
+
+      /* Forced colours drop fills: the mark keeps one, in the system's text colour. */
+      @media (forced-colors: active) {
+        background: CanvasText;
+        forced-color-adjust: none;
+      }
+    }
+    &:hover:not(:disabled) {
+      border-color: var(--et-check-hover-border-color);
+    }
+    &:checked,
+    &:indeterminate {
+      border-color: var(--et-check-checked-border-color);
+      background: var(--et-check-checked-bg);
+    }
+    &:checked::before,
+    &:indeterminate::before {
+      scale: 1;
+    }
+    /* Mixed: a bar instead of the mark. */
+    &:indeterminate::before {
+      block-size: max(2px, calc(var(--et-check-size) * 0.12));
+      border-radius: 1px;
+      clip-path: none;
+    }
+    &[data-state='invalid'] {
+      border-color: var(--et-field-invalid-border-color);
+    }
+    &:disabled {
+      opacity: var(--et-disabled-opacity);
+      cursor: not-allowed;
+    }
+    /* `:where`: a theme's own rule for the box's shadow still wins. */
+    &:where(:focus-visible) {
+      box-shadow: var(--et-check-focus-shadow);
+    }
+  }
+
+  [data-part='field'] [data-empty-tortilla-component-name='label'] {
+    font-weight: var(--et-choice-label-font-weight, var(--et-weight-normal));
+    cursor: pointer;
+  }
+  [data-part='field'] :where([data-empty-tortilla-component-name='label']) {
+    margin-block-start: var(--_et-past);
+  }
+  [data-part='field'][data-state='disabled'] [data-empty-tortilla-component-name='label'] {
+    cursor: not-allowed;
+  }
+  /* Helper and error text line up with the label, past the box. */
+  [data-empty-tortilla-component-name='field'] > [data-part='helper'],
+  [data-empty-tortilla-component-name='field'] > [data-part='error'] {
+    padding-inline-start: calc(var(--et-check-size) + var(--et-space-2));
+  }
+}

@@ -1,0 +1,120 @@
+/* Number field: a text field with a button at either end of its box, to step the number down
+   and up. The box, its states and the <input> are the text field's, one level down
+   (`text-field.css`), and the label, helper and error the field's. What is here is the two
+   steppers, which the component slots into the text field's `prefix` and `suffix`, and what
+   the box does differently around them.
+
+   The steppers are small icon buttons inside the box, as a combobox's are; the number sits
+   centred between them (`--et-number-field-align: start` puts it back at the start). Neither
+   is a Tab stop: the arrow keys step from the input. At `min` or `max` the one that can go no
+   further is `aria-disabled`, and dimmed. */
+empty-tortilla-number-field {
+  display: block;
+  min-inline-size: 0;
+}
+
+[data-empty-tortilla-component-name='number-field'] {
+  /* A stepper leaves the same room above, below and beside itself. */
+  --_et-button-size: calc(var(--et-field-height) - var(--et-space-2));
+
+  min-inline-size: 0;
+
+  /* The text field pads its prefix and suffix as text; here they are the buttons' seats. */
+  [data-part='input-wrapper'] > [data-part='prefix'],
+  [data-part='input-wrapper'] > [data-part='suffix'] {
+    padding-inline: var(--et-space-1);
+  }
+  > empty-tortilla-text-field [data-part='input-wrapper'] > input[data-part='input'] {
+    padding-inline: var(--et-space-1);
+    font-variant-numeric: tabular-nums;
+    text-align: var(--et-number-field-align, center);
+  }
+
+  [data-part='decrement-button'],
+  [data-part='increment-button'] {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    inline-size: var(--_et-button-size);
+    block-size: var(--_et-button-size);
+    margin: 0;
+    padding: 0;
+    border: var(--et-icon-button-border);
+    border-radius: var(--et-icon-button-radius);
+    background: var(--et-icon-button-bg);
+    color: var(--et-field-adornment-fg);
+    font: inherit;
+    font-size: 1rem;
+    line-height: 1;
+    cursor: pointer;
+    user-select: none;
+    /* Held down, it repeats: a long press must not select the page or call a menu. */
+    -webkit-touch-callout: none;
+    transition:
+      background-color var(--et-duration-fast) var(--et-ease),
+      color var(--et-duration-fast) var(--et-ease);
+
+    &[data-state='default']:hover,
+    &[data-state='focused']:hover,
+    &[data-state='invalid']:hover {
+      background: var(--et-icon-button-hover-bg);
+      color: var(--et-icon-button-hover-fg);
+    }
+    &[data-state='default']:active,
+    &[data-state='focused']:active,
+    &[data-state='invalid']:active {
+      background: var(--et-icon-button-active-bg);
+    }
+    /* At the limit. A disabled field is faded as a whole by its box already. */
+    &[aria-disabled='true'] {
+      opacity: var(--et-disabled-opacity);
+      cursor: not-allowed;
+    }
+    &:disabled {
+      cursor: not-allowed;
+    }
+    &[data-state='readonly'] {
+      cursor: default;
+    }
+    /* Inside the field box, clear of its edge. */
+    &:focus-visible {
+      outline-offset: calc(var(--et-ring-width) * -1);
+    }
+
+    /* A slotted icon is a flex box, so its <svg> sits on the centre line. */
+    > empty-tortilla-icon {
+      display: flex;
+    }
+    /* The "−" and "+" the component writes, when the page slotted no icon: characters whose
+       weight and height change with the font. The marks are drawn here instead, painted
+       with a border (one, as thick as the box), not a fill: forced-colors mode drops fills. */
+    > slot-fb {
+      display: none;
+    }
+    &:has(> slot-fb:not([hidden]))::before {
+      content: '';
+      inline-size: 0.625rem;
+      block-size: 0.625rem;
+      border-block-start: 0.625rem solid currentColor;
+    }
+  }
+  [data-part='decrement-button']::before {
+    clip-path: polygon(0 42%, 100% 42%, 100% 58%, 0 58%);
+  }
+  [data-part='increment-button']::before {
+    clip-path: polygon(
+      42% 0,
+      58% 0,
+      58% 42%,
+      100% 42%,
+      100% 58%,
+      58% 58%,
+      58% 100%,
+      42% 100%,
+      42% 58%,
+      0 58%,
+      0 42%,
+      42% 42%
+    );
+  }
+}

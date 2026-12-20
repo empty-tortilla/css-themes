@@ -1,0 +1,18 @@
+/* A floating panel's bar is the board's own white (`--et-floating-panel-header-bg`), with no
+   rule under it: its title reads as a dialog's does, at the size of a popover's (dialog.css
+   makes a dialog's large; this one is a window's bar, and keeps to one short line), and the
+   grip says it can be dragged. */
+[data-empty-tortilla-component-name='floating-panel']
+  > empty-tortilla-dialog
+  > [data-empty-tortilla-component-name='dialog']
+  > [data-part='overlay']
+  > [data-part='panel']
+  > empty-tortilla-focus-trap
+  > [data-empty-tortilla-component-name='focus-trap']
+  > [data-part='header'] {
+  border-block-end-color: transparent;
+
+  > [data-part='title'] {
+    font-size: var(--et-title-font-size);
+  }
+}

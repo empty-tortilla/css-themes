@@ -1,0 +1,64 @@
+/* A tour's card is a frame like a popup's (popover.css): its bottom end corner cut and its
+   edge following the cut. The title of the step is the card's header, the yellow bar every
+   overlay here has (dialog.css). */
+[data-empty-tortilla-component-name='tour']
+  > empty-tortilla-popover
+  > [data-empty-tortilla-component-name='popover']
+  > [data-part='panel']
+  > div
+  > [data-part='step-panel'] {
+  --_et-cut: var(--et-theme-cut);
+  --_et-pad: var(--et-tour-padding, var(--et-space-4));
+
+  border-color: transparent;
+  background:
+    linear-gradient(315deg, transparent calc(var(--_et-cut) * 0.7071 - 0.4px), var(--et-popup-bg) 0)
+      padding-box,
+    linear-gradient(315deg, transparent calc(var(--_et-cut) * 0.7071), var(--et-theme-ink) 0)
+      border-box;
+
+  > [data-part='body']
+    > empty-tortilla-tour-step
+    > [data-empty-tortilla-component-name='tour-step']
+    > [data-part='title']:first-child {
+    margin: calc(var(--_et-pad) * -1) calc(var(--_et-pad) * -1) var(--et-space-3);
+    padding: var(--et-space-3) var(--_et-pad);
+    background: var(--et-theme-yellow);
+    color: var(--et-theme-on-yellow);
+  }
+}
+
+/* Its buttons are cut and edged as a button is (button.css). */
+[data-empty-tortilla-component-name='tour']
+  > empty-tortilla-popover
+  > [data-empty-tortilla-component-name='popover']
+  > [data-part='panel']
+  > div
+  > [data-part='step-panel']
+  > slot-fb[name='controls']
+  > [data-part='controls']
+  > button {
+  --_et-cut: calc(var(--et-control-height) * 0.22);
+  --_et-face: var(--_et-bg);
+  --_et-edge: var(--_et-border-color);
+  --_et-plate:
+    linear-gradient(315deg, transparent calc(var(--_et-cut) * 0.7071 - 0.4px), var(--_et-face) 0)
+      padding-box,
+    linear-gradient(315deg, transparent calc(var(--_et-cut) * 0.7071), var(--_et-edge) 0) border-box;
+
+  border-color: transparent;
+  background: var(--_et-plate);
+
+  &:hover:not(:disabled) {
+    --_et-face: var(--_et-hover-bg);
+    --_et-edge: var(--_et-hover-border-color);
+
+    border-color: transparent;
+    background: var(--_et-plate);
+  }
+  &:active:not(:disabled) {
+    --_et-face: var(--_et-active-bg);
+
+    background: var(--_et-plate);
+  }
+}

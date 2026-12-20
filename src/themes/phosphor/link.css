@@ -1,0 +1,7 @@
+/* A link is underlined text; pointed at, it is shown in inverse video, like everything else
+   the cursor is on. */
+[data-empty-tortilla-component-name='link']:any-link:hover {
+  background: var(--et-fg);
+  color: var(--et-bg);
+  text-shadow: none;
+}

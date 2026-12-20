@@ -1,0 +1,45 @@
+/* The editor is one white field with its toolbar inside it: a light grey strip on top. The
+   list of people to mention opens from it as a popup, in the page's own colours. */
+[data-empty-tortilla-component-name='rich-text'] {
+  /* A field is white in both schemes, and so is this box: what is drawn in it takes the
+     light scheme's colours, whatever the page's. */
+  --et-fg: #000000;
+  --et-fg-muted: #3f4043;
+  --et-fg-subtle: #58595c;
+  --et-line: #caccd1;
+  --et-line-strong: #74767b;
+  --et-subtle: #f0f2f7;
+  --et-muted: #e4e6eb;
+  --et-emphasis: #caccd1;
+  --et-accent-fg: #045c9a;
+  --et-accent-soft: #e0f0fe;
+  --et-ring: #000000;
+  /* The words under the box sit on the page, black or white: a grey and a red that read on
+     both, and in the box too. */
+  --et-helper-fg: #74767b;
+  --et-error-fg: #e12942;
+  --et-button-fg: #000000;
+  --et-button-border-color: #000000;
+  --et-button-hover-bg: #e4e6eb;
+  --et-button-active-bg: #000000;
+  --et-button-ghost-fg: #000000;
+  --et-button-ghost-hover-bg: #e4e6eb;
+  --et-icon-button-fg: #000000;
+  --et-icon-button-hover-bg: #e4e6eb;
+  --et-icon-button-active-bg: #caccd1;
+  --et-chip-bg: #e4e6eb;
+  --et-chip-fg: #000000;
+  --et-badge-bg: #e4e6eb;
+  --et-badge-fg: #000000;
+  --et-toolbar-bg: transparent;
+  --et-separator-color: #caccd1;
+
+  [data-part='listbox'] {
+    --et-fg: light-dark(#000000, #ffffff);
+    --et-fg-muted: light-dark(#3f4043, #d7d9de);
+    --et-fg-subtle: light-dark(#58595c, #ced0d5);
+    --et-line: light-dark(#caccd1, #323336);
+    --et-muted: light-dark(#e4e6eb, #252629);
+    --et-ring: var(--et-theme-ink);
+  }
+}

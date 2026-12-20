@@ -1,0 +1,18 @@
+/* A selected node is marked by a frost dot at the end of its row, as a selected option is. */
+[data-empty-tortilla-component-name='tree-item'] > [data-part='item']::after {
+  inline-size: var(--et-theme-dot);
+  block-size: var(--et-theme-dot);
+  margin-inline-end: 0.125rem;
+  border-radius: var(--et-radius-full);
+  background: var(--et-accent-fg);
+  clip-path: none;
+  transition: opacity var(--et-duration) var(--et-ease);
+}
+
+/* Forced colours drop the fill: the dot is drawn in the text's colour. */
+@media (forced-colors: active) {
+  [data-empty-tortilla-component-name='tree-item'] > [data-part='item']::after {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
+}

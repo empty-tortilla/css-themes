@@ -1,0 +1,19 @@
+/* With nothing slotted, the header's mark is a triangle pointing down, turned over while
+   open (an accordion's items are collapsibles, and wear the same). */
+[data-empty-tortilla-component-name='collapsible'] {
+  > [data-part='heading'] > [data-part='trigger'] > [data-part='trigger-icon']:empty::before {
+    inline-size: 0.625rem;
+    block-size: 0.5rem;
+    margin-block-start: 0;
+    border: 0;
+    background: currentColor;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    rotate: 0deg;
+
+    /* Forced colours would paint the block in the page's colour, and the triangle with it. */
+    @media (forced-colors: active) {
+      forced-color-adjust: none;
+      background: ButtonText;
+    }
+  }
+}

@@ -1,0 +1,121 @@
+<section class="demo-section">
+  <h2 class="demo-title">Opens over the page: press the button, or its shortcut</h2>
+  <div class="demo-row">
+    <empty-tortilla-command-palette
+      id="demo-command-palette-main"
+      label="Kitchen commands"
+      placeholder="Search orders, tables and dishes"
+      recent-values="print"
+    >
+      <empty-tortilla-button slot="trigger" label="Search the kitchen">
+        <empty-tortilla-icon slot="start-icon" icon="lucide:search" size="16"></empty-tortilla-icon>
+        <empty-tortilla-kbd slot="end-icon" id="demo-command-palette-keys"></empty-tortilla-kbd>
+      </empty-tortilla-button>
+
+      <empty-tortilla-command-palette-item
+        value="print"
+        description="The last one sent to the kitchen"
+      >
+        Print the ticket again
+        <kbd slot="shortcut">⌘P</kbd>
+      </empty-tortilla-command-palette-item>
+      <empty-tortilla-command-palette-group label="Orders">
+        <empty-tortilla-command-palette-item value="new-order" keywords="add,create">
+          New order
+          <kbd slot="shortcut">⌘N</kbd>
+        </empty-tortilla-command-palette-item>
+        <empty-tortilla-command-palette-item
+          value="split"
+          description="One bill for each guest at the table"
+        >
+          Split the bill
+        </empty-tortilla-command-palette-item>
+        <empty-tortilla-command-palette-item value="refund" description="Needs a manager" disabled>
+          Refund an order
+        </empty-tortilla-command-palette-item>
+      </empty-tortilla-command-palette-group>
+      <empty-tortilla-command-palette-group label="Tables">
+        <empty-tortilla-command-palette-item value="seat"
+          >Seat a party</empty-tortilla-command-palette-item
+        >
+        <empty-tortilla-command-palette-item value="move">
+          Move to another table
+          <kbd slot="shortcut">⌘M</kbd>
+        </empty-tortilla-command-palette-item>
+        <empty-tortilla-command-palette-item value="bill"
+          >Bring the bill</empty-tortilla-command-palette-item
+        >
+      </empty-tortilla-command-palette-group>
+      <empty-tortilla-command-palette-group label="Menu">
+        <empty-tortilla-command-palette-item value="sold-out" keywords="86,finished">
+          Mark a dish as sold out
+        </empty-tortilla-command-palette-item>
+        <empty-tortilla-command-palette-item value="special"
+          >Change tonight's special</empty-tortilla-command-palette-item
+        >
+        <empty-tortilla-command-palette-item value="prices"
+          >Edit the prices</empty-tortilla-command-palette-item
+        >
+      </empty-tortilla-command-palette-group>
+    </empty-tortilla-command-palette>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Searched, loading, and nothing found</h2>
+  <div class="demo-row">
+    <empty-tortilla-command-palette
+      label="Dishes"
+      placeholder="Search the menu"
+      default-input-value="ta"
+      shortcut=""
+    >
+      <empty-tortilla-button slot="trigger" label="With something typed"></empty-tortilla-button>
+      <empty-tortilla-command-palette-item value="pastor" description="Pork, pineapple, onion"
+        >Tacos al pastor</empty-tortilla-command-palette-item
+      >
+      <empty-tortilla-command-palette-item value="carnitas" description="Slow-cooked pork"
+        >Tacos de carnitas</empty-tortilla-command-palette-item
+      >
+      <empty-tortilla-command-palette-item value="tostada" description="Tuna, sesame, avocado"
+        >Tostada de atún</empty-tortilla-command-palette-item
+      >
+      <empty-tortilla-command-palette-item value="horchata"
+        >Horchata</empty-tortilla-command-palette-item
+      >
+    </empty-tortilla-command-palette>
+
+    <empty-tortilla-command-palette
+      label="Suppliers"
+      placeholder="Search suppliers"
+      filter-mode="none"
+      loading
+      loading-text="Looking for suppliers…"
+      shortcut=""
+    >
+      <empty-tortilla-button slot="trigger" label="Loading"></empty-tortilla-button>
+    </empty-tortilla-command-palette>
+
+    <empty-tortilla-command-palette
+      label="Desserts"
+      placeholder="Search desserts"
+      default-input-value="sushi"
+      empty-text="Nothing on the menu matches."
+      shortcut=""
+    >
+      <empty-tortilla-button slot="trigger" label="Nothing found"></empty-tortilla-button>
+      <empty-tortilla-command-palette-item value="churros"
+        >Churros</empty-tortilla-command-palette-item
+      >
+      <empty-tortilla-command-palette-item value="flan">Flan</empty-tortilla-command-palette-item>
+    </empty-tortilla-command-palette>
+  </div>
+</section>
+
+<script type="module">
+  // The palette publishes its shortcut as the reader's platform writes it (⌥K, Alt+K).
+  const palette = document.getElementById('demo-command-palette-main');
+  await customElements.whenDefined('empty-tortilla-command-palette');
+  await palette.componentOnReady?.();
+  document.getElementById('demo-command-palette-keys').label = palette.dataset.shortcut ?? '';
+</script>

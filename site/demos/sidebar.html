@@ -1,0 +1,122 @@
+<section class="demo-section">
+  <h2 class="demo-title">Beside the page: the toggle, or Ctrl+B, folds it to a rail</h2>
+  <div
+    style="
+      display: flex;
+      block-size: 24rem;
+      overflow: hidden;
+      border: var(--et-card-border);
+      border-radius: var(--et-card-radius);
+      background: var(--et-surface);
+    "
+  >
+    <empty-tortilla-sidebar aria-label="Back office">
+      <strong slot="header">Taquería Luna</strong>
+      <nav aria-label="Sections">
+        <a href="#orders" aria-current="page">
+          <empty-tortilla-icon icon="lucide:receipt" size="16"></empty-tortilla-icon>
+          Orders
+        </a>
+        <a href="#tables">
+          <empty-tortilla-icon icon="lucide:armchair" size="16"></empty-tortilla-icon>
+          Tables
+        </a>
+        <a href="#menu">
+          <empty-tortilla-icon icon="lucide:utensils" size="16"></empty-tortilla-icon>
+          Menu
+        </a>
+        <a href="#stock">
+          <empty-tortilla-icon icon="lucide:package" size="16"></empty-tortilla-icon>
+          Stock
+        </a>
+        <a href="#staff">
+          <empty-tortilla-icon icon="lucide:users" size="16"></empty-tortilla-icon>
+          Staff
+        </a>
+        <a href="#reports">
+          <empty-tortilla-icon icon="lucide:chart-column" size="16"></empty-tortilla-icon>
+          Reports
+        </a>
+      </nav>
+      <span slot="footer">Open until 11 pm</span>
+    </empty-tortilla-sidebar>
+    <div class="demo-stack" style="flex: 1; min-inline-size: 0; padding: var(--et-space-4)">
+      <strong>Orders</strong>
+      <p class="demo-text">Fourteen open tickets, three waiting for the grill.</p>
+    </div>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Collapsed: the icons stay, and every link keeps its name</h2>
+  <div
+    style="
+      display: flex;
+      block-size: 18rem;
+      overflow: hidden;
+      border: var(--et-card-border);
+      border-radius: var(--et-card-radius);
+      background: var(--et-surface);
+    "
+  >
+    <empty-tortilla-sidebar default-collapsed keyboard-shortcut="" aria-label="Kitchen">
+      <strong slot="header">Kitchen</strong>
+      <nav aria-label="Stations">
+        <a href="#grill">
+          <empty-tortilla-icon icon="lucide:flame" size="16"></empty-tortilla-icon>
+          Grill
+        </a>
+        <a href="#fryer" aria-current="page">
+          <empty-tortilla-icon icon="lucide:cooking-pot" size="16"></empty-tortilla-icon>
+          Fryer
+        </a>
+        <a href="#bar">
+          <empty-tortilla-icon icon="lucide:glass-water" size="16"></empty-tortilla-icon>
+          Bar
+        </a>
+        <a href="#pass">
+          <empty-tortilla-icon icon="lucide:bell" size="16"></empty-tortilla-icon>
+          The pass
+        </a>
+      </nav>
+      <span slot="footer">Line 2</span>
+    </empty-tortilla-sidebar>
+    <div class="demo-stack" style="flex: 1; min-inline-size: 0; padding: var(--et-space-4)">
+      <strong>Fryer</strong>
+      <p class="demo-text">Two baskets of churros, ninety seconds left.</p>
+    </div>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">On the other side, with no toggle and a list in it</h2>
+  <div
+    style="
+      display: flex;
+      block-size: 16rem;
+      overflow: hidden;
+      border: var(--et-card-border);
+      border-radius: var(--et-card-radius);
+      background: var(--et-surface);
+    "
+  >
+    <div class="demo-stack" style="flex: 1; min-inline-size: 0; padding: var(--et-space-4)">
+      <strong>Table 7</strong>
+      <p class="demo-text">Four guests, seated at 8:15 pm.</p>
+    </div>
+    <empty-tortilla-sidebar
+      side="end"
+      collapsible="false"
+      keyboard-shortcut=""
+      aria-label="The ticket"
+    >
+      <strong slot="header">Ticket 2048</strong>
+      <ul>
+        <li><a href="#pastor">2 × Tacos al pastor</a></li>
+        <li><a href="#quesadilla">1 × Quesadilla de flor</a></li>
+        <li><a href="#horchata">3 × Horchata</a></li>
+      </ul>
+      <span slot="footer">Total: $31.50</span>
+    </empty-tortilla-sidebar>
+  </div>
+</section>

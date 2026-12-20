@@ -1,0 +1,15 @@
+/* The stretch of a slider that is chosen is the highlighter, hatched over in the dark of the
+   pencil (slate on the board, so the strokes show on yellow chalk); the thumb is a
+   highlighted blob ringed in pencil. */
+[data-empty-tortilla-component-name='slider']
+  > [data-part='control']
+  > [data-part='track']
+  > [data-part='range'] {
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      var(--et-theme-on-highlighter) 0 1.5px,
+      transparent 1.5px 5px
+    ),
+    var(--et-theme-highlighter);
+}

@@ -1,0 +1,294 @@
+/* Date picker: a field you can type a date into, and a panel with a calendar that opens under
+   it. With `showTime` the panel also holds a time picker's spin columns; with `range` the
+   calendar picks a span and the field shows both ends.
+
+   It is drawn through a field (label, helper, error), a popover (the panel), a calendar and,
+   for the time, an inline time picker. Their stylesheets are theirs: the calendar and the time
+   columns arrive without a card of their own (both tags carry `data-composed`), and what is
+   here is the box you type in and how the panel is divided.
+
+   The field box (`input-wrapper`) holds either the <input> (`trigger`) or, with
+   `inputMode="segmented"`, a group of `segment` spinbuttons with `separator`s between them
+   (two groups inside `range-segments` for a range); both end in the `open-button`, which
+   holds the `icon` (a chevron until one is slotted). `data-state` on the root and the box:
+   `closed`, `open`, `invalid`, `readonly`, `disabled`.
+
+   The panel: the calendar, padded; with `showTime` a `calendar-section` and a `time-section`,
+   one under the other on a narrow screen and side by side on a wide one, a rule between them;
+   and a `footer` under a rule when something is slotted there (Clear, Done, presets).
+
+   Date-time picker is this component with `showTime`, as its own tag, so these rules are its
+   too. */
+empty-tortilla-date-picker {
+  display: block;
+  min-inline-size: 0;
+}
+
+[data-empty-tortilla-component-name='date-picker'] {
+  /* Around the calendar: what the calendar keeps around itself when it is a card. */
+  --_et-padding: var(--et-calendar-padding, var(--et-space-3));
+
+  min-inline-size: 0;
+
+  /* The popover is the anchor of the panel, and here it is the field: it fills the line. */
+  > empty-tortilla-field [data-part='control'] > empty-tortilla-popover {
+    display: block;
+  }
+
+  /* ── The field box ──────────────────────────────────────────────────────────────────── */
+  [data-part='input-wrapper'] {
+    display: flex;
+    align-items: center;
+    min-block-size: var(--et-field-height);
+    border-width: var(--et-field-border-width);
+    border-style: var(--et-field-border-style);
+    border-color: var(--et-field-border-color);
+    border-radius: var(--et-field-radius);
+    background: var(--et-field-bg);
+    box-shadow: var(--et-field-shadow);
+    color: var(--et-field-fg);
+    transition:
+      background-color var(--et-duration-fast) var(--et-ease),
+      border-color var(--et-duration-fast) var(--et-ease),
+      box-shadow var(--et-duration-fast) var(--et-ease);
+
+    &[data-state='closed']:hover,
+    &[data-state='open']:hover,
+    &[data-state='invalid']:hover {
+      border-color: var(--et-field-hover-border-color);
+      background: var(--et-field-hover-bg);
+    }
+    /* Open: the focused field's edge, for as long as the panel is. */
+    &[data-state='open'],
+    &[data-state='open']:hover {
+      border-color: var(--et-field-focus-border-color);
+      background: var(--et-field-focus-bg);
+      box-shadow: var(--et-field-focus-shadow);
+    }
+    &:focus-within {
+      border-color: var(--et-field-focus-border-color);
+      background: var(--et-field-focus-bg);
+      box-shadow: var(--et-field-focus-shadow);
+      outline: var(--et-field-focus-outline);
+      outline-offset: var(--et-field-focus-outline-offset);
+    }
+    &[data-state='invalid'],
+    &[data-state='invalid']:hover {
+      border-color: var(--et-field-invalid-border-color);
+    }
+    &[data-state='readonly'] {
+      background: var(--et-field-readonly-bg);
+    }
+    &[data-state='disabled'] {
+      opacity: var(--et-disabled-opacity);
+      cursor: not-allowed;
+    }
+  }
+
+  [data-part='input-wrapper'] [data-part='trigger'] {
+    flex: 1;
+    align-self: stretch;
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0 var(--et-field-padding);
+    /* The open button follows: the text keeps half its padding on that side. */
+    padding-inline-end: calc(var(--et-field-padding) / 2);
+    border: 0;
+    border-radius: inherit;
+    /* The wrapper wears the ring; forced-colors mode still shows this one. */
+    outline: 2px solid transparent;
+    outline-offset: -2px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: var(--et-control-font-size);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--et-leading-tight);
+    letter-spacing: inherit;
+    text-overflow: ellipsis;
+
+    &::placeholder {
+      color: var(--et-field-placeholder);
+      opacity: 1;
+    }
+    &:disabled {
+      cursor: not-allowed;
+    }
+  }
+
+  /* Segmented entry: each part of the date is a spinbutton. The focused one is filled, as a
+     selection is; the box around them wears the ring. A range is two such groups, which wrap
+     under one another when the field is narrow. */
+  [data-part='input-wrapper'] > [data-part='segments'],
+  [data-part='input-wrapper'] > [data-part='range-segments'] {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    min-inline-size: 0;
+    padding-inline: calc(var(--et-field-padding) - 0.125rem);
+    font-size: var(--et-control-font-size);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--et-leading-tight);
+  }
+  [data-part='range-segments'] {
+    flex-wrap: wrap;
+    column-gap: var(--et-space-1);
+    padding-block: var(--et-space-1);
+  }
+  [data-part='range-segments'] > [data-part='segments'] {
+    display: flex;
+    align-items: center;
+  }
+  [data-part='segments'] > [data-part='segment'] {
+    min-inline-size: 1.5em;
+    padding: 0.125rem;
+    border-radius: var(--et-radius-sm);
+    /* Forced-colors mode shows this one. */
+    outline: 2px solid transparent;
+    outline-offset: -2px;
+    text-align: center;
+    cursor: text;
+
+    &[data-state='empty'] {
+      color: var(--et-field-placeholder);
+    }
+    &:focus {
+      background: var(--et-accent);
+      color: var(--et-on-accent);
+    }
+    &[aria-disabled='true'] {
+      cursor: not-allowed;
+    }
+  }
+  [data-part='segments'] > [data-part='separator'],
+  [data-part='range-segments'] > [data-part='separator'] {
+    padding-inline: 0.125rem;
+    color: var(--et-field-adornment-fg);
+    /* A separator may be a space. */
+    white-space: pre;
+  }
+
+  /* The button that opens the panel: a small icon button inside the box. */
+  [data-part='open-button'] {
+    --_et-size: calc(var(--et-field-height) - var(--et-space-2));
+
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    inline-size: var(--_et-size);
+    block-size: var(--_et-size);
+    margin: 0;
+    margin-inline-end: var(--et-space-1);
+    padding: 0;
+    border: var(--et-icon-button-border);
+    border-radius: var(--et-icon-button-radius);
+    background: var(--et-icon-button-bg);
+    color: var(--et-field-adornment-fg);
+    font: inherit;
+    line-height: 1;
+    cursor: pointer;
+    transition:
+      background-color var(--et-duration-fast) var(--et-ease),
+      color var(--et-duration-fast) var(--et-ease);
+
+    &:hover:not(:disabled) {
+      background: var(--et-icon-button-hover-bg);
+      color: var(--et-icon-button-hover-fg);
+    }
+    &:active:not(:disabled) {
+      background: var(--et-icon-button-active-bg);
+      color: var(--et-icon-button-hover-fg);
+    }
+    &:disabled {
+      cursor: not-allowed;
+    }
+    /* Inside the field box, clear of its edge. */
+    &:focus-visible {
+      outline-offset: calc(var(--et-ring-width) * -1);
+    }
+
+    > [data-part='icon'] {
+      display: flex;
+      font-size: 1rem;
+    }
+    /* The chevron drawn when no icon is slotted turns over while the panel is open. */
+    > [data-part='icon'] > svg {
+      display: block;
+      transition: rotate var(--et-duration) var(--et-ease);
+
+      &[data-state='open'] {
+        rotate: 180deg;
+      }
+    }
+  }
+
+  /* ── The panel ──────────────────────────────────────────────────────────────────────────
+     As wide as what it holds (two months, a calendar and its time columns), never wider than
+     the screen. Its parts run to its edges and keep their own padding, so the rules between
+     them reach the border. */
+  [data-empty-tortilla-component-name='popover'] > [data-part='panel'] {
+    display: grid;
+    grid-template-columns: minmax(0, auto);
+    max-inline-size: calc(100vw - var(--et-space-4));
+    padding: 0;
+    overflow: hidden;
+
+    &[hidden] {
+      display: none;
+    }
+  }
+  /* The calendar gets back the padding it has as a card. */
+  [data-part='panel'] empty-tortilla-calendar > [data-empty-tortilla-component-name='calendar'] {
+    padding: var(--_et-padding);
+  }
+
+  /* Date and time: stacked, the time columns short, under a rule. */
+  [data-part='panel'] > [data-part='calendar-section'] {
+    min-inline-size: 0;
+  }
+  [data-part='panel'] > [data-part='time-section'] {
+    display: flex;
+    min-inline-size: 0;
+    border-block-start: var(--et-border-width) var(--et-border-style) var(--et-line);
+
+    /* The time picker fills the section, and hands its height down to the columns. */
+    > empty-tortilla-time-picker {
+      display: flex;
+      flex: 1;
+    }
+    > empty-tortilla-time-picker > [data-empty-tortilla-component-name='time-picker'] {
+      flex: 1;
+      inline-size: auto;
+      max-inline-size: none;
+    }
+    [data-part='columns'] {
+      flex: 1;
+      min-block-size: 0;
+    }
+    [data-part='column-list'] > [data-empty-tortilla-component-name='listbox'] {
+      block-size: var(--et-date-picker-time-height, 10rem);
+    }
+  }
+  /* With room: side by side, the columns as tall as the calendar. */
+  @media (min-width: 36rem) {
+    [data-empty-tortilla-component-name='popover']
+      > [data-part='panel']:has(> [data-part='time-section']) {
+      grid-template-columns: auto auto;
+    }
+    [data-part='panel'] > [data-part='time-section'] {
+      border-block-start: 0;
+      border-inline-start: var(--et-border-width) var(--et-border-style) var(--et-line);
+    }
+  }
+
+  /* What a page slots under the calendar: Clear, Done, a row of presets. */
+  [data-part='panel'] > [data-part='footer'] {
+    display: flex;
+    flex-wrap: wrap;
+    grid-column: 1 / -1;
+    justify-content: flex-end;
+    gap: var(--et-space-2);
+    padding: var(--et-space-2) var(--_et-padding);
+    border-block-start: var(--et-border-width) var(--et-border-style) var(--et-line);
+  }
+}

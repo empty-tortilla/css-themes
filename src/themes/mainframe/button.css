@@ -1,0 +1,76 @@
+/* A button is a rectangle read from its start: the label sits sixteen pixels in, and the room
+   after it is four times that, where an end icon stands sixteen pixels short of the edge.
+   Focus is drawn inside it, a two-pixel line and a one-pixel line of the page inside that;
+   disabled, it goes flat grey rather than faint. */
+[data-empty-tortilla-component-name='button'] {
+  /* A spinner in a button is drawn in its label's colour, on any fill. */
+  --et-spinner-color: currentColor;
+
+  justify-content: flex-start;
+  padding-inline-end: calc(var(--_et-padding) * 4);
+  text-align: start;
+
+  &:has(> [data-part='end-icon']:not(:empty)) {
+    padding-inline-end: var(--_et-padding);
+
+    > [data-part='label'] {
+      flex: 1 1 auto;
+      margin-inline-end: calc(var(--_et-padding) * 2 - var(--et-control-gap));
+    }
+  }
+
+  /* An icon and no label: the square the foundation makes, the icon in its middle. */
+  &:has(> [data-part='label']:empty) {
+    justify-content: center;
+  }
+  /* Named apart (`aria-label`) with an icon in the label: an icon alone too, as the copy
+     button and the floating button put it. Even room on both sides. */
+  &[aria-label]:has(> [data-part='label'] :is(empty-tortilla-icon, svg)) {
+    justify-content: center;
+    padding-inline-end: var(--_et-padding);
+  }
+
+  /* With the state's own specificity, so the pointer over a focused button keeps the line. */
+  &[data-state]:focus-visible {
+    outline-offset: calc(var(--et-ring-width) * -1);
+    box-shadow: inset 0 0 0 calc(var(--et-ring-width) + 1px) var(--et-theme-focus-inset);
+  }
+}
+
+empty-tortilla-button {
+  /* Over every variant's fill (the same weight as theirs, and later). */
+  & > [data-empty-tortilla-component-name='button']:is([data-state='disabled'], :disabled) {
+    --_et-bg: var(--et-theme-disabled-bg);
+    --_et-fg: var(--et-theme-disabled-fg);
+    --_et-border-color: transparent;
+
+    opacity: 1;
+  }
+  /* Soft: the outline fills with blue under the pointer, and its text turns white. */
+  &[data-variant='soft'] > [data-empty-tortilla-component-name='button'] {
+    --_et-hover-bg: var(--et-theme-tertiary-fill);
+    --_et-hover-fg: var(--et-theme-on-tertiary);
+    --_et-hover-border-color: var(--et-theme-tertiary-fill);
+    --_et-active-bg: var(--et-theme-tertiary-press);
+
+    &:is([data-state='disabled'], :disabled) {
+      --_et-bg: transparent;
+      --_et-border-color: var(--et-theme-disabled-bg);
+    }
+  }
+  /* Ghost: blue text with even padding, a grey layer under the pointer. */
+  &[data-variant='ghost'] > [data-empty-tortilla-component-name='button'] {
+    --_et-hover-fg: light-dark(#005590, #96ccfb);
+    --_et-active-bg: var(--et-emphasis);
+
+    padding-inline-end: var(--_et-padding);
+
+    &:is([data-state='disabled'], :disabled) {
+      --_et-bg: transparent;
+      --_et-fg: var(--et-fg-disabled);
+    }
+  }
+  &[data-variant='danger'] > [data-empty-tortilla-component-name='button'] {
+    --_et-active-bg: #740c2a;
+  }
+}

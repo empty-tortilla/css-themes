@@ -1,0 +1,9 @@
+/* Data table column: a column's definition, written as a child of a data table (its key, its
+   header, its type, whether it sorts, its width). It renders nothing, and carries no
+   component name: the table reads it and draws the header cell and the body cells itself,
+   so what a column looks like is in data-table.css and data-table-primitive.css.
+
+   The one rule: the tag takes no room in the table it sits in. */
+empty-tortilla-data-table-column {
+  display: none;
+}

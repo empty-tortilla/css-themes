@@ -1,0 +1,10 @@
+/* A step's title is ruled off from its words by a hairline, as a dialog's heading is. */
+[data-empty-tortilla-component-name='tour-step'] {
+  > [data-part='title'] {
+    padding-block-end: var(--et-space-3);
+    border-block-end: var(--et-border-width) var(--et-border-style) var(--et-line);
+  }
+  > [data-part='title'] + [data-part='description'] {
+    margin-block-start: var(--et-space-3);
+  }
+}

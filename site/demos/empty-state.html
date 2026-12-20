@@ -1,0 +1,73 @@
+<section class="demo-section">
+  <h2 class="demo-title">Nothing here yet</h2>
+  <empty-tortilla-empty-state
+    heading="No orders yet"
+    description="Orders show up here as soon as a table sends one to the kitchen."
+  >
+    <empty-tortilla-icon slot="icon" icon="lucide:receipt-text"></empty-tortilla-icon>
+    <empty-tortilla-button slot="actions" data-variant="primary" label="Take an order">
+      <empty-tortilla-icon slot="start-icon" icon="lucide:plus" size="16"></empty-tortilla-icon>
+    </empty-tortilla-button>
+    <empty-tortilla-button slot="actions" label="Import from the till"></empty-tortilla-button>
+  </empty-tortilla-empty-state>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Less of it</h2>
+  <div class="demo-grid">
+    <empty-tortilla-empty-state
+      heading="No dish matches “mole verde”"
+      description="Check the spelling, or search the whole menu instead of today's."
+    >
+      <empty-tortilla-icon slot="icon" icon="lucide:search-x"></empty-tortilla-icon>
+      <empty-tortilla-button slot="actions" label="Clear the search"></empty-tortilla-button>
+    </empty-tortilla-empty-state>
+    <empty-tortilla-empty-state
+      heading="You're all caught up"
+      description="Every ticket has left the kitchen."
+    >
+    </empty-tortilla-empty-state>
+    <empty-tortilla-empty-state heading="No reservations tonight"></empty-tortilla-empty-state>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Status</h2>
+  <div class="demo-grid demo-medium">
+    <empty-tortilla-empty-state
+      status="success"
+      heading="Order sent"
+      description="Table 4 will hear the bell in about twelve minutes."
+    >
+      <empty-tortilla-icon slot="icon" icon="lucide:check"></empty-tortilla-icon>
+      <empty-tortilla-button slot="actions" label="Back to the tables"></empty-tortilla-button>
+    </empty-tortilla-empty-state>
+    <empty-tortilla-empty-state
+      status="error"
+      heading="The payment did not go through"
+      description="The card was declined. Nothing was charged."
+    >
+      <empty-tortilla-icon slot="icon" icon="lucide:credit-card"></empty-tortilla-icon>
+      <empty-tortilla-button
+        slot="actions"
+        data-variant="primary"
+        label="Try again"
+      ></empty-tortilla-button>
+      <empty-tortilla-button slot="actions" label="Pay in cash"></empty-tortilla-button>
+    </empty-tortilla-empty-state>
+    <empty-tortilla-empty-state
+      status="warning"
+      heading="The kitchen printer is offline"
+      description="Tickets are queued and print when it comes back."
+    >
+      <empty-tortilla-icon slot="icon" icon="lucide:triangle-alert"></empty-tortilla-icon>
+    </empty-tortilla-empty-state>
+    <empty-tortilla-empty-state
+      status="info"
+      heading="Closed on Mondays"
+      description="Online orders open again on Tuesday at noon."
+    >
+      <empty-tortilla-icon slot="icon" icon="lucide:info"></empty-tortilla-icon>
+    </empty-tortilla-empty-state>
+  </div>
+</section>

@@ -1,0 +1,101 @@
+<section class="demo-section demo-room tall">
+  <h2 class="demo-title">
+    An entry that opens a panel (the current page is in it), and plain entries
+  </h2>
+  <empty-tortilla-navigation-menu id="demo-navigation-menu-item-open" aria-label="Taquería">
+    <empty-tortilla-navigation-menu-item value="order">
+      <span slot="trigger">Order</span>
+      <ul slot="content">
+        <li><a href="#pickup">Pick up at the counter</a></li>
+        <li><a href="#delivery" aria-current="page">Delivery</a></li>
+        <li><a href="#catering">Catering for a party</a></li>
+      </ul>
+    </empty-tortilla-navigation-menu-item>
+    <empty-tortilla-navigation-menu-item value="menu">
+      <a slot="trigger" href="#menu">Menu</a>
+    </empty-tortilla-navigation-menu-item>
+    <empty-tortilla-navigation-menu-item value="story">
+      <a slot="trigger" href="#story">Our story</a>
+    </empty-tortilla-navigation-menu-item>
+  </empty-tortilla-navigation-menu>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Closed, the current page, an icon of the page's own, disabled</h2>
+  <empty-tortilla-navigation-menu aria-label="Account">
+    <empty-tortilla-navigation-menu-item value="orders">
+      <span slot="trigger">Your orders</span>
+      <div slot="content">
+        <a href="#recent">Recent</a>
+        <a href="#favourites">Favourites</a>
+      </div>
+    </empty-tortilla-navigation-menu-item>
+    <empty-tortilla-navigation-menu-item value="rewards">
+      <a slot="trigger" href="#rewards" aria-current="page">
+        <empty-tortilla-icon icon="lucide:star" size="16"></empty-tortilla-icon>
+        Rewards
+      </a>
+    </empty-tortilla-navigation-menu-item>
+    <empty-tortilla-navigation-menu-item value="addresses">
+      <span slot="trigger">Addresses</span>
+      <empty-tortilla-icon slot="trigger-icon" icon="lucide:plus" size="16"></empty-tortilla-icon>
+      <div slot="content">
+        <a href="#home">Home</a>
+        <a href="#work">Work</a>
+      </div>
+    </empty-tortilla-navigation-menu-item>
+    <empty-tortilla-navigation-menu-item value="gift-cards" disabled>
+      <span slot="trigger">Gift cards</span>
+      <div slot="content">
+        <a href="#buy">Buy a card</a>
+      </div>
+    </empty-tortilla-navigation-menu-item>
+  </empty-tortilla-navigation-menu>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">In a vertical menu: rows, and a section open in place</h2>
+  <div class="demo-narrow">
+    <empty-tortilla-navigation-menu
+      id="demo-navigation-menu-item-vertical"
+      orientation="vertical"
+      aria-label="Kitchen"
+    >
+      <empty-tortilla-navigation-menu-item value="tickets">
+        <a slot="trigger" href="#tickets">
+          <empty-tortilla-icon icon="lucide:receipt" size="16"></empty-tortilla-icon>
+          Tickets
+        </a>
+      </empty-tortilla-navigation-menu-item>
+      <empty-tortilla-navigation-menu-item value="order">
+        <span slot="trigger">Prep lists</span>
+        <div slot="content">
+          <a href="#salsas" aria-current="page">Salsas</a>
+          <a href="#masa">Masa</a>
+          <a href="#meats">Meats</a>
+        </div>
+      </empty-tortilla-navigation-menu-item>
+      <empty-tortilla-navigation-menu-item value="suppliers" disabled>
+        <span slot="trigger">Suppliers</span>
+        <div slot="content">
+          <a href="#produce">Produce</a>
+        </div>
+      </empty-tortilla-navigation-menu-item>
+    </empty-tortilla-navigation-menu>
+  </div>
+</section>
+
+<script type="module">
+  // Opened once the menus and their items are ready, as a click on the title would.
+  await customElements.whenDefined('empty-tortilla-navigation-menu-item');
+  for (const id of ['demo-navigation-menu-item-open', 'demo-navigation-menu-item-vertical']) {
+    const nav = document.getElementById(id);
+    await nav.componentOnReady?.();
+    await Promise.all(
+      [...nav.querySelectorAll('empty-tortilla-navigation-menu-item')].map((item) =>
+        item.componentOnReady?.(),
+      ),
+    );
+    await nav.show?.('order');
+  }
+</script>

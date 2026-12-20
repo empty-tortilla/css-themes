@@ -1,0 +1,20 @@
+/* The palette's search box is the search pill: rounded ends, the glass moved in from the round
+   end with the text after it. */
+[data-empty-tortilla-component-name='command-palette']
+  > empty-tortilla-dialog
+  > [data-empty-tortilla-component-name='dialog']
+  > [data-part='overlay']
+  > [data-part='panel']
+  > empty-tortilla-focus-trap
+  > [data-empty-tortilla-component-name='focus-trap']
+  > div
+  > [data-part='input-wrapper'] {
+  border-radius: var(--et-radius-full);
+
+  &::before {
+    margin-inline-start: calc(var(--et-field-padding) + var(--et-space-1));
+  }
+  &::after {
+    inset-inline-start: calc(var(--et-field-padding) + var(--et-space-1) + 1rem * 0.52);
+  }
+}

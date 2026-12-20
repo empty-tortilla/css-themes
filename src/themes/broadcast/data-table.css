@@ -1,0 +1,12 @@
+/* The header is the black bar (data-table-primitive.css): under the pointer a sort button is
+   underlined, and the grip that moves a column is drawn in the bar's own words, dimmed (the
+   page's quiet grey would vanish on the black). */
+[data-empty-tortilla-component-name='data-table'] thead {
+  [data-part='sort-button']:hover {
+    text-decoration: underline 2px;
+    text-underline-offset: 0.25em;
+  }
+  [data-part='drag-handle'] {
+    color: color-mix(in srgb, var(--et-table-header-fg) 72%, transparent);
+  }
+}

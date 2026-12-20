@@ -1,0 +1,34 @@
+/* Progress is a row of character cells between brackets: solid blocks as far as it has got, a
+   shaded dither for the rest. The brackets and the dither are the track's background (the
+   track's own rule is kept for forced colours, which drop backgrounds), and the bar sits
+   inside the brackets. */
+[data-empty-tortilla-component-name='progress'] {
+  > [data-part='track'] {
+    padding: 2px 0.375rem;
+    border-color: transparent;
+    background:
+      var(--et-theme-brackets),
+      var(--et-theme-shade) content-box;
+  }
+  > [data-part='track'] > [data-part='bar'],
+  > [data-part='track'] > [data-part='bar'][data-state='indeterminate']::before {
+    background: repeating-linear-gradient(
+      90deg,
+      var(--_et-fill) 0 0.5rem,
+      transparent 0.5rem 0.625rem
+    );
+    box-shadow: none;
+    filter: drop-shadow(0 0 0.25rem var(--et-theme-glow-faint));
+  }
+  > [data-part='track'] > [data-part='bar'][data-state='indeterminate'] {
+    background: none;
+    filter: none;
+  }
+}
+
+/* A thin bar keeps the whole of its height for the blocks. */
+empty-tortilla-progress[data-size='sm']
+  > [data-empty-tortilla-component-name='progress']
+  > [data-part='track'] {
+  padding-block: 0;
+}

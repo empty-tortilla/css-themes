@@ -1,0 +1,18 @@
+/* The track is striped off and on: yellow stripes on white while off, paler stripes over the
+   pink while on. The thumb is a white button in its own outline that springs across. */
+[data-empty-tortilla-component-name='switch'] {
+  > [data-part='track'] > [data-empty-tortilla-component-name='toggle'][aria-checked='true'] {
+    background:
+      repeating-linear-gradient(
+        -45deg,
+        transparent 0 0.25rem,
+        color-mix(in srgb, var(--et-theme-on-bright) 16%, transparent) 0.25rem 0.5rem
+      ),
+      var(--_et-bg);
+  }
+  [data-part='thumb'] {
+    transition:
+      translate var(--et-duration-slow) var(--et-ease-spring),
+      background-color var(--et-duration) var(--et-ease);
+  }
+}

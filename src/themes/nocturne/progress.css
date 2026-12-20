@@ -1,0 +1,8 @@
+/* A bar with no tone of its own fills with the gradient, purple running into pink. A tone
+   (success, warning…) keeps its own colour: base progress.css sets it more specifically. */
+[data-empty-tortilla-component-name='progress'] {
+  --_et-fill: var(--et-theme-gradient);
+}
+empty-tortilla-progress[data-tone='accent'] > [data-empty-tortilla-component-name='progress'] {
+  --_et-fill: var(--et-theme-gradient);
+}

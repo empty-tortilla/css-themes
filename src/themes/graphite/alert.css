@@ -1,0 +1,51 @@
+/* An alert is a hairline box in the page's colour, not a coloured one. Its icon is drawn as
+   an outline: a ring and the variant's mark, in the text colour for a notice and in the
+   tone's text colour for the rest, so the kind is told by the mark as well. Something that
+   went wrong says so in red, title and all. */
+[data-empty-tortilla-component-name='alert'] {
+  --_et-ink: var(--et-fg);
+
+  &[data-variant='success'] {
+    --_et-ink: var(--et-success-fg);
+  }
+  &[data-variant='warning'] {
+    --_et-ink: var(--et-warning-fg);
+  }
+  &[data-variant='error'] {
+    --_et-ink: var(--et-danger-fg);
+
+    color: var(--et-danger-fg);
+
+    > [data-part='description'] {
+      color: color-mix(in srgb, var(--et-danger-fg) 90%, var(--et-alert-bg));
+    }
+  }
+
+  > [data-part='title'] {
+    font-size: var(--et-text-sm);
+    font-weight: var(--et-weight-medium);
+  }
+  > [data-part='icon'] {
+    color: var(--_et-ink);
+
+    &:empty {
+      border: 1.5px solid currentColor;
+      background: transparent;
+    }
+    &:empty::before {
+      background: currentColor;
+    }
+  }
+}
+
+empty-tortilla-alert {
+  &[data-tone='success'] > [data-empty-tortilla-component-name='alert'] {
+    --_et-ink: var(--et-success-fg);
+  }
+  &[data-tone='warning'] > [data-empty-tortilla-component-name='alert'] {
+    --_et-ink: var(--et-warning-fg);
+  }
+  &[data-tone='danger'] > [data-empty-tortilla-component-name='alert'] {
+    --_et-ink: var(--et-danger-fg);
+  }
+}

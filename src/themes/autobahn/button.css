@@ -1,0 +1,63 @@
+/* Buttons speak in small tracked capitals in the wide cut (the button properties), a step
+   under the control's size, so `data-size` still scales them.
+
+   A ghost button standing on its own is a word followed by a thin arrow, and nothing fills
+   under the pointer: the arrow moves on instead. In a row of tools (a toolbar, a button
+   group, an overflow list) and with no words at all, a ghost button has no arrow and takes
+   a grey square under the pointer, so it still answers. */
+[data-empty-tortilla-component-name='button'] {
+  font-size: var(--et-theme-caps-size);
+}
+
+empty-tortilla-button[data-variant='ghost']:not(
+    :is(
+        [data-empty-tortilla-component-name='toolbar'],
+        [data-empty-tortilla-component-name='button-group'],
+        [data-empty-tortilla-component-name='overflow-list']
+      )
+      *
+  )
+  > [data-empty-tortilla-component-name='button']:has(> [data-part='label']:not(:empty)):not(
+    :has(> [data-part='end-icon']:not(:empty))
+  ) {
+  > [data-part='label'] {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75em;
+
+    &::after {
+      content: '';
+      flex: none;
+      inline-size: 1.25em;
+      block-size: 0.75em;
+      background: currentColor;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 12'%3E%3Cpath d='M0 6h19M13.5.5 19 6l-5.5 5.5' fill='none' stroke='%23000' stroke-width='1.2'/%3E%3C/svg%3E")
+        center / contain no-repeat;
+      pointer-events: none;
+      transition: translate var(--et-duration) var(--et-ease);
+    }
+    &:dir(rtl)::after {
+      scale: -1 1;
+    }
+  }
+  &[data-state='default']:hover > [data-part='label']::after {
+    translate: 0.375em 0;
+  }
+  &[data-state='default']:hover > [data-part='label']:dir(rtl)::after {
+    translate: -0.375em 0;
+  }
+}
+
+empty-tortilla-button[data-variant='ghost']
+  > [data-empty-tortilla-component-name='button']:has(
+    > [data-part='label']:empty
+  )[data-state='default']:hover,
+:is(
+    [data-empty-tortilla-component-name='toolbar'],
+    [data-empty-tortilla-component-name='button-group'],
+    [data-empty-tortilla-component-name='overflow-list']
+  )
+  empty-tortilla-button[data-variant='ghost']
+  > [data-empty-tortilla-component-name='button'][data-state='default']:hover {
+  background: var(--et-muted);
+}

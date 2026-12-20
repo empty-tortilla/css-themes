@@ -1,0 +1,30 @@
+/* A black fill in a frame of ink a hair thick, with a sliver of paper between them. With no
+   value yet, the piece of fill jumps along the track a step at a time, as a screen that
+   redraws does: the theme's single-step ease would leave it out of sight. */
+[data-empty-tortilla-component-name='progress'] > [data-part='track'] {
+  padding: 2px;
+
+  > [data-part='bar'][data-state='indeterminate']::before {
+    animation-timing-function: steps(7, jump-none);
+  }
+}
+
+/* A tone that warns is drawn in dashes, a danger one hatched, as a meter's bands are. */
+empty-tortilla-progress {
+  &[data-tone='warning'] > [data-empty-tortilla-component-name='progress'] > [data-part='track'] {
+    > [data-part='bar']:not([data-state='indeterminate']),
+    > [data-part='bar'][data-state='indeterminate']::before {
+      background: repeating-linear-gradient(
+        to right,
+        var(--_et-fill) 0 0.5rem,
+        transparent 0.5rem 0.75rem
+      );
+    }
+  }
+  &[data-tone='danger'] > [data-empty-tortilla-component-name='progress'] > [data-part='track'] {
+    > [data-part='bar']:not([data-state='indeterminate']),
+    > [data-part='bar'][data-state='indeterminate']::before {
+      background: repeating-linear-gradient(-45deg, var(--_et-fill) 0 2px, transparent 2px 5px);
+    }
+  }
+}

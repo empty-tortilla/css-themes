@@ -1,0 +1,6 @@
+/* A table is a card of its own: the bevel is drawn outside the box (the header band would
+   cover one drawn inside), so the hairline frame gives way to it. The frame stays, clear,
+   for forced colours to draw. */
+[data-empty-tortilla-component-name='data-table-primitive'] > [data-part='wrapper'] {
+  border-color: transparent;
+}

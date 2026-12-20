@@ -1,0 +1,75 @@
+<section class="demo-section">
+  <h2 class="demo-title">Open, on each side</h2>
+  <div class="demo-row" style="justify-content: center; gap: 6rem; padding: 3.5rem 2rem">
+    <empty-tortilla-tooltip default-open placement="top">
+      <empty-tortilla-button slot="trigger" label="Above"></empty-tortilla-button>
+      Sent to the kitchen
+    </empty-tortilla-tooltip>
+    <empty-tortilla-tooltip default-open placement="bottom">
+      <empty-tortilla-button slot="trigger" label="Below"></empty-tortilla-button>
+      Table 7, two guests
+    </empty-tortilla-tooltip>
+    <empty-tortilla-tooltip default-open placement="end">
+      <empty-tortilla-button slot="trigger" label="At the end"></empty-tortilla-button>
+      Paid by card
+    </empty-tortilla-tooltip>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">A longer one wraps</h2>
+  <div class="demo-row" style="padding-block-end: 9rem">
+    <empty-tortilla-tooltip default-open placement="bottom-start">
+      <empty-tortilla-button slot="trigger" label="Allergens"></empty-tortilla-button>
+      Mole poblano has peanuts, sesame and chocolate in it. Ask the kitchen before you promise a
+      guest otherwise.
+    </empty-tortilla-tooltip>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">With no arrow</h2>
+  <div class="demo-row" style="padding-block-end: 4.5rem">
+    <empty-tortilla-tooltip default-open placement="bottom-start" show-arrow="false">
+      <empty-tortilla-button slot="trigger" label="Closing time"></empty-tortilla-button>
+      The kitchen closes at 23:00
+    </empty-tortilla-tooltip>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Closed: point at one, or focus it</h2>
+  <div class="demo-row">
+    <empty-tortilla-tooltip>
+      <empty-tortilla-button slot="trigger" aria-label="Print the ticket">
+        <empty-tortilla-icon
+          slot="start-icon"
+          icon="lucide:printer"
+          size="16"
+        ></empty-tortilla-icon>
+      </empty-tortilla-button>
+      Print the ticket
+    </empty-tortilla-tooltip>
+    <empty-tortilla-tooltip>
+      <empty-tortilla-button slot="trigger" aria-label="Duplicate the order">
+        <empty-tortilla-icon slot="start-icon" icon="lucide:copy" size="16"></empty-tortilla-icon>
+      </empty-tortilla-button>
+      Duplicate the order
+    </empty-tortilla-tooltip>
+    <empty-tortilla-tooltip placement="bottom">
+      <empty-tortilla-button slot="trigger" data-variant="ghost" aria-label="Cancel the order">
+        <empty-tortilla-icon
+          slot="start-icon"
+          icon="lucide:trash-2"
+          size="16"
+        ></empty-tortilla-icon>
+      </empty-tortilla-button>
+      Cancel the order
+      <empty-tortilla-kbd label="⌘⌫"></empty-tortilla-kbd>
+    </empty-tortilla-tooltip>
+    <empty-tortilla-tooltip placement="end">
+      <empty-tortilla-link slot="trigger" href="#">Service charge</empty-tortilla-link>
+      Ten percent, for tables of six or more
+    </empty-tortilla-tooltip>
+  </div>
+</section>

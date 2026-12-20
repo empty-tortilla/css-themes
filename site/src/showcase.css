@@ -1,0 +1,582 @@
+/* The component showcase: catalogue on the left, one element on the right — in the landing
+   page's centred column and its panels (paper, a soft line, round corners). Colours are the
+   page tokens from site.css, so both themes come from there. */
+.showcase {
+  display: grid;
+  /* Wide enough for the catalogue's two columns of names (the widest is 125px at 14px). */
+  grid-template-columns: 320px minmax(0, 1fr);
+  align-items: start;
+  gap: 24px 32px;
+  max-width: calc(var(--page) + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: 32px var(--gutter) 80px;
+}
+@media (max-width: 899px) {
+  .showcase {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 20px;
+  }
+}
+/* The panels: the same card as the landing page's. */
+.catalogue-details,
+.story,
+.api,
+.pager-prev a,
+.pager-next a {
+  border: 1px solid var(--line-soft);
+  border-radius: 14px;
+  background: var(--paper);
+}
+
+/* ── catalogue ──────────────────────────────────────────────────────────── */
+/* The sidebar's column runs the full height of the page, so the catalogue has room to stick. */
+.catalogue {
+  align-self: stretch;
+}
+/* An empty-tortilla-collapsible: a sidebar on wide screens (the trigger hidden, held open by
+   showcase.ts), a disclosure on narrow ones. */
+.catalogue-details {
+  display: block;
+}
+.catalogue-details > div > [data-part='heading'] {
+  margin: 0;
+}
+.catalogue-trigger {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 14px 20px;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  text-align: start;
+  cursor: pointer;
+}
+.catalogue-trigger:focus-visible {
+  outline-offset: -2px;
+}
+.catalogue-details > div > [data-part='heading'] [data-part='trigger-icon'] {
+  order: -1;
+  width: 8px;
+  height: 8px;
+  border: solid var(--ink-soft);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(-45deg);
+  transition: transform 120ms;
+}
+.catalogue-details > div > [data-part='heading'] [data-part='trigger-icon'][data-state='open'] {
+  transform: rotate(45deg) translate(-2px, -2px);
+}
+/* Laid out only while shown: a display rule would otherwise override the `hidden` the
+   collapsible sets when it closes. */
+.catalogue-body:not([hidden]),
+.catalogue-inner:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.catalogue-inner {
+  flex: 1;
+}
+/* The filter stays put; only the list under it scrolls. */
+.filter {
+  display: block;
+  padding: 16px 20px 8px;
+}
+#catalogue-nav {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 16px 12px;
+  scroll-padding-block: 16px;
+}
+/* ── desktop: a fixed frame ─────────────────────────────────────────────────
+   The window is the frame: header on top, footer at the bottom, and between them the catalogue
+   and the element, each scrolling on its own. The page itself never scrolls, so nothing around
+   the element moves when it scrolls or when another element loads. Both panes keep their
+   scrollbar's room whether or not they need it (scrollbar-gutter), so a short element and a
+   long one sit in exactly the same place. */
+@media (min-width: 900px) {
+  .showcase-body {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+  }
+  .showcase-body > .top,
+  .showcase-body > .foot {
+    flex: none;
+  }
+  .showcase {
+    flex: 1;
+    grid-template-rows: minmax(0, 1fr);
+    align-items: stretch;
+    width: 100%;
+    min-height: 0;
+    padding-block: 16px;
+  }
+  /* The catalogue fills its column; only the list under the filter scrolls. */
+  .catalogue,
+  .catalogue-details,
+  .catalogue-details > div {
+    height: 100%;
+    min-height: 0;
+  }
+  .catalogue-details > div {
+    display: flex;
+    flex-direction: column;
+  }
+  .catalogue-details > div > [data-part='heading'] {
+    display: none;
+  }
+  .catalogue-body:not([hidden]) {
+    flex: 1;
+  }
+  #catalogue-nav {
+    scrollbar-gutter: stable;
+  }
+  /* The element scrolls in its own pane. Its focus rings and the cards' edges get a little
+     room inside it, so the scrolling edge does not clip them. */
+  /* `.showcase-body` too, so it wins over the plain `main.element` rule further down. */
+  .showcase-body main.element {
+    height: 100%;
+    overflow-y: auto;
+    scrollbar-gutter: stable;
+    overscroll-behavior: contain;
+    /* The scrollbar's room (measured in showcase.ts: zero for overlay scrollbars) hangs past
+       the column, so the element's cards line up with the header's right edge. */
+    margin-inline: -4px calc(-4px - var(--pane-scrollbar, 0px));
+    padding: 4px 4px 24px;
+    scroll-padding-block: 16px;
+  }
+}
+@media (max-width: 899px) {
+  /* A disclosure: closed until asked for, then a list that scrolls in its own box. */
+  .catalogue-body:not([hidden]) {
+    max-height: 60vh;
+  }
+  .filter {
+    padding: 4px 20px 8px;
+  }
+  #catalogue-nav {
+    padding: 0 20px 20px;
+  }
+}
+/* The filter: an empty-tortilla-text-field. */
+.filter [data-part='input-wrapper'] {
+  display: flex;
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+  background: var(--paper);
+}
+.filter [data-part='input-wrapper']:focus-within {
+  outline: 2px solid var(--pepper);
+  outline-offset: -1px;
+}
+.filter [data-part='input'] {
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  outline: none;
+}
+.filter [data-part='input']::placeholder {
+  color: var(--ink-soft);
+  opacity: 1;
+}
+/* The match count: an empty-tortilla-badge with role="status", always in place (a live
+   region), only out of sight while there is no filter. */
+.filter-status {
+  display: block;
+  margin: 4px 20px 8px;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+.filter-status.is-empty {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+/* The categories: an empty-tortilla-accordion, one section each, only the current one open. */
+#catalogue-nav [data-empty-tortilla-component-name='accordion'] {
+  display: grid;
+  gap: 2px;
+  margin-top: 6px;
+}
+#catalogue-nav empty-tortilla-accordion-item {
+  display: block;
+}
+#catalogue-nav empty-tortilla-accordion-item[hidden] {
+  display: none;
+}
+#catalogue-nav [data-part='heading'] {
+  margin: 0;
+}
+#catalogue-nav [data-part='trigger'] {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 36px;
+  padding: 4px 6px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: start;
+  cursor: pointer;
+}
+#catalogue-nav [data-part='trigger']:hover {
+  background: var(--line-soft);
+}
+#catalogue-nav [data-part='trigger']:focus-visible {
+  outline-offset: -2px;
+}
+/* A category's trigger wears the tile it has in "What's in the box", then its count. */
+#catalogue-nav .group {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+}
+#catalogue-nav .group .feature-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+}
+#catalogue-nav .group .feature-icon svg {
+  width: 14px;
+  height: 14px;
+}
+.group-count {
+  margin-inline-start: auto;
+  color: var(--ink-soft);
+  font-size: 13px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+#catalogue-nav [data-part='trigger-icon'] {
+  display: grid;
+  place-items: center;
+  width: 16px;
+  transition: transform 150ms;
+}
+.group-chevron {
+  width: 7px;
+  height: 7px;
+  border: solid var(--ink-soft);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg) translate(-1px, -1px);
+}
+#catalogue-nav [data-part='trigger-icon'][data-state='open'] {
+  transform: rotate(180deg);
+}
+#catalogue-nav [data-part='content'] {
+  padding: 2px 0 8px;
+}
+#catalogue-nav [data-part='content'][data-state='closed'] {
+  display: none;
+}
+/* An open category's names in two columns, so even the longest (Form, 43) fits on screen. */
+#catalogue-nav ul {
+  columns: 2;
+  column-gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  line-height: 18px;
+}
+#catalogue-nav li {
+  break-inside: avoid;
+}
+#catalogue-nav a {
+  display: block;
+  padding: 3px 6px;
+  border-radius: 4px;
+  color: var(--ink);
+  text-decoration: none;
+}
+#catalogue-nav a:hover {
+  background: var(--line-soft);
+}
+#catalogue-nav a:focus-visible {
+  outline-offset: -2px;
+}
+#catalogue-nav a[aria-current='page'] {
+  background: var(--ink);
+  color: var(--flour);
+}
+#catalogue-nav a[aria-current='page']:focus-visible {
+  /* Inside the pill the ring would sit on ink; outside it sits on the page. */
+  outline-offset: 2px;
+}
+#catalogue-nav .child a {
+  padding-left: 16px;
+  color: var(--ink-soft);
+  font-size: 13px;
+}
+#catalogue-nav .child a[aria-current='page'] {
+  color: var(--flour);
+}
+@media (forced-colors: active) {
+  #catalogue-nav a[aria-current='page'] {
+    background: Highlight;
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
+}
+
+/* ── element ────────────────────────────────────────────────────────────── */
+main.element {
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+.loading {
+  color: var(--ink-soft);
+}
+/* The breadcrumb: an empty-tortilla-breadcrumb. */
+.crumb {
+  display: block;
+  margin: 0 0 8px;
+  font-size: 14px;
+}
+.crumb [data-part='list'] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.crumb [data-part='separator'] {
+  color: var(--ink-soft);
+}
+.crumb a {
+  display: inline-block;
+  padding: 2px 0;
+}
+.crumb [aria-current='page'] {
+  color: var(--ink-soft);
+}
+/* The element's name: set like the landing page's headline, a size down. */
+.element h1 {
+  margin: 0;
+  font-size: clamp(36px, 5vw, 56px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  overflow-wrap: break-word;
+}
+/* Focus moves here when a component is picked, so the next Tab starts in its page. */
+.element h1:focus-visible {
+  outline-offset: 6px;
+  border-radius: 2px;
+}
+.tag {
+  margin: 8px 0 16px;
+}
+/* The element's tag: an empty-tortilla-badge. */
+.tag-chip {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: var(--corn-soft);
+  font-family: var(--mono);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.summary {
+  margin: 0 0 28px;
+  font-size: 18px;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+.summary code {
+  color: var(--ink);
+}
+
+.story {
+  margin-bottom: 20px;
+  padding: 18px 20px 20px;
+}
+.story-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin-bottom: 10px;
+}
+.story-bar h2 {
+  margin: 0 auto 0 0;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+/* The story picker: an empty-tortilla-select (native). */
+.story-pick {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  font-size: 15px;
+}
+.story-pick.is-hidden {
+  display: none;
+}
+.story-pick [data-empty-tortilla-component-name='field'] {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.story-pick [data-part='select'] {
+  min-width: 0;
+  max-width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+}
+.story-pick [data-part='select']:focus-visible {
+  outline: 2px solid var(--pepper);
+  outline-offset: 2px;
+}
+.story-bar .cta {
+  min-height: 40px;
+  padding: 0 14px;
+  font-size: 15px;
+}
+/* The stage is the page's part: the border, the resize handle, and the colour that shows
+   until the story has painted its own. */
+.story-stage {
+  height: 380px;
+  min-height: 120px;
+  overflow: hidden;
+  border: 1px dashed var(--edge);
+  border-radius: 10px;
+  background: var(--flour);
+  resize: vertical;
+}
+/* `light` is the scheme of a document that has not themed itself yet. While the frame's
+   matches it the frame is see-through, so the stage shows; left to inherit `dark`, the
+   browser would paint the loading story as an opaque white box. */
+.story-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  color-scheme: light;
+}
+/* Set by showcase.ts while Tab has put focus inside the story (`:focus` never matches a
+   frame), so the stop shows even when the story itself draws nothing. */
+.story-stage.has-focus {
+  outline: 2px solid var(--pepper);
+  outline-offset: 2px;
+}
+.story-note {
+  margin: 10px 0 0;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.api {
+  margin-bottom: 20px;
+  padding: 18px 20px 8px;
+}
+.api h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 6px;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+/* Each table is an empty-tortilla-data-table-primitive: its wrapper scrolls sideways and, while
+   it does, is a focusable region named after the table. */
+.api [data-part='wrapper'] {
+  overflow-x: auto;
+}
+.api [data-part='wrapper']:focus-visible {
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+.api table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14.5px;
+}
+.api th,
+.api td {
+  padding: 8px 14px 8px 0;
+  border-bottom: 1px solid var(--line-soft);
+  text-align: left;
+  vertical-align: top;
+}
+.api tbody tr:last-child td {
+  border-bottom: 0;
+}
+.api th {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+.api td code {
+  font-size: 13px;
+}
+.api td:first-child code {
+  white-space: nowrap;
+}
+.api td:last-child {
+  min-width: 220px;
+}
+
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 28px;
+}
+.pager a {
+  display: grid;
+  gap: 2px;
+  min-width: min(240px, 44vw);
+  padding: 14px 18px;
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+.pager-next {
+  margin-left: auto;
+}
+.pager a[rel='next'] {
+  text-align: right;
+}
+.pager a span {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+.pager a:hover {
+  color: var(--pepper);
+}

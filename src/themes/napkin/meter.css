@@ -1,0 +1,13 @@
+/* A meter is hatched as a progress bar is: diagonal strokes in the band's colour, closed at
+   the level by an upright stroke. */
+[data-empty-tortilla-component-name='meter']
+  > [data-part='meter']
+  > [data-part='track']
+  > [data-part='fill'] {
+  background: repeating-linear-gradient(-45deg, var(--_et-fill) 0 2px, transparent 2px 5.5px);
+  box-shadow: inset -2px 0 0 var(--_et-fill);
+
+  &:dir(rtl) {
+    box-shadow: inset 2px 0 0 var(--_et-fill);
+  }
+}

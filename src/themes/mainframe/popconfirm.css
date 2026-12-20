@@ -1,0 +1,33 @@
+/* Its two answers are the floor of the bubble, as a modal's are of the modal: edge to edge,
+   half each, labels at the start. Actions the page slots itself are left in their row. */
+[data-empty-tortilla-component-name='popconfirm']
+  > empty-tortilla-popover
+  > [data-empty-tortilla-component-name='popover']
+  > [data-part='panel']
+  > [data-part='prompt']
+  > [data-part='actions']:has(> [data-part='confirm-button']) {
+  flex-wrap: nowrap;
+  gap: 0;
+  margin: var(--et-space-4) calc(var(--et-popconfirm-padding, var(--et-space-4)) * -1)
+    calc(var(--et-popconfirm-padding, var(--et-space-4)) * -1);
+
+  > [data-part='cancel-button'],
+  > [data-part='confirm-button'] {
+    flex: 1 1 50%;
+    justify-content: flex-start;
+    padding-inline-end: var(--et-space-8);
+
+    &:focus-visible {
+      outline-offset: calc(var(--et-ring-width) * -1);
+      box-shadow: inset 0 0 0 calc(var(--et-ring-width) + 1px) var(--et-theme-focus-inset);
+    }
+  }
+  /* While the answer is acted on, the way back goes the flat grey of a disabled button
+     rather than faint, so its focus line stays whole. */
+  > [data-part='cancel-button'][aria-disabled='true'] {
+    border-color: transparent;
+    background: var(--et-theme-disabled-bg);
+    color: var(--et-theme-disabled-fg);
+    opacity: 1;
+  }
+}

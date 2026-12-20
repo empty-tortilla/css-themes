@@ -1,0 +1,5 @@
+/* A badge is a flag in the listing's own type, even inside a title set in the pixel face: at
+   its size that face is too small to read. */
+[data-empty-tortilla-component-name='badge'] {
+  font-family: var(--et-font);
+}

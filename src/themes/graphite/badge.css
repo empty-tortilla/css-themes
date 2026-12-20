@@ -1,0 +1,7 @@
+/* The plain badge is near-black; with no fill (the outline badge) it is the page's text in a
+   hairline, not white words on nothing. */
+empty-tortilla-badge:not([data-tone])[data-variant='ghost']
+  > [data-empty-tortilla-component-name='badge'] {
+  --_et-ink: var(--et-fg);
+  --_et-edge: var(--et-line);
+}

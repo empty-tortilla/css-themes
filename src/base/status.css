@@ -1,0 +1,151 @@
+/* Status: a dot that means something, beside the words that say what. Two shapes:
+
+     inline      the `dot`, then the `label` (hidden by the component itself when the page
+                 gives none: the words are still read)
+     indicator   the page's own content in `anchor`, and the dot pinned to one of its corners
+                 (the component places it, inline), ringed in the page's colour so it reads
+                 as sitting on the thing and not as a smudge in it
+
+   The colour follows `status`, which the component publishes as `data-state`. Any word is
+   allowed there; the usual ones are coloured here, and `offline` is hollow as well as grey,
+   so it is not told by hue alone. Anything else is neutral until the tag says otherwise:
+
+     data-tone="accent | success | warning | danger | info"   wins over the status
+
+   A `dot` slot with something in it (a count, an icon) turns the dot into a small pill. */
+empty-tortilla-status {
+  display: inline-flex;
+  max-inline-size: 100%;
+  vertical-align: middle;
+
+  &[data-tone='accent'] > [data-empty-tortilla-component-name='status'] {
+    --_et-dot: var(--et-accent);
+    --_et-on-dot: var(--et-on-accent);
+  }
+  &[data-tone='success'] > [data-empty-tortilla-component-name='status'] {
+    --_et-dot: var(--et-success);
+    --_et-on-dot: var(--et-on-success);
+  }
+  &[data-tone='warning'] > [data-empty-tortilla-component-name='status'] {
+    --_et-dot: var(--et-warning);
+    --_et-on-dot: var(--et-on-warning);
+  }
+  &[data-tone='danger'] > [data-empty-tortilla-component-name='status'] {
+    --_et-dot: var(--et-danger);
+    --_et-on-dot: var(--et-on-danger);
+  }
+  &[data-tone='info'] > [data-empty-tortilla-component-name='status'] {
+    --_et-dot: var(--et-info);
+    --_et-on-dot: var(--et-on-info);
+  }
+}
+
+[data-empty-tortilla-component-name='status'] {
+  /* What the status, and the tones above, change. */
+  --_et-dot: var(--et-status-color, var(--et-line-strong));
+  --_et-on-dot: var(--et-surface);
+  --_et-size: var(--et-status-size, 0.5rem);
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--et-space-2);
+  min-inline-size: 0;
+  color: var(--et-fg);
+  font-size: var(--et-font-size);
+  line-height: var(--et-leading-tight);
+
+  /* `:where`: a tone on the tag has to win over these. */
+  &:where([data-state='online'], [data-state='active'], [data-state='success'], [data-state='ok']) {
+    --_et-dot: var(--et-success);
+    --_et-on-dot: var(--et-on-success);
+  }
+  &:where(
+    [data-state='away'],
+    [data-state='idle'],
+    [data-state='pending'],
+    [data-state='warning']
+  ) {
+    --_et-dot: var(--et-warning);
+    --_et-on-dot: var(--et-on-warning);
+  }
+  &:where([data-state='busy'], [data-state='error'], [data-state='danger'], [data-state='unread']) {
+    --_et-dot: var(--et-danger);
+    --_et-on-dot: var(--et-on-danger);
+  }
+  &:where([data-state='info']) {
+    --_et-dot: var(--et-info);
+    --_et-on-dot: var(--et-on-info);
+  }
+
+  > [data-part='dot'] {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-inline-size: var(--_et-size);
+    block-size: var(--_et-size);
+    border-radius: var(--et-radius-full);
+    background: var(--_et-dot);
+    color: var(--_et-on-dot);
+    transition: background-color var(--et-duration) var(--et-ease);
+  }
+  /* Offline: a ring with nothing in it. */
+  &[data-state='offline'] > [data-part='dot']:empty {
+    border: max(1.5px, calc(var(--_et-size) / 5)) solid var(--_et-dot);
+    background: transparent;
+  }
+  /* Something in the `dot` slot: a pill around it. It is a mark on a corner, not a label: a
+     step under the smallest text, in a pill no taller than a line of it. */
+  > [data-part='dot']:not(:empty) {
+    min-inline-size: var(--et-status-count-size, 1rem);
+    block-size: var(--et-status-count-size, 1rem);
+    padding-inline: calc(var(--et-space-1) * 0.75);
+    font-size: var(--et-status-count-font-size, calc(var(--et-text-xs) - 0.0625rem));
+    font-weight: var(--et-weight-bold);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+
+  > [data-part='label'] {
+    min-inline-size: 0;
+  }
+
+  /* ── Indicator ──────────────────────────────────────────────────────────────────────────
+     The component makes the root the dot's containing block and places the dot on a corner,
+     half out of it. */
+  &[data-placement] {
+    --_et-size: var(--et-status-indicator-size, 0.75rem);
+
+    vertical-align: middle;
+
+    > [data-part='anchor'] {
+      display: flex;
+    }
+    > [data-part='dot'] {
+      box-shadow: 0 0 0 var(--et-status-ring-width, 2px) var(--et-status-ring-color, var(--et-bg));
+    }
+    /* The hollow dot is filled with the page's colour, so what it sits on does not show
+       through it. */
+    &[data-state='offline'] > [data-part='dot']:empty {
+      background: var(--et-status-ring-color, var(--et-bg));
+    }
+    /* On an avatar the corner of the box is outside the shape: the dot moves in to where the
+       rounded corner really passes (0.293 of its radius, which is never more than half). */
+    &:has(> [data-part='anchor'] > empty-tortilla-avatar) > [data-part='dot'] {
+      margin: calc(min(var(--et-avatar-radius), 50%) * 0.293);
+    }
+    /* On a ghost button with nothing but an icon in it there is no box to sit on the corner
+       of: the dot moves in to the corner of the icon, which is in the middle of the button
+       and about a line of text across, whatever the button's size. */
+    &:has(
+        > [data-part='anchor']
+          > empty-tortilla-button[data-variant='ghost']
+          > [data-empty-tortilla-component-name='button']
+          > [data-part='label']:empty
+      )
+      > [data-part='dot'] {
+      margin: max(0px, 50% - 0.5625rem);
+    }
+  }
+}

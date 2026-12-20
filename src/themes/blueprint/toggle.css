@@ -1,0 +1,4 @@
+/* A toggle is a button that stays pressed: lettered as a button is. */
+[data-empty-tortilla-component-name='toggle']:not([role='switch']) {
+  font-family: var(--et-theme-hand);
+}

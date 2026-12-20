@@ -1,0 +1,52 @@
+/* A field's label is small, bold and grey-blue; the words beside a toggle are body text. */
+[data-empty-tortilla-component-name='switch'] {
+  --et-label-font-size: var(--et-text-sm);
+  --et-label-fg: var(--et-fg);
+}
+
+/* A toggle: the half the knob has left holds a glyph in the knob's colour, a tick on the
+   green while it is on and a cross on the grey while it is off. */
+[data-empty-tortilla-component-name='switch']
+  > [data-part='track']
+  > [data-empty-tortilla-component-name='toggle'] {
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    inline-size: 0.625rem;
+    block-size: 0.625rem;
+    margin-block: auto;
+    background: var(--et-switch-thumb-bg);
+    mask: var(--_et-glyph) center / contain no-repeat;
+    pointer-events: none;
+    transition: opacity var(--et-duration) var(--et-ease);
+  }
+  /* On: the tick, in the middle of the start half. */
+  &::before {
+    --_et-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.5 5.2 4 7.6 8.6 2.6' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+
+    inset-inline-start: calc(var(--et-switch-width) / 4 - 0.3125rem + 1px);
+    opacity: 0;
+  }
+  /* Off: the cross, in the middle of the end half. */
+  &::after {
+    --_et-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='m2.2 2.2 5.6 5.6m0-5.6-5.6 5.6' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
+
+    inset-inline-end: calc(var(--et-switch-width) / 4 - 0.3125rem + 1px);
+  }
+  &[aria-checked='true']::before {
+    opacity: 1;
+  }
+  &[aria-checked='true']::after {
+    opacity: 0;
+  }
+
+  /* Forced colours drop the fills the glyphs are cut from. */
+  @media (forced-colors: active) {
+    &::before,
+    &::after {
+      background: CanvasText;
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "Frost",
+  "summary": "Panes of frosted glass floating over a soft violet and blue glow: blurred, translucent, edged with a hairline of light, every button a pill.",
+  "inspiredBy": "Glassmorphism",
+  "group": "Movements",
+  "tags": ["glass", "translucent", "rounded", "airy"],
+  "fonts": ["https://fonts.googleapis.com/css2?family=Outfit:wght@300..700&display=swap"],
+  "fontNote": "Outfit, under the SIL Open Font License.",
+  "order": 402
+}

@@ -1,0 +1,10 @@
+/* The icon of an empty state stands in a detail bubble: a circle drawn in the status's ink,
+   with a second, dashed one round it, nothing filled in. */
+[data-empty-tortilla-component-name='empty-state'] {
+  > [data-part='icon']:has(> empty-tortilla-icon, > svg) {
+    border: 1px solid currentColor;
+    background: transparent;
+    outline: 1px dashed currentColor;
+    outline-offset: 0.25rem;
+  }
+}

@@ -1,0 +1,59 @@
+/* A pagination is one joined strip of boxes: blue numbers in grey hairlines, the inner
+   corners square, the current page solid blue, a pale fill under the pointer. Each box
+   draws all four edges and overlaps the one before by its width, so wrapping onto a second
+   line leaves no side open. */
+[data-empty-tortilla-component-name='pagination'] {
+  > [data-part='list'] {
+    gap: 0;
+  }
+  > [data-part='list'] > [data-part='item'] + [data-part='item'] {
+    margin-inline-start: calc(var(--et-border-width) * -1);
+  }
+
+  [data-part='page-button'],
+  [data-part='previous-button'],
+  [data-part='next-button'],
+  [data-part='ellipsis'] {
+    position: relative;
+    padding-inline: var(--et-control-padding);
+    border-color: var(--et-line);
+    border-radius: 0;
+    background: var(--et-bg);
+    color: var(--et-accent-fg);
+
+    &:hover:not(:disabled, [aria-current='page']) {
+      z-index: 1;
+      background: var(--et-theme-hover);
+      color: var(--et-link-hover-fg);
+    }
+    &:focus-visible {
+      z-index: 2;
+    }
+    &:disabled {
+      opacity: 1;
+      color: var(--et-fg-disabled);
+    }
+  }
+  [data-part='ellipsis'] {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--et-control-height);
+    border: var(--et-border-width) var(--et-border-style) var(--et-line);
+    color: var(--et-fg-muted);
+  }
+  > [data-part='list'] > [data-part='item']:first-child > * {
+    border-start-start-radius: var(--et-radius);
+    border-end-start-radius: var(--et-radius);
+  }
+  > [data-part='list'] > [data-part='item']:last-child > * {
+    border-start-end-radius: var(--et-radius);
+    border-end-end-radius: var(--et-radius);
+  }
+
+  [data-part='page-button'][aria-current='page'] {
+    z-index: 1;
+    border-color: var(--et-accent);
+    background: var(--et-accent);
+    color: var(--et-on-accent);
+  }
+}

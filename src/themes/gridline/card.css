@@ -1,0 +1,18 @@
+/* A card is a column under a thick rule: 4px above it, a hairline under it, nothing at the
+   sides, and its words flush with the left end of the rule. The rest of the card family
+   (statistics, calendars, toolbars) keeps the plain hairline frame of `--et-card-border`. */
+[data-empty-tortilla-component-name='card'] {
+  border-width: 4px 0 1px;
+
+  > [data-part='header'],
+  > [data-part='body'],
+  > [data-part='footer'] {
+    padding-inline: 0;
+  }
+
+  /* There is no side padding to bleed through: a bleed sized by the card's padding would
+     run past the ends of the rule. Inside a card it is told the padding is nothing. */
+  > [data-part='body'] empty-tortilla-bleed {
+    --et-card-padding: 0px;
+  }
+}

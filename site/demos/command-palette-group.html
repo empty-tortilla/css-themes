@@ -1,0 +1,42 @@
+<section class="demo-section">
+  <h2 class="demo-title">Commands under headings. Press the button to see them</h2>
+  <div class="demo-row">
+    <empty-tortilla-command-palette
+      label="Go to"
+      placeholder="Go to a section, a table or a dish"
+      shortcut=""
+    >
+      <empty-tortilla-button slot="trigger" label="Go to…"></empty-tortilla-button>
+      <empty-tortilla-command-palette-group label="Sections">
+        <empty-tortilla-command-palette-item value="orders"
+          >Orders</empty-tortilla-command-palette-item
+        >
+        <empty-tortilla-command-palette-item value="tables"
+          >Tables</empty-tortilla-command-palette-item
+        >
+        <empty-tortilla-command-palette-item value="staff"
+          >Staff</empty-tortilla-command-palette-item
+        >
+      </empty-tortilla-command-palette-group>
+      <empty-tortilla-command-palette-group label="Tables">
+        <empty-tortilla-command-palette-item value="table-4" description="Window, four seats"
+          >Table 4</empty-tortilla-command-palette-item
+        >
+        <empty-tortilla-command-palette-item value="table-7" description="Patio, six seats"
+          >Table 7</empty-tortilla-command-palette-item
+        >
+      </empty-tortilla-command-palette-group>
+      <empty-tortilla-command-palette-group label="Dishes">
+        <empty-tortilla-command-palette-item value="pastor"
+          >Tacos al pastor</empty-tortilla-command-palette-item
+        >
+        <empty-tortilla-command-palette-item value="mole"
+          >Mole poblano</empty-tortilla-command-palette-item
+        >
+        <empty-tortilla-command-palette-item value="churros"
+          >Churros</empty-tortilla-command-palette-item
+        >
+      </empty-tortilla-command-palette-group>
+    </empty-tortilla-command-palette>
+  </div>
+</section>

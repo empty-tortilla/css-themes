@@ -1,0 +1,100 @@
+<section class="demo-section">
+  <h2 class="demo-title">Open: drag it by its header, resize it from any edge</h2>
+  <div class="demo-room tall" style="position: relative">
+    <empty-tortilla-floating-panel
+      default-open
+      strategy="absolute"
+      x="0"
+      y="0"
+      width="340"
+      height="250"
+      heading="Order 2048"
+    >
+      <div class="demo-stack">
+        <p class="demo-text">
+          Two tacos al pastor, one quesadilla de flor and a horchata, for table 7.
+        </p>
+        <p class="demo-text">The page behind stays usable: this is a window, not a dialog.</p>
+      </div>
+      <empty-tortilla-button slot="footer" data-size="sm" label="Print"></empty-tortilla-button>
+      <empty-tortilla-button
+        slot="footer"
+        data-size="sm"
+        data-variant="primary"
+        label="Bring the bill"
+      ></empty-tortilla-button>
+    </empty-tortilla-floating-panel>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">With buttons that move and resize it, for who cannot drag</h2>
+  <div class="demo-room tall" style="position: relative">
+    <empty-tortilla-floating-panel
+      default-open
+      step-controls
+      strategy="absolute"
+      x="0"
+      y="0"
+      width="380"
+      height="300"
+      heading="Kitchen notes"
+    >
+      <p class="demo-text">No onion on the second taco. The horchata goes out first.</p>
+    </empty-tortilla-floating-panel>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">A fixed size, and one with no header</h2>
+  <div class="demo-grid">
+    <div style="position: relative; min-block-size: 9rem">
+      <empty-tortilla-floating-panel
+        default-open
+        resizable="false"
+        strategy="absolute"
+        x="0"
+        y="0"
+        width="250"
+        height="124"
+        heading="Now cooking"
+      >
+        <p class="demo-text">Mole poblano, table 3: four minutes left.</p>
+      </empty-tortilla-floating-panel>
+    </div>
+    <div style="position: relative; min-block-size: 9rem">
+      <empty-tortilla-floating-panel
+        default-open
+        movable="false"
+        hide-close-button
+        strategy="absolute"
+        x="0"
+        y="0"
+        width="250"
+        height="124"
+        label="Rush order"
+      >
+        <p class="demo-text">A star marks a rush order: it jumps the queue.</p>
+      </empty-tortilla-floating-panel>
+    </div>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Opened by a button, over the page</h2>
+  <div class="demo-row">
+    <empty-tortilla-floating-panel
+      x="48"
+      y="48"
+      width="320"
+      height="220"
+      heading="Reading a ticket"
+    >
+      <empty-tortilla-button slot="trigger" label="Open the help"></empty-tortilla-button>
+      <p class="demo-text">
+        The table number is at the top, then each dish with its changes. Escape closes the window
+        while focus is in it.
+      </p>
+    </empty-tortilla-floating-panel>
+  </div>
+</section>

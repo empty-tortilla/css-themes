@@ -1,0 +1,30 @@
+/* The switch: off, a small outlined dot in an outlined track; on, a larger thumb in the
+   accent's track. Pointed at, a wash spreads round the thumb; pressed, the thumb grows a
+   little more. */
+[data-empty-tortilla-component-name='switch'] {
+  [data-part='thumb'] {
+    scale: 0.667;
+    transition:
+      translate var(--et-duration-slow) var(--et-ease),
+      scale var(--et-duration) var(--et-ease-spring),
+      background-color var(--et-duration) var(--et-ease),
+      box-shadow var(--et-duration-fast) var(--et-ease);
+  }
+  [aria-checked='true'] > [data-part='thumb'] {
+    scale: 1;
+  }
+
+  > [data-part='track'] > [data-empty-tortilla-component-name='toggle'] {
+    &:hover:not(:disabled, [aria-readonly='true']) > [data-part='thumb'] {
+      background: var(--et-theme-on-surface-variant);
+      box-shadow: 0 0 0 0.75rem var(--et-theme-hover);
+    }
+    &[aria-checked='true']:hover:not(:disabled, [aria-readonly='true']) > [data-part='thumb'] {
+      background: var(--et-theme-primary-container);
+      box-shadow: 0 0 0 0.5rem var(--et-theme-accent-hover);
+    }
+    &:active:not(:disabled, [aria-readonly='true']) > [data-part='thumb'] {
+      scale: 1.1667;
+    }
+  }
+}

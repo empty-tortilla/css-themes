@@ -1,0 +1,17 @@
+/* A switch that is on is the gradient, and glows; its thumb springs across rather than
+   slides (the spring is the contract's, so reduced motion stills it with the rest). */
+[data-empty-tortilla-component-name='switch'] {
+  > [data-part='track'] > [data-empty-tortilla-component-name='toggle'] {
+    &[aria-checked='true'] {
+      box-shadow: 0 0 12px var(--et-theme-glow-color);
+    }
+    &:focus-visible {
+      box-shadow: var(--et-theme-glow);
+    }
+  }
+  [data-part='thumb'] {
+    transition:
+      translate var(--et-duration-slow) var(--et-ease-spring),
+      background-color var(--et-duration) var(--et-ease);
+  }
+}

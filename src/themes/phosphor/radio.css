@@ -1,0 +1,52 @@
+/* A radio is typed: ( ) and (*). The characters are the input's ::before, skipped by a screen
+   reader; under the keyboard's focus the cell is shown in inverse video. */
+[data-empty-tortilla-component-name='radio'] {
+  [data-part='input'] {
+    display: grid;
+    place-content: center;
+    inline-size: 3ch;
+    border-color: transparent;
+    background: none;
+    color: var(--et-fg);
+    font-family: var(--et-font);
+    font-size: var(--et-label-font-size);
+    font-weight: var(--et-weight-bold);
+    line-height: var(--et-check-size);
+
+    &::before {
+      content: '( )' / '';
+      position: static;
+      inline-size: auto;
+      block-size: auto;
+      margin: 0;
+      background: none;
+      white-space: pre;
+      scale: 1;
+      @media (forced-colors: active) {
+        background: none;
+        forced-color-adjust: auto;
+      }
+    }
+    &:checked::before {
+      content: '(*)' / '';
+    }
+    &:hover:not(:disabled) {
+      border-color: transparent;
+      text-shadow: 0 0 0.4em var(--et-theme-glow);
+    }
+    &:checked,
+    &:checked:hover:not(:disabled) {
+      border-color: transparent;
+      background: none;
+    }
+    &:focus-visible {
+      background: var(--et-fg);
+      color: var(--et-bg);
+      text-shadow: none;
+    }
+  }
+  [data-part='field'] [data-empty-tortilla-component-name='label'] {
+    text-transform: none;
+    letter-spacing: normal;
+  }
+}

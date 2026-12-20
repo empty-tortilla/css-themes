@@ -1,0 +1,5 @@
+/* An alert is a block with a bar of its tone down its start (theme.css). Its mark is a square
+   of the tone, not a disc: nothing here is round that need not be. */
+[data-empty-tortilla-component-name='alert'] > [data-part='icon']:empty {
+  border-radius: 0;
+}

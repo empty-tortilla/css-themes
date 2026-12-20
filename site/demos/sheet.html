@@ -1,0 +1,136 @@
+<section class="demo-section">
+  <h2 class="demo-title">Opens over the page: press a button</h2>
+  <div class="demo-row">
+    <empty-tortilla-sheet
+      id="demo-sheet-end"
+      heading="Order 2048"
+      description="Table 7, opened at 20:14 by Lupita."
+    >
+      <empty-tortilla-button slot="trigger" label="From the end"></empty-tortilla-button>
+      <div class="demo-stack">
+        <div class="demo-box">Two tacos al pastor</div>
+        <div class="demo-box">One quesadilla de flor</div>
+        <div class="demo-box">One horchata</div>
+      </div>
+      <empty-tortilla-button slot="footer" label="Print the ticket"></empty-tortilla-button>
+      <empty-tortilla-button
+        slot="footer"
+        data-variant="primary"
+        label="Bring the bill"
+      ></empty-tortilla-button>
+    </empty-tortilla-sheet>
+
+    <empty-tortilla-sheet id="demo-sheet-start" side="start" heading="Sections">
+      <empty-tortilla-button slot="trigger" label="From the start"></empty-tortilla-button>
+      <div class="demo-stack">
+        <div class="demo-box">Orders</div>
+        <div class="demo-box">Tables</div>
+        <div class="demo-box">Staff</div>
+      </div>
+    </empty-tortilla-sheet>
+
+    <empty-tortilla-sheet
+      id="demo-sheet-bottom"
+      side="bottom"
+      swipe-to-dismiss
+      heading="Add a note for the kitchen"
+      description="It prints at the top of the ticket. Drag the sheet down to put it away."
+    >
+      <empty-tortilla-button slot="trigger" label="From the bottom"></empty-tortilla-button>
+      <empty-tortilla-text-field
+        label="Note"
+        multiline
+        placeholder="No onion on the second taco"
+      ></empty-tortilla-text-field>
+      <empty-tortilla-button slot="footer" label="Cancel"></empty-tortilla-button>
+      <empty-tortilla-button
+        slot="footer"
+        data-variant="primary"
+        label="Add the note"
+      ></empty-tortilla-button>
+    </empty-tortilla-sheet>
+
+    <empty-tortilla-sheet
+      id="demo-sheet-top"
+      side="top"
+      heading="The kitchen closes in ten minutes"
+    >
+      <empty-tortilla-button slot="trigger" label="From the top"></empty-tortilla-button>
+      <p class="demo-text">Last orders are being taken now.</p>
+    </empty-tortilla-sheet>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Sizes to rest at: drag the handle, or press it</h2>
+  <div class="demo-row">
+    <empty-tortilla-sheet
+      id="demo-sheet-snap"
+      side="bottom"
+      swipe-to-dismiss
+      heading="Tonight's tables"
+      description="Seven are taken, three are free."
+    >
+      <empty-tortilla-button slot="trigger" label="A sheet that grows"></empty-tortilla-button>
+      <div class="demo-stack">
+        <div class="demo-box">Table 1: waiting for the bill</div>
+        <div class="demo-box">Table 2: free</div>
+        <div class="demo-box">Table 3: two tacos on the way</div>
+        <div class="demo-box">Table 4: free</div>
+        <div class="demo-box">Table 5: just seated</div>
+        <div class="demo-box">Table 6: dessert</div>
+      </div>
+    </empty-tortilla-sheet>
+
+    <empty-tortilla-sheet id="demo-sheet-side-snap" heading="Allergens, dish by dish">
+      <empty-tortilla-button
+        slot="trigger"
+        label="A side sheet that widens"
+      ></empty-tortilla-button>
+      <div class="demo-stack">
+        <div class="demo-box">Tacos al pastor: pineapple, pork</div>
+        <div class="demo-box">Quesadilla de flor: dairy, gluten</div>
+        <div class="demo-box">Tostada de atún: fish, sesame</div>
+      </div>
+    </empty-tortilla-sheet>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Not modal, and one with no header</h2>
+  <div class="demo-row">
+    <empty-tortilla-sheet id="demo-sheet-help" modal="false" heading="Reading a ticket">
+      <empty-tortilla-button slot="trigger" label="Open beside the page"></empty-tortilla-button>
+      <p class="demo-text">
+        The table number is at the top, then each dish with its changes. A star marks a rush order.
+        The page behind stays usable.
+      </p>
+    </empty-tortilla-sheet>
+
+    <empty-tortilla-sheet
+      id="demo-sheet-plain"
+      side="bottom"
+      label="Tonight's special"
+      hide-close-button
+    >
+      <empty-tortilla-button slot="trigger" label="No header"></empty-tortilla-button>
+      <p class="demo-text">
+        Tonight only: cochinita pibil, slow-cooked since this morning. Press Escape, or anywhere
+        outside, to close.
+      </p>
+    </empty-tortilla-sheet>
+  </div>
+</section>
+
+<script type="module">
+  // Sizes are a list of numbers, which markup cannot say.
+  document.getElementById('demo-sheet-snap').snapPoints = [0.35, 0.6, 0.9];
+  document.getElementById('demo-sheet-side-snap').snapPoints = [0.3, 0.5, 0.8];
+
+  // The actions in a footer close their sheet, as a page's own handlers would.
+  for (const sheet of document.querySelectorAll('empty-tortilla-sheet[id^="demo-sheet-"]')) {
+    for (const action of sheet.querySelectorAll('[slot="footer"]')) {
+      action.addEventListener('click', () => sheet.hide());
+    }
+  }
+</script>

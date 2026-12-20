@@ -1,0 +1,22 @@
+/* Save and cancel are typed as the button component's are: [ SAVE ] [ CANCEL ]. Pointed at,
+   cancel is shown in inverse video, its text turned dark with the fill (the shared rule fills
+   it and leaves the text the fill's colour). */
+[data-empty-tortilla-component-name='editable'] {
+  [data-part='actions'] > button {
+    &::before {
+      content: '[' / '';
+    }
+    &::after {
+      content: ']' / '';
+    }
+    &:hover {
+      color: var(--et-button-hover-fg);
+    }
+  }
+  [data-part='actions'] > [data-part='confirm-button'] {
+    text-shadow: none;
+    &:hover {
+      color: var(--et-button-primary-fg);
+    }
+  }
+}

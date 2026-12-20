@@ -1,0 +1,19 @@
+/* A colour strip is a ramp, not a scale: the slider in it loses the graduation slider.css
+   draws, and its thumb is the picker's ring over the colour, not the slide rule's cursor
+   (a narrow window that would hide the colour under it). */
+[data-empty-tortilla-component-name='color-picker'] {
+  [data-part='hue-slider'],
+  [data-part='alpha-slider'] {
+    > empty-tortilla-slider
+      > [data-empty-tortilla-component-name='slider']
+      > [data-part='control']
+      > [data-part='track'] {
+      background: none;
+
+      > [data-part='thumb'] {
+        inline-size: var(--_et-thumb);
+        background: var(--et-thumb-bg);
+      }
+    }
+  }
+}

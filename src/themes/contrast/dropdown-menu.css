@@ -1,0 +1,17 @@
+/* A ghost trigger keeps an edge, as a ghost button does (button.css): a line of ink under
+   it, the accent's under the pointer. */
+[data-empty-tortilla-component-name='dropdown-menu'][data-variant='ghost']
+  > empty-tortilla-popover
+  > [data-empty-tortilla-component-name='popover']
+  > [data-part='trigger']
+  > [data-part='trigger-button'] {
+  border-radius: 0;
+  border-block-end-color: var(--et-theme-ink);
+
+  &:hover:not(:disabled) {
+    border-block-end-color: var(--et-accent);
+  }
+  &:disabled {
+    border-block-end-color: var(--et-fg-disabled);
+  }
+}

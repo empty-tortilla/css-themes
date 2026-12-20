@@ -1,0 +1,6 @@
+/* Its refresh button is a button: the word in the pixel face, as every button's. */
+[data-empty-tortilla-component-name='pull-to-refresh'] > [data-part='refresh-button'] {
+  font-family: var(--et-theme-pixel);
+  font-size: calc(var(--et-control-font-size) * 0.75);
+  line-height: 1;
+}

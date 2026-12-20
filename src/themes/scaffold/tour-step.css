@@ -1,0 +1,16 @@
+/* A step's title is the card's header, as a dialog's is: a cap with a hairline under it, run
+   to the card's edges by taking back the tour's padding. Its words sit under it. */
+[data-empty-tortilla-component-name='tour-step'] > [data-part='title'] {
+  margin: calc(var(--et-tour-padding) * -1) calc(var(--et-tour-padding) * -1) 0;
+  padding: var(--et-space-2) var(--et-tour-padding);
+  border-block-end: var(--et-border-width) var(--et-border-style) var(--et-line);
+  border-start-start-radius: calc(var(--et-popup-radius) - var(--et-border-width));
+  border-start-end-radius: calc(var(--et-popup-radius) - var(--et-border-width));
+  background: var(--et-theme-cap);
+  font-size: var(--et-text-md);
+
+  & + [data-part='description'],
+  &:not(:last-child, :has(+ [data-part='description'])) {
+    margin-block-start: var(--et-tour-padding);
+  }
+}

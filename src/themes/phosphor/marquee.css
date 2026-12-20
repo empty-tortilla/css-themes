@@ -1,0 +1,5 @@
+/* Pointed at, the pause button is shown in inverse video, its sign turned dark with the fill
+   (the shared rule fills it and leaves the sign the fill's colour). */
+[data-empty-tortilla-component-name='marquee'] > [data-part='play-pause-button']:hover {
+  color: var(--et-button-hover-fg);
+}

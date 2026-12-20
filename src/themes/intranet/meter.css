@@ -1,0 +1,12 @@
+/* A meter is drawn as the progress bar is: eight pixels, six small, twelve large. */
+empty-tortilla-meter {
+  &[data-size='sm'] > [data-empty-tortilla-component-name='meter'] {
+    --_et-size: 0.375rem;
+  }
+  &[data-size='lg'] > [data-empty-tortilla-component-name='meter'] {
+    --_et-size: 0.75rem;
+  }
+}
+[data-empty-tortilla-component-name='meter'] {
+  --_et-size: 0.5rem;
+}

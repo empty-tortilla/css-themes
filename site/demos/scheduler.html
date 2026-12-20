@@ -1,0 +1,157 @@
+<section class="demo-section">
+  <h2 class="demo-title">The week (drag an event, or press Space on it, to move it)</h2>
+  <empty-tortilla-scheduler
+    id="demo-scheduler-week"
+    view="week"
+    start-hour="8"
+    end-hour="22"
+    first-day-of-week="1"
+    movable
+    label="This week at the taquería"
+  ></empty-tortilla-scheduler>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">The month</h2>
+  <empty-tortilla-scheduler
+    id="demo-scheduler-month"
+    view="month"
+    first-day-of-week="1"
+    movable
+    label="This month at the taquería"
+  ></empty-tortilla-scheduler>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">One day, read-only, and disabled</h2>
+  <div class="demo-grid">
+    <empty-tortilla-scheduler
+      id="demo-scheduler-day"
+      view="day"
+      start-hour="11"
+      end-hour="21"
+      readonly
+      label="Today, on the kitchen wall"
+    ></empty-tortilla-scheduler>
+    <empty-tortilla-scheduler
+      id="demo-scheduler-disabled"
+      view="day"
+      start-hour="11"
+      end-hour="21"
+      disabled
+      label="Today, closed for editing"
+    ></empty-tortilla-scheduler>
+  </div>
+</section>
+<script type="module">
+  // The events are counted from today, so the demo always has a "today" to show.
+  const iso = (date) =>
+    `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+  const today = new Date();
+  const monday = new Date(today);
+  monday.setDate(today.getDate() - ((today.getDay() + 6) % 7));
+  /** The date `offset` days after this week's Monday, with an optional time. */
+  const day = (offset, time) => {
+    const date = new Date(monday);
+    date.setDate(monday.getDate() + offset);
+    return time ? `${iso(date)}T${time}` : iso(date);
+  };
+  const at = (time) => `${iso(today)}T${time}`;
+
+  // An event's `color` is any CSS colour: the theme's categories keep it in the theme.
+  const events = [
+    {
+      id: 'masa',
+      title: 'Masa delivery',
+      subtitle: 'Molino San Pedro',
+      start: day(0, '08:30'),
+      end: day(0, '09:30'),
+    },
+    {
+      id: 'salsas',
+      title: 'Salsa prep',
+      subtitle: 'Verde, roja, macha',
+      start: day(1, '10:00'),
+      end: day(1, '12:00'),
+      color: 'var(--et-cat-2)',
+    },
+    {
+      id: 'tasting',
+      title: 'Spring menu tasting',
+      start: day(2, '15:00'),
+      end: day(2, '16:30'),
+      color: 'var(--et-cat-5)',
+    },
+    {
+      id: 'inspection',
+      title: 'Health inspection',
+      subtitle: 'Cannot be moved',
+      start: day(3, '09:00'),
+      end: day(3, '10:30'),
+      color: 'var(--et-cat-3)',
+      readonly: true,
+    },
+    {
+      id: 'mariachi',
+      title: 'Mariachi night',
+      subtitle: 'Patio',
+      start: day(4, '19:00'),
+      end: day(4, '22:00'),
+      color: 'var(--et-cat-4)',
+    },
+    { id: 'catering', title: 'Catering: boda Hernández', start: day(4), end: day(5) },
+    { id: 'payroll', title: 'Payroll', start: day(2), color: 'var(--et-cat-7)' },
+    {
+      id: 'brunch',
+      title: 'Sunday brunch',
+      start: day(6, '10:00'),
+      end: day(6, '12:30'),
+      color: 'var(--et-cat-6)',
+    },
+    { id: 'lunch', title: 'Staff lunch', start: at('13:00'), end: at('14:00') },
+    {
+      id: 'service',
+      title: 'Dinner service',
+      subtitle: 'Full house',
+      start: at('17:00'),
+      end: at('19:00'),
+      color: 'var(--et-cat-8)',
+    },
+    { id: 'birria', title: 'Birria Friday', start: day(11), color: 'var(--et-cat-6)' },
+    {
+      id: 'closed',
+      title: 'Closed for the holiday',
+      start: day(15),
+      end: day(16),
+      color: 'var(--et-cat-3)',
+    },
+    {
+      id: 'supplier',
+      title: 'Chile supplier visit',
+      start: day(9, '11:00'),
+      end: day(9, '12:00'),
+      color: 'var(--et-cat-2)',
+    },
+  ];
+
+  await customElements.whenDefined('empty-tortilla-scheduler');
+  // The month is on another day than today, so both marks show: the day on view, and today.
+  document.getElementById('demo-scheduler-month').date = day(today.getDay() === 3 ? 3 : 2);
+  for (const scheduler of document.querySelectorAll('empty-tortilla-scheduler')) {
+    await scheduler.componentOnReady?.();
+    scheduler.events = events.map((event) => ({ ...event }));
+    // The scheduler says where an event was dropped; moving it is the page's to do.
+    scheduler.addEventListener('emptyTortillaSchedulerEventMove', ({ detail }) => {
+      scheduler.events = scheduler.events.map((event) =>
+        event.id === detail.event.id
+          ? {
+              ...event,
+              start: detail.start,
+              end: detail.end,
+              ...('allDay' in detail ? { allDay: detail.allDay } : {}),
+            }
+          : event,
+      );
+    });
+  }
+</script>

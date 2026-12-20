@@ -1,0 +1,7 @@
+/* Bleed: lets its content run past the padding of what holds it (a picture to the edges of a
+   card). The component writes the negative margins itself, inline, from `inline` and
+   `block`: there is nothing to draw. The tag only has to be a block, or the <div> that
+   carries those margins would have no width to grow out of. */
+empty-tortilla-bleed {
+  display: block;
+}

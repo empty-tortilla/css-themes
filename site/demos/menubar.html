@@ -1,0 +1,118 @@
+<section class="demo-section demo-room tall" style="min-block-size: 28rem">
+  <h2 class="demo-title">A menu open</h2>
+  <div class="demo-row">
+    <empty-tortilla-menubar id="demo-menubar-open" aria-label="Point of sale">
+      <empty-tortilla-menubar-menu value="order" trigger-text="Order">
+        <empty-tortilla-menu-item value="new">
+          New order
+          <kbd slot="shortcut">⌘N</kbd>
+        </empty-tortilla-menu-item>
+        <empty-tortilla-menu-item value="open">
+          Open a table…
+          <kbd slot="shortcut">⌘O</kbd>
+        </empty-tortilla-menu-item>
+        <empty-tortilla-menu-item value="split">Split the bill</empty-tortilla-menu-item>
+        <empty-tortilla-menu-item value="refund" disabled>Refund</empty-tortilla-menu-item>
+        <empty-tortilla-separator decorative="false"></empty-tortilla-separator>
+        <empty-tortilla-menu-item value="print">
+          Print the ticket
+          <kbd slot="shortcut">⌘P</kbd>
+        </empty-tortilla-menu-item>
+        <empty-tortilla-menu-item value="cancel" data-variant="danger"
+          >Cancel the order</empty-tortilla-menu-item
+        >
+      </empty-tortilla-menubar-menu>
+      <empty-tortilla-menubar-menu value="edit" trigger-text="Edit">
+        <empty-tortilla-menu-item value="undo">Undo</empty-tortilla-menu-item>
+        <empty-tortilla-menu-item value="redo">Redo</empty-tortilla-menu-item>
+        <empty-tortilla-separator decorative="false"></empty-tortilla-separator>
+        <empty-tortilla-menu-item value="note">Add a note for the kitchen</empty-tortilla-menu-item>
+      </empty-tortilla-menubar-menu>
+      <empty-tortilla-menubar-menu value="view" trigger-text="View">
+        <empty-tortilla-menu-item value="floor" type="menuitemradio" checked
+          >Floor plan</empty-tortilla-menu-item
+        >
+        <empty-tortilla-menu-item value="list" type="menuitemradio"
+          >List of tables</empty-tortilla-menu-item
+        >
+        <empty-tortilla-separator decorative="false"></empty-tortilla-separator>
+        <empty-tortilla-menu-item value="totals" type="menuitemcheckbox" checked
+          >Show totals</empty-tortilla-menu-item
+        >
+        <empty-tortilla-menu-item value="servers" type="menuitemcheckbox"
+          >Show servers</empty-tortilla-menu-item
+        >
+      </empty-tortilla-menubar-menu>
+      <empty-tortilla-menubar-menu value="kitchen" trigger-text="Kitchen" disabled>
+        <empty-tortilla-menu-item value="fire">Fire the next course</empty-tortilla-menu-item>
+      </empty-tortilla-menubar-menu>
+      <empty-tortilla-menubar-menu value="help" trigger-text="Help">
+        <empty-tortilla-menu-item value="shortcuts">Keyboard shortcuts</empty-tortilla-menu-item>
+        <empty-tortilla-menu-item value="about">About this till</empty-tortilla-menu-item>
+      </empty-tortilla-menubar-menu>
+    </empty-tortilla-menubar>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Closed: one Tab stop, the arrow keys move along the bar</h2>
+  <div class="demo-row">
+    <empty-tortilla-menubar aria-label="Menu editor">
+      <empty-tortilla-menubar-menu value="menu" trigger-text="Menu">
+        <empty-tortilla-menu-item value="dish">Add a dish</empty-tortilla-menu-item>
+        <empty-tortilla-menu-item value="section">Add a section</empty-tortilla-menu-item>
+      </empty-tortilla-menubar-menu>
+      <empty-tortilla-menubar-menu value="prices" trigger-text="Prices">
+        <empty-tortilla-menu-item value="raise">Raise by a percentage</empty-tortilla-menu-item>
+        <empty-tortilla-menu-item value="happy">Happy hour</empty-tortilla-menu-item>
+      </empty-tortilla-menubar-menu>
+      <empty-tortilla-menubar-menu value="publish" trigger-text="Publish">
+        <empty-tortilla-menu-item value="site">To the website</empty-tortilla-menu-item>
+        <empty-tortilla-menu-item value="qr">As a QR code</empty-tortilla-menu-item>
+      </empty-tortilla-menubar-menu>
+    </empty-tortilla-menubar>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Sizes</h2>
+  <div class="demo-row start">
+    <empty-tortilla-menubar data-size="sm" aria-label="Small">
+      <empty-tortilla-menubar-menu value="tables" trigger-text="Tables">
+        <empty-tortilla-menu-item value="seat">Seat a party</empty-tortilla-menu-item>
+        <empty-tortilla-menu-item value="merge">Merge two tables</empty-tortilla-menu-item>
+      </empty-tortilla-menubar-menu>
+      <empty-tortilla-menubar-menu value="staff" trigger-text="Staff">
+        <empty-tortilla-menu-item value="clock">Clock in</empty-tortilla-menu-item>
+      </empty-tortilla-menubar-menu>
+      <empty-tortilla-menubar-menu value="reports" trigger-text="Reports">
+        <empty-tortilla-menu-item value="today">Today</empty-tortilla-menu-item>
+      </empty-tortilla-menubar-menu>
+    </empty-tortilla-menubar>
+    <empty-tortilla-menubar data-size="lg" aria-label="Large">
+      <empty-tortilla-menubar-menu value="tables" trigger-text="Tables">
+        <empty-tortilla-menu-item value="seat">Seat a party</empty-tortilla-menu-item>
+        <empty-tortilla-menu-item value="merge">Merge two tables</empty-tortilla-menu-item>
+      </empty-tortilla-menubar-menu>
+      <empty-tortilla-menubar-menu value="staff" trigger-text="Staff">
+        <empty-tortilla-menu-item value="clock">Clock in</empty-tortilla-menu-item>
+      </empty-tortilla-menubar-menu>
+      <empty-tortilla-menubar-menu value="reports" trigger-text="Reports">
+        <empty-tortilla-menu-item value="today">Today</empty-tortilla-menu-item>
+      </empty-tortilla-menubar-menu>
+    </empty-tortilla-menubar>
+  </div>
+</section>
+
+<script type="module">
+  // Opened once the bar and its menus are ready, as a click on "Order" would.
+  const menubar = document.getElementById('demo-menubar-open');
+  await customElements.whenDefined('empty-tortilla-menubar-menu');
+  await menubar.componentOnReady?.();
+  await Promise.all(
+    [...menubar.querySelectorAll('empty-tortilla-menubar-menu')].map((menu) =>
+      menu.componentOnReady?.(),
+    ),
+  );
+  menubar.value = 'order';
+</script>

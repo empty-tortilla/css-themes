@@ -1,0 +1,15 @@
+/* Each pane is a slab of white clay, puffed, casting lilac, with no edge; a row dragged over
+   one still lights its edge up in violet. */
+[data-empty-tortilla-component-name='transfer'] {
+  > [data-part='source-pane'],
+  > [data-part='target-pane'] {
+    border-color: transparent;
+    box-shadow:
+      var(--et-theme-puff),
+      var(--et-theme-lift) var(--et-theme-cast-lilac);
+
+    &[data-drag-over='true'] {
+      border-color: var(--et-accent);
+    }
+  }
+}

@@ -1,0 +1,32 @@
+/* Resizable panel: one pane of a resizable group. The group writes its share on the tag
+   (inline `flex-basis` and a width or a height in percent), `data-state="collapsed |
+   expanded"` when the panel is `collapsible`, and `inert` once it is down to nothing. The
+   <div> inside clips what does not fit.
+
+   A region of the layout, not a box: no fill, no border and no padding. What the page puts
+   in it brings its own, and the handle beside it is the line between two panels.
+
+   The one thing added is motion. A share that changes all at once glides to its new size:
+   a panel collapsed or brought back (Enter on a handle, `collapse()`), a reset
+   (double-click), a step from the arrow keys. While a handle is being dragged nothing
+   glides: the panels stay under the pointer. */
+empty-tortilla-resizable-panel {
+  display: block;
+  min-inline-size: 0;
+  min-block-size: 0;
+  transition:
+    flex-basis var(--et-duration) var(--et-ease),
+    inline-size var(--et-duration) var(--et-ease),
+    block-size var(--et-duration) var(--et-ease);
+
+  [data-empty-tortilla-component-name='resizable-group']:has(
+      > empty-tortilla-resizable-handle > [data-state='dragging']
+    )
+    > & {
+    transition: none;
+  }
+}
+
+[data-empty-tortilla-component-name='resizable-panel'] {
+  min-inline-size: 0;
+}

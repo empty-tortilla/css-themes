@@ -1,0 +1,9 @@
+/* A filled star is the yellow, an empty one a pale grey. On white both are drawn by a fine
+   dark edge around their shape (a shadow on each side, which the item's filter traces around
+   the cut-out star); the dark scheme does without, as the yellow stands out there alone. */
+[data-empty-tortilla-component-name='rating'] [data-part='item'] {
+  filter: drop-shadow(0.75px 0 0 var(--et-theme-yellow-edge))
+    drop-shadow(-0.75px 0 0 var(--et-theme-yellow-edge))
+    drop-shadow(0 0.75px 0 var(--et-theme-yellow-edge))
+    drop-shadow(0 -0.75px 0 var(--et-theme-yellow-edge));
+}

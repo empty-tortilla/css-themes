@@ -1,0 +1,9 @@
+/* A tree view: the selected row is navy with white text, as a selection is everywhere here
+   (the item family leaves it unfilled, with a tick). The lines between levels are dotted
+   (tree-item.css). */
+[data-empty-tortilla-component-name='tree'] {
+  --et-item-selected-bg: var(--et-theme-select);
+  --et-item-selected-fg: var(--et-theme-on-select);
+  --et-item-selected-active-bg: var(--et-theme-select);
+  --et-item-selected-active-fg: var(--et-theme-on-select);
+}

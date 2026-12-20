@@ -1,0 +1,262 @@
+/* Scrapbook: a white page with a lot of room on it, and everything rounded as far as it will
+   go. Buttons are pills, forty-eight pixels tall: red for the one to press, grey for the
+   rest. Fields are boxes with sixteen-pixel corners and their label inside, over the value;
+   cards are grey and borderless until the pointer lifts them; dialogs round to thirty-two.
+   What is chosen is black (a tab's bar, a checked box, a pressed toggle), the focus is a
+   wide blue halo, and tooltips and toasts are black pills.
+
+   The dark scheme is the same app at night: a #141011 page, #2e2a2b surfaces, and white where
+   the light one is black. The red stays red. */
+:where(:root, [data-et-scope]) {
+  /* ── Helpers ──────────────────────────────────────────────────────────────────────────
+     The red, which is only ever a button's, and the soft shadow that lifts a card. */
+  --et-theme-red: #e20d49;
+  --et-theme-red-hover: #c5083e;
+  --et-theme-red-active: #ac0436;
+  --et-theme-lift: 0 2px 20px light-dark(rgb(0 0 0 / 0.14), rgb(0 0 0 / 0.6));
+
+  /* ── Colour ─────────────────────────────────────────────────────────────────────────── */
+  --et-bg: light-dark(#ffffff, #141011);
+  --et-surface: light-dark(#ffffff, #2e2a2b);
+  --et-subtle: light-dark(#f5f0ef, #221e1f);
+  --et-muted: light-dark(#ede8e7, #3e3938);
+  --et-emphasis: light-dark(#ded9d8, #4e4948);
+
+  --et-fg: light-dark(#141011, #f3eeed);
+  --et-fg-muted: light-dark(#595453, #d1cccb);
+  --et-fg-subtle: light-dark(#6a6564, #afaaa9);
+  --et-fg-disabled: light-dark(#a9a4a3, #726d6c);
+  --et-fg-hover: light-dark(#373231, #ffffff);
+
+  --et-line: light-dark(#e6e1e0, #3e3938);
+  --et-line-strong: light-dark(#908b8a, #847f7e);
+
+  /* What is chosen is black, in the light; white, in the dark. */
+  --et-accent: light-dark(#141011, #f3eeed);
+  --et-accent-hover: light-dark(#373231, #ffffff);
+  --et-on-accent: light-dark(#ffffff, #141011);
+  --et-accent-fg: light-dark(#141011, #f3eeed);
+  --et-accent-soft: light-dark(#ede8e7, #3e3938);
+  --et-ring: light-dark(#007bc8, #26a5fa);
+
+  --et-danger: light-dark(#ca0432, #f15968);
+  --et-danger-hover: light-dark(#a60328, #ff7987);
+  --et-on-danger: light-dark(#ffffff, #141011);
+  --et-danger-fg: light-dark(#b4032c, #fe8b95);
+  --et-danger-soft: light-dark(#feebee, #4c1a22);
+
+  --et-success: light-dark(#297e41, #50bd70);
+  --et-success-hover: light-dark(#226a37, #68cf88);
+  --et-on-success: light-dark(#ffffff, #141011);
+  --et-success-fg: light-dark(#236d38, #65d289);
+  --et-success-soft: light-dark(#e2f5e7, #173822);
+
+  --et-warning: light-dark(#c44e2a, #fd9b4b);
+  --et-warning-hover: light-dark(#a54122, #feb277);
+  --et-on-warning: light-dark(#ffffff, #141011);
+  --et-warning-fg: light-dark(#a54122, #feaf74);
+  --et-warning-soft: light-dark(#fef1e3, #482714);
+
+  --et-info: light-dark(#086fb5, #3dacf9);
+  --et-info-hover: light-dark(#055e9c, #6fbefa);
+  --et-on-info: light-dark(#ffffff, #141011);
+  --et-info-fg: light-dark(#08619e, #65bafb);
+  --et-info-soft: light-dark(#def0fd, #09314e);
+
+  --et-highlight: light-dark(#ffe3ae, #634501);
+
+  --et-cat-1: light-dark(#e20d49, #fd5b85);
+  --et-cat-2: light-dark(#086fb5, #3dacf9);
+  --et-cat-3: light-dark(#297e41, #50bd70);
+  --et-cat-4: light-dark(#c44e2a, #fd9b4b);
+  --et-cat-5: light-dark(#6846ec, #a393fc);
+  --et-cat-6: light-dark(#077e85, #3bc5ca);
+  --et-cat-7: light-dark(#b0228e, #ec7fd3);
+  --et-cat-8: light-dark(#595453, #d1cccb);
+
+  --et-overlay: light-dark(rgb(0 0 0 / 0.6), rgb(0 0 0 / 0.75));
+
+  /* ── Elevation: wide and soft, never a line. ────────────────────────────────────────── */
+  --et-shadow-color: light-dark(rgb(0 0 0 / 0.12), rgb(0 0 0 / 0.6));
+  --et-shadow-sm: 0 1px 4px var(--et-shadow-color);
+  --et-shadow: 0 4px 24px var(--et-shadow-color);
+  --et-shadow-up: 0 -4px 24px var(--et-shadow-color);
+  --et-shadow-lg: 0 12px 48px light-dark(rgb(0 0 0 / 0.18), rgb(0 0 0 / 0.7));
+
+  /* ── Shape: sixteen pixels for boxes, thirty-two for dialogs, pills for the rest. ───── */
+  --et-radius-sm: 8px;
+  --et-radius: 16px;
+  --et-radius-lg: 16px;
+  --et-radius-xl: 32px;
+
+  /* ── Type: the system's own, in two weights. ────────────────────────────────────────── */
+  --et-font: system-ui, sans-serif;
+  --et-font-mono: ui-monospace, monospace;
+  --et-text-2xl: 1.75rem;
+  --et-text-3xl: 2.25rem;
+  --et-text-4xl: 2.75rem;
+  --et-font-size: var(--et-text-md);
+  --et-leading: 1.4;
+  --et-leading-tight: 1.25;
+  --et-weight-medium: 600;
+  --et-heading-weight: 600;
+
+  /* ── Motion: quick, and a little bounce where something pops in. ────────────────────── */
+  --et-duration-fast: 120ms;
+  --et-duration: 200ms;
+  --et-duration-slow: 300ms;
+  --et-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* ── Focus: a four-pixel blue halo, hugging the thing. ──────────────────────────────── */
+  --et-ring-width: 4px;
+  --et-ring-offset: 0px;
+
+  /* ── Controls: forty-eight pixels, pills. ───────────────────────────────────────────── */
+  --et-control-height-sm: 2rem;
+  --et-control-height: 3rem;
+  --et-control-height-lg: 3.5rem;
+  --et-control-padding-sm: 0.75rem;
+  --et-control-padding: 1.25rem;
+  --et-control-padding-lg: 1.5rem;
+
+  /* Grey pills with no edge; the red one is the one to press. Pressed, a button shrinks a
+     little (button.css). */
+  --et-button-bg: var(--et-muted);
+  --et-button-border-width: 0px;
+  --et-button-radius: var(--et-radius-full);
+  --et-button-hover-bg: var(--et-emphasis);
+  --et-button-active-bg: light-dark(#d1cccb, #595453);
+  --et-button-primary-bg: var(--et-theme-red);
+  --et-button-primary-fg: #ffffff;
+  --et-button-primary-hover-bg: var(--et-theme-red-hover);
+  --et-button-primary-active-bg: var(--et-theme-red-active);
+  --et-button-soft-bg: light-dark(#fee5ec, #4a1426);
+  --et-button-soft-fg: light-dark(#b20738, #fc8aab);
+  --et-button-soft-hover-bg: light-dark(#fdd2e0, #5a1b30);
+
+  --et-icon-button-size: 2.5rem;
+  --et-icon-button-fg: var(--et-fg);
+  --et-icon-button-radius: var(--et-radius-full);
+
+  --et-toggle-on-bg: var(--et-accent);
+  --et-toggle-on-fg: var(--et-on-accent);
+  --et-toggle-on-border-color: transparent;
+  --et-toggle-on-hover-bg: var(--et-accent-hover);
+
+  /* A field: a box with sixteen-pixel corners and a one-pixel edge that doubles under the
+     pointer (text-field.css) and with the focus, inside the blue halo. Its label goes in
+     the box, over the value, where the field has room for it (text-field.css). */
+  --et-field-padding: 1rem;
+  --et-field-hover-border-color: var(--et-fg-muted);
+  --et-field-focus-border-color: var(--et-fg);
+  --et-field-focus-shadow: inset 0 0 0 1px var(--et-fg);
+
+  --et-label-font-weight: var(--et-weight-normal);
+  --et-label-gap: 0.5rem;
+
+  --et-check-size: 1.5rem;
+  --et-check-radius: var(--et-radius-sm);
+  --et-check-border-width: 2px;
+  --et-check-border-color: var(--et-fg-subtle);
+  --et-check-hover-border-color: var(--et-fg);
+  --et-radio-dot-size: 36%;
+
+  --et-switch-width: 3rem;
+  --et-switch-height: 1.75rem;
+  --et-switch-bg: var(--et-muted);
+  --et-switch-border: 1px solid var(--et-line-strong);
+  --et-switch-checked-border-color: var(--et-accent);
+
+  --et-track-size: 0.375rem;
+  --et-thumb-size: 1.5rem;
+  --et-thumb-bg: #ffffff;
+  --et-thumb-border: 1px solid var(--et-line-strong);
+  --et-thumb-shadow: 0 2px 6px rgb(0 0 0 / 0.25);
+
+  /* A card is a grey board with no edge; the pointer lifts it (card.css). */
+  --et-card-bg: light-dark(#f5f0ef, #2e2a2b);
+  --et-card-border: 0 solid transparent;
+  --et-card-shadow: none;
+  --et-card-padding: var(--et-space-6);
+  --et-card-divider: 0 solid transparent;
+
+  --et-popup-border: 0 solid transparent;
+  --et-popup-padding: 0.5rem;
+
+  --et-item-height: 2.75rem;
+  --et-item-padding: 0.75rem;
+  --et-item-check-size: 0.875rem;
+
+  --et-modal-border: 0 solid transparent;
+  --et-modal-padding: var(--et-space-8);
+  --et-modal-width: 34rem;
+  --et-dialog-alert-width: 28rem;
+  --et-floating-panel-header-bg: var(--et-modal-bg);
+
+  --et-title-font-size: var(--et-text-md);
+
+  /* Tooltips are black pills, with no point (tooltip.css). */
+  --et-tooltip-radius: 1rem;
+  --et-tooltip-shadow: none;
+  --et-tooltip-padding: 0.5rem 0.875rem;
+  --et-tooltip-font-size: var(--et-text-sm);
+  --et-tooltip-font-weight: var(--et-weight-normal);
+
+  --et-badge-radius: 0.25rem;
+  --et-chip-height: 2.25rem;
+
+  /* Tabs: bold black labels, a grey pill under the pointer, and a three-pixel black bar with
+     round ends under the chosen label (tabs.css). */
+  --et-tabs-list-border-width: 0;
+  --et-tabs-list-border-color: transparent;
+  --et-tab-radius: var(--et-radius-full);
+  --et-tab-fg: var(--et-fg);
+  --et-tab-hover-bg: var(--et-muted);
+  --et-tab-indicator-size: 3px;
+  --et-tab-indicator-radius: var(--et-radius-full);
+
+  --et-table-cell-padding: 0.75rem 1rem;
+  --et-table-header-bg: var(--et-surface);
+  --et-table-header-fg: var(--et-fg);
+  --et-table-header-font-size: var(--et-text-sm);
+
+  --et-day-size: 2.5rem;
+  --et-day-radius: var(--et-radius-full);
+
+  --et-link-font-weight: var(--et-weight-bold);
+
+  /* Stars are the red, like the button that matters. */
+  --et-rating-color: var(--et-theme-red);
+
+  --et-spinner-thickness: 3px;
+
+  /* An alert: the tone's pale colour, no edge, sixteen-pixel corners. */
+  --et-alert-border-width: 0;
+  --et-alert-tint: 1;
+  --et-alert-padding: var(--et-space-5) var(--et-space-6);
+}
+
+/* Forced colours drop the fills and shadows that are the only edges here: give the boxes
+   real borders back, in the reader's colours. */
+@media (forced-colors: active) {
+  :root,
+  [data-et-scope] {
+    --et-button-border-width: 1px;
+    --et-button-border-color: ButtonText;
+    --et-card-border: 1px solid CanvasText;
+    --et-popup-border: 1px solid CanvasText;
+    --et-modal-border: 1px solid CanvasText;
+    --et-tooltip-border: 1px solid CanvasText;
+    --et-alert-border-width: 1px;
+  }
+}
+
+:where(
+  [data-et-page],
+  [data-et-page] *,
+  [data-empty-tortilla-component-name],
+  [data-empty-tortilla-component-name] *
+)::selection {
+  background: light-dark(#c9e5fd, #084873);
+  color: var(--et-fg);
+}

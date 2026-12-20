@@ -1,0 +1,22 @@
+/* A segmented button: one outlined pill cut into segments; the chosen ones are filled with
+   the secondary container and a check comes in before their label. */
+[data-empty-tortilla-component-name='toggle-group']
+  > empty-tortilla-toggle-group-item
+  [data-empty-tortilla-component-name='toggle'] {
+  &::before {
+    content: '';
+    flex: none;
+    inline-size: 0;
+    block-size: 1.125rem;
+    margin-inline-end: calc(var(--et-control-gap) * -1);
+    background: currentColor;
+    clip-path: var(--et-check-mark);
+    transition:
+      inline-size var(--et-duration) var(--et-ease),
+      margin var(--et-duration) var(--et-ease);
+  }
+  &:is([aria-pressed='true'], [aria-checked='true'])::before {
+    inline-size: 1.125rem;
+    margin-inline-end: 0;
+  }
+}

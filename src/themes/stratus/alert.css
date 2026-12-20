@@ -1,0 +1,46 @@
+/* An alert is a solid bar of its tone, its words and its icon in the colour that reads on
+   the tone (white on the light page, dark on the dark one). What the page puts in it follows:
+   its links are underlined in the bar's words, its buttons outlined in them (the one to
+   press first a pill of them), and the dismiss button is a small round one at the end. A
+   toast is this bar too. */
+[data-empty-tortilla-component-name='alert'] {
+  --et-description-fg: var(--_et-on-tone);
+  --et-link-fg: var(--_et-on-tone);
+  --et-link-hover-fg: var(--_et-on-tone);
+  --et-ring: var(--_et-on-tone);
+
+  --et-button-bg: transparent;
+  --et-button-fg: var(--_et-on-tone);
+  --et-button-border-color: var(--_et-on-tone);
+  --et-button-hover-bg: color-mix(in srgb, var(--_et-on-tone) 16%, transparent);
+  --et-button-hover-fg: var(--_et-on-tone);
+  --et-button-hover-border-color: var(--_et-on-tone);
+  --et-button-active-bg: color-mix(in srgb, var(--_et-on-tone) 28%, transparent);
+  --et-button-primary-bg: var(--_et-on-tone);
+  --et-button-primary-fg: var(--_et-tone);
+  --et-button-primary-hover-bg: color-mix(in srgb, var(--_et-on-tone) 88%, var(--_et-tone));
+  --et-button-primary-active-bg: color-mix(in srgb, var(--_et-on-tone) 78%, var(--_et-tone));
+  --et-button-ghost-fg: var(--_et-on-tone);
+  --et-button-ghost-hover-bg: color-mix(in srgb, var(--_et-on-tone) 16%, transparent);
+  --et-icon-button-size: 1.5rem;
+  --et-icon-button-fg: var(--_et-on-tone);
+  --et-icon-button-hover-fg: var(--_et-on-tone);
+  --et-icon-button-hover-bg: color-mix(in srgb, var(--_et-on-tone) 20%, transparent);
+  --et-icon-button-active-bg: color-mix(in srgb, var(--_et-on-tone) 32%, transparent);
+
+  background: var(--_et-tone);
+  color: var(--_et-on-tone);
+
+  > [data-part='icon'] {
+    color: var(--_et-on-tone);
+  }
+  > [data-part='icon']:empty {
+    background: var(--_et-on-tone);
+  }
+  > [data-part='icon']:empty::before {
+    background: var(--_et-tone);
+  }
+  > [data-part='close-button'] {
+    margin-inline-end: calc(var(--et-space-1) * -1);
+  }
+}

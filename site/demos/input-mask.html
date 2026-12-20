@@ -1,0 +1,91 @@
+<section class="demo-section">
+  <h2 class="demo-title">Patterns</h2>
+  <div class="demo-grid">
+    <empty-tortilla-input-mask
+      label="Phone for the order"
+      mask="99 9999 9999"
+      value="5555120042"
+      helper-text="Ten digits. We call if the rider cannot find the door."
+    ></empty-tortilla-input-mask>
+    <empty-tortilla-input-mask
+      label="Card number"
+      mask="9999 9999 9999 9999"
+      value="424242424242"
+      autocomplete="cc-number"
+    ></empty-tortilla-input-mask>
+    <empty-tortilla-input-mask
+      label="Pickup time"
+      mask="99:99"
+      placeholder="19:30"
+      helper-text="24-hour clock."
+    ></empty-tortilla-input-mask>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">The empty slots shown</h2>
+  <div class="demo-grid">
+    <empty-tortilla-input-mask
+      label="Catering date"
+      mask="99/99/9999"
+      mask-placeholder="_"
+      value="2405"
+      helper-text="Day, month, year."
+    ></empty-tortilla-input-mask>
+    <empty-tortilla-input-mask
+      label="Gift card"
+      mask="aaaa-9999-****"
+      mask-placeholder="_"
+      value="TACO20"
+      field-input-mode="text"
+    ></empty-tortilla-input-mask>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">States</h2>
+  <div class="demo-grid">
+    <empty-tortilla-input-mask
+      label="Invalid"
+      mask="99 9999 9999"
+      value="555512"
+      invalid
+      error-text="A phone number has ten digits."
+    ></empty-tortilla-input-mask>
+    <empty-tortilla-input-mask
+      label="Read-only"
+      mask="99 9999 9999"
+      value="5555120042"
+      readonly
+    ></empty-tortilla-input-mask>
+    <empty-tortilla-input-mask
+      label="Disabled"
+      mask="99 9999 9999"
+      value="5555120042"
+      disabled
+    ></empty-tortilla-input-mask>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Sizes</h2>
+  <div class="demo-grid">
+    <empty-tortilla-input-mask
+      data-size="sm"
+      label="Small"
+      mask="99/99"
+      placeholder="MM/YY"
+    ></empty-tortilla-input-mask>
+    <empty-tortilla-input-mask
+      label="Medium"
+      mask="99/99"
+      placeholder="MM/YY"
+    ></empty-tortilla-input-mask>
+    <empty-tortilla-input-mask
+      data-size="lg"
+      label="Large"
+      mask="99/99"
+      placeholder="MM/YY"
+    ></empty-tortilla-input-mask>
+  </div>
+</section>

@@ -1,0 +1,105 @@
+<section class="demo-section">
+  <h2 class="demo-title">Default</h2>
+  <div class="demo-grid">
+    <empty-tortilla-textarea
+      label="Note for the kitchen"
+      placeholder="No onion, extra salsa…"
+      helper-text="Printed on the ticket, above the order."
+    ></empty-tortilla-textarea>
+    <empty-tortilla-textarea
+      label="Allergies"
+      required
+      value="Peanuts. Please keep the salsa macha away from the tortillas."
+    ></empty-tortilla-textarea>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Count</h2>
+  <div class="demo-grid">
+    <empty-tortilla-textarea
+      label="Today's special"
+      value="Tacos de lengua with salsa verde and pickled red onion."
+      maxlength="120"
+      show-count
+      helper-text="Shown on the board by the door."
+    ></empty-tortilla-textarea>
+    <empty-tortilla-textarea
+      label="Reply to a review"
+      value="Thank you for coming by. We are sorry the wait was long on Friday."
+      maxlength="40"
+      show-count
+    ></empty-tortilla-textarea>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">States</h2>
+  <div class="demo-grid">
+    <empty-tortilla-textarea
+      label="Invalid"
+      value="?"
+      invalid
+      error-text="Tell the rider where to leave the order."
+    ></empty-tortilla-textarea>
+    <empty-tortilla-textarea
+      label="Read-only"
+      value="Leave it with the porter, gate code 2048."
+      readonly
+    ></empty-tortilla-textarea>
+    <empty-tortilla-textarea
+      label="Disabled"
+      value="The kitchen is closed."
+      disabled
+    ></empty-tortilla-textarea>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Rows and resize</h2>
+  <div class="demo-grid">
+    <empty-tortilla-textarea
+      label="Two rows, fixed"
+      rows="2"
+      resize="none"
+      placeholder="A short note"
+    ></empty-tortilla-textarea>
+    <empty-tortilla-textarea
+      label="Thirty columns, drag either way"
+      cols="30"
+      rows="4"
+      resize="both"
+      value="The box wraps the textarea, and follows the corner when it is dragged."
+    ></empty-tortilla-textarea>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Sizes</h2>
+  <div class="demo-grid">
+    <empty-tortilla-textarea
+      data-size="sm"
+      label="Small"
+      rows="2"
+      placeholder="Small"
+    ></empty-tortilla-textarea>
+    <empty-tortilla-textarea label="Medium" rows="2" placeholder="Medium"></empty-tortilla-textarea>
+    <empty-tortilla-textarea
+      data-size="lg"
+      label="Large"
+      rows="2"
+      placeholder="Large"
+    ></empty-tortilla-textarea>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">An initial value typed in (tinted while it is written)</h2>
+  <empty-tortilla-textarea
+    class="demo-medium"
+    label="Suggested reply"
+    animate-initial-value
+    initial-value-animation-duration="2400"
+    value="Hola Marisol, your order left the kitchen at 19:58 and Beto is on his way. It should be with you in ten minutes."
+  ></empty-tortilla-textarea>
+</section>

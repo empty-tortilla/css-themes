@@ -1,0 +1,256 @@
+/* Cascader: a select for a path through a tree (region, city, branch). A trigger that looks
+   like a field shows the picked path; the panel under it reveals one column per level, the
+   children of the row picked in the column before.
+
+   It is drawn through a field (label, helper, error), a popover (the panel) and one listbox
+   per column, whose rows are listbox options. Their stylesheets are theirs; what is here is
+   the trigger, the columns, and what a row does differently in a column.
+
+     [cascader]                          data-state="closed | open | invalid | readonly | disabled"
+       button[data-part="trigger-button"]  the same state; holds the `trigger-label`
+                                           (`data-state="empty"` while it shows the
+                                           placeholder) and the `chevron` (`data-open`)
+       [data-part="panel"]                 the popover's
+         [data-part="panel-columns"]
+           [data-part="column"]            one per level, each around a listbox
+             [listbox-option]              `aria-selected` on the picked path, `aria-current`
+                                           on the branch being browsed; holds the
+                                           `option-label` and, on a branch, the
+                                           `branch-indicator`
+
+   With `orientation="vertical"` (reflected on the tag) the columns give way to one tree in
+   the panel: its rows are tree items, drawn by tree-item.css, and only the
+   `branch-indicator` slotted into their twisty is this component's. */
+empty-tortilla-cascader {
+  display: block;
+  min-inline-size: 0;
+}
+
+[data-empty-tortilla-component-name='cascader'] {
+  min-inline-size: 0;
+
+  /* The popover is the anchor of the panel, and here it is the field: it fills the line, and
+     it is what the panel measures its width against. */
+  > empty-tortilla-field [data-part='control'] > empty-tortilla-popover {
+    position: relative;
+    display: block;
+  }
+  > empty-tortilla-field
+    [data-part='control']
+    > empty-tortilla-popover
+    > [data-empty-tortilla-component-name='popover']
+    > [data-part='trigger'] {
+    display: block;
+  }
+
+  /* ── The trigger: a field box, on the button itself ─────────────────────────────────── */
+  [data-part='trigger-button'] {
+    display: flex;
+    align-items: center;
+    gap: var(--et-control-gap);
+    inline-size: 100%;
+    min-block-size: var(--et-field-height);
+    margin: 0;
+    padding: 0 var(--et-field-padding);
+    border-width: var(--et-field-border-width);
+    border-style: var(--et-field-border-style);
+    border-color: var(--et-field-border-color);
+    border-radius: var(--et-field-radius);
+    background: var(--et-field-bg);
+    box-shadow: var(--et-field-shadow);
+    color: var(--et-field-fg);
+    font: inherit;
+    font-size: var(--et-control-font-size);
+    line-height: var(--et-leading-tight);
+    letter-spacing: inherit;
+    text-align: start;
+    cursor: pointer;
+    transition:
+      background-color var(--et-duration-fast) var(--et-ease),
+      border-color var(--et-duration-fast) var(--et-ease),
+      box-shadow var(--et-duration-fast) var(--et-ease);
+
+    &[data-state='closed']:hover,
+    &[data-state='open']:hover,
+    &[data-state='invalid']:hover {
+      border-color: var(--et-field-hover-border-color);
+      background: var(--et-field-hover-bg);
+    }
+    /* Open: the focused field's edge, for as long as the panel is. */
+    &[data-state='open'],
+    &[data-state='open']:hover {
+      border-color: var(--et-field-focus-border-color);
+      background: var(--et-field-focus-bg);
+      box-shadow: var(--et-field-focus-shadow);
+    }
+    &:focus-visible {
+      border-color: var(--et-field-focus-border-color);
+      background: var(--et-field-focus-bg);
+      box-shadow: var(--et-field-focus-shadow);
+      outline: var(--et-field-focus-outline);
+      outline-offset: var(--et-field-focus-outline-offset);
+    }
+    &[data-state='invalid'],
+    &[data-state='invalid']:hover {
+      border-color: var(--et-field-invalid-border-color);
+    }
+    &[data-state='readonly'] {
+      background: var(--et-field-readonly-bg);
+      cursor: default;
+    }
+    &[data-state='disabled'] {
+      opacity: var(--et-disabled-opacity);
+      cursor: not-allowed;
+    }
+
+    > [data-part='trigger-label'] {
+      flex: 1;
+      min-inline-size: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+
+      &[data-state='empty'] {
+        color: var(--et-field-placeholder);
+      }
+    }
+    /* The chevron turns over while the panel is open. */
+    > [data-part='chevron'] {
+      flex: none;
+      inline-size: 1rem;
+      block-size: 1rem;
+      color: var(--et-field-adornment-fg);
+      transition: rotate var(--et-duration) var(--et-ease);
+
+      &[data-open='true'] {
+        rotate: 180deg;
+      }
+    }
+  }
+
+  /* ── The panel ──────────────────────────────────────────────────────────────────────────
+     As wide as its columns, never wider than the screen: the columns then scroll sideways in
+     it. They run to its edges, and it clips their corners. */
+  [data-empty-tortilla-component-name='popover'] > [data-part='panel'] {
+    max-inline-size: calc(100vw - var(--et-space-4));
+    padding: var(--et-popup-inset);
+    overflow: hidden;
+  }
+  [data-part='panel-columns'] {
+    --et-scrollbar-round: var(--et-popup-radius);
+
+    display: flex;
+    overflow-x: auto;
+  }
+  [data-part='panel-columns'] > [data-part='column'] {
+    flex: none;
+    inline-size: var(--et-cascader-column-width, 11rem);
+
+    /* The rule between two columns. */
+    &:not(:last-child) {
+      border-inline-end: var(--et-border-width) var(--et-border-style) var(--et-line);
+    }
+  }
+  /* A column's list: no box of its own, a height it scrolls in. It is the Tab stop and moves
+     a cursor inside itself, so the row under the cursor wears the ring (listbox.css), not the
+     whole column each time focus steps into the next one. Forced-colors mode still paints
+     this outline. */
+  [data-part='column'] > empty-tortilla-listbox > [data-empty-tortilla-component-name='listbox'] {
+    block-size: 100%;
+    max-block-size: var(--et-cascader-height, 18rem);
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+
+    &:focus-visible {
+      outline-color: transparent;
+      outline-offset: calc(var(--et-ring-width) * -1);
+    }
+  }
+
+  /* A row of a column. */
+  [data-part='column'] [data-empty-tortilla-component-name='listbox-option'] {
+    > [data-part='option-label'] {
+      flex: 1;
+      min-inline-size: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    /* A branch ends in its chevron, where a leaf keeps the room for its check mark. */
+    &:has(> [data-part='branch-indicator'])::after {
+      content: none;
+    }
+    /* The branch being browsed, open in the next column: filled like the keyboard's cursor,
+       so walking away from the value never looks like changing it. */
+    &[aria-current='true'] {
+      background: var(--et-cascader-current-bg, var(--et-item-active-bg));
+      color: var(--et-item-active-fg);
+    }
+    &[aria-current='true'][aria-selected='true'] {
+      background: var(--et-cascader-current-bg, var(--et-item-selected-active-bg));
+      color: var(--et-item-selected-active-fg);
+    }
+  }
+
+  /* The mark of a row that has children, in both orientations. The component writes a "›"
+     character, whose weight and size change with the font: a chevron is drawn in its place,
+     pointing to the end of the line. */
+  [data-part='branch-indicator'] {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    inline-size: var(--et-item-check-size);
+    block-size: var(--et-item-check-size);
+    margin-inline-start: auto;
+    color: var(--et-fg-subtle);
+    font-size: 0;
+
+    &::before {
+      content: '';
+      inline-size: 0.4375rem;
+      block-size: 0.4375rem;
+      border-block-start: 1.5px solid currentColor;
+      border-inline-end: 1.5px solid currentColor;
+      rotate: 45deg;
+      translate: -20% 0;
+    }
+    &:dir(rtl)::before {
+      rotate: -45deg;
+      translate: 20% 0;
+    }
+  }
+  /* On a row filled by the pointer or the keyboard's cursor: quiet in the colour a theme with
+     strong fills gives it (`--et-item-filled-subtle-fg`). The branch being browsed and the
+     picked path are the row's own colour. */
+  :where(:hover, [data-state~='active']) > [data-part='branch-indicator'] {
+    color: var(--et-item-filled-subtle-fg, var(--et-fg-subtle));
+  }
+  [aria-current='true'] > [data-part='branch-indicator'],
+  [aria-selected='true'] > [data-part='branch-indicator'],
+  [aria-disabled='true'] > [data-part='branch-indicator'] {
+    color: inherit;
+  }
+
+  /* ── Vertical: one tree in the panel ────────────────────────────────────────────────────
+     At least as wide as the trigger (not when the panel is `fixed`: its 100% is the
+     window's); the tree is padded as a list in a popup is, and scrolls in the panel. */
+  [data-part='panel']:has(> [data-part='panel-columns'] > empty-tortilla-tree):not(
+      [style*='fixed']
+    ) {
+    min-inline-size: 100%;
+  }
+  [data-part='panel-columns'] > empty-tortilla-tree {
+    flex: 1;
+    max-block-size: var(--et-cascader-height, 18rem);
+    padding: var(--et-popup-padding);
+    overflow-y: auto;
+  }
+  /* In a twisty the chevron takes the twisty's own room, and turns with it. */
+  [data-part='indicator'] > [data-part='branch-indicator'] {
+    inline-size: auto;
+    block-size: auto;
+    margin: 0;
+    color: inherit;
+  }
+}

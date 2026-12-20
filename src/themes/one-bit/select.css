@@ -1,0 +1,24 @@
+/* The select's box says its state as a text field's does: a doubled frame when invalid, a
+   dotted one when read-only. Open, its trigger is inverted, as a pulled-down menu's title
+   was. */
+[data-empty-tortilla-component-name='select'] {
+  [data-part='select-wrapper'],
+  [data-part='trigger-button'] {
+    &[data-state='invalid'],
+    &[data-state='invalid']:hover {
+      box-shadow: var(--et-theme-double);
+    }
+    &[data-state='readonly'] {
+      border-style: dotted;
+    }
+  }
+}
+
+/* The boxes of a list that takes several are crossed, as a checkbox is. */
+[data-empty-tortilla-component-name='select']
+  [data-part='panel']
+  > empty-tortilla-listbox
+  > [data-empty-tortilla-component-name='listbox'][aria-multiselectable='true'] {
+  --et-check-mark: var(--et-theme-cross);
+  --et-check-mark-scale: 0.86;
+}

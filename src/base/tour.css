@@ -1,0 +1,233 @@
+/* Tour: a card that walks the reader through things already on the page, one step at a
+   time: it stands beside the element a step points at, or in the middle of the window for a
+   step that points at nothing. The component places it through a popover, and with
+   `backdrop` dims the page around the element in question.
+
+     empty-tortilla-tour
+       [tour]                           data-state="open | closed"; takes no room in the page
+         [data-part="backdrop"]         only with `backdrop`, while open: over the whole window
+         [data-part="spotlight"]        only with `backdrop` and a target: placed over the
+                                        target by the component (inline box)
+         popover
+           [data-part="trigger"]        empty
+           [data-part="panel"]          the positioned element; no box here, see below
+             div                        no box, or the window-sized grid that centres a step
+                                        with no target
+               [data-part="step-panel"] role="dialog": the card
+                 [data-part="body"]     the page's steps (tour-step.css); one is shown
+                 [data-part="progress"] "2 of 3"; not with `hideProgress`
+                 [data-part="controls"] or what the page slots as `controls`
+                   button[data-part="skip-button"]      not with `hideSkip`
+                   button[data-part="previous-button"]  disabled on the first step
+                   button[data-part="next-button"]      "Next", and "Done" on the last step
+         [data-part="status"]           for screen readers; hidden by the component
+
+   The card is the `step-panel`, not the popover's panel: a step with no target is centred
+   in the window while that panel stays wherever the last step left it, so it must draw
+   nothing. It must not become a containing block either (an animation that scales it, a
+   backdrop-filter), or the centred step would be centred in it instead: the card comes in
+   by itself.
+
+   On the tag:
+     data-size="sm | lg"   the buttons */
+empty-tortilla-tour {
+  display: block;
+}
+
+[data-empty-tortilla-component-name='tour'] {
+  /* Nothing here stands in the page: the popover and its empty trigger, boxes in a line of
+     text anywhere else, are blocks with nothing in them. */
+  > empty-tortilla-popover,
+  > empty-tortilla-popover
+    > [data-empty-tortilla-component-name='popover']
+    > [data-part='trigger'] {
+    display: block;
+  }
+
+  /* ── The dimmer ─────────────────────────────────────────────────────────────────────────
+     The component lets the pointer through both parts: a tour points at things the reader
+     is meant to use. On a step with a target the dimming is the spotlight's shadow, which
+     leaves a hole over the target; with no target the backdrop dims the whole window. */
+  > [data-part='backdrop'],
+  > [data-part='spotlight'] {
+    z-index: var(--et-z-popup);
+  }
+  > [data-part='backdrop']:not(:has(+ [data-part='spotlight'])) {
+    background: var(--et-overlay);
+  }
+  /* The component writes `top`, `left`, `width` and `height`: the hole glides from one
+     target to the next. Physical, as they are written. */
+  > [data-part='spotlight'] {
+    border-radius: var(--et-tour-spotlight-radius, var(--et-radius-lg));
+    box-shadow: 0 0 0 100vmax var(--et-overlay);
+    transition:
+      top var(--et-duration-slow) var(--et-ease),
+      left var(--et-duration-slow) var(--et-ease),
+      width var(--et-duration-slow) var(--et-ease),
+      height var(--et-duration-slow) var(--et-ease);
+  }
+
+  > empty-tortilla-popover > [data-empty-tortilla-component-name='popover'] > [data-part='panel'] {
+    max-inline-size: none;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+    animation: none;
+
+    /* ── The card ─────────────────────────────────────────────────────────────────────── */
+    /* The step takes a line to itself; under it the progress and the buttons share one,
+       and the buttons take the next when a theme's are too wide to stand beside it. */
+    > div > [data-part='step-panel'] {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--et-space-3);
+      inline-size: min(var(--et-tour-width, 20rem), calc(100vw - var(--et-space-8)));
+      padding: var(--et-tour-padding, var(--et-space-4));
+      border: var(--et-popup-border);
+      border-radius: var(--et-popup-radius);
+      /* It takes focus itself as it opens: a ring would frame the whole card. Forced-colors
+         mode still shows this one. */
+      outline: var(--et-ring-width) solid transparent;
+      outline-offset: calc(var(--et-ring-width) * -1);
+      background: var(--et-popup-bg);
+      box-shadow: var(--et-popup-shadow);
+      backdrop-filter: var(--et-popup-backdrop);
+      color: var(--et-popup-fg);
+      font-size: var(--et-font-size);
+      line-height: var(--et-leading);
+      animation: et-tour-in var(--et-duration) var(--et-ease-out);
+
+      > [data-part='body'] {
+        flex: 0 0 100%;
+        min-inline-size: 0;
+        margin-block-end: var(--et-space-1);
+      }
+
+      /* Where the reader is, under the step and before the buttons. */
+      > [data-part='progress'] {
+        flex: none;
+        color: var(--et-fg-subtle);
+        font-size: var(--et-text-xs);
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* The buttons, at the end of the line: the built-in row (in the slot's fallback
+         element), or what the page slots in its place. */
+      > slot-fb[name='controls'],
+      > [slot='controls'] {
+        flex: 1 1 auto;
+        min-inline-size: 0;
+      }
+      > slot-fb[name='controls'] > [data-part='controls'] {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: var(--et-space-2);
+
+        > button {
+          /* What each of the three changes. */
+          --_et-bg: var(--et-button-bg);
+          --_et-fg: var(--et-button-fg);
+          --_et-border-color: var(--et-button-border-color);
+          --_et-shadow: var(--et-button-shadow);
+          --_et-hover-bg: var(--et-button-hover-bg);
+          --_et-hover-fg: var(--et-button-hover-fg);
+          --_et-hover-border-color: var(--et-button-hover-border-color);
+          --_et-hover-shadow: var(--et-button-hover-shadow);
+          --_et-active-bg: var(--et-button-active-bg);
+          --_et-active-fg: var(--et-button-active-fg, var(--_et-hover-fg));
+          --_et-active-shadow: var(--et-button-active-shadow);
+
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: var(--et-control-gap);
+          min-block-size: var(--et-control-height);
+          margin: 0;
+          padding: 0 var(--et-control-padding);
+          border-width: var(--et-button-border-width);
+          border-style: var(--et-button-border-style);
+          border-color: var(--_et-border-color);
+          border-radius: var(--et-button-radius);
+          background: var(--_et-bg);
+          box-shadow: var(--_et-shadow);
+          color: var(--_et-fg);
+          font: inherit;
+          font-family: var(--et-button-font, inherit);
+          font-size: var(--et-control-font-size);
+          font-weight: var(--et-button-font-weight);
+          line-height: var(--et-leading-tight);
+          letter-spacing: var(--et-button-tracking);
+          text-transform: var(--et-button-transform);
+          white-space: nowrap;
+          cursor: pointer;
+          transition:
+            background-color var(--et-duration-fast) var(--et-ease),
+            border-color var(--et-duration-fast) var(--et-ease),
+            color var(--et-duration-fast) var(--et-ease),
+            box-shadow var(--et-duration-fast) var(--et-ease);
+
+          &:hover:not(:disabled) {
+            border-color: var(--_et-hover-border-color);
+            background: var(--_et-hover-bg);
+            box-shadow: var(--_et-hover-shadow);
+            color: var(--_et-hover-fg);
+          }
+          &:active:not(:disabled) {
+            background: var(--_et-active-bg);
+            box-shadow: var(--_et-active-shadow);
+            color: var(--_et-active-fg);
+          }
+          /* Disabled as a button is (button.css); the colours with no more weight than the
+             rules above, so a theme's own for these buttons win. */
+          &:disabled {
+            opacity: var(--et-button-disabled-opacity, var(--et-disabled-opacity));
+            cursor: not-allowed;
+          }
+          &:where(:disabled) {
+            border-color: var(--et-button-disabled-border-color, var(--_et-border-color));
+            background: var(--et-button-disabled-bg, var(--_et-bg));
+            box-shadow: var(--et-button-disabled-shadow, var(--_et-shadow));
+            color: var(--et-button-disabled-fg, var(--_et-fg));
+          }
+        }
+        /* The way out is the quiet one, the way on the one that stands out. */
+        > [data-part='skip-button'] {
+          --_et-bg: transparent;
+          --_et-fg: var(--et-button-ghost-fg);
+          --_et-border-color: transparent;
+          --_et-shadow: none;
+          --_et-hover-bg: var(--et-button-ghost-hover-bg);
+          --_et-hover-fg: var(--et-button-ghost-hover-fg, var(--et-button-ghost-fg));
+          --_et-hover-border-color: transparent;
+          --_et-hover-shadow: none;
+          --_et-active-shadow: none;
+        }
+        > [data-part='next-button'] {
+          --_et-bg: var(--et-button-primary-bg);
+          --_et-fg: var(--et-button-primary-fg);
+          --_et-border-color: var(--et-button-primary-border-color);
+          --_et-shadow: var(--et-button-primary-shadow);
+          --_et-hover-bg: var(--et-button-primary-hover-bg);
+          --_et-hover-fg: var(--et-button-primary-hover-fg, var(--et-button-primary-fg));
+          --_et-hover-border-color: var(--et-button-primary-border-color);
+          --_et-hover-shadow: var(--et-button-primary-hover-shadow);
+          --_et-active-bg: var(--et-button-primary-active-bg);
+          --_et-active-fg: var(--et-button-primary-active-fg, var(--_et-hover-fg));
+          --_et-active-shadow: var(--et-button-primary-active-shadow);
+        }
+      }
+    }
+  }
+}
+
+@keyframes et-tour-in {
+  from {
+    opacity: 0;
+    scale: 0.97;
+  }
+}

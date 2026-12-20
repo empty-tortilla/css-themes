@@ -1,0 +1,453 @@
+/* Calendar: a header (previous, the month and year, next) over one or more month grids. Each
+   grid is a <table>: a row of weekday letters, then six weeks of cells with a <button> per
+   day. With `viewSelector` the month-year label is a button that swaps the days for a grid of
+   twelve months, then of twelve years.
+
+   On a page the calendar is a card exactly seven days wide; it gives the width back when its
+   container is narrower, and the days stay square. Inside a date picker, a date-time picker
+   or the scheduler the tag carries `data-composed`: the card is dropped there, because the
+   composer draws the box (a popup, a pane).
+
+   A day's state is on its button and on its cell: `data-state` (`selected`, `in-range`,
+   `focused`, `disabled`, `default`), `data-today`, `data-outside-month`, and with `range`
+   `data-range` (`start`, `end`, `middle`) and `data-preview` for a span not yet committed.
+   The span is drawn on the cells, which touch along a week, so it reads as one strip. */
+empty-tortilla-calendar {
+  display: inline-block;
+  max-inline-size: 100%;
+  vertical-align: top;
+
+  /* Composed: no card, the composer's box is the frame. */
+  &[data-composed] > [data-empty-tortilla-component-name='calendar'] {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    color: inherit;
+  }
+}
+
+[data-empty-tortilla-component-name='calendar'] {
+  /* Seven days: the width of a month, and of the month and year grids that replace it. */
+  --_et-month-size: calc(var(--et-day-size) * 7);
+  --_et-week-gap: var(--et-calendar-gap, 0.125rem);
+  --_et-weekday-size: calc(var(--et-text-xs) * var(--et-leading-tight) + var(--et-space-2));
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--et-space-2);
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  padding: var(--et-calendar-padding, var(--et-space-3));
+  border: var(--et-card-border);
+  border-radius: var(--et-card-radius);
+  background: var(--et-card-bg);
+  box-shadow: var(--et-card-shadow);
+  color: var(--et-card-fg);
+  font-size: var(--et-font-size);
+  line-height: var(--et-leading-tight);
+  user-select: none;
+
+  &[data-state='disabled'] {
+    opacity: var(--et-disabled-opacity);
+  }
+
+  /* ── Header ─────────────────────────────────────────────────────────────────────────── */
+  > [data-part='header'] {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--et-space-2);
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  /* Previous and next: icon buttons. */
+  > [data-part='header'] > [data-part='previous-button'],
+  > [data-part='header'] > [data-part='next-button'] {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    inline-size: var(--et-icon-button-size);
+    block-size: var(--et-icon-button-size);
+    margin: 0;
+    padding: 0;
+    border: var(--et-icon-button-border);
+    border-radius: var(--et-icon-button-radius);
+    background: var(--et-icon-button-bg);
+    box-shadow: var(--et-icon-button-shadow);
+    color: var(--et-icon-button-fg);
+    font: inherit;
+    line-height: 1;
+    cursor: pointer;
+    transition:
+      background-color var(--et-duration-fast) var(--et-ease),
+      color var(--et-duration-fast) var(--et-ease);
+
+    &:hover:not(:disabled, [aria-disabled='true']) {
+      background: var(--et-icon-button-hover-bg);
+      color: var(--et-icon-button-hover-fg);
+    }
+    &:active:not(:disabled, [aria-disabled='true']) {
+      background: var(--et-icon-button-active-bg);
+      box-shadow: var(--et-icon-button-active-shadow);
+      color: var(--et-icon-button-hover-fg);
+    }
+    &:disabled,
+    &[aria-disabled='true'] {
+      cursor: not-allowed;
+    }
+
+    /* No icon slotted: the component falls back to a character ("‹", "›"). A chevron is
+       drawn in its place, two sides of a small square turned 45 degrees. */
+    > slot-fb:not([hidden]) {
+      display: block;
+      inline-size: 0.5rem;
+      block-size: 0.5rem;
+      overflow: hidden;
+      border: 0 solid currentColor;
+      border-block-end-width: 0.125rem;
+      border-inline-start-width: 0.125rem;
+      font-size: 0;
+      rotate: 45deg;
+      translate: 0.125rem 0;
+
+      &:dir(rtl) {
+        rotate: -45deg;
+        translate: -0.125rem 0;
+      }
+    }
+  }
+  > [data-part='header'] > [data-part='next-button'] > slot-fb:not([hidden]) {
+    rotate: -135deg;
+    translate: -0.125rem 0;
+
+    &:dir(rtl) {
+      rotate: 135deg;
+      translate: 0.125rem 0;
+    }
+  }
+
+  /* The month and year: a caption, or with `viewSelector` a quiet button with a caret. */
+  > [data-part='header'] > [data-part='month-year'] {
+    flex: 1;
+    min-inline-size: 0;
+    font-weight: var(--et-weight-bold);
+    text-align: center;
+  }
+  > [data-part='header'] > button[data-part='month-year'] {
+    display: inline-flex;
+    flex: 0 1 auto;
+    align-items: center;
+    justify-content: center;
+    gap: var(--et-space-2);
+    min-block-size: var(--et-icon-button-size);
+    margin: 0;
+    padding: 0 var(--et-space-2);
+    border: var(--et-icon-button-border);
+    border-radius: var(--et-icon-button-radius);
+    background: var(--et-icon-button-bg);
+    color: inherit;
+    font: inherit;
+    font-weight: var(--et-weight-bold);
+    cursor: pointer;
+    transition: background-color var(--et-duration-fast) var(--et-ease);
+
+    /* The icon button's fill under the pointer, and its text colour with it. */
+    &:hover:not(:disabled) {
+      background: var(--et-icon-button-hover-bg);
+      color: var(--et-icon-button-hover-fg);
+    }
+    &:active:not(:disabled) {
+      background: var(--et-icon-button-active-bg);
+      color: var(--et-icon-button-hover-fg);
+    }
+    &:disabled {
+      cursor: not-allowed;
+    }
+    &::after {
+      content: '';
+      flex: none;
+      inline-size: 0.375rem;
+      block-size: 0.375rem;
+      border: 0 solid var(--et-fg-subtle);
+      border-block-end-width: 0.125rem;
+      border-inline-end-width: 0.125rem;
+      rotate: 45deg;
+      translate: 0 -0.125rem;
+      transition:
+        rotate var(--et-duration) var(--et-ease),
+        translate var(--et-duration) var(--et-ease);
+    }
+    /* The months or the years are showing: the caret points back up. */
+    &:not([data-view='days'])::after {
+      rotate: 225deg;
+      translate: 0 0.0625rem;
+    }
+  }
+
+  /* ── The month and year grids (`viewSelector`) ──────────────────────────────────────── */
+  /* Months three to a row, or two where a third of the width would not hold the longest
+     name (5.75em: "September" in a wide face), as with a small `--et-day-size`. A column is
+     never narrower than that nor than a quarter (so never four), and never wider than half
+     (so always two). */
+  > [data-part='view-grid'] {
+    display: grid;
+    grid-template-columns: repeat(
+      auto-fill,
+      minmax(min(max(5.75em, calc(100% / 4 + 1px)), calc(50% - var(--et-space-1) / 2)), 1fr)
+    );
+    grid-auto-rows: 1fr;
+    gap: var(--et-space-1);
+    inline-size: var(--_et-month-size);
+    max-inline-size: 100%;
+    /* As tall as the month it replaces (the weekdays, six weeks and the gaps around them),
+       so the calendar does not jump. */
+    min-block-size: calc(
+      var(--et-day-size) * 6 + var(--_et-weekday-size) + var(--_et-week-gap) * 8
+    );
+
+    &[data-view='years'] {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  > [data-part='view-grid'] > [data-part='view-button'] {
+    min-inline-size: 0;
+    min-block-size: var(--et-day-size);
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border: var(--et-border-width) var(--et-border-style) transparent;
+    border-radius: var(--et-day-radius);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-variant-numeric: tabular-nums;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background-color var(--et-duration-fast) var(--et-ease),
+      color var(--et-duration-fast) var(--et-ease);
+
+    &[data-state='default']:hover {
+      background: var(--et-day-hover-bg);
+    }
+    /* The month or year on view, as today is marked among the days. */
+    &[data-current='true'] {
+      border-color: var(--et-day-today-border-color);
+      color: var(--et-day-today-fg);
+      font-weight: var(--et-weight-bold);
+    }
+    &[data-state='selected'] {
+      border-color: transparent;
+      background: var(--et-day-selected-bg);
+      color: var(--et-day-selected-fg);
+      font-weight: var(--et-weight-medium);
+    }
+    &[data-state='disabled'] {
+      color: var(--et-fg-disabled);
+      text-decoration: line-through;
+      cursor: not-allowed;
+    }
+    &:focus-visible {
+      outline-offset: calc(var(--et-ring-width) * -1);
+    }
+    &[data-state='selected']:focus-visible {
+      outline-color: var(--et-day-selected-fg);
+      outline-offset: calc(var(--et-ring-width) * -2);
+    }
+  }
+
+  /* ── Months ─────────────────────────────────────────────────────────────────────────── */
+  > [data-part='months'] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--et-space-2) var(--et-space-6);
+
+    &[hidden] {
+      display: none;
+    }
+  }
+  > [data-part='months'] > [data-part='month-panel'] {
+    inline-size: var(--_et-month-size);
+    max-inline-size: 100%;
+  }
+  [data-part='month-panel'] > [data-part='month-caption'] {
+    padding-block-end: var(--et-space-1);
+    color: var(--et-fg-muted);
+    font-size: var(--et-text-xs);
+    font-weight: var(--et-weight-bold);
+    text-align: center;
+  }
+
+  /* A fixed table: seven equal columns, whatever the width. Weeks sit a hair apart; days in
+     a week touch, so a range is one strip. */
+  [data-part='month-panel'] > [data-part='grid'] {
+    inline-size: 100%;
+    margin: 0;
+    border-collapse: separate;
+    border-spacing: 0 var(--_et-week-gap);
+    table-layout: fixed;
+
+    &[hidden] {
+      display: none;
+    }
+  }
+  [data-part='weekday'] {
+    block-size: var(--_et-weekday-size);
+    padding: 0;
+    color: var(--et-fg-subtle);
+    font-size: var(--et-text-xs);
+    font-weight: var(--et-weight-medium);
+    text-align: center;
+  }
+  [data-part='day-cell'] {
+    padding: 0;
+    text-align: center;
+    vertical-align: top;
+
+    /* A range: the tint runs through the cells, with the day's corner at each end. */
+    &[data-range] {
+      background: var(--et-day-range-bg);
+    }
+    &[data-range='start'] {
+      border-start-start-radius: var(--et-day-radius);
+      border-end-start-radius: var(--et-day-radius);
+    }
+    &[data-range='end'] {
+      border-start-end-radius: var(--et-day-radius);
+      border-end-end-radius: var(--et-day-radius);
+    }
+    /* Not committed yet (the second day is still to pick): the neutral hover fill. */
+    &[data-range][data-preview='true'] {
+      background: var(--et-day-hover-bg);
+    }
+  }
+
+  /* ── A day ──────────────────────────────────────────────────────────────────────────── */
+  [data-part='day-button'] {
+    display: inline-grid;
+    place-items: center;
+    inline-size: 100%;
+    aspect-ratio: 1;
+    margin: 0;
+    padding: 0;
+    border: var(--et-border-width) var(--et-border-style) transparent;
+    border-radius: var(--et-day-radius);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    transition:
+      background-color var(--et-duration-fast) var(--et-ease),
+      color var(--et-duration-fast) var(--et-ease);
+
+    &[data-state='default']:hover,
+    &[data-state='focused']:hover {
+      background: var(--et-day-hover-bg);
+    }
+    &[data-state='in-range']:hover {
+      border-color: var(--et-day-today-border-color);
+    }
+    &[data-outside-month='true'] {
+      color: var(--et-day-outside-fg);
+    }
+    &[data-today='true'] {
+      border-color: var(--et-day-today-border-color);
+      color: var(--et-day-today-fg);
+      font-weight: var(--et-weight-bold);
+    }
+    /* A day that cannot be picked (`minDate`, `maxDate`, `disabledDates`,
+       `isDateUnavailable`) stays reachable: faded and struck through, so it is not told by
+       colour alone. In a calendar that is disabled as a whole the days keep their look and
+       the calendar fades instead. */
+    &[aria-disabled='true']:enabled {
+      color: var(--et-fg-disabled);
+      text-decoration: line-through;
+      cursor: not-allowed;
+    }
+    &:disabled {
+      cursor: not-allowed;
+    }
+    /* Inside the day: its neighbours touch it. */
+    &:focus-visible {
+      outline-offset: calc(var(--et-ring-width) * -1);
+    }
+  }
+  /* The picked day, and the two ends of a range. A disabled calendar marks every day
+     `disabled`, so there the selection is read from the cell. */
+  [data-part='day-button'][data-state='selected'],
+  [data-part='day-cell'][aria-selected='true']:not([data-range='middle'])
+    > [data-part='day-button']:disabled {
+    border-color: transparent;
+    background: var(--et-day-selected-bg);
+    color: var(--et-day-selected-fg);
+    font-weight: var(--et-weight-medium);
+
+    /* The ring would vanish on the fill: it is drawn inside it, in the text's colour. */
+    &:focus-visible {
+      outline-color: var(--et-day-selected-fg);
+      outline-offset: calc(var(--et-ring-width) * -2);
+    }
+  }
+  /* Forced colours drop fills, and turn a transparent edge into a line: every day and month
+     would wear one, the picked one too. The edges are hidden but where they mean something
+     (today, the month on view, the pointer), the days of a range are ringed and the picked
+     ones filled in the system's selection colours. */
+  @media (forced-colors: active) {
+    [data-part='day-button'],
+    > [data-part='view-grid'] > [data-part='view-button'] {
+      border-color: Canvas;
+    }
+    [data-part='day-button']:is([data-state='default'], [data-state='focused']):hover,
+    > [data-part='view-grid'] > [data-part='view-button'][data-state='default']:hover,
+    [data-part='day-button'][data-state='in-range'] {
+      border-color: Highlight;
+    }
+    [data-part='day-button'][data-today='true'],
+    > [data-part='view-grid'] > [data-part='view-button'][data-current='true'] {
+      border-color: CanvasText;
+    }
+    [data-part='day-button'][data-state='selected'],
+    [data-part='day-cell'][aria-selected='true']:not([data-range='middle'])
+      > [data-part='day-button']:disabled,
+    > [data-part='view-grid'] > [data-part='view-button'][data-state='selected'] {
+      border-color: Highlight;
+      background: Highlight;
+      color: HighlightText;
+      forced-color-adjust: none;
+
+      &:focus-visible {
+        outline-color: HighlightText;
+      }
+    }
+  }
+
+  /* Read-only: the days are information, not a choice. */
+  &[data-state='readonly'] [data-part='day-button'] {
+    cursor: default;
+
+    &[data-state='default']:hover,
+    &[data-state='focused']:hover {
+      background: transparent;
+    }
+  }
+
+  /* What `renderDay` puts under a day's number: a dot, a count, a badge. */
+  [data-part='day-content'] {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--et-space-1);
+    /* A line even when a day has nothing, so the weeks stay the same height. */
+    min-block-size: 1rem;
+    padding-block-end: var(--et-space-1);
+    color: var(--et-fg-muted);
+    font-size: var(--et-text-xs);
+  }
+}

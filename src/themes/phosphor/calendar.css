@@ -1,0 +1,8 @@
+/* Pointed at, the month and year are shown in inverse video, turned dark with the fill (the
+   shared rule fills the button and leaves the text the fill's colour). */
+[data-empty-tortilla-component-name='calendar']
+  > [data-part='header']
+  > button[data-part='month-year']:hover:not(:disabled) {
+  color: var(--et-icon-button-hover-fg);
+  text-shadow: none;
+}

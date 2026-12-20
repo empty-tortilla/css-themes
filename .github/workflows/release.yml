@@ -1,0 +1,235 @@
+name: Release
+
+# Started by hand: Actions → Release → Run workflow, on the default branch. A run does not
+# publish to npm: it stages the package there, and it is published when a maintainer approves
+# it on npmjs.com (account settings → Staged Packages) with a second factor. So a release is
+# one run and one approval, or two runs when the approval comes after the first has stopped
+# waiting for it.
+#
+#   1. scripts/release-plan.mjs decides. The version the branch holds has its tag, and the
+#      branch is the same as that tag: nothing to release, and the run ends there, green.
+#      Otherwise the pending changesets give the version, and the plan says how far that
+#      version has come: to stage, staged and waiting, or on npm and to finish.
+#   2. To stage, CI has to have passed on the commit: what is released is what CI tested, plus
+#      the version number.
+#   3. `changeset version` writes the version and the changelog. That is one commit, on
+#      `release/v<version>`, and it is the commit that is released. A pull request brings it to
+#      the default branch: a draft, so that it is not merged before the version is on npm.
+#   4. `pnpm release` stages the package on npm from dist/ (package.json's
+#      `publishConfig.directory`), after its own gates: every stylesheet parses, every
+#      component is styled in every theme, the contrast pairs hold, and the package imports
+#      cleanly through real bundlers. The commit then gets the status `npm`, pending: that is
+#      how a later run knows what is staged, and from where.
+#   5. The run waits a quarter of an hour for the approval. Without one it ends, green and
+#      with a warning: started again after the approval, it goes on from here.
+#   6. Once npm gives out the package, the status turns to success and the pull request is
+#      marked ready. Until it is merged the branch still says the version before, and a new
+#      run refuses to release.
+#   7. The tag `v<version>` and its GitHub Release go on the commit. Last of what a release
+#      needs, so that a run which failed before this can be started again: every step before
+#      it can be repeated.
+#   8. The After release workflow is started for the version: it gives it its place on the
+#      site (css-themes.empty-tortilla.com/v/<version>/).
+#
+# To give a staged release up: reject its version on npmjs.com and close the pull request.
+# The next run then stages anew.
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Release
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      # Push the release branch, create the tag and the GitHub Release.
+      contents: write
+      # Open the pull request. The repository has to allow it too: Settings → Actions →
+      # General → "Allow GitHub Actions to create and approve pull requests".
+      pull-requests: write
+      # npm provenance: the registry checks the package's `repository.url` against this repo.
+      id-token: write
+      # Read the CI runs of the commit, and start the After release workflow.
+      actions: write
+      # Say on the release's commit that it is staged, then that it is published.
+      statuses: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+    steps:
+      - name: Only from the default branch
+        if: github.ref != format('refs/heads/{0}', github.event.repository.default_branch)
+        run: |
+          echo "::error::A release is made from $DEFAULT_BRANCH: start the workflow on that branch."
+          exit 1
+
+      # The whole history, with the tags and the other branches: the plan compares the branch
+      # with a release's tag, and a run that finishes a release reads the commit that was staged.
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          registry-url: https://registry.npmjs.org
+
+      - run: pnpm install --frozen-lockfile
+
+      # `phase` says what this run does: none, stage, wait or finish.
+      - name: Is there something to release?
+        id: plan
+        run: node scripts/release-plan.mjs
+
+      - name: CI has passed on this commit
+        if: steps.plan.outputs.phase == 'stage'
+        run: |
+          passed="$(gh run list --workflow ci.yml --commit "$GITHUB_SHA" --status success --limit 1 --json databaseId --jq 'length')"
+          if [ "$passed" != '1' ]; then
+            echo "::error::CI has not passed on $GITHUB_SHA: wait for it to finish, or fix what it found, and start the release again."
+            exit 1
+          fi
+
+      - name: Write the version, as one commit on the release branch
+        id: commit
+        if: steps.plan.outputs.phase == 'stage'
+        env:
+          VERSION: ${{ steps.plan.outputs.version }}
+          BRANCH: ${{ steps.plan.outputs.branch }}
+        run: |
+          pnpm exec changeset version
+          # The tag is named after the plan: what was written has to be what was planned.
+          written="$(jq -r .version package.json)"
+          if [ "$written" != "$VERSION" ]; then
+            echo "::error::\`changeset version\` wrote $written, and $VERSION was planned."
+            exit 1
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch --create "$BRANCH"
+          # Where `changeset version` writes: the changesets it used up, the version and the
+          # changelog.
+          git add --all -- .changeset package.json CHANGELOG.md
+          # No hooks: they gate a person's commit, and CI has run their checks on this code.
+          git commit --no-verify --message "chore: release $VERSION"
+          # Forced: the branch is this workflow's own, and a run that is started again after a
+          # failure makes the commit anew.
+          git push --force origin "HEAD:refs/heads/$BRANCH"
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      # Before anything is staged: a repository that does not let Actions open pull requests
+      # stops the run here, with nothing on npm to take back.
+      - name: Open the pull request that brings the version to the default branch
+        if: steps.plan.outputs.phase == 'stage'
+        env:
+          VERSION: ${{ steps.plan.outputs.version }}
+          TAG: ${{ steps.plan.outputs.tag }}
+          BRANCH: ${{ steps.plan.outputs.branch }}
+        run: |
+          # A run that is started again finds the pull request of the run before.
+          open="$(gh pr list --head "$BRANCH" --base "$DEFAULT_BRANCH" --state open --json number --jq '.[].number')"
+          if [ -n "$open" ]; then
+            echo "The pull request is open already: #$open."
+            exit 0
+          fi
+          body="$RUNNER_TEMP/pull-request.md"
+          {
+            echo "This is the commit of the release $VERSION: the package is staged on npm from it, and the tag \`$TAG\` is put on it."
+            echo
+            echo "It is a draft while the release is not finished. The package has to be approved on npmjs.com (account settings → Staged Packages); the Release workflow then tags this commit and marks the pull request ready."
+            echo
+            echo "Merging it brings the version number and the changelog to \`$DEFAULT_BRANCH\`. Until then the branch still says the version before, and the Release workflow refuses to release again."
+            echo
+            echo "To give this release up instead: reject the staged version on npmjs.com and close this pull request."
+          } > "$body"
+          gh pr create --draft --head "$BRANCH" --base "$DEFAULT_BRANCH" --title "chore: release $VERSION" --body-file "$body"
+
+      # The contrast audit, one of the gates, reads the colours a browser computes.
+      - name: Install the browser the gates need
+        if: steps.plan.outputs.phase == 'stage'
+        run: pnpm exec playwright install --with-deps chromium
+
+      # A version that is on npm already is left alone. One that is staged already cannot be
+      # staged again: scripts/release-stage.mjs says what to do then.
+      - name: Stage on npm
+        if: steps.plan.outputs.phase == 'stage'
+        run: pnpm release
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      # The context is the one the plan looks for (STATUS_CONTEXT in scripts/release-packages.mjs).
+      - name: Say on the commit that it is staged
+        if: steps.plan.outputs.phase == 'stage'
+        env:
+          VERSION: ${{ steps.plan.outputs.version }}
+          SHA: ${{ steps.commit.outputs.sha }}
+        run: |
+          gh api --silent "repos/$GH_REPO/statuses/$SHA" \
+            --raw-field state=pending \
+            --raw-field context=npm \
+            --raw-field description="Staged as $VERSION: waiting for the approval on npmjs.com" \
+            --raw-field target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+
+      # Green either way: `published` says whether the run goes on.
+      - name: Wait for the approval on npm
+        id: approval
+        if: steps.plan.outputs.phase == 'stage' || steps.plan.outputs.phase == 'wait'
+        env:
+          VERSION: ${{ steps.plan.outputs.version }}
+        run: node scripts/release-wait.mjs "$VERSION" 15
+
+      - name: Say that it is published, on the commit and on the pull request
+        if: steps.plan.outputs.phase == 'finish' || steps.approval.outputs.published == 'true'
+        env:
+          VERSION: ${{ steps.plan.outputs.version }}
+          BRANCH: ${{ steps.plan.outputs.branch }}
+          SHA: ${{ steps.commit.outputs.sha || steps.plan.outputs.sha }}
+        run: |
+          gh api --silent "repos/$GH_REPO/statuses/$SHA" \
+            --raw-field state=success \
+            --raw-field context=npm \
+            --raw-field description="Published as $VERSION" \
+            --raw-field target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          number="$(gh pr list --head "$BRANCH" --base "$DEFAULT_BRANCH" --state open --json number --jq '.[0].number // empty')"
+          if [ -n "$number" ]; then
+            gh pr ready "$number"
+          else
+            echo "::warning::No pull request is open from $BRANCH: open one, the version still has to reach $DEFAULT_BRANCH."
+          fi
+
+      - name: Tag the commit and create the GitHub Release
+        if: steps.plan.outputs.phase == 'finish' || steps.approval.outputs.published == 'true'
+        env:
+          VERSION: ${{ steps.plan.outputs.version }}
+          TAG: ${{ steps.plan.outputs.tag }}
+          SHA: ${{ steps.commit.outputs.sha || steps.plan.outputs.sha }}
+        run: |
+          # The release's text is the version's part of the changelog, as the commit that was
+          # staged has it: a later run has the default branch checked out.
+          changelog="$RUNNER_TEMP/changelog.md"
+          notes="$RUNNER_TEMP/release-notes.md"
+          git show "$SHA:CHANGELOG.md" > "$changelog"
+          awk -v heading="## $VERSION" '$0 == heading { on = 1; next } on && /^## / { exit } on' \
+            "$changelog" > "$notes"
+          # 1.0.0-beta.1 is not the latest release.
+          kind=()
+          case "$VERSION" in *-*) kind=(--prerelease) ;; esac
+          # One call makes the tag and the release: there is never a tag without its release.
+          gh release create "$TAG" --target "$SHA" --title "$VERSION" --notes-file "$notes" "${kind[@]}"
+          echo "Released $VERSION: tag \`$TAG\` on $SHA." >> "$GITHUB_STEP_SUMMARY"
+
+      # It builds the version's site from the tag, attaches it to the release and deploys.
+      # Started here: nothing this workflow does with its token starts a workflow by an event.
+      - name: Start the After release workflow
+        if: steps.plan.outputs.phase == 'finish' || steps.approval.outputs.published == 'true'
+        env:
+          VERSION: ${{ steps.plan.outputs.version }}
+        run: gh workflow run after-release.yml --ref "$DEFAULT_BRANCH" --raw-field version="$VERSION"

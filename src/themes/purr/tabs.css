@@ -1,0 +1,67 @@
+/* Folder tabs. The selected tab is the same tone as its page (tab-panel.css) and flows into
+   it: its top corners are round, and at its foot the page curves up to meet it on both
+   sides, so tab and page are one soft shape with no line anywhere. The other tabs are quiet
+   words that take a tint, shaped the same, when the pointer is over them.
+
+   The feet are the selected tab's ::before: a strip as tall as a foot, a foot wider than the
+   tab at each end, painted with two concave corners. The row keeps room at its ends for
+   them, and for the page's round corner under the first tab. */
+[data-empty-tortilla-component-name='tabs'] {
+  > [data-part='list']:not([aria-orientation='vertical']) {
+    --_et-foot: 0.625rem;
+
+    align-items: flex-end;
+    padding-inline: calc(var(--et-radius-lg) + var(--_et-foot));
+
+    [data-part='tab'][data-state='selected']::before {
+      content: '';
+      position: absolute;
+      inset-inline: calc(var(--_et-foot) * -1);
+      inset-block-end: 0;
+      block-size: var(--_et-foot);
+      background:
+        radial-gradient(
+            circle at 0 0,
+            transparent var(--_et-foot),
+            var(--et-tab-selected-bg) calc(var(--_et-foot) + 0.5px)
+          )
+          left bottom / var(--_et-foot) var(--_et-foot) no-repeat,
+        radial-gradient(
+            circle at 100% 0,
+            transparent var(--_et-foot),
+            var(--et-tab-selected-bg) calc(var(--_et-foot) + 0.5px)
+          )
+          right bottom / var(--_et-foot) var(--_et-foot) no-repeat;
+      pointer-events: none;
+    }
+    /* The tab is square at its foot, so the ring is drawn on a round box inside it. */
+    [data-part='tab']:focus-visible {
+      outline: none;
+
+      &::after {
+        content: '';
+        position: absolute;
+        inset: 0.25rem;
+        block-size: auto;
+        border-radius: var(--et-radius-sm);
+        background: none;
+        outline: var(--et-ring-width) var(--et-ring-style) var(--et-ring);
+        pointer-events: none;
+      }
+    }
+  }
+
+  /* In a column there is no page to flow into: the selected tab is a pastel pill. */
+  > [data-part='list'][aria-orientation='vertical'] {
+    gap: var(--et-space-1);
+    padding-inline-end: var(--et-space-3);
+
+    [data-part='tab'] {
+      border-radius: var(--et-radius);
+    }
+    [data-part='tab'][data-state='selected'] {
+      background: var(--et-accent-soft);
+      color: var(--et-accent-fg);
+    }
+  }
+}

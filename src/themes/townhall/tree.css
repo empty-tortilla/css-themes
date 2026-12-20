@@ -1,0 +1,5 @@
+/* Boxes in rows take the small size, twenty-four pixels, as checkboxes in a list of
+   filters or a table do: a forty-pixel box would make every row twice as tall. */
+[data-empty-tortilla-component-name='tree'] {
+  --et-check-size: 1.5rem;
+}

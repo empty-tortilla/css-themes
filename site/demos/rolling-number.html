@@ -1,0 +1,63 @@
+<section class="demo-section">
+  <h2 class="demo-title">In a statistic (press a button: the figures roll)</h2>
+  <div class="demo-stack demo-narrow">
+    <empty-tortilla-statistic
+      data-size="lg"
+      label="Tacos served today"
+      description="Every order adds to it"
+    >
+      <empty-tortilla-rolling-number
+        id="demo-rolling-tacos"
+        slot="value"
+        value="12480"
+      ></empty-tortilla-rolling-number>
+    </empty-tortilla-statistic>
+    <div class="demo-row">
+      <empty-tortilla-button
+        id="demo-rolling-add"
+        data-variant="primary"
+        label="Add an order of 3"
+      ></empty-tortilla-button>
+      <empty-tortilla-button id="demo-rolling-party" label="A party of 250"></empty-tortilla-button>
+    </div>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">In a line of text, in any format</h2>
+  <div class="demo-stack">
+    <p class="demo-text">
+      Tonight's till stands at
+      <empty-tortilla-rolling-number
+        id="demo-rolling-till"
+        value="8421.5"
+        number-format='{"style":"currency","currency":"USD"}'
+      ></empty-tortilla-rolling-number>
+      and
+      <empty-tortilla-rolling-number
+        value="0.186"
+        number-format='{"style":"percent","maximumFractionDigits":1}'
+      ></empty-tortilla-rolling-number>
+      of it is tips.
+    </p>
+    <p class="demo-text">
+      Ce soir, la caisse compte
+      <empty-tortilla-rolling-number
+        value="8421.5"
+        locale="fr"
+        number-format='{"style":"currency","currency":"EUR"}'
+      ></empty-tortilla-rolling-number
+      >.
+    </p>
+  </div>
+</section>
+<script type="module">
+  const tacos = document.getElementById('demo-rolling-tacos');
+  const till = document.getElementById('demo-rolling-till');
+  const add = (count) => {
+    tacos.value = Number(tacos.value) + count;
+    till.value = Number(till.value) + count * 3.5;
+  };
+  document.getElementById('demo-rolling-add').addEventListener('click', () => add(3));
+  document.getElementById('demo-rolling-party').addEventListener('click', () => add(250));
+</script>

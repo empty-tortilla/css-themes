@@ -1,0 +1,14 @@
+/* Pages are discs a step smaller than a pill button, and the ellipsis takes half a disc, so a
+   row of pages fits between its two arrows. The page you are on is the white disc of a chosen
+   chip. */
+[data-empty-tortilla-component-name='pagination'] {
+  [data-part='page-button'],
+  [data-part='previous-button'],
+  [data-part='next-button'] {
+    min-inline-size: calc(var(--et-control-height) * 0.8333);
+    min-block-size: calc(var(--et-control-height) * 0.8333);
+  }
+  [data-part='ellipsis'] {
+    min-inline-size: calc(var(--et-control-height) / 2);
+  }
+}

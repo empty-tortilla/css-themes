@@ -1,0 +1,16 @@
+/* The bar across the top of the window covers the panel's horizon line, so the bar draws it
+   itself (dialog.css draws it for every other window). The title is the window's: italic
+   capitals, as small as a bar allows. */
+[data-empty-tortilla-component-name='floating-panel']
+  > empty-tortilla-dialog
+  > [data-empty-tortilla-component-name='dialog']
+  > [data-part='overlay']
+  > [data-part='panel']
+  > empty-tortilla-focus-trap
+  > [data-empty-tortilla-component-name='focus-trap']
+  > [data-part='header'] {
+  padding-block-start: calc(var(--et-space-1) + 3px);
+  background-image: var(--et-theme-sunset);
+  background-repeat: no-repeat;
+  background-size: 100% 3px;
+}

@@ -1,0 +1,8 @@
+/* A popconfirm asks, as a dialog does: it wears the dialog's pink fringe along its top. */
+[data-empty-tortilla-component-name='popconfirm']
+  > empty-tortilla-popover
+  > [data-empty-tortilla-component-name='popover']
+  > [data-part='panel'] {
+  padding-block-start: calc(var(--et-popconfirm-padding, var(--et-space-4)) + 0.875rem);
+  background: var(--et-theme-fringe), var(--et-popup-bg);
+}

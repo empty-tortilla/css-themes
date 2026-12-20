@@ -1,0 +1,18 @@
+/* Every window has its title over a hairline of ink, as a reader's menus and notes do: the
+   dialog, and through it an alert dialog, a sheet and the command palette (the other windows
+   say the same in their own files; a floating panel's bar has its own). Under the rule, a
+   description is the first line of the body, not the title's second line. */
+:not(empty-tortilla-dialog:is([data-empty-tortilla-component-name='floating-panel'] > *))
+  > [data-empty-tortilla-component-name='dialog']
+  > [data-part='overlay']
+  > [data-part='panel']
+  > empty-tortilla-focus-trap
+  > [data-empty-tortilla-component-name='focus-trap'] {
+  > [data-part='header'] {
+    padding-block-end: var(--et-space-3);
+    border-block-end: 1px solid currentColor;
+  }
+  > [data-part='header'] + [data-part='description'] {
+    margin-block-start: 0;
+  }
+}

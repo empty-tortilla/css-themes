@@ -1,0 +1,184 @@
+/* Statistic: the big number of a dashboard. A `label`, the `value` (an optional `prefix`, the
+   `figure`, an optional `suffix`), then what it did since last time (`trend`: an icon and a
+   `trend-value`) and a `description`. Only the value is always there.
+
+   It is a card (`--et-card-*`): a tile on the page. Inside a card it drops its own box, since
+   the card is the box. The trend sits on the value's line while there is room, and under it
+   when there is not.
+
+   The trend is a small pill in the colour of its direction (`data-state` on the part): up is
+   good, down is bad, flat is neutral. When that is the wrong way round (refunds going up),
+   say what it means on the tag:
+
+     data-tone="accent | success | warning | danger | info"   the trend's colour
+     data-size="sm | lg"                                      a smaller or a larger figure
+
+   With nothing in the `trend-icon` slot the direction is drawn here: a triangle, or a bar.
+
+   Its box reads `--et-statistic-border`, `-radius`, `-bg` and `-shadow`, which are the card's
+   (`--et-card-*`) unless a theme says otherwise. The box fills its tag, so statistics side
+   by side in a grid end level. */
+empty-tortilla-statistic {
+  display: block;
+  min-inline-size: 0;
+
+  &[data-tone='accent'] > [data-empty-tortilla-component-name='statistic'] {
+    --_et-trend-bg: var(--et-accent-soft);
+    --_et-trend-fg: var(--et-accent-fg);
+  }
+  &[data-tone='success'] > [data-empty-tortilla-component-name='statistic'] {
+    --_et-trend-bg: var(--et-success-soft);
+    --_et-trend-fg: var(--et-success-fg);
+  }
+  &[data-tone='warning'] > [data-empty-tortilla-component-name='statistic'] {
+    --_et-trend-bg: var(--et-warning-soft);
+    --_et-trend-fg: var(--et-warning-fg);
+  }
+  &[data-tone='danger'] > [data-empty-tortilla-component-name='statistic'] {
+    --_et-trend-bg: var(--et-danger-soft);
+    --_et-trend-fg: var(--et-danger-fg);
+  }
+  &[data-tone='info'] > [data-empty-tortilla-component-name='statistic'] {
+    --_et-trend-bg: var(--et-info-soft);
+    --_et-trend-fg: var(--et-info-fg);
+  }
+  &[data-size='sm'] > [data-empty-tortilla-component-name='statistic'] {
+    --_et-value-size: var(--et-text-2xl);
+  }
+  &[data-size='lg'] > [data-empty-tortilla-component-name='statistic'] {
+    --_et-value-size: var(--et-text-4xl);
+  }
+}
+
+[data-empty-tortilla-component-name='statistic'] {
+  /* What the trend's direction, and the tones and sizes above, change. */
+  --_et-trend-bg: var(--et-muted);
+  --_et-trend-fg: var(--et-fg-muted);
+  --_et-value-size: var(--et-statistic-value-font-size, var(--et-text-3xl));
+
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  align-items: center;
+  gap: var(--et-space-1) var(--et-space-3);
+  min-inline-size: 0;
+  block-size: 100%;
+  padding: var(--et-card-padding);
+  border: var(--et-statistic-border, var(--et-card-border));
+  border-radius: var(--et-statistic-radius, var(--et-card-radius));
+  background: var(--et-statistic-bg, var(--et-card-bg));
+  box-shadow: var(--et-statistic-shadow, var(--et-card-shadow));
+  color: var(--et-card-fg);
+  font-size: var(--et-font-size);
+  line-height: var(--et-leading);
+
+  /* `:where`: a tone on the tag has to win over the direction. */
+  &:where([data-state='up']) {
+    --_et-trend-bg: var(--et-success-soft);
+    --_et-trend-fg: var(--et-success-fg);
+  }
+  &:where([data-state='down']) {
+    --_et-trend-bg: var(--et-danger-soft);
+    --_et-trend-fg: var(--et-danger-fg);
+  }
+  /* In a card, the card is the box. */
+  :where([data-empty-tortilla-component-name='card']) & {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    color: inherit;
+  }
+
+  > [data-part='label'],
+  > [data-part='description'] {
+    flex: 1 0 100%;
+    min-inline-size: 0;
+  }
+  > [data-part='label'] {
+    color: var(--et-fg-muted);
+    font-family: var(--et-label-font, inherit);
+    font-size: var(--et-label-font-size);
+    font-weight: var(--et-label-font-weight);
+    line-height: var(--et-leading-tight);
+    letter-spacing: var(--et-label-tracking);
+    text-transform: var(--et-label-transform);
+  }
+
+  > [data-part='value'] {
+    display: flex;
+    align-items: baseline;
+    gap: var(--et-space-1);
+    min-inline-size: 0;
+    font-family: var(--et-title-font);
+    font-size: var(--_et-value-size);
+    font-weight: var(--et-title-font-weight);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--et-leading-tight);
+    letter-spacing: var(--et-title-tracking);
+  }
+  /* The mark before the figure is part of the number; the unit after it is a caption. */
+  > [data-part='value'] > [data-part='prefix'] {
+    margin-inline-end: calc(var(--et-space-1) * -1);
+  }
+  > [data-part='value'] > [data-part='suffix'] {
+    color: var(--et-fg-subtle);
+    font-family: var(--et-font);
+    font-size: var(--et-font-size);
+    font-weight: var(--et-weight-medium);
+    letter-spacing: var(--et-tracking);
+  }
+
+  > [data-part='trend'] {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: var(--et-space-1);
+    padding: var(--et-badge-padding);
+    border: var(--et-badge-border);
+    border-radius: var(--et-badge-radius);
+    background: var(--_et-trend-bg);
+    color: var(--_et-trend-fg);
+    font-family: var(--et-badge-font, inherit);
+    font-size: var(--et-badge-font-size);
+    font-weight: var(--et-badge-font-weight);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--et-leading);
+    letter-spacing: var(--et-badge-tracking);
+    white-space: nowrap;
+  }
+  > [data-part='trend'] > [data-part='trend-icon'] {
+    display: inline-flex;
+    flex: none;
+
+    /* Nothing slotted: a triangle that points the way the figure went. */
+    &:empty::before {
+      content: '';
+      inline-size: 0.5rem;
+      block-size: 0.4375rem;
+      background: currentColor;
+      clip-path: polygon(50% 0, 100% 100%, 0 100%);
+
+      /* Forced colours drop fills: the mark keeps one, in the system's text colour. */
+      @media (forced-colors: active) {
+        background: CanvasText;
+        forced-color-adjust: none;
+      }
+    }
+  }
+  > [data-part='trend'][data-state='down'] > [data-part='trend-icon']:empty::before {
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+  }
+  /* Flat: a bar. */
+  > [data-part='trend'][data-state='flat'] > [data-part='trend-icon']:empty::before {
+    block-size: 0.125rem;
+    clip-path: none;
+  }
+
+  > [data-part='description'] {
+    color: var(--et-description-fg);
+    font-size: var(--et-description-font-size);
+    line-height: var(--et-leading);
+  }
+}

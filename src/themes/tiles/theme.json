@@ -1,0 +1,13 @@
+{
+  "name": "Tiles",
+  "summary": "Flat to the bone: black or white, one cobalt, big light lower-case words, cards as tiles of colour and dialogs as a band across the screen.",
+  "inspiredBy": "A flat tile interface for phones and tablets, around 2012",
+  "group": "Desktops",
+  "tags": ["flat", "square", "bold colour", "typographic"],
+  "fonts": ["https://fonts.googleapis.com/css2?family=Open+Sans:wght@300..700&display=swap"],
+  "fontNote": "Open Sans, an open stand-in for the original's own typeface, under the SIL Open Font License.",
+  "order": 208,
+  "contrastNotes": {
+    "check-checked-bg on bg": "A box with no fill when it is on: its shape is the two-pixel frame in the text's colour, and the tick inside it says it is on."
+  }
+}

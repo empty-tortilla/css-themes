@@ -1,0 +1,5 @@
+/* The marks of a timeline are squares, not dots, as every mark here is. The current event's
+   square stands in a square of its own tint. */
+[data-empty-tortilla-component-name='timeline-item'] > [data-part='item'] > [data-part='marker'] {
+  border-radius: 0;
+}

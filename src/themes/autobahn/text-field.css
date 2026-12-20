@@ -1,0 +1,10 @@
+/* The field has no side padding (its text starts where its label and its line do), so a
+   prefix or a suffix keeps its distance from the text here instead. */
+[data-empty-tortilla-component-name='text-field'] {
+  [data-part='prefix']:not(:empty) + [data-part='input'] {
+    padding-inline-start: var(--et-space-2);
+  }
+  [data-part='input']:has(+ [data-part='suffix']:not(:empty)) {
+    padding-inline-end: var(--et-space-2);
+  }
+}

@@ -1,0 +1,6 @@
+/* A list an item from another list is over is ringed in dashed ink, not yellow. */
+empty-tortilla-reorder[data-drag-over='true']
+  > [data-empty-tortilla-component-name='reorder']
+  > [data-part='list'] {
+  outline-color: var(--et-theme-ink);
+}

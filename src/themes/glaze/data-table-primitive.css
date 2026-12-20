@@ -1,0 +1,15 @@
+/* A details view: the column headers shade from white to grey and are parted by hairlines;
+   under the pointer a header that sorts turns a pale sky blue. */
+[data-empty-tortilla-component-name='data-table-primitive'] {
+  > [data-part='wrapper'] > [data-part='table'] > thead > tr > th,
+  > [data-part='wrapper'] > [data-part='table'] > thead > tr > td {
+    border-block-end-color: light-dark(#d0deea, #3a404c);
+    box-shadow: inset -1px 0 0 light-dark(#dee9f2, #383e49);
+  }
+  > [data-part='wrapper'] > [data-part='table'] > thead > tr > th[aria-sort]:hover {
+    background: linear-gradient(180deg, light-dark(#effbff, #2b4455), light-dark(#d6eff9, #233a4a));
+    box-shadow:
+      inset -1px 0 0 light-dark(#dee9f2, #383e49),
+      inset 0 0 0 1px light-dark(#a6d7ef, #3f7ca3);
+  }
+}

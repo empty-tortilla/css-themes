@@ -1,0 +1,7 @@
+/* A badge in a tone is a solid block of it, never a tint: the tone's fill with the text that
+   reads on it (the pairs the contrast audit measures). A ghost keeps its edge. */
+empty-tortilla-badge[data-tone]:not([data-variant='ghost'])
+  > [data-empty-tortilla-component-name='badge'] {
+  --_et-bg: var(--_et-fill);
+  --_et-fg: var(--_et-on-fill);
+}

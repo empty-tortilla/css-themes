@@ -1,0 +1,14 @@
+/* Rows are ruled apart by hairlines that stop short of both edges. A row under the pointer,
+   or chosen, is a fill from edge to edge, and the rule under it goes with it. */
+[data-empty-tortilla-component-name='listbox-option'] {
+  background: var(--et-theme-row-rule);
+
+  empty-tortilla-listbox-option:first-child > & {
+    background: transparent;
+  }
+  empty-tortilla-listbox-option:has(> :is(:hover, [aria-selected='true'], [data-state~='active']))
+    + empty-tortilla-listbox-option
+    > & {
+    background-image: none;
+  }
+}

@@ -1,0 +1,18 @@
+/* The question a popconfirm asks is a modal's title made smaller: still a heading, heavy and
+   tight, with more room around it than a plain popover. */
+[data-empty-tortilla-component-name='popconfirm']
+  > empty-tortilla-popover
+  > [data-empty-tortilla-component-name='popover']
+  > [data-part='panel'] {
+  --et-title-font-size: var(--et-text-2xl);
+
+  padding: var(--et-space-5);
+
+  > [data-part='prompt'] > [data-part='heading'] {
+    letter-spacing: -0.025em;
+  }
+  > [data-part='prompt'] > [data-part='actions'] {
+    gap: var(--et-space-3);
+    margin-block-start: var(--et-space-5);
+  }
+}

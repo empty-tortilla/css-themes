@@ -1,0 +1,278 @@
+/* Alert: a message in a box on the page, toned by its `variant`. A toast is this component
+   with a countdown under it.
+
+     [alert]                       data-variant="info | success | warning | error"; `hidden`
+                                   once dismissed
+       [data-part="icon"]          the `icon` slot; empty unless the page fills it
+       [data-part="title"]         `heading`, or the `title` slot; empty without either
+       [data-part="description"]
+       [data-part="actions"]       the page's buttons and links
+       button[data-part="close-button"]   only when `dismissible`
+       [data-part="announcement"]  for screen readers; hidden by the component itself
+
+   The tone is the edge, the icon and, where a theme asks for them, a stripe and a tint: the
+   text stays the page's own colour. With no icon slotted a mark is drawn for the variant, so
+   the tone is never told by colour alone.
+
+   On the tag:
+     data-tone="accent | success | warning | danger | info"   a colour other than the
+       variant's (`accent` has no variant; the mark stays the variant's)
+
+   Properties of its own, beside the contract's `--et-alert-*`:
+     --et-alert-border-color   the edge, one colour for every tone (unset: the tone's)
+     --et-alert-border-tone    how much of the tone's colour the edge takes, 0 to 1 (1); the
+                               rest is see-through, so the fill and its tint show in it
+     --et-alert-tint           0 to 1 (0): that share of the tone's soft colour over the fill
+     --et-alert-icon-size      the icon's box (1.25rem) */
+empty-tortilla-alert {
+  display: block;
+  min-inline-size: 0;
+
+  &[data-tone='accent'] > [data-empty-tortilla-component-name='alert'] {
+    --_et-tone: var(--et-accent);
+    --_et-on-tone: var(--et-on-accent);
+    --_et-soft: var(--et-accent-soft);
+  }
+  &[data-tone='info'] > [data-empty-tortilla-component-name='alert'] {
+    --_et-tone: var(--et-info);
+    --_et-on-tone: var(--et-on-info);
+    --_et-soft: var(--et-info-soft);
+  }
+  &[data-tone='success'] > [data-empty-tortilla-component-name='alert'] {
+    --_et-tone: var(--et-success);
+    --_et-on-tone: var(--et-on-success);
+    --_et-soft: var(--et-success-soft);
+  }
+  &[data-tone='warning'] > [data-empty-tortilla-component-name='alert'] {
+    --_et-tone: var(--et-warning);
+    --_et-on-tone: var(--et-on-warning);
+    --_et-soft: var(--et-warning-soft);
+  }
+  &[data-tone='danger'] > [data-empty-tortilla-component-name='alert'] {
+    --_et-tone: var(--et-danger);
+    --_et-on-tone: var(--et-on-danger);
+    --_et-soft: var(--et-danger-soft);
+  }
+}
+
+[data-empty-tortilla-component-name='alert'] {
+  /* What the variants below and the tones above change. `--_et-mark` is a clip-path. */
+  --_et-tone: var(--et-info);
+  --_et-on-tone: var(--et-on-info);
+  --_et-soft: var(--et-info-soft);
+  --_et-mark: polygon(40% 4%, 60% 4%, 60% 24%, 40% 24%, 40% 38%, 60% 38%, 60% 96%, 40% 96%);
+  /* The first line of text, which the icon and the close button are centred on. */
+  --_et-line: calc(var(--et-title-font-size) * var(--et-leading-tight));
+  --_et-icon-size: var(--et-alert-icon-size, 1.25rem);
+
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  row-gap: var(--et-space-1);
+  align-items: start;
+  padding: var(--et-alert-padding);
+  border-width: var(--et-alert-border-width);
+  border-style: var(--et-border-style);
+  border-color: var(
+    --et-alert-border-color,
+    color-mix(in srgb, var(--_et-tone) calc(var(--et-alert-border-tone, 1) * 100%), transparent)
+  );
+  border-radius: var(--et-alert-radius);
+  /* `--et-alert-tint`, from 0 to 1, lays that share of the tone's soft colour over the fill. */
+  background:
+    linear-gradient(
+      color-mix(in srgb, var(--_et-soft) calc(var(--et-alert-tint, 0) * 100%), transparent) 0 0
+    ),
+    var(--et-alert-bg);
+  box-shadow: var(--et-alert-shadow);
+  color: var(--et-fg);
+  font-size: var(--et-font-size);
+  line-height: var(--et-leading);
+
+  &[hidden] {
+    display: none;
+  }
+  &[data-variant='success'] {
+    --_et-tone: var(--et-success);
+    --_et-on-tone: var(--et-on-success);
+    --_et-soft: var(--et-success-soft);
+    --_et-mark: var(--et-check-mark);
+  }
+  &[data-variant='warning'] {
+    --_et-tone: var(--et-warning);
+    --_et-on-tone: var(--et-on-warning);
+    --_et-soft: var(--et-warning-soft);
+    --_et-mark: polygon(40% 4%, 60% 4%, 60% 62%, 40% 62%, 40% 76%, 60% 76%, 60% 96%, 40% 96%);
+  }
+  &[data-variant='error'] {
+    --_et-tone: var(--et-danger);
+    --_et-on-tone: var(--et-on-danger);
+    --_et-soft: var(--et-danger-soft);
+    --_et-mark: polygon(
+      0 14%,
+      14% 0,
+      50% 36%,
+      86% 0,
+      100% 14%,
+      64% 50%,
+      100% 86%,
+      86% 100%,
+      50% 64%,
+      14% 100%,
+      0 86%,
+      36% 50%
+    );
+  }
+
+  /* `--et-alert-stripe`: a bar in the tone's colour down the starting edge, inside the
+     border and the padding, round where the box is. Nothing while it is 0. */
+  &::before {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    inline-size: var(--et-alert-stripe);
+    border-start-start-radius: inherit;
+    border-end-start-radius: inherit;
+    background: var(--_et-tone);
+  }
+
+  /* The text keeps to the middle column, one part under the other; a part that is empty
+     leaves no row. The icon and the close button stand beside the first line. */
+  > [data-part='title'],
+  > [data-part='description'],
+  > [data-part='actions'] {
+    grid-column: 2;
+    min-inline-size: 0;
+  }
+  > [data-part='title']:empty,
+  > [data-part='description']:empty,
+  > [data-part='actions']:empty {
+    display: none;
+  }
+
+  > [data-part='icon'] {
+    display: grid;
+    grid-area: 1 / 1;
+    place-items: center;
+    min-inline-size: var(--_et-icon-size);
+    block-size: var(--_et-icon-size);
+    margin-block: calc((var(--_et-line) - var(--_et-icon-size)) / 2);
+    margin-inline-end: var(--et-space-3);
+    color: var(--_et-tone);
+
+    /* Nothing slotted: a disc in the tone's colour, and the variant's mark cut out of its
+       text colour. */
+    &:empty {
+      inline-size: var(--_et-icon-size);
+      border-radius: var(--et-radius-full);
+      background: var(--_et-tone);
+    }
+    &:empty::before {
+      content: '';
+      inline-size: 55%;
+      block-size: 55%;
+      background: var(--_et-on-tone);
+      clip-path: var(--_et-mark);
+    }
+    /* Forced colours drop fills: the disc in the system's text colour, the mark cut from
+       the page's. */
+    @media (forced-colors: active) {
+      &:empty {
+        background: CanvasText;
+        forced-color-adjust: none;
+      }
+      &:empty::before {
+        background: Canvas;
+      }
+    }
+  }
+
+  > [data-part='title'] {
+    margin: 0;
+    color: inherit;
+    font-family: var(--et-title-font);
+    font-size: var(--et-title-font-size);
+    font-weight: var(--et-title-font-weight);
+    line-height: var(--et-leading-tight);
+    letter-spacing: var(--et-title-tracking);
+    text-transform: var(--et-title-transform);
+    overflow-wrap: anywhere;
+  }
+  > [data-part='description'] {
+    margin: 0;
+    color: var(--et-description-fg);
+    font-size: var(--et-description-font-size);
+    line-height: var(--et-leading);
+  }
+  > [data-part='actions'] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--et-space-2);
+    margin-block-start: var(--et-space-2);
+  }
+
+  /* An icon button beside the first line; its margins take back what it is taller than that
+     line by, and at the end it stands a little into the padding. */
+  > [data-part='close-button'] {
+    display: inline-grid;
+    grid-area: 1 / 3;
+    place-items: center;
+    inline-size: var(--et-icon-button-size);
+    block-size: var(--et-icon-button-size);
+    margin-block: calc((var(--_et-line) - var(--et-icon-button-size)) / 2);
+    margin-inline: var(--et-space-2) calc(var(--et-space-2) * -1);
+    padding: 0;
+    border: var(--et-icon-button-border);
+    border-radius: var(--et-icon-button-radius);
+    background: var(--et-icon-button-bg);
+    box-shadow: var(--et-icon-button-shadow);
+    color: var(--et-icon-button-fg);
+    font: inherit;
+    line-height: 1;
+    cursor: pointer;
+    transition:
+      background-color var(--et-duration-fast) var(--et-ease),
+      color var(--et-duration-fast) var(--et-ease);
+
+    &:hover {
+      background: var(--et-icon-button-hover-bg);
+      color: var(--et-icon-button-hover-fg);
+    }
+    &:active {
+      background: var(--et-icon-button-active-bg);
+      box-shadow: var(--et-icon-button-active-shadow);
+    }
+    /* With no `close-icon` slotted the component writes a "✕" character, whose weight
+       changes with the font: its box is cut into the mark instead. */
+    > slot-fb:not([hidden]) {
+      display: block;
+      inline-size: calc(var(--et-icon-button-size) * 0.375);
+      block-size: calc(var(--et-icon-button-size) * 0.375);
+      overflow: hidden;
+      background: currentColor;
+      clip-path: polygon(
+        0 8%,
+        8% 0,
+        50% 42%,
+        92% 0,
+        100% 8%,
+        58% 50%,
+        100% 92%,
+        92% 100%,
+        50% 58%,
+        8% 100%,
+        0 92%,
+        42% 50%
+      );
+      font-size: 0;
+
+      /* Forced colours drop fills: the cross keeps one, in the button's text colour. */
+      @media (forced-colors: active) {
+        background: ButtonText;
+        forced-color-adjust: none;
+      }
+    }
+  }
+}

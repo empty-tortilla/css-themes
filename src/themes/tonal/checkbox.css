@@ -1,0 +1,31 @@
+/* The wash: a 40px circle of the content colour round the box, 8% under the pointer and 12%
+   with the keyboard's focus. It is drawn over the box (translucent), so it never goes under a
+   card's fill, and it takes no pointer. */
+[data-empty-tortilla-component-name='checkbox'] [data-part='input'] {
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: calc((2.5rem - var(--et-check-size)) / -2);
+    border-radius: var(--et-radius-full);
+    background: transparent;
+    pointer-events: none;
+    transition: background-color var(--et-duration-fast) var(--et-ease);
+  }
+  &:hover:not(:disabled)::after {
+    background: var(--et-theme-hover);
+  }
+  &:checked:hover:not(:disabled)::after,
+  &:indeterminate:hover:not(:disabled)::after {
+    background: var(--et-theme-accent-hover);
+  }
+  &:focus-visible::after {
+    background: var(--et-theme-press);
+  }
+  &[data-state='invalid']:checked {
+    border-color: var(--et-danger);
+    background: var(--et-danger);
+    color: var(--et-on-danger);
+  }
+}

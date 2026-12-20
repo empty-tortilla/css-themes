@@ -1,0 +1,158 @@
+/* Sheet: a panel that slides in from an edge of the window. It is a dialog with a `side`, so
+   dialog.css draws all of it: the scrim, the drawer on its edge (`data-side`, with the corners
+   and the border of the three other sides), the header, the description, the footer and the
+   slide in and out. A theme sizes it with `--et-dialog-drawer-width` and
+   `--et-dialog-drawer-height`.
+
+     empty-tortilla-sheet[…component-name="sheet"]    the tag is the outer element
+       empty-tortilla-dialog
+         [dialog]
+           [data-part="trigger-wrapper"]
+           [data-part="overlay"]
+             [data-part="panel"]            data-side="top | right | bottom | left"; while a
+                                            pointer drags it, `data-dragging`; with
+                                            `snapPoints`, `data-snap-point` and an inline size
+               focus-trap                   no box
+                 [data-part="header"]
+                 [data-part="description"]
+                 button[data-part="handle"] only with `snapPoints`; then the page's content,
+                                            both in a wrapper that draws no box
+                 [data-part="footer"]
+
+   What a sheet adds to a drawer is here: the actions stay at the far end of a sheet taller
+   than what it holds, the panel follows the pointer that drags it, and the handle that
+   resizes it.
+
+   `data-side` names a physical edge (the component resolves `start` and `end` itself), and
+   the component writes `height` or `width` on the panel: the insets and the two transitions
+   below are physical on purpose. */
+empty-tortilla-sheet {
+  /* The trigger stands in the page as if nothing were around it; the rest is out of flow. */
+  display: contents;
+}
+
+[data-empty-tortilla-component-name='sheet']
+  > empty-tortilla-dialog
+  > [data-empty-tortilla-component-name='dialog']
+  > [data-part='overlay']
+  > [data-part='panel'] {
+  /* The grip: a strip along the edge that grows, as deep as the panel's padding and never
+     too shallow to press. */
+  --_et-grip: max(var(--et-modal-padding), var(--et-space-6));
+  --_et-grip-length: var(--et-sheet-handle-length, 2.5rem);
+  --_et-grip-thickness: var(--et-sheet-handle-thickness, 0.25rem);
+
+  /* Let go of before it was dragged far enough, it goes back to its edge; told to rest at
+     another size, it grows or shrinks to it. */
+  transition:
+    translate var(--et-duration) var(--et-ease-out),
+    height var(--et-duration) var(--et-ease-out),
+    width var(--et-duration) var(--et-ease-out);
+
+  /* Under the pointer the component moves or sizes it itself: nothing may lag behind. */
+  &[data-dragging] {
+    transition: none;
+    cursor: grabbing;
+    user-select: none;
+  }
+  /* The sizes it rests at are the page's (`snapPoints`): only the window bounds them. */
+  &[data-snap-point] {
+    max-inline-size: 100%;
+    max-block-size: 100%;
+  }
+
+  > empty-tortilla-focus-trap > [data-empty-tortilla-component-name='focus-trap'] {
+    /* The handle: a short bar on the edge that grows, in the middle of it. Press it to step
+       through the sizes, drag it to pick one. */
+    > div > [data-part='handle'] {
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      z-index: 1;
+      display: grid;
+      place-items: start center;
+      inline-size: calc(var(--_et-grip-length) + var(--et-space-6));
+      block-size: var(--_et-grip);
+      margin: 0 auto;
+      padding: calc((var(--et-modal-padding) - var(--_et-grip-thickness)) / 2) 0 0;
+      border: 0;
+      border-radius: var(--et-radius-full);
+      background: transparent;
+      color: var(--et-sheet-handle-bg, var(--et-line-strong));
+      cursor: grab;
+      transition: color var(--et-duration-fast) var(--et-ease);
+
+      /* Edged in the panel's own colour, which shows nowhere but over a header a theme has
+         drawn as a band up to the panel's edge: there it keeps the bar apart from the band. */
+      &::before {
+        content: '';
+        inline-size: var(--_et-grip-length);
+        block-size: var(--_et-grip-thickness);
+        border-radius: var(--et-radius-full);
+        background: currentColor;
+        box-shadow: 0 0 0 var(--et-border-width) var(--et-modal-bg);
+      }
+      &:hover,
+      &:focus-visible {
+        color: var(--et-sheet-handle-hover-bg, var(--et-fg-subtle));
+      }
+      /* The ring keeps inside the panel, which clips what leaves it. */
+      &:focus-visible {
+        outline-offset: calc(var(--et-ring-width) * -1);
+      }
+    }
+  }
+  &[data-dragging] > empty-tortilla-focus-trap [data-part='handle'] {
+    cursor: grabbing;
+  }
+
+  /* On the other edges: the far one of a sheet from the top, the inner one of a side sheet,
+     where the bar stands upright. */
+  &[data-side='top']
+    > empty-tortilla-focus-trap
+    > [data-empty-tortilla-component-name='focus-trap']
+    > div
+    > [data-part='handle'] {
+    top: auto;
+    bottom: 0;
+    place-items: end center;
+    padding: 0 0 calc((var(--et-modal-padding) - var(--_et-grip-thickness)) / 2);
+  }
+  &[data-side='left'],
+  &[data-side='right'] {
+    > empty-tortilla-focus-trap
+      > [data-empty-tortilla-component-name='focus-trap']
+      > div
+      > [data-part='handle'] {
+      top: 0;
+      bottom: 0;
+      inline-size: var(--_et-grip);
+      block-size: calc(var(--_et-grip-length) + var(--et-space-6));
+      margin: auto 0;
+
+      &::before {
+        inline-size: var(--_et-grip-thickness);
+        block-size: var(--_et-grip-length);
+      }
+    }
+  }
+  &[data-side='right']
+    > empty-tortilla-focus-trap
+    > [data-empty-tortilla-component-name='focus-trap']
+    > div
+    > [data-part='handle'] {
+    right: auto;
+    place-items: center start;
+    padding: 0 0 0 calc((var(--et-modal-padding) - var(--_et-grip-thickness)) / 2);
+  }
+  &[data-side='left']
+    > empty-tortilla-focus-trap
+    > [data-empty-tortilla-component-name='focus-trap']
+    > div
+    > [data-part='handle'] {
+    left: auto;
+    place-items: center end;
+    padding: 0 calc((var(--et-modal-padding) - var(--_et-grip-thickness)) / 2) 0 0;
+  }
+}

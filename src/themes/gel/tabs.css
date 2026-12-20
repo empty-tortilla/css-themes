@@ -1,0 +1,72 @@
+/* Tabs are a segmented control of gel, centred, sitting half over the top edge of a sunken
+   group box that holds the panel: the arrangement of every preference pane of the original.
+   The selected segment is blue gel. Beside the panels, the tabs are a column of the same
+   segments. */
+[data-empty-tortilla-component-name='tabs'] {
+  > [data-part='list'] {
+    z-index: 1;
+    border-radius: var(--et-radius-full);
+    box-shadow: var(--et-theme-gel-drop);
+
+    [data-part='tab'] {
+      border: 1px solid var(--et-theme-gel-edge);
+      background: var(--et-theme-gel-clear);
+    }
+    [data-part='tab'] + [data-part='tab'],
+    [data-part='tab'] + :not([data-part='tab']) [data-part='tab'] {
+      border-inline-start-width: 0;
+    }
+    [data-part='tab']:first-child {
+      border-start-start-radius: var(--et-radius-full);
+      border-end-start-radius: var(--et-radius-full);
+    }
+    [data-part='tab']:nth-last-child(1 of [data-part='tab']) {
+      border-start-end-radius: var(--et-radius-full);
+      border-end-end-radius: var(--et-radius-full);
+    }
+    [data-part='tab'][data-state='default']:active {
+      background: var(--et-theme-gel-clear-pressed);
+    }
+    [data-part='tab'][data-state='selected'] {
+      border-color: var(--et-theme-gel-blue-edge);
+      background: var(--et-tab-selected-bg);
+    }
+    [data-part='tab'][data-state='selected']:focus-visible {
+      outline-color: light-dark(#22377b, #10161e);
+    }
+  }
+  > [data-part='list']:not([aria-orientation='vertical']) {
+    margin-inline: auto;
+  }
+
+  /* The group box: sunken, a little darker than the window, its top edge under the middle
+     of the segments. */
+  > [data-part='list']:not([aria-orientation='vertical']) ~ empty-tortilla-tab-panel:not([hidden]) {
+    margin-block-start: calc(var(--et-control-height) / -2);
+    padding: calc(var(--et-control-height) / 2 + var(--et-space-3)) var(--et-space-4)
+      var(--et-space-4);
+    border: 1px solid light-dark(rgb(0 0 0 / 0.2), rgb(0 0 0 / 0.55));
+    border-radius: var(--et-radius-lg);
+    background: light-dark(rgb(0 0 0 / 0.045), rgb(0 0 0 / 0.18));
+    box-shadow: inset 0 1px 2px light-dark(rgb(0 0 0 / 0.12), rgb(0 0 0 / 0.4));
+  }
+
+  /* A column: the segments stacked, rounded at the top and the foot of the column. */
+  > [data-part='list'][aria-orientation='vertical'] {
+    border-radius: var(--et-radius-lg);
+
+    &::before {
+      content: none;
+    }
+    [data-part='tab'] + [data-part='tab'] {
+      border-inline-start-width: 1px;
+      border-block-start-width: 0;
+    }
+    [data-part='tab']:first-child {
+      border-radius: var(--et-radius-lg) var(--et-radius-lg) 0 0;
+    }
+    [data-part='tab']:nth-last-child(1 of [data-part='tab']) {
+      border-radius: 0 0 var(--et-radius-lg) var(--et-radius-lg);
+    }
+  }
+}

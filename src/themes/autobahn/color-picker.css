@@ -1,0 +1,14 @@
+/* The hue and opacity strips are sliders: they keep the picker's own ring of a thumb, without
+   the scale's ticks under them or the needle through the thumb (slider.css). */
+[data-empty-tortilla-component-name='color-picker']
+  :is([data-part='hue-slider'], [data-part='alpha-slider'])
+  > empty-tortilla-slider
+  > [data-empty-tortilla-component-name='slider'] {
+  > [data-part='control'] {
+    margin-block-end: 0;
+  }
+  > [data-part='control'] > [data-part='track']::after,
+  > [data-part='control'] > [data-part='track'] > [data-part='thumb']::before {
+    display: none;
+  }
+}

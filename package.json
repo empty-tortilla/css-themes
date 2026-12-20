@@ -1,0 +1,90 @@
+{
+  "name": "@empty-tortilla/css-themes",
+  "version": "0.0.1",
+  "description": "CSS themes for empty-tortilla's headless web components: one file per theme, or one per component.",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/empty-tortilla/css-themes.git"
+  },
+  "homepage": "https://css-themes.empty-tortilla.com/",
+  "bugs": {
+    "url": "https://github.com/empty-tortilla/css-themes/issues"
+  },
+  "keywords": [
+    "empty-tortilla",
+    "css",
+    "themes",
+    "web-components",
+    "headless",
+    "design-tokens"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "directory": "dist"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "vite --config site/vite.config.ts",
+    "site:build": "vite build --config site/vite.config.ts",
+    "site:preview": "vite preview --config site/vite.config.ts",
+    "pages:build": "node scripts/build-pages.mjs",
+    "pages:versions": "node scripts/site-versions.mjs",
+    "pages:preview": "pnpm pages:build && pnpm site:preview",
+    "lint": "tsc --noEmit -p site/tsconfig.json",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "audit:coverage": "node scripts/audit-coverage.mjs",
+    "audit:contrast": "node scripts/audit-contrast.mjs",
+    "audit:themes": "node scripts/audit-themes.mjs",
+    "audit:scope": "node scripts/audit-scope.mjs",
+    "audits": "pnpm audit:coverage && pnpm audit:themes && pnpm audit:scope && pnpm audit:contrast",
+    "test:consumers": "node scripts/test-consumers.mjs",
+    "properties": "node scripts/properties.mjs",
+    "readme": "node scripts/readme.mjs",
+    "og-image": "node scripts/og-image.mjs",
+    "changeset": "changeset",
+    "version": "changeset version",
+    "release:check": "pnpm build && pnpm lint && pnpm format:check && node scripts/readme.mjs --check && pnpm audits && pnpm test:consumers",
+    "release": "pnpm release:check && node scripts/release-stage.mjs",
+    "shot": "node scripts/shot.mjs"
+  },
+  "peerDependencies": {
+    "@empty-tortilla/core": "^0.0.1"
+  },
+  "peerDependenciesMeta": {
+    "@empty-tortilla/core": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@changesets/cli": "^2.31.1",
+    "@empty-tortilla/core": "file:vendor/empty-tortilla-core-0.0.1.tgz",
+    "@iconify-icons/logos": "^2.0.7",
+    "@iconify-icons/lucide": "^2.0.33",
+    "@iconify-json/lucide": "^1.2.168",
+    "@tailwindcss/cli": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "css-loader": "^7.1.5",
+    "esbuild": "^0.28.2",
+    "lightningcss": "^1.30.1",
+    "mini-css-extract-plugin": "^2.10.2",
+    "playwright": "1.58.2",
+    "postcss": "^8.5.35",
+    "postcss-import": "^17.0.1",
+    "postcss-selector-parser": "^7.2.1",
+    "prettier": "^3.8.1",
+    "sass": "^1.109.0",
+    "sass-loader": "^17.2.0",
+    "tailwindcss": "^4.3.5",
+    "tailwindcss-v3": "npm:tailwindcss@^3.4.19",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.4",
+    "webpack": "^5.114.0"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "packageManager": "pnpm@12.26.0"
+}

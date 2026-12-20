@@ -1,0 +1,12 @@
+{
+  "name": "Broadcast",
+  "summary": "A black studio of square grey blocks, bold white type and one hot pink: thick bars mark what is on, and the primary button ends in a darker block with an arrow.",
+  "inspiredBy": "A public broadcaster's design language",
+  "group": "Design systems",
+  "tags": ["dark", "blocks", "square", "pink", "bold"],
+  "fonts": [
+    "https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400..800;1,400..800&display=swap"
+  ],
+  "fontNote": "Archivo, under the SIL Open Font License.",
+  "order": 117
+}

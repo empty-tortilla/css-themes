@@ -1,0 +1,21 @@
+/* The tabs are a pill of glass with the selected tab a brighter pane in it. Stood on end,
+   the pill would be a capsule as tall as the column: it is a rounded pane instead, its tabs
+   rounded to match. */
+[data-empty-tortilla-component-name='tabs'] {
+  > [data-part='list'][aria-orientation='vertical'] {
+    border-radius: calc(var(--et-radius) + var(--et-tabs-list-padding));
+    margin-inline-end: var(--et-space-4);
+
+    [data-part='tab'] {
+      border-radius: var(--et-radius);
+    }
+  }
+
+  /* Forced colours drop the fill that marks the selected tab: it is underlined instead. */
+  @media (forced-colors: active) {
+    > [data-part='list'] [data-part='tab'][data-state='selected'] {
+      text-decoration: underline 2px;
+      text-underline-offset: 0.3em;
+    }
+  }
+}

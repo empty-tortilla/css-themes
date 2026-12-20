@@ -1,0 +1,16 @@
+/* The current page is a solid blue tile with white figures; the others are plain until the
+   pointer is over them. */
+[data-empty-tortilla-component-name='pagination'] [data-part='page-button'][aria-current='page'] {
+  border-color: var(--et-accent);
+  background: var(--et-accent);
+  box-shadow: none;
+  color: var(--et-on-accent);
+  font-weight: var(--et-weight-bold);
+
+  @media (forced-colors: active) {
+    border-color: Highlight;
+    background: Highlight;
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
+}

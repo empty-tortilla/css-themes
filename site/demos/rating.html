@@ -1,0 +1,47 @@
+<section class="demo-section">
+  <h2 class="demo-title">Default</h2>
+  <div class="demo-grid">
+    <empty-tortilla-rating label="How were the tacos?" value="4"></empty-tortilla-rating>
+    <empty-tortilla-rating
+      label="And the salsa bar?"
+      helper-text="Click a star again to clear it."
+    ></empty-tortilla-rating>
+    <empty-tortilla-rating
+      label="Service"
+      required
+      invalid
+      error-text="Rate the service before you send the review."
+    ></empty-tortilla-rating>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Read-only and disabled</h2>
+  <div class="demo-grid">
+    <empty-tortilla-rating
+      label="Al pastor, 312 reviews"
+      value="5"
+      readonly
+    ></empty-tortilla-rating>
+    <empty-tortilla-rating label="Nopales, 48 reviews" value="3" readonly></empty-tortilla-rating>
+    <empty-tortilla-rating label="Reviews are closed" value="2" disabled></empty-tortilla-rating>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Sizes</h2>
+  <div class="demo-grid">
+    <empty-tortilla-rating data-size="sm" label="Small" value="3"></empty-tortilla-rating>
+    <empty-tortilla-rating label="Medium" value="3"></empty-tortilla-rating>
+    <empty-tortilla-rating data-size="lg" label="Large" value="4"></empty-tortilla-rating>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Out of ten</h2>
+  <empty-tortilla-rating
+    label="How hot was the habanero salsa?"
+    max="10"
+    value="7"
+  ></empty-tortilla-rating>
+</section>

@@ -1,0 +1,22 @@
+/* A menu's own button goes flat and grey when disabled, as a button does (button.css). A
+   quiet one (ghost, or a title in a menubar) only greys its word. */
+[data-empty-tortilla-component-name='dropdown-menu']
+  > empty-tortilla-popover
+  > [data-empty-tortilla-component-name='popover']
+  > [data-part='trigger']
+  > [data-part='trigger-button']:disabled {
+  box-shadow: none;
+  color: var(--et-fg-disabled);
+  opacity: 1;
+}
+[data-empty-tortilla-component-name='dropdown-menu']:not(
+    [data-variant='ghost'],
+    [data-empty-tortilla-component-name='menubar-menu'] > *
+  )
+  > empty-tortilla-popover
+  > [data-empty-tortilla-component-name='popover']
+  > [data-part='trigger']
+  > [data-part='trigger-button']:disabled {
+  border-color: light-dark(#a9b3b6, #45505a);
+  background: light-dark(#f2f4f9, #2c313a);
+}

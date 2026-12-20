@@ -1,0 +1,134 @@
+/* Resizable handle: the separator between two panels of a resizable group, dragged or moved
+   with the arrow keys.
+
+     empty-tortilla-resizable-handle[data-orientation][disabled]   the tag: what the pointer
+                                                                   can grab
+       [resizable-handle]     role="separator", focusable; fills the tag;
+                              data-orientation="horizontal | vertical" (the group's: a
+                              horizontal group has upright handles),
+                              data-state="default | dragging | disabled"
+
+   The handle is a hairline with a small grip at its middle:
+   - the tag is wider than the line it shows (`--et-resizable-handle-size`, and never under
+     24px for a finger), so there is something to catch. The panels' shares add up to the
+     whole group, so the handle may take no room of its own: its margins take back exactly
+     its size, and it lies over the edges of the two panels it parts;
+   - the line (::before) is a border, not a fill: forced-colors mode keeps it;
+   - the grip (::after) says the line can be moved. Whatever the page puts in the handle
+     (an icon, say) replaces it;
+   - under the pointer the line and the grip take the accent; while dragged the line
+     thickens and the grip fills. The keyboard's ring is worn by the grip, as a slider's is
+     by its thumb, and the line takes the accent with it;
+   - a disabled handle is the line alone.
+
+   `--et-resizable-handle-size` (the grabbable width), `--et-resizable-handle-color` (the line
+   at rest) and `--et-resizable-handle-active-color` are its own. */
+empty-tortilla-resizable-handle {
+  --_et-hit: var(--et-resizable-handle-size, var(--et-space-3));
+
+  position: relative;
+  z-index: 1;
+  display: block;
+
+  &[data-orientation='horizontal'] {
+    inline-size: var(--_et-hit);
+    margin-inline: calc(var(--_et-hit) / -2);
+    cursor: col-resize;
+  }
+  &[data-orientation='vertical'] {
+    block-size: var(--_et-hit);
+    margin-block: calc(var(--_et-hit) / -2);
+    cursor: row-resize;
+  }
+  &[disabled] {
+    cursor: default;
+  }
+  @media (pointer: coarse) {
+    --_et-hit: max(var(--et-resizable-handle-size, var(--et-space-3)), 1.5rem);
+  }
+}
+
+[data-empty-tortilla-component-name='resizable-handle'] {
+  --_et-color: var(--et-resizable-handle-color, var(--et-line));
+  --_et-line: var(--et-border-width);
+  --_et-grip-edge: var(--et-line-strong);
+  --_et-grip-bg: var(--et-surface);
+
+  position: relative;
+  /* The line goes under what the handle holds, and no lower. */
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--et-fg-muted);
+  -webkit-tap-highlight-color: transparent;
+
+  /* The line: a box with no width but its border, centred on the join of the two panels. */
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    margin: auto;
+    border: 0 var(--et-border-style) var(--_et-color);
+    pointer-events: none;
+    transition: border-color var(--et-duration-fast) var(--et-ease);
+  }
+  &[data-orientation='horizontal']::before {
+    inline-size: 0;
+    border-inline-start-width: var(--_et-line);
+  }
+  &[data-orientation='vertical']::before {
+    block-size: 0;
+    border-block-start-width: var(--_et-line);
+  }
+
+  /* The grip: a pill along the line. */
+  &::after {
+    content: '';
+    flex: none;
+    inline-size: 0.375rem;
+    block-size: 1.5rem;
+    border: var(--et-border-width) var(--et-border-style) var(--_et-grip-edge);
+    border-radius: var(--et-radius-full);
+    background: var(--_et-grip-bg);
+    transition:
+      background-color var(--et-duration-fast) var(--et-ease),
+      border-color var(--et-duration-fast) var(--et-ease);
+  }
+  &[data-orientation='vertical']::after {
+    inline-size: 1.5rem;
+    block-size: 0.375rem;
+  }
+  /* The page's own grip (an icon in the default slot) stands in for the drawn one. */
+  &:has(> *)::after {
+    content: none;
+  }
+
+  &:not([data-state='disabled']):hover,
+  &:focus-visible,
+  &[data-state='dragging'] {
+    --_et-color: var(--et-resizable-handle-active-color, var(--et-accent));
+    --_et-grip-edge: var(--et-resizable-handle-active-color, var(--et-accent));
+
+    color: var(--et-resizable-handle-active-color, var(--et-accent));
+  }
+  &[data-state='dragging'] {
+    --_et-line: var(--et-ring-width);
+    --_et-grip-bg: var(--et-resizable-handle-active-color, var(--et-accent));
+  }
+  &[data-state='disabled']::after {
+    content: none;
+  }
+
+  /* The ring would be drawn around the whole grabbable strip: the grip wears it instead.
+     With the page's own grip in place the strip keeps it. */
+  &:not(:has(> *)):focus-visible {
+    outline: none;
+
+    &::after {
+      outline: var(--et-ring-width) var(--et-ring-style) var(--et-ring);
+      outline-offset: var(--et-ring-offset);
+    }
+  }
+}

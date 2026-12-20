@@ -1,0 +1,60 @@
+<section class="demo-section">
+  <h2 class="demo-title">Variants</h2>
+  <div class="demo-stack demo-medium">
+    <empty-tortilla-alert live="off" heading="The kitchen opens at noon">
+      <span slot="description">Orders placed before then are sent through at twelve sharp.</span>
+    </empty-tortilla-alert>
+    <empty-tortilla-alert live="off" variant="success" heading="Order 2048 is on its way">
+      <span slot="description">The rider left two minutes ago with everything on the ticket.</span>
+    </empty-tortilla-alert>
+    <empty-tortilla-alert live="off" variant="warning" heading="Three limes left">
+      <span slot="description"
+        >Enough for tonight. The next delivery comes on Thursday morning.</span
+      >
+    </empty-tortilla-alert>
+    <empty-tortilla-alert live="off" variant="error" heading="The ticket did not print">
+      <span slot="description">The printer in the kitchen is out of paper.</span>
+    </empty-tortilla-alert>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Dismissible, with actions, with an icon of your own</h2>
+  <div class="demo-stack demo-medium">
+    <empty-tortilla-alert live="off" variant="error" dismissible heading="The ticket did not print">
+      <span slot="description">The printer in the kitchen is out of paper.</span>
+      <empty-tortilla-button
+        slot="actions"
+        data-size="sm"
+        label="Print it again"
+      ></empty-tortilla-button>
+      <empty-tortilla-button
+        slot="actions"
+        data-size="sm"
+        data-variant="ghost"
+        label="Show the ticket"
+      ></empty-tortilla-button>
+    </empty-tortilla-alert>
+    <empty-tortilla-alert
+      live="off"
+      variant="success"
+      dismissible
+      heading="Menu saved"
+    ></empty-tortilla-alert>
+    <empty-tortilla-alert live="off" dismissible>
+      <empty-tortilla-icon slot="icon" icon="lucide:utensils" size="18"></empty-tortilla-icon>
+      <span slot="description"
+        >Table 7 asked for the bill. It prints at the bar, with the tip left open.</span
+      >
+    </empty-tortilla-alert>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">A tone of its own</h2>
+  <div class="demo-stack demo-medium">
+    <empty-tortilla-alert live="off" data-tone="accent" heading="New: orders by table">
+      <span slot="description">Group the list by table from the Columns menu.</span>
+    </empty-tortilla-alert>
+  </div>
+</section>

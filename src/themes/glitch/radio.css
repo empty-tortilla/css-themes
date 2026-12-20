@@ -1,0 +1,10 @@
+/* A radio is a diamond: a square slot stood on its point, and checked, a smaller diamond in
+   it. Turned, its outline is a diamond too. */
+[data-empty-tortilla-component-name='radio'] [data-part='input'] {
+  rotate: 45deg;
+  scale: 0.82;
+
+  &:focus-visible {
+    outline-offset: 2px;
+  }
+}

@@ -1,0 +1,11 @@
+/* A table is not boxed: its rows stand on the page, ruled by hairlines, and the header is
+   ruled off from them by a two-pixel line. (The box's edge is kept, transparent, for forced
+   colours, which draw it.) */
+[data-empty-tortilla-component-name='data-table-primitive'] {
+  > [data-part='wrapper'] {
+    border-color: transparent;
+  }
+  > [data-part='wrapper'] > [data-part='table'] > thead > tr:last-child > :is(th, td) {
+    border-block-end-width: 2px;
+  }
+}

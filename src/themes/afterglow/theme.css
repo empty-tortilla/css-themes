@@ -1,0 +1,435 @@
+/* Synthwave. A night drive into the sunset: a violet-navy sky over a neon grid that
+   runs to the horizon at the foot of the page, hot magenta and cyan tubes for edges, and the
+   sunset itself (yellow, orange, pink, purple) for the one button that matters, for every
+   fill that measures something and for the line along the top of every window.
+
+   Things that can be pressed lean forward: a button is a parallelogram with its label
+   standing upright in it (button.css), and so is a badge. Titles are italic capitals with a
+   faint neon bloom. Edges are a crisp line and a blurred copy of it; so is focus.
+
+   The light scheme is the same city by day: a pale pink sky, teal and hot pink, the grid
+   faint on the ground, and soft shadows where the night had glows. The sunset is kept. */
+:where(:root, [data-et-scope]) {
+  /* ── The neon ───────────────────────────────────────────────────────────────────────────
+     Two tubes and the sunset. A glow is a blurred copy of an edge at night; by day the same
+     property is a soft drop shadow (each `light-dark()` leaves one of the two transparent). */
+  --et-theme-cyan: light-dark(#007480, #00e5ff);
+  --et-theme-pink: light-dark(#d6006f, #ff2e97);
+  --et-theme-on-neon: light-dark(#ffffff, #1a0420);
+  --et-theme-sun-first: #ffd319;
+  --et-theme-sunset: linear-gradient(100deg, #ffd319 0%, #ff901f 28%, #ff2975 62%, #b44dff 100%);
+  --et-theme-sunset-hot: linear-gradient(
+    100deg,
+    #ffe14d 0%,
+    #ffa645 28%,
+    #ff4f8e 62%,
+    #c272ff 100%
+  );
+  --et-theme-sunset-down: linear-gradient(
+    100deg,
+    #f5c400 0%,
+    #f58210 28%,
+    #f52a6f 62%,
+    #b44dff 100%
+  );
+  /* The sunset as a fill (progress, meter, slider, a switch that is on): by day it ends a
+     shade deeper, so the end of a fill stands off a pale track. */
+  --et-theme-sunset-fill: linear-gradient(
+    90deg,
+    #ffd319 0%,
+    #ff901f 28%,
+    #ff2975 62%,
+    light-dark(#a43cf5, #b44dff) 100%
+  );
+  /* What sits on the sunset, in both schemes; and the stripes that drive across a fill. */
+  --et-theme-on-sunset: #1a0420;
+  /* By day the sunset's yellow end is as pale as the sky: where a sunset fill has to show
+     its edge, this plum line draws it (at night the neon needs none). */
+  --et-theme-sun-edge: light-dark(#3d1a55, transparent);
+  --et-theme-stripe: rgb(255 255 255 / 0.24);
+  --et-theme-glow-cyan:
+    0 0 14px -2px light-dark(transparent, rgb(0 229 255 / 0.6)),
+    0 3px 10px -4px light-dark(rgb(0 90 100 / 0.32), transparent);
+  --et-theme-glow-pink:
+    0 0 16px -2px light-dark(transparent, rgb(255 46 151 / 0.65)),
+    0 4px 12px -4px light-dark(rgb(170 0 90 / 0.3), transparent);
+  --et-theme-glow-sun:
+    0 0 20px -3px light-dark(transparent, rgb(255 41 117 / 0.75)),
+    0 0 6px -1px light-dark(transparent, rgb(255 144 31 / 0.55)),
+    0 6px 16px -6px light-dark(rgb(200 20 100 / 0.5), transparent);
+  --et-theme-glow-red:
+    0 0 16px -2px light-dark(transparent, rgb(255 77 77 / 0.65)),
+    0 4px 12px -4px light-dark(rgb(160 10 35 / 0.3), transparent);
+  /* The blurred copy of the focus ring (the ring itself is the outline). */
+  --et-theme-focus-glow: 0 0 18px 4px light-dark(rgb(0 116 128 / 0.3), rgb(0 229 255 / 0.5));
+  /* The bloom on titles: a halo at night, a printed offset by day. */
+  --et-theme-bloom:
+    0 0 12px light-dark(transparent, rgb(255 46 151 / 0.6)),
+    0.06em 0.06em 0 light-dark(rgb(214 0 111 / 0.2), transparent);
+  /* Glass: what cards and windows are made of. */
+  --et-theme-glass: light-dark(rgb(255 255 255 / 0.78), rgb(30 17 66 / 0.78));
+  --et-theme-slant: -12deg;
+
+  /* ── Colour ─────────────────────────────────────────────────────────────────────────── */
+  --et-bg: light-dark(#fff0f6, #120a2a);
+  --et-surface: light-dark(#ffffff, #1c1040);
+  --et-subtle: light-dark(#fff7fb, #170d35);
+  --et-muted: light-dark(#fbe0ee, #2a1a56);
+  --et-emphasis: light-dark(#f5c8df, #3a2470);
+
+  --et-fg: light-dark(#2b0d3e, #f4ecff);
+  --et-fg-muted: light-dark(#553069, #d3c4f0);
+  --et-fg-subtle: light-dark(#6c4782, #ad9bd6);
+  --et-fg-disabled: light-dark(#b597b8, #6f5f99);
+  --et-fg-hover: light-dark(#4a1d63, #ddd0f5);
+
+  --et-line: light-dark(#f2c9de, #3b2a72);
+  --et-line-strong: light-dark(#9a6a90, #8a72cc);
+
+  --et-accent: light-dark(#d6006f, #ff2e97);
+  --et-accent-hover: light-dark(#b0005b, #ff5cae);
+  --et-on-accent: light-dark(#ffffff, #1a0420);
+  --et-accent-fg: light-dark(#b8005f, #ff74b8);
+  --et-accent-soft: light-dark(#ffd9ec, #3e1450);
+  --et-ring: var(--et-theme-cyan);
+
+  --et-danger: light-dark(#c8102e, #ff4d4d);
+  --et-danger-hover: light-dark(#a10a23, #ff7373);
+  --et-on-danger: light-dark(#ffffff, #1a0420);
+  --et-danger-fg: light-dark(#b00d28, #ff8a80);
+  --et-danger-soft: light-dark(#ffdce0, #44142a);
+
+  --et-success: light-dark(#00805a, #2dffa8);
+  --et-success-hover: light-dark(#006646, #6fffc2);
+  --et-on-success: light-dark(#ffffff, #041a14);
+  --et-success-fg: light-dark(#006e4d, #5dffb8);
+  --et-success-soft: light-dark(#d2f5e8, #0f3a34);
+
+  --et-warning: light-dark(#9a6a00, #ffd319);
+  --et-warning-hover: light-dark(#7d5600, #ffe066);
+  --et-on-warning: light-dark(#ffffff, #1a0420);
+  --et-warning-fg: light-dark(#7d5600, #ffe066);
+  --et-warning-soft: light-dark(#fff0c2, #3d3214);
+
+  --et-info: light-dark(#00737d, #00e5ff);
+  --et-info-hover: light-dark(#005a62, #66f0ff);
+  --et-on-info: light-dark(#ffffff, #04121f);
+  --et-info-fg: light-dark(#00646d, #5ef0ff);
+  --et-info-soft: light-dark(#d3f3f5, #0c2f48);
+
+  --et-highlight: light-dark(#ffe27a, #6d1f63);
+
+  --et-cat-1: light-dark(#d6006f, #ff2e97);
+  --et-cat-2: light-dark(#007480, #00e5ff);
+  --et-cat-3: light-dark(#9a6a00, #ffd319);
+  --et-cat-4: light-dark(#c24e00, #ff901f);
+  --et-cat-5: light-dark(#7a2fd0, #b98cff);
+  --et-cat-6: light-dark(#00805a, #2dffa8);
+  --et-cat-7: light-dark(#c8102e, #ff6b6b);
+  --et-cat-8: light-dark(#2f55d4, #7fa2ff);
+
+  --et-overlay: light-dark(rgb(90 20 80 / 0.35), rgb(6 2 20 / 0.72));
+  --et-overlay-backdrop: blur(3px);
+
+  /* ── Elevation: at night a glow, by day a soft pink shadow. ─────────────────────────── */
+  --et-shadow-color: light-dark(rgb(150 20 100 / 0.16), rgb(0 0 0 / 0.5));
+  --et-shadow-sm: 0 2px 6px -1px light-dark(rgb(150 20 100 / 0.16), rgb(0 0 0 / 0.4));
+  --et-shadow:
+    0 0 22px -8px light-dark(transparent, rgb(255 46 151 / 0.55)),
+    0 10px 28px -8px light-dark(rgb(150 20 100 / 0.24), rgb(0 0 0 / 0.6));
+  --et-shadow-up: 0 -10px 30px -10px light-dark(rgb(150 20 100 / 0.24), rgb(255 46 151 / 0.35));
+  --et-shadow-lg:
+    0 0 40px -10px light-dark(transparent, rgb(255 46 151 / 0.55)),
+    0 24px 60px -16px light-dark(rgb(150 20 100 / 0.32), rgb(0 0 0 / 0.7));
+
+  /* ── Shape: nearly square; things lean instead of rounding. ─────────────────────────── */
+  --et-radius-sm: 2px;
+  --et-radius: 3px;
+  --et-radius-lg: 4px;
+  --et-radius-xl: 6px;
+
+  /* ── Type ───────────────────────────────────────────────────────────────────────────── */
+  --et-font: 'Exo 2', system-ui, sans-serif;
+  --et-font-mono: ui-monospace, monospace;
+  --et-weight-bold: 700;
+  --et-heading-weight: 800;
+  --et-heading-tracking: 0.04em;
+  --et-heading-transform: uppercase;
+
+  /* ── Motion: fast, and stopping hard. ───────────────────────────────────────────────── */
+  --et-duration-fast: 90ms;
+  --et-duration: 150ms;
+  --et-duration-slow: 240ms;
+  --et-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --et-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --et-ease-spring: cubic-bezier(0.3, 1.6, 0.5, 1);
+
+  /* ── Focus: a cyan tube. The crisp line is this outline; the blur beside it is drawn by
+     the controls that can carry one (button.css, checkbox.css, the fields). ──────────── */
+  --et-ring-offset: 3px;
+
+  --et-disabled-opacity: 0.42;
+
+  /* ── Controls ───────────────────────────────────────────────────────────────────────── */
+  --et-control-height: 2.375rem;
+  --et-control-padding-sm: 0.75rem;
+  --et-control-padding: 1.125rem;
+  --et-control-padding-lg: 1.5rem;
+  --et-control-font-weight: 600;
+
+  /* The plain button is a cyan tube that lights up full when pointed at. The primary one
+     is the sunset, with dark type. */
+  --et-button-bg: transparent;
+  --et-button-fg: var(--et-theme-cyan);
+  --et-button-border-color: var(--et-theme-cyan);
+  --et-button-shadow: var(--et-theme-glow-cyan);
+  --et-button-font-weight: 700;
+  --et-button-transform: uppercase;
+  --et-button-tracking: 0.08em;
+  --et-button-hover-bg: var(--et-theme-cyan);
+  --et-button-hover-fg: var(--et-theme-on-neon);
+  /* Pressed, or held open (a menu's trigger): the tube dims to a tint, its own label on it. */
+  --et-button-active-bg: light-dark(#d6f4f6, #0a3440);
+  --et-button-primary-bg: var(--et-theme-sunset);
+  --et-button-primary-fg: var(--et-theme-on-sunset);
+  --et-button-primary-shadow: var(--et-theme-glow-sun);
+  --et-button-primary-hover-bg: var(--et-theme-sunset-hot);
+  --et-button-primary-hover-shadow:
+    0 0 28px -2px light-dark(transparent, rgb(255 41 117 / 0.85)),
+    0 0 8px light-dark(transparent, rgb(255 211 25 / 0.5)),
+    0 8px 20px -6px light-dark(rgb(200 20 100 / 0.55), transparent);
+  --et-button-primary-active-bg: var(--et-theme-sunset-down);
+  --et-button-soft-hover-bg: light-dark(#ffc4e1, #561a6c);
+
+  --et-icon-button-fg: var(--et-fg-muted);
+  --et-icon-button-hover-bg: var(--et-accent-soft);
+  --et-icon-button-hover-fg: var(--et-accent-fg);
+
+  --et-toggle-on-bg: var(--et-theme-cyan);
+  --et-toggle-on-fg: var(--et-theme-on-neon);
+  --et-toggle-on-border-color: var(--et-theme-cyan);
+  --et-toggle-on-shadow: var(--et-theme-glow-cyan);
+  --et-toggle-on-hover-bg: light-dark(#005a62, #66f0ff);
+
+  /* A field is a dark well with a violet edge; typed in, the edge is a cyan tube. */
+  --et-field-bg: light-dark(#ffffff, #0c0620);
+  --et-field-border-color: light-dark(#c99ab7, #5b43a3);
+  --et-field-hover-border-color: var(--et-line-strong);
+  --et-field-focus-border-color: var(--et-theme-cyan);
+  --et-field-focus-shadow: var(--et-theme-glow-cyan);
+  --et-field-focus-outline-offset: 2px;
+  --et-field-placeholder: light-dark(#7c5a8f, #9b88c8);
+
+  --et-label-fg: var(--et-fg-muted);
+  --et-label-font-size: var(--et-text-xs);
+  --et-label-font-weight: 700;
+  --et-label-transform: uppercase;
+  --et-label-tracking: 0.1em;
+
+  --et-check-radius: 2px;
+  --et-check-bg: var(--et-field-bg);
+  --et-check-border-width: 1.5px;
+  --et-check-border-color: light-dark(#9a6a90, #8a72cc);
+  --et-check-hover-border-color: var(--et-theme-pink);
+  --et-check-mark-scale: 0.66;
+
+  /* The switch: a dark slot, and on, the sunset with a dark puck. */
+  --et-switch-width: 2.75rem;
+  --et-switch-height: 1.5rem;
+  --et-switch-radius: 2px;
+  --et-switch-bg: var(--et-field-bg);
+  --et-switch-border: 1.5px solid var(--et-line-strong);
+  --et-switch-checked-bg: var(--et-theme-sunset-fill);
+  --et-switch-checked-border-color: var(--et-theme-sun-edge);
+  --et-switch-thumb-bg: var(--et-line-strong);
+  --et-switch-thumb-checked-bg: var(--et-theme-on-sunset);
+  --et-switch-thumb-radius: 1px;
+  --et-switch-thumb-shadow: none;
+
+  /* Tracks are slots in the road. The fill is pink (a knob draws it into a conic gradient,
+     so it must be a colour); progress, meter and slider make it the sunset in their files. */
+  --et-track-size: 0.625rem;
+  --et-track-bg: light-dark(#f7d4e6, #0c0620);
+  --et-track-border: 1px solid light-dark(#e2a9c8, #3b2a72);
+  --et-track-radius: 1px;
+  --et-thumb-size: 1.125rem;
+  --et-thumb-bg: light-dark(#ffffff, #120a2a);
+  --et-thumb-border: 2px solid var(--et-theme-cyan);
+  --et-thumb-radius: 2px;
+  --et-thumb-shadow: var(--et-theme-glow-cyan);
+
+  /* A card is dark glass with a pink tube down its starting edge (card.css). */
+  --et-card-bg: var(--et-theme-glass);
+  --et-card-border: 1px solid var(--et-line);
+  --et-card-shadow: var(--et-shadow-sm);
+  --et-card-padding: var(--et-space-5);
+
+  --et-popup-bg: light-dark(#ffffff, #1a0f3c);
+  --et-popup-border: 1px solid light-dark(#efb3d2, #5b2f8f);
+  --et-popup-shadow: var(--et-shadow);
+
+  --et-item-height: 2.125rem;
+  --et-item-radius: 2px;
+  --et-item-hover-bg: var(--et-accent-soft);
+  --et-item-active-bg: var(--et-accent-soft);
+  --et-item-selected-fg: var(--et-accent-fg);
+  --et-item-selected-font-weight: 700;
+  --et-group-label-fg: var(--et-theme-cyan);
+  --et-group-label-transform: uppercase;
+  --et-group-label-tracking: 0.12em;
+
+  /* A window is the night, edged in pink, with the sunset along its top (dialog.css). */
+  --et-modal-bg: light-dark(#ffffff, #1a0f3c);
+  --et-modal-border: 1px solid light-dark(#efb3d2, #6a3aa0);
+  --et-modal-shadow: var(--et-shadow-lg);
+
+  --et-tooltip-bg: light-dark(#2b0d3e, #0c0620);
+  --et-tooltip-fg: light-dark(#ffffff, #b9f6ff);
+  --et-tooltip-border: 1px solid var(--et-theme-cyan);
+  --et-tooltip-radius: 2px;
+  --et-tooltip-shadow: var(--et-theme-glow-cyan);
+  --et-tooltip-font-weight: 600;
+
+  /* Badges lean as buttons do (badge.css): a tube of the tone around a tint of it. */
+  --et-badge-bg: var(--et-muted);
+  --et-badge-border: 1px solid var(--et-line-strong);
+  --et-badge-radius: 2px;
+  --et-badge-padding: 0.0625rem 0.5rem;
+  --et-badge-font-weight: 700;
+  --et-badge-transform: uppercase;
+  --et-badge-tracking: 0.08em;
+  --et-chip-border: 1px solid var(--et-line);
+  --et-chip-radius: 2px;
+
+  /* Tabs: italic capitals over a dark line, and a pink tube that lights under the selected
+     one (tabs.css gives it its glow). */
+  --et-tabs-gap: 0.375rem;
+  --et-tabs-list-border-width: 0;
+  --et-tab-padding: 1rem;
+  --et-tab-fg: var(--et-fg-subtle);
+  --et-tab-font-weight: 700;
+  --et-tab-transform: uppercase;
+  --et-tab-tracking: 0.1em;
+  --et-tab-indicator-bg: var(--et-theme-pink);
+
+  --et-table-bg: var(--et-theme-glass);
+  --et-table-header-bg: light-dark(#fff3f9, #160c33);
+  --et-table-header-fg: var(--et-theme-cyan);
+  --et-table-header-transform: uppercase;
+  --et-table-header-tracking: 0.12em;
+  --et-table-header-font-weight: 700;
+  --et-table-row-hover-bg: light-dark(#fff3f9, #23154a);
+
+  --et-day-radius: 2px;
+  --et-day-hover-bg: var(--et-accent-soft);
+  --et-day-today-fg: var(--et-theme-cyan);
+  --et-day-today-border-color: var(--et-theme-cyan);
+  --et-day-range-bg: light-dark(#ffe3f1, #34124a);
+
+  --et-link-fg: var(--et-theme-cyan);
+  --et-link-hover-fg: var(--et-accent-fg);
+  --et-link-underline-offset: 0.22em;
+
+  --et-avatar-radius: 3px;
+  --et-avatar-bg: var(--et-theme-sunset);
+  --et-avatar-fg: var(--et-theme-on-sunset);
+
+  --et-kbd-bg: light-dark(#ffffff, #0c0620);
+  --et-kbd-fg: var(--et-theme-cyan);
+  --et-kbd-border: 1px solid light-dark(#8fd3d8, #1f6f80);
+  --et-kbd-shadow: 0 2px 0 light-dark(#8fd3d8, #1f6f80);
+
+  --et-code-bg: light-dark(#fff7fb, #0c0620);
+  --et-code-border: 1px solid var(--et-line);
+
+  --et-skeleton-shine: light-dark(rgb(255 255 255 / 0.8), rgb(255 46 151 / 0.18));
+  --et-skeleton-radius: 2px;
+
+  --et-spinner-color: var(--et-theme-pink);
+  --et-spinner-thickness: 3px;
+
+  --et-alert-stripe: 3px;
+  --et-alert-tint: 0.35;
+  --et-alert-shadow: var(--et-shadow-sm);
+
+  /* Stars are the sun by night and hot pink by day. */
+  --et-rating-color: light-dark(#d6006f, #ffd319);
+  --et-rating-empty-color: light-dark(#e8b5cf, #45338a);
+
+  /* The sunset, down the thumb. */
+  /* The sunset, down the thumb. */
+  --et-scrollbar-radius: 1px;
+  --et-scrollbar-thumb: light-dark(#e2a9c8, #5b43a3);
+  --et-scrollbar-thumb-image: linear-gradient(
+    180deg,
+    #ffd319 0%,
+    #ff901f 28%,
+    #ff2975 62%,
+    #b44dff 100%
+  );
+  --et-scrollbar-thumb-image-x: var(--et-theme-sunset-fill);
+}
+
+/* ── The road ─────────────────────────────────────────────────────────────────────────────
+   At the foot of the window: a horizon that glows, and a grid running out to it. The lines
+   across get closer together the further away they are; the lines along it are one conic
+   gradient whose rays meet on the horizon. A fade from the sky on top makes the far end
+   dissolve. All of it stays put while the page scrolls over it. `--et-bg` is the sky. */
+:where([data-et-page]) {
+  --_et-grid: light-dark(rgb(0 116 128 / 0.2), rgb(255 46 151 / 0.34));
+  --_et-sky: var(--et-bg);
+  --_et-far: light-dark(#ffe0ec, #1d0c3a);
+  --_et-haze: light-dark(rgb(255 160 120 / 0.35), rgb(255 46 151 / 0.3));
+
+  background:
+    linear-gradient(to bottom, var(--_et-far) 0, transparent 45%) 0 100% / 100% 32vh no-repeat fixed,
+    linear-gradient(
+        to bottom,
+        transparent 4.3%,
+        var(--_et-grid) 4.3% 4.8%,
+        transparent 4.8% 6.6%,
+        var(--_et-grid) 6.6% 7.1%,
+        transparent 7.1% 9.3%,
+        var(--_et-grid) 9.3% 9.9%,
+        transparent 9.9% 13.1%,
+        var(--_et-grid) 13.1% 13.8%,
+        transparent 13.8% 18.4%,
+        var(--_et-grid) 18.4% 19.2%,
+        transparent 19.2% 25.8%,
+        var(--_et-grid) 25.8% 26.8%,
+        transparent 26.8% 36.2%,
+        var(--_et-grid) 36.2% 37.4%,
+        transparent 37.4% 50.6%,
+        var(--_et-grid) 50.6% 52%,
+        transparent 52% 70.8%,
+        var(--_et-grid) 70.8% 72.4%,
+        transparent 72.4% 98.4%,
+        var(--_et-grid) 98.4%
+      )
+      0 100% / 100% 32vh no-repeat fixed,
+    repeating-conic-gradient(from 90deg at 50% 0, transparent 0 5.8deg, var(--_et-grid) 5.8deg 6deg)
+      0 100% / 100% 32vh no-repeat fixed,
+    radial-gradient(ellipse 60% 22vh at 50% 68vh, var(--_et-haze), transparent 70%) fixed,
+    linear-gradient(to bottom, var(--_et-sky) 0 50vh, var(--_et-far) 68vh, var(--_et-sky) 68vh)
+      fixed;
+  background-color: var(--_et-sky);
+}
+
+/* Progress fills carry stripes that keep driving by (progress.css): one tile per turn. */
+@keyframes et-progress-afterglow-drive {
+  to {
+    background-position:
+      1rem 0,
+      0 0;
+  }
+}
+
+:where(
+  [data-et-page],
+  [data-et-page] *,
+  [data-empty-tortilla-component-name],
+  [data-empty-tortilla-component-name] *
+)::selection {
+  background: var(--et-theme-pink);
+  color: var(--et-theme-on-neon);
+}

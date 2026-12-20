@@ -1,0 +1,56 @@
+<section class="demo-section">
+  <h2 class="demo-title">In the middle, at the start and at the end</h2>
+  <div class="demo-stack">
+    <empty-tortilla-pagination
+      aria-label="Orders, page"
+      default-page="5"
+      total-pages="20"
+    ></empty-tortilla-pagination>
+    <empty-tortilla-pagination
+      aria-label="Tables, page"
+      default-page="1"
+      total-pages="5"
+    ></empty-tortilla-pagination>
+    <empty-tortilla-pagination
+      aria-label="Receipts, page"
+      default-page="48"
+      total-pages="48"
+    ></empty-tortilla-pagination>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Previous and next in words</h2>
+  <empty-tortilla-pagination
+    aria-label="Menu, page"
+    default-page="2"
+    total-pages="9"
+    sibling-count="0"
+  >
+    <span slot="previous">Previous</span>
+    <span slot="next">Next</span>
+  </empty-tortilla-pagination>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Sizes</h2>
+  <div class="demo-stack">
+    <empty-tortilla-pagination
+      data-size="sm"
+      aria-label="Small, page"
+      default-page="3"
+      total-pages="12"
+    ></empty-tortilla-pagination>
+    <empty-tortilla-pagination
+      aria-label="Medium, page"
+      default-page="3"
+      total-pages="12"
+    ></empty-tortilla-pagination>
+    <empty-tortilla-pagination
+      data-size="lg"
+      aria-label="Large, page"
+      default-page="3"
+      total-pages="12"
+    ></empty-tortilla-pagination>
+  </div>
+</section>

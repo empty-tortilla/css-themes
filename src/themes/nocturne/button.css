@@ -1,0 +1,5 @@
+/* A focused button glows: a soft violet halo round the real ring. The primary one already
+   glows under the pointer (its hover shadow), in its pink. */
+[data-empty-tortilla-component-name='button']:focus-visible {
+  box-shadow: var(--et-theme-glow);
+}

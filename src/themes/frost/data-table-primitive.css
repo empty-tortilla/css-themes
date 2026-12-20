@@ -1,0 +1,13 @@
+/* The header and the footer of a table are glass too, and they stay put while the rows
+   scroll: they blur the rows that pass under them, so that the two are never read through
+   each other. */
+[data-empty-tortilla-component-name='data-table-primitive']
+  > [data-part='wrapper']
+  > [data-part='table'] {
+  > thead > tr > th,
+  > thead > tr > td,
+  > tfoot > tr > th,
+  > tfoot > tr > td {
+    backdrop-filter: var(--et-theme-blur);
+  }
+}

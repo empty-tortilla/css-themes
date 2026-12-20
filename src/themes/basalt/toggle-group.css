@@ -1,0 +1,16 @@
+/* A toggle group is a matrix of buttons: each raised on its own, edge against edge, the
+   pressed ones pushed in and lit. The group itself draws nothing (its toggles would cover an
+   edge drawn inside it). */
+[data-empty-tortilla-component-name='toggle-group'] {
+  box-shadow: none;
+
+  > empty-tortilla-toggle-group-item [data-empty-tortilla-component-name='toggle'] {
+    &,
+    &:hover:not(:disabled, [aria-disabled='true']) {
+      box-shadow: var(--et-theme-raised);
+    }
+    &:active:not(:disabled, [aria-disabled='true']) {
+      box-shadow: var(--et-theme-pressed);
+    }
+  }
+}

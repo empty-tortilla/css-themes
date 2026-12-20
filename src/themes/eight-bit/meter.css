@@ -1,0 +1,14 @@
+/* A meter is a life bar: a framed slot, the screen's colour inside, and a solid bar of the
+   band's colour a pixel or two clear of the frame. (Progress is the same slot filled with
+   blocks.) */
+[data-empty-tortilla-component-name='meter'] > [data-part='meter'] > [data-part='track'] {
+  box-sizing: content-box;
+  margin-inline: 4px;
+  padding: clamp(2px, calc(var(--_et-size) / 4), 4px);
+  box-shadow: var(--et-theme-frame);
+  background: var(--et-surface);
+
+  @media (forced-colors: active) {
+    border: 2px solid CanvasText;
+  }
+}

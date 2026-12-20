@@ -1,0 +1,40 @@
+/* A field is a prompt: a > before the place to type (the box's ::before, skipped by a screen
+   reader), dim until the field has the cursor, then lit, and the cursor is a block where the
+   browser can draw one. A number field keeps its steppers at the ends of the box and no
+   prompt. */
+[data-empty-tortilla-component-name='text-field'] {
+  [data-part='input'] {
+    caret-color: var(--et-fg);
+    caret-shape: block;
+  }
+  [data-part='input-wrapper']::before {
+    content: '>' / '';
+    flex: none;
+    padding-inline-start: var(--et-field-padding);
+    color: var(--et-fg-subtle);
+    font-size: var(--et-control-font-size);
+    font-weight: var(--et-weight-bold);
+    line-height: var(--et-leading-tight);
+    pointer-events: none;
+  }
+  [data-part='input-wrapper']:focus-within::before {
+    color: var(--et-fg);
+    text-shadow: 0 0 0.4em var(--et-theme-glow);
+  }
+  [data-part='input-wrapper']:has(> textarea)::before {
+    align-self: flex-start;
+    padding-block-start: var(--et-space-2);
+    line-height: var(--et-leading);
+  }
+  [data-part='input-wrapper'] > [data-part='prefix'],
+  [data-part='input-wrapper'] > [data-part='input'] {
+    padding-inline-start: 1ch;
+  }
+}
+
+[data-empty-tortilla-component-name='number-field']
+  [data-empty-tortilla-component-name='text-field'] {
+  [data-part='input-wrapper']::before {
+    content: none;
+  }
+}

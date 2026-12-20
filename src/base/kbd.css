@@ -1,0 +1,33 @@
+/* Kbd: a key, or a shortcut, as it is printed on a keyboard. One <kbd>, holding the `label`
+   or whatever is slotted. With `aria-label` it wraps the glyphs in `[data-part='keys']` and
+   adds a spoken form that the component hides itself (inline): neither needs a rule.
+
+   The tag is a flex box, and so is the key: the tag sits on the baseline of the line it is
+   in, so the letter on the key reads on the same line as the words around it. */
+empty-tortilla-kbd {
+  display: inline-flex;
+}
+
+[data-empty-tortilla-component-name='kbd'] {
+  --_et-size: var(--et-kbd-size, 1.375rem);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  /* A single letter is a square key. */
+  min-inline-size: var(--_et-size);
+  min-block-size: var(--_et-size);
+  padding: 0 var(--et-kbd-padding, 0.3125rem);
+  border: var(--et-kbd-border);
+  border-radius: var(--et-kbd-radius);
+  background: var(--et-kbd-bg);
+  box-shadow: var(--et-kbd-shadow);
+  color: var(--et-kbd-fg);
+  font-family: var(--et-kbd-font, var(--et-font-mono));
+  font-size: var(--et-kbd-font-size, var(--et-text-xs));
+  font-weight: var(--et-weight-medium);
+  line-height: var(--et-leading-tight);
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+}

@@ -1,0 +1,34 @@
+/* Drawn as a progress bar is: the fill and the rest of the track are two pieces with a 4px
+   gap between them, and a dot of the fill's colour at the end of the track. */
+[data-empty-tortilla-component-name='meter'] > [data-part='meter'] > [data-part='track'] {
+  position: relative;
+  container-type: inline-size;
+  background: transparent;
+
+  &::before {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    inset-block-start: calc(50% - min(4px, var(--_et-size)) / 2);
+    inset-inline-end: 0;
+    inline-size: min(4px, var(--_et-size));
+    block-size: min(4px, var(--_et-size));
+    border-radius: var(--et-radius-full);
+    background: var(--_et-fill);
+    pointer-events: none;
+  }
+  > [data-part='fill'] {
+    position: relative;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: calc(100% + 4px);
+      inline-size: max(0px, calc(100cqi - 100% - 4px));
+      border-radius: var(--et-track-radius);
+      background: var(--et-track-bg);
+      pointer-events: none;
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "Glitch",
+  "summary": "Hazard yellow on black, corners cut at forty-five degrees, machine labels in the corners of frames, and a label that splits red and cyan when pointed at.",
+  "inspiredBy": "Cyberpunk interfaces and head-up displays",
+  "group": "Movements",
+  "tags": ["cyberpunk", "cut corners", "neon", "angular"],
+  "fonts": [
+    "https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap"
+  ],
+  "fontNote": "Chakra Petch, Rajdhani and Share Tech Mono, all under the SIL Open Font License.",
+  "order": 411
+}

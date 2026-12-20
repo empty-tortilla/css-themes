@@ -1,0 +1,32 @@
+/* No hue tells a meter's bands apart, nor its tones: a band or a tone that warns is drawn in
+   dashes (as a warning badge's edge is), a critical one hatched; any other is solid ink. */
+:is(
+    empty-tortilla-meter:not([data-tone])
+      > [data-empty-tortilla-component-name='meter']:is(
+        [data-level='suboptimum'],
+        [data-level='warning']
+      ),
+    empty-tortilla-meter[data-tone='warning'] > [data-empty-tortilla-component-name='meter']
+  )
+  > [data-part='meter']
+  > [data-part='track']
+  > [data-part='fill'] {
+  background: repeating-linear-gradient(
+    to right,
+    var(--_et-fill) 0 0.5rem,
+    transparent 0.5rem 0.75rem
+  );
+}
+:is(
+    empty-tortilla-meter:not([data-tone])
+      > [data-empty-tortilla-component-name='meter']:is(
+        [data-level='critical'],
+        [data-level='danger']
+      ),
+    empty-tortilla-meter[data-tone='danger'] > [data-empty-tortilla-component-name='meter']
+  )
+  > [data-part='meter']
+  > [data-part='track']
+  > [data-part='fill'] {
+  background: repeating-linear-gradient(-45deg, var(--_et-fill) 0 2px, transparent 2px 5px);
+}

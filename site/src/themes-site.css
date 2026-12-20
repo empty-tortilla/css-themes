@@ -1,0 +1,798 @@
+/* What this site adds to the layout it shares with empty-tortilla.com (site.css): the theme
+   picker in the header, the gallery, the theme bar over a framed page, and the guides.
+   Nothing in here reaches a theme: themed content is always inside a frame. */
+
+/* ── header ─────────────────────────────────────────────────────────────── */
+/* The wordmark is two links side by side: the library's name, which goes to the library's
+   site, and "css themes", which goes to this site's first page. A word space apart, as when
+   they were one. */
+.top > .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+/* Each link's tag is a box of its own here, not a word on a line of text: a line keeps room
+   under its words for their tails, which left the mark and the name sitting a few pixels
+   above the middle of the header, where the links and the pickers are. */
+.brand > empty-tortilla-link {
+  display: flex;
+  align-items: center;
+}
+.brand .wordmark {
+  margin-right: 0;
+}
+/* "css themes": the same letters, quieter, until it is pointed at. */
+.wordmark.wordmark-sub {
+  color: var(--ink-soft);
+  font-weight: 400;
+}
+.wordmark.wordmark-sub:hover {
+  color: var(--pepper-deep);
+}
+@media (max-width: 420px) {
+  .brand > .brand-sub {
+    display: none;
+  }
+}
+/* The theme picker is the version picker's twin (.version in site.css), a little wider, its
+   list in groups. The two are one item of the header (.pickers): when the links wrap, they go
+   to the end of the row together, or to a row of their own. */
+.pickers {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.top[data-stacked] .pickers {
+  margin-inline-start: auto;
+}
+.top[data-stacked] .pickers .version-host {
+  margin-inline-start: 0;
+}
+.theme-pick [data-part='trigger-button'] {
+  min-width: 9.5rem;
+  justify-content: space-between;
+}
+/* On a phone the header is three short rows: the wordmark and the colour scheme, the four
+   pages, the two pickers. The link back to empty-tortilla.com is in the footer, which is
+   always in view, and gives its place up here. */
+@media (max-width: 480px) {
+  .top nav empty-tortilla-link[external] {
+    display: none;
+  }
+  .top[data-stacked] .pickers {
+    flex: 1 1 100%;
+  }
+  .top[data-stacked] .theme-pick-host {
+    flex: 1 1 auto;
+  }
+  .top[data-stacked] .theme-pick [data-part='trigger-button'] {
+    inline-size: 100%;
+  }
+}
+.theme-pick [role='listbox'] {
+  max-height: min(26rem, 70vh);
+}
+.version [data-part='group'] {
+  display: block;
+}
+.version [data-part='group'] + [data-part='group'] {
+  margin-top: 4px;
+  padding-top: 4px;
+  border-top: 1px solid var(--line-soft);
+}
+.version [data-part='group-label'] {
+  display: block;
+  padding: 6px 8px 2px;
+  color: var(--ink-soft);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.version [data-part='group-options'] {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ── hero ───────────────────────────────────────────────────────────────── */
+/* The landing page's hero: the words on one side, and on the other the theme chosen in the
+   header, live. As on empty-tortilla.com it is the first view alone: `.hero` (site.css) makes
+   it as tall as the window between the sticky header and footer, and its content is centred
+   in that space. */
+.hero.hero-wide {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  gap: clamp(32px, 5vw, 56px) 48px;
+  padding: clamp(40px, 6vw, 72px) 0;
+  container-type: inline-size;
+}
+.hero-copy,
+.hero-theme {
+  min-width: 0;
+}
+/* Side by side where there is room for both. The hero is a container so that the headline
+   can be sized by the page's width and not the window's: as big as half the page lets its
+   longer line be. */
+@media (min-width: 1056px) {
+  .hero.hero-wide {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    /* Both from the top: a theme's description may be one line or four, and the picture and
+       the two buttons under it must not move as the themes are stepped through. */
+    align-items: start;
+    /* What empty-tortilla.com's hero keeps clear, and no more: on a small laptop's screen
+       the hero is then no taller than the window. */
+    padding-block: 32px;
+  }
+  /* The picture's top is level with the top of the headline's letters, not of its line. */
+  .hero-theme {
+    margin-top: 0.75rem;
+  }
+  /* Room for the longest description, so the page under the hero does not move either. */
+  .hero-theme-about {
+    min-height: calc(4 * 1.45em);
+  }
+  .hero-wide h1 {
+    font-size: clamp(64px, 8.6cqw, 104px);
+  }
+}
+
+/* The picture: the demo app drawn at `--drawn` pixels wide and scaled to the room there is
+   (main.ts measures it). The theme's own page colour is under it until the frame has drawn. */
+.hero-preview {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: light-dark(var(--spec-light, var(--paper)), var(--spec-dark, var(--paper)));
+  box-shadow:
+    0 1px 2px light-dark(rgb(30 36 31 / 0.06), rgb(0 0 0 / 0.4)),
+    0 18px 40px -18px light-dark(rgb(30 36 31 / 0.28), rgb(0 0 0 / 0.7));
+  transition: border-color 0.15s ease;
+}
+.hero-preview:hover {
+  border-color: var(--edge);
+}
+.hero-preview:focus-visible {
+  outline: 2px solid var(--pepper);
+  outline-offset: 3px;
+}
+.hero-preview iframe {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: calc(var(--drawn, 1120) * 1px);
+  height: calc(var(--drawn, 1120) * 0.75px);
+  border: 0;
+  transform: scale(var(--scale, 0.5));
+  transform-origin: 0 0;
+  /* The picture is the link; nothing inside it takes the pointer or a Tab stop. */
+  pointer-events: none;
+  color-scheme: light;
+}
+/* Under the picture: which theme it is, with the next and the one before a press away. */
+.hero-theme-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  margin-top: 16px;
+}
+.hero-theme-count {
+  color: var(--ink-soft);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+.hero-theme-about {
+  flex: 1 1 100%;
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 15px;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+/* This package's name is longer than the library's: on a phone the install line takes the
+   row to itself and scrolls inside its box, and the page never scrolls sideways for it. */
+.install {
+  max-width: 100%;
+  min-width: 0;
+}
+.install [data-empty-tortilla-component-name='code-block'] {
+  min-width: 0;
+}
+.install [data-part='pre'] {
+  min-width: 0;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+@media (max-width: 440px) {
+  .install [data-part='pre'] {
+    padding-inline-start: 12px;
+    font-size: 12px;
+  }
+  /* The button keeps its icon and its name for a screen reader; the word comes back to say
+     "Copied". That is the room the last letters of the command needed. */
+  .install [data-part='copy-label'] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+.cta.cta-quiet {
+  border: 1px solid var(--edge);
+  background: var(--paper);
+  color: var(--ink);
+}
+.cta.cta-quiet:hover {
+  background: var(--line-soft);
+  color: var(--ink);
+}
+.hero-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ink-soft);
+  font-size: 15px;
+}
+.hero-facts strong {
+  color: var(--ink);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── the gallery ────────────────────────────────────────────────────────── */
+/* A band edge to edge, like the demo band of empty-tortilla.com. */
+.gallery {
+  margin: 0 calc(-1 * var(--gutter));
+  padding: 32px max(var(--gutter), (100% + 2 * var(--gutter) - var(--page)) / 2) 48px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+}
+.gallery-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-bottom: 24px;
+}
+.gallery-bar h2 {
+  margin: 0 auto 0 0;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.gallery-count {
+  color: var(--ink-soft);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+/* The group filter: an empty-tortilla-toggle-group (single), drawn as chips. */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.chips [data-empty-tortilla-component-name='toggle'] {
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--flour);
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 14px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.chips [data-empty-tortilla-component-name='toggle']:hover {
+  color: var(--ink);
+}
+.chips [data-empty-tortilla-component-name='toggle'][data-state='on'] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--flour);
+}
+@media (forced-colors: active) {
+  .chips [data-empty-tortilla-component-name='toggle'][data-state='on'] {
+    background: Highlight;
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
+}
+.gallery-search {
+  display: block;
+  flex: 0 1 220px;
+}
+.gallery-search [data-part='input-wrapper'] {
+  display: flex;
+}
+.gallery-search [data-part='input'] {
+  width: 100%;
+  min-width: 0;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+  background: var(--flour);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+}
+.gallery-search [data-part='input']:focus-visible {
+  outline: 2px solid var(--pepper);
+  outline-offset: 2px;
+}
+
+.theme-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.theme-grid > li[hidden] {
+  display: none;
+}
+.theme-card {
+  display: block;
+  height: 100%;
+}
+.theme-card [data-empty-tortilla-component-name='card'] {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--flour);
+}
+.theme-card[data-current] [data-empty-tortilla-component-name='card'] {
+  border-color: var(--pepper);
+  box-shadow: 0 0 0 1px var(--pepper);
+}
+.theme-card [data-part='header'] {
+  order: 0;
+}
+.theme-card [data-part='body'] {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px 12px;
+}
+.theme-card [data-part='footer'] {
+  padding: 10px 16px 14px;
+  border-top: 1px solid var(--line-soft);
+  font-size: 15px;
+}
+.theme-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+}
+/* The specimen: a frame drawn at a fixed size and scaled to the card, so every theme is seen
+   at the same zoom. The two colours under it are the theme's own page colours, there before
+   the frame has loaded and where the frame is never loaded (print, no script). */
+.specimen {
+  position: relative;
+  display: block;
+  aspect-ratio: 480 / 320;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line-soft);
+  background: light-dark(var(--spec-light, var(--flour)), var(--spec-dark, var(--flour)));
+  container-type: inline-size;
+}
+.specimen iframe {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 480px;
+  height: 320px;
+  border: 0;
+  transform: scale(calc(100cqw / 480px));
+  transform-origin: 0 0;
+  /* The card is the control; nothing inside the specimen takes the pointer or a Tab stop. */
+  pointer-events: none;
+  color-scheme: light;
+}
+/* `calc(100cqw / 480px)` is a length over a length: typed arithmetic only newer browsers do.
+   Where it is not understood the specimen is cropped, not scaled. */
+@supports not (transform: scale(calc(100cqw / 480px))) {
+  .specimen iframe {
+    transform: none;
+  }
+}
+.theme-card h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.theme-card h3 small {
+  color: var(--ink-soft);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.theme-card .theme-summary {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.theme-card .theme-credit {
+  margin: auto 0 0;
+  color: var(--ink-soft);
+  font-size: 13px;
+}
+/* A theme's colours, light row over dark row. Decoration: the names are in the title text. */
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 3px;
+  margin: 2px 0;
+}
+.swatches span {
+  height: 14px;
+  border-radius: 3px;
+  background: var(--c);
+  box-shadow: inset 0 0 0 1px rgb(128 128 128 / 0.28);
+}
+.theme-card [data-part='footer'] a {
+  display: inline-block;
+  padding: 2px 0;
+}
+.theme-use {
+  margin-inline-start: auto;
+}
+.gallery-empty {
+  margin: 24px 0 0;
+  color: var(--ink-soft);
+}
+
+/* ── the theme bar ──────────────────────────────────────────────────────── */
+/* Previous / name / next, over a framed page: the story bar of the showcase and the bar of
+   the demo site. */
+.theme-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.theme-name {
+  min-width: 8.5rem;
+  font-weight: 600;
+  text-align: center;
+}
+.step {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+.step:hover {
+  background: var(--line-soft);
+}
+.step > [data-part]:empty {
+  display: none;
+}
+.step-icon {
+  display: grid;
+  place-items: center;
+}
+/* The showcase's frame is as tall as its demo (the frame reports its height). */
+.story-stage:has(> [data-autosize]) {
+  height: auto;
+  min-height: 160px;
+  resize: none;
+}
+.story-frame[data-autosize] {
+  height: 320px;
+}
+
+/* ── code ───────────────────────────────────────────────────────────────── */
+/* A colour in a snippet wears its swatch, as in the stylesheet empty-tortilla.com shows. */
+.snippet .swatch {
+  display: inline-block;
+  width: 0.8em;
+  height: 0.8em;
+  margin-inline-end: 0.35em;
+  border: 1px solid var(--edge);
+  border-radius: 2px;
+  background: var(--swatch);
+  vertical-align: -0.05em;
+}
+.prose > div > .snippet {
+  margin: 24px 0;
+  border-radius: 6px;
+}
+.use .code-tabs {
+  margin: 0;
+}
+.use-note {
+  margin: 12px 0 0;
+  color: var(--ink-soft);
+  font-size: 15px;
+}
+.use-note code,
+.guide code {
+  font-family: var(--mono);
+  font-size: 0.88em;
+}
+.api > .snippet {
+  border-radius: 6px;
+}
+.api > .snippet [data-part='pre'] {
+  max-height: 28rem;
+  overflow: auto;
+}
+
+/* ── the demo site ──────────────────────────────────────────────────────── */
+/* The page is the header, a bar, and a framed app that takes the rest of the window. */
+.demo-body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+.demo-site {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  padding: 0;
+}
+.demo-site-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 20px;
+  padding: 10px var(--band-inset);
+  border-bottom: 1px solid var(--line-soft);
+}
+.demo-site-bar h1 {
+  margin: 0 auto 0 0;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+.demo-site-bar .cta {
+  min-height: 32px;
+  padding: 0 12px;
+  font-size: 15px;
+}
+.demo-site-credit {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+.demo-site-stage {
+  /* A row of one: the frame is stretched to the stage's height. A percentage height would
+     not do, the stage's own height being whatever the column has left. */
+  display: flex;
+  justify-content: center;
+  flex: 1;
+  min-height: 560px;
+  height: calc(100vh - var(--header-height, 64px) - var(--footer-height, 52px) - 64px);
+  height: calc(100svh - var(--header-height, 64px) - var(--footer-height, 52px) - 64px);
+  background: var(--flour);
+}
+.demo-site-stage.has-focus {
+  outline: 2px solid var(--pepper);
+  outline-offset: -2px;
+}
+.demo-site-frame {
+  display: block;
+  align-self: stretch;
+  width: 100%;
+  min-height: 0;
+  border: 0;
+  color-scheme: light;
+}
+/* On a phone there is one width to see it at: the presets would all show the same thing. */
+@media (max-width: 640px) {
+  .demo-site-bar #demo-width {
+    display: none;
+  }
+}
+/* Width presets: the app in a phone's or a tablet's width, centred on the stage. */
+.demo-site-stage[data-width='phone'] .demo-site-frame {
+  width: min(100%, 390px);
+  border-inline: 1px solid var(--line);
+}
+.demo-site-stage[data-width='tablet'] .demo-site-frame {
+  width: min(100%, 820px);
+  border-inline: 1px solid var(--line);
+}
+
+/* ── guides ─────────────────────────────────────────────────────────────── */
+.guides {
+  display: grid;
+  grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+  gap: 0 clamp(24px, 4vw, 56px);
+  max-width: var(--page);
+  margin-inline: auto;
+  padding: clamp(32px, 5vw, 56px) 0 96px;
+}
+@media (max-width: 860px) {
+  .guides {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.guides-nav {
+  align-self: start;
+  position: sticky;
+  top: calc(var(--header-height, 64px) + 24px);
+  max-height: calc(100vh - var(--header-height, 64px) - var(--footer-height, 52px) - 48px);
+  overflow: auto;
+  font-size: 15px;
+}
+@media (max-width: 860px) {
+  .guides-nav {
+    position: static;
+    max-height: none;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--line-soft);
+  }
+}
+/* The list of guides. A section's name is a label: small capitals in the soft ink, and
+   nothing about it answers the pointer. What can be opened is set apart from it: in the full
+   ink, indented on a rule that marks the guide being read, and tinted under the pointer. */
+.guides-nav h2 {
+  margin: 22px 0 8px;
+  color: var(--ink-soft);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: default;
+}
+.guides-nav h2:first-child {
+  margin-top: 0;
+}
+.guides-nav ul {
+  margin: 0;
+  padding: 0;
+  border-inline-start: 1px solid var(--line);
+  list-style: none;
+}
+.guides-nav a {
+  display: block;
+  /* Over the list's rule, so the mark of the current guide replaces a piece of it. */
+  margin-inline-start: -1px;
+  padding: 5px 12px;
+  border-inline-start: 2px solid transparent;
+  border-start-end-radius: 6px;
+  border-end-end-radius: 6px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.guides-nav a:hover {
+  background: var(--line-soft);
+  color: var(--ink);
+}
+/* Inside the link: the list scrolls, and would cut a ring drawn outside it. */
+.guides-nav a:focus-visible {
+  outline-offset: -2px;
+}
+.guides-nav a[aria-current] {
+  border-inline-start-color: var(--pepper);
+  color: var(--pepper-deep);
+  font-weight: 600;
+}
+@media (max-width: 860px) {
+  /* No room for a column: each section's guides wrap in a row, one pill each. */
+  .guides-nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    border: 0;
+  }
+  .guides-nav a {
+    margin: 0;
+    padding: 4px 12px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--paper);
+  }
+  .guides-nav a[aria-current] {
+    border-color: var(--pepper);
+  }
+}
+.guide {
+  min-width: 0;
+}
+.guide h1 {
+  margin-bottom: 16px;
+  font-size: clamp(32px, 4.6vw, 52px);
+}
+.guide h2 {
+  margin: 40px 0 12px;
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.guide h3 {
+  margin: 28px 0 8px;
+  font-size: 18px;
+  font-weight: 600;
+}
+.guide p,
+.guide li {
+  text-wrap: pretty;
+}
+.guide p {
+  margin: 0 0 16px;
+}
+.guide ul,
+.guide ol {
+  margin: 0 0 16px;
+  padding-inline-start: 1.3em;
+}
+.guide li + li {
+  margin-top: 6px;
+}
+.guide :not(pre) > code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--line-soft);
+}
+.guide .snippet {
+  margin: 0 0 20px;
+  border-radius: 6px;
+}
+.guide .lede {
+  margin-bottom: 28px;
+}
+.guide table {
+  width: 100%;
+  margin: 0 0 20px;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+.guide th,
+.guide td {
+  padding: 8px 12px 8px 0;
+  border-bottom: 1px solid var(--line-soft);
+  text-align: start;
+  vertical-align: top;
+}
+.guide th {
+  color: var(--ink-soft);
+  font-size: 13px;
+  font-weight: 600;
+}
+.guide-note {
+  margin: 0 0 20px;
+  padding: 12px 16px;
+  border-inline-start: 3px solid var(--corn);
+  border-radius: 0 6px 6px 0;
+  background: var(--corn-soft);
+  font-size: 15px;
+}
+.guide-note > :last-child {
+  margin-bottom: 0;
+}

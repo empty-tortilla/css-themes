@@ -1,0 +1,37 @@
+/* The switch's thumb is the slider's: a small square frame, in the line's grey while off; on,
+   the frame takes the accent and glows, as the filled line under it does. The frame stands
+   out past both ends of the line (the switch's padding is negative): the line keeps that
+   much room either side, so the frame never reaches the label. */
+[data-empty-tortilla-component-name='switch'] > [data-part='track'] {
+  margin-inline: calc(var(--et-switch-padding) * -1);
+}
+[data-empty-tortilla-component-name='switch']
+  > [data-part='track']
+  > [data-empty-tortilla-component-name='toggle'] {
+  /* The line is thin: what takes the pointer is the frame's height and a little more, and
+     the ring of focus goes round the frame, not through it. */
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -0.5rem var(--et-switch-padding);
+  }
+  &:focus-visible {
+    outline-offset: calc(var(--et-ring-offset) - var(--et-switch-padding));
+  }
+  [data-part='thumb'] {
+    border: 1px solid var(--et-line-strong);
+    transition:
+      translate var(--et-duration-slow) var(--et-ease),
+      background-color var(--et-duration) var(--et-ease),
+      border-color var(--et-duration) var(--et-ease),
+      box-shadow var(--et-duration) var(--et-ease);
+  }
+  &[aria-checked='true'] {
+    box-shadow: 0 0 6px var(--et-theme-glow);
+
+    [data-part='thumb'] {
+      border-color: var(--et-accent);
+      box-shadow: 0 0 6px var(--et-theme-glow);
+    }
+  }
+}

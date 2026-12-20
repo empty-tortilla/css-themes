@@ -1,0 +1,116 @@
+<section class="demo-section demo-room tall" style="min-block-size: 35rem">
+  <h2 class="demo-title">Open</h2>
+  <div class="demo-narrow">
+    <empty-tortilla-date-time-picker
+      id="demo-date-time-picker-open"
+      label="Table for six"
+      value="2026-03-18T20:30"
+      hour-cycle="24"
+      minute-step="15"
+    >
+      <empty-tortilla-icon slot="icon" icon="lucide:calendar-clock" size="16"></empty-tortilla-icon>
+    </empty-tortilla-date-time-picker>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Typed, segmented, with seconds, with a footer</h2>
+  <div class="demo-grid">
+    <empty-tortilla-date-time-picker
+      label="Pickup"
+      helper-text="Type a day and a time, or open the panel."
+    ></empty-tortilla-date-time-picker>
+    <empty-tortilla-date-time-picker
+      label="Delivery window opens"
+      input-mode="segmented"
+      value="2026-05-05T13:00"
+      helper-text="Each part is typed or stepped on its own."
+    ></empty-tortilla-date-time-picker>
+    <empty-tortilla-date-time-picker
+      label="Oven timer started"
+      value="2026-05-05T06:45:30"
+      show-seconds
+      hour-cycle="12"
+    >
+      <empty-tortilla-icon slot="icon" icon="lucide:timer" size="16"></empty-tortilla-icon>
+    </empty-tortilla-date-time-picker>
+    <empty-tortilla-date-time-picker
+      id="demo-date-time-picker-footer"
+      label="Catering starts"
+      value="2026-09-16T07:05"
+      hour-cycle="12"
+      minute-step="5"
+      view-selector
+      helper-text="Its panel has a footer: Clear and Done."
+    >
+      <empty-tortilla-button
+        slot="footer"
+        data-variant="ghost"
+        data-size="sm"
+        label="Clear"
+      ></empty-tortilla-button>
+      <empty-tortilla-button
+        slot="footer"
+        data-variant="primary"
+        data-size="sm"
+        label="Done"
+      ></empty-tortilla-button>
+    </empty-tortilla-date-time-picker>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">States</h2>
+  <div class="demo-grid">
+    <empty-tortilla-date-time-picker
+      label="Invalid"
+      value="2026-01-01T09:00"
+      invalid
+      error-text="We open at noon on New Year's Day."
+    ></empty-tortilla-date-time-picker>
+    <empty-tortilla-date-time-picker
+      label="Read-only"
+      value="2026-05-05T19:30"
+      readonly
+    ></empty-tortilla-date-time-picker>
+    <empty-tortilla-date-time-picker
+      label="Disabled"
+      value="2026-05-05T19:30"
+      disabled
+    ></empty-tortilla-date-time-picker>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Sizes</h2>
+  <div class="demo-grid">
+    <empty-tortilla-date-time-picker
+      data-size="sm"
+      label="Small"
+      value="2026-05-05T19:30"
+    ></empty-tortilla-date-time-picker>
+    <empty-tortilla-date-time-picker
+      label="Medium"
+      value="2026-05-05T19:30"
+    ></empty-tortilla-date-time-picker>
+    <empty-tortilla-date-time-picker
+      data-size="lg"
+      label="Large"
+      value="2026-05-05T19:30"
+    ></empty-tortilla-date-time-picker>
+  </div>
+</section>
+
+<script type="module">
+  await customElements.whenDefined('empty-tortilla-date-time-picker');
+
+  // Opened once it is on the page, so the time columns scroll to the time that is set.
+  const open = document.getElementById('demo-date-time-picker-open');
+  await open.componentOnReady?.();
+  open.open = true;
+
+  const withFooter = document.getElementById('demo-date-time-picker-footer');
+  const [clear, done] = withFooter.querySelectorAll('[slot="footer"]');
+  clear.addEventListener('click', () => (withFooter.value = null));
+  done.addEventListener('click', () => (withFooter.open = false));
+</script>

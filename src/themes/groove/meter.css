@@ -1,0 +1,24 @@
+/* A meter is the same gauge as a progress bar: a groove, and a lit strip clear of its walls. */
+[data-empty-tortilla-component-name='meter'] {
+  --_et-size: calc(var(--et-track-size) * 1.5);
+
+  > [data-part='meter'] > [data-part='track'] {
+    padding: 2px;
+    box-shadow: var(--et-theme-recess);
+  }
+  > [data-part='meter'] > [data-part='track'] > [data-part='fill'] {
+    border-radius: 1px;
+    box-shadow:
+      inset 0 2px 0 rgb(255 255 255 / 0.28),
+      inset 0 -1px 0 rgb(0 0 0 / 0.18);
+  }
+}
+
+empty-tortilla-meter {
+  &[data-size='sm'] > [data-empty-tortilla-component-name='meter'] {
+    --_et-size: var(--et-track-size);
+  }
+  &[data-size='lg'] > [data-empty-tortilla-component-name='meter'] {
+    --_et-size: calc(var(--et-track-size) * 2.25);
+  }
+}

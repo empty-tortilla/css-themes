@@ -1,0 +1,54 @@
+<section class="demo-section">
+  <h2 class="demo-title">With a value, and without one yet</h2>
+  <div class="demo-stack demo-narrow">
+    <empty-tortilla-progress label="Order 1042 on the grill" value="60"></empty-tortilla-progress>
+    <empty-tortilla-progress
+      label="Tortillas pressed"
+      value="180"
+      max="240"
+      value-text="{value} of {max}"
+    ></empty-tortilla-progress>
+    <empty-tortilla-progress label="Waiting for the kitchen"></empty-tortilla-progress>
+    <empty-tortilla-progress aria-label="Menu photos uploaded" value="35"></empty-tortilla-progress>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Tones</h2>
+  <div class="demo-stack demo-narrow">
+    <empty-tortilla-progress
+      data-tone="success"
+      label="Delivered today"
+      value="100"
+    ></empty-tortilla-progress>
+    <empty-tortilla-progress
+      data-tone="info"
+      label="Riders on the road"
+      value="45"
+    ></empty-tortilla-progress>
+    <empty-tortilla-progress
+      data-tone="warning"
+      label="Masa left"
+      value="22"
+    ></empty-tortilla-progress>
+    <empty-tortilla-progress
+      data-tone="danger"
+      label="Salsa macha left"
+      value="6"
+    ></empty-tortilla-progress>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Sizes</h2>
+  <div class="demo-stack demo-narrow">
+    <empty-tortilla-progress data-size="sm" aria-label="Small" value="70"></empty-tortilla-progress>
+    <empty-tortilla-progress aria-label="Medium" value="70"></empty-tortilla-progress>
+    <empty-tortilla-progress data-size="lg" aria-label="Large" value="70"></empty-tortilla-progress>
+    <empty-tortilla-progress
+      data-size="lg"
+      aria-label="Nothing yet"
+      value="0"
+    ></empty-tortilla-progress>
+  </div>
+</section>

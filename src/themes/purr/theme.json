@@ -1,0 +1,12 @@
+{
+  "name": "Purr",
+  "summary": "Catppuccin's pastels with a mauve accent: no borders, only tones; pill buttons that squash when pressed, springy round switches, folder tabs.",
+  "inspiredBy": "The Catppuccin colour scheme (Mocha and Latte)",
+  "group": "Palettes",
+  "tags": ["pastel", "soft", "round", "cosy"],
+  "fonts": [
+    "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Nunito:wght@400;600;700;800&display=swap"
+  ],
+  "fontNote": "Nunito and JetBrains Mono, both under the SIL Open Font License.",
+  "order": 304
+}

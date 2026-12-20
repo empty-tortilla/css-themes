@@ -1,0 +1,17 @@
+/* The rule down the side is grey (dotted, a line of 50%); where the reader is, the entry is
+   inverted, as a chosen row is, without moving or widening its text. */
+[data-empty-tortilla-component-name='table-of-contents'] [data-part='link'] {
+  border-inline-start-style: dotted;
+
+  &:hover {
+    border-inline-start-style: solid;
+  }
+  &[data-state='active'] {
+    border-inline-start-style: solid;
+    background: var(--et-theme-ink);
+    color: var(--et-theme-paper);
+  }
+  &[data-state='active']:focus-visible {
+    outline-color: var(--et-theme-paper);
+  }
+}

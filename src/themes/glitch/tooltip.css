@@ -1,0 +1,12 @@
+/* A tooltip is a yellow tag with its bottom end corner cut, like a badge (badge.css). */
+empty-tortilla-tooltip
+  > empty-tortilla-popover
+  > [data-empty-tortilla-component-name='popover']
+  > [data-part='panel']
+  > [data-empty-tortilla-component-name='tooltip'] {
+  background: linear-gradient(
+    315deg,
+    transparent calc(var(--et-theme-cut-sm) * 0.7071),
+    var(--et-tooltip-bg) 0
+  );
+}

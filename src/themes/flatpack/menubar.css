@@ -1,0 +1,8 @@
+/* A menubar is a row of words, not of tall buttons: its triggers are a step lower and closer
+   together than the theme's controls, so the usual handful fits a narrow column. A menubar
+   given a size of its own keeps that size's. */
+empty-tortilla-menubar:not([data-size], [data-size] *)
+  [data-empty-tortilla-component-name='menubar'] {
+  --et-control-height: 2.5rem;
+  --et-control-padding: 1rem;
+}

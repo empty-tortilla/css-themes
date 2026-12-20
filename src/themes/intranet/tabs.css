@@ -1,0 +1,17 @@
+/* The selected label is blue and a hair heavier: a shadow of its own colour thickens it
+   without changing its width, so the row does not shift as the indicator slides. */
+[data-empty-tortilla-component-name='tabs']
+  > [data-part='list']
+  [data-part='tab'][data-state='selected'] {
+  text-shadow: 0 0 0.25px currentColor;
+}
+
+/* In a column the tabs stand closer, with room at both sides of the label. */
+[data-empty-tortilla-component-name='tabs'] > [data-part='list'][aria-orientation='vertical'] {
+  gap: var(--et-space-1);
+
+  [data-part='tab'] {
+    min-block-size: 2.5rem;
+    padding-inline: var(--et-space-6);
+  }
+}

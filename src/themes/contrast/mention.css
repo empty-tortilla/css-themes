@@ -1,0 +1,10 @@
+/* What stands at the end of a row (a role, a handle) is the row's own colour, smaller: a
+   quieter grey would vanish on the accent the keyboard's row is filled with. */
+[data-empty-tortilla-component-name='mention']
+  [data-part='input-wrapper']
+  > empty-tortilla-popover
+  [data-part='listbox']
+  [data-part='option']
+  > [data-part='option-description'] {
+  color: inherit;
+}

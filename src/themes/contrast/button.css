@@ -1,0 +1,29 @@
+/* What the button properties cannot say.
+
+   A ghost button keeps an edge, as every control here does: a line of ink under its label,
+   so it still reads as something to press and not as a word in the text. Under the pointer
+   that line turns to the accent, as every other button's edge does.
+
+   A disabled button gives up its fill and is drawn in a dashed line of the disabled colour:
+   it does not fade, so its label stays legible. */
+empty-tortilla-button[data-variant='ghost'] > [data-empty-tortilla-component-name='button'] {
+  border-radius: 0;
+
+  border-block-end-color: var(--et-theme-ink);
+
+  &[data-state='default']:hover {
+    border-block-end-color: var(--et-accent);
+  }
+}
+
+[data-empty-tortilla-component-name='button'][data-state='disabled'] {
+  border-style: dashed;
+  border-color: var(--et-fg-disabled);
+  background: var(--et-theme-paper);
+  color: var(--et-fg-disabled);
+  opacity: 1;
+}
+empty-tortilla-button[data-variant='ghost']
+  > [data-empty-tortilla-component-name='button'][data-state='disabled'] {
+  border-color: transparent transparent var(--et-fg-disabled);
+}

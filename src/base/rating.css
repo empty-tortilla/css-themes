@@ -1,0 +1,128 @@
+/* Rating: a row of stars to pick a whole number from (0 is no rating). It is drawn through a
+   field (label, helper, error); the control is the `stars` part, one `role="slider"` and one
+   Tab stop, holding an `item` per star with `data-state` `filled` or `empty`.
+
+   The component writes a "★" character in each item, whose shape and size change with the
+   font: the star is drawn here instead, cut from `--et-rating-mark` (a clip-path, so a theme
+   can make hearts or dots of it). Under the pointer the stars up to the one pointed at are
+   shown filled, as a preview of the click.
+
+     --et-rating-size          a star (two thirds of a control's height, so `data-size` works)
+     --et-rating-color         a filled star
+     --et-rating-hover-color   a star in the preview
+     --et-rating-empty-color   an empty star (the edge of a control, `--et-line-strong`: the
+                               empty stars tell the scale, so they keep 3:1 on the page)
+     --et-rating-gap           between two stars */
+empty-tortilla-rating {
+  display: block;
+  min-inline-size: 0;
+}
+
+[data-empty-tortilla-component-name='rating'] {
+  --_et-size: var(--et-rating-size, calc(var(--et-control-height) * 2 / 3));
+  --_et-color: var(--et-rating-color, var(--et-warning));
+  --_et-empty: var(--et-rating-empty-color, var(--et-line-strong));
+  --_et-gap: var(--et-rating-gap, var(--et-space-1));
+
+  min-inline-size: 0;
+
+  /* The stars hug their content, so the focus ring is theirs and not the whole line's. One
+     row, always: a scale broken over two lines no longer reads as one. */
+  [data-part='stars'] {
+    display: flex;
+    flex-wrap: nowrap;
+    align-self: flex-start;
+    /* As wide as its box, and the two half gaps it gives back: sized to its content, the
+       box is that much narrower than the row. */
+    max-inline-size: calc(100% + var(--_et-gap));
+    /* The room between stars is each star's own padding (below): the pointer is never
+       between two of them. The row gives half of it back at either end. */
+    margin-inline: calc(var(--_et-gap) / -2);
+    border-radius: var(--et-radius-sm);
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  [data-part='item'] {
+    display: grid;
+    flex: none;
+    place-items: center;
+    padding-inline: calc(var(--_et-gap) / 2);
+    color: var(--_et-empty);
+    /* The character gives way to the drawn star. */
+    font-size: 0;
+    line-height: 0;
+    transition: color var(--et-duration-fast) var(--et-ease);
+
+    &::before {
+      content: '';
+      inline-size: var(--_et-size);
+      block-size: var(--_et-size);
+      background: currentColor;
+      clip-path: var(
+        --et-rating-mark,
+        polygon(
+          50% 2.4%,
+          64.2% 35.4%,
+          100% 38.8%,
+          73% 62.5%,
+          80.9% 97.5%,
+          50% 79.2%,
+          19.1% 97.5%,
+          27% 62.5%,
+          0 38.8%,
+          35.8% 35.4%
+        )
+      );
+      transition: scale var(--et-duration-fast) var(--et-ease);
+
+      /* Forced colours drop fills: the stars keep theirs, in the system's colours. */
+      @media (forced-colors: active) {
+        background: GrayText;
+        forced-color-adjust: none;
+      }
+    }
+    &[data-state='filled'] {
+      color: var(--_et-color);
+    }
+    @media (forced-colors: active) {
+      &[data-state='filled']::before {
+        background: Highlight;
+      }
+    }
+  }
+
+  /* The preview: every star, then back to empty after the one under the pointer. Only where
+     a click would do something. */
+  &[data-state='default'],
+  &[data-state='invalid'] {
+    [data-part='stars']:hover > [data-part='item'] {
+      color: var(--et-rating-hover-color, var(--_et-color));
+    }
+    [data-part='stars'] > [data-part='item']:hover ~ [data-part='item'] {
+      color: var(--_et-empty);
+    }
+    [data-part='stars'] > [data-part='item']:hover::before {
+      scale: 1.15;
+    }
+    [data-part='stars'] > [data-part='item']:active::before {
+      scale: 0.95;
+    }
+  }
+  /* Invalid: the empty stars lean towards the edge of an invalid field. */
+  &[data-state='invalid'] {
+    --_et-empty: color-mix(
+      in srgb,
+      var(--et-field-invalid-border-color) 28%,
+      var(--et-rating-empty-color, var(--et-line-strong))
+    );
+  }
+  &[data-state='readonly'] [data-part='stars'] {
+    cursor: default;
+  }
+  &[data-state='disabled'] [data-part='stars'] {
+    opacity: var(--et-disabled-opacity);
+    cursor: not-allowed;
+  }
+}

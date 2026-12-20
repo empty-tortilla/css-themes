@@ -1,0 +1,18 @@
+/* A crumb that goes somewhere is a link, and here a link is always underlined and in the
+   link colour: nothing is left to a colour alone. Where the reader is, it is plain and bold. */
+[data-empty-tortilla-component-name='breadcrumb-item'] {
+  > a[data-part='link'] {
+    color: var(--et-link-fg);
+    text-decoration-line: underline;
+    text-decoration-thickness: var(--et-link-underline-thickness);
+    text-underline-offset: var(--et-link-underline-offset);
+  }
+  > a[data-part='link']:hover {
+    color: var(--et-link-hover-fg);
+  }
+  > [data-part='link'][data-state='active'] {
+    color: var(--et-theme-ink);
+    font-weight: var(--et-weight-bold);
+    text-decoration-line: none;
+  }
+}

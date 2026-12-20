@@ -1,0 +1,11 @@
+/* A field with an error has a red bar down its start edge, the height of the whole group
+   (label, control, hint and message), and the message is bold. */
+[data-empty-tortilla-component-name='field'] {
+  &[data-state='invalid'] {
+    padding-inline-start: 0.9375rem;
+    border-inline-start: var(--et-theme-error-bar) solid var(--et-danger);
+  }
+  > [data-part='error'] {
+    font-weight: var(--et-weight-bold);
+  }
+}

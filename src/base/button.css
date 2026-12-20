@@ -1,0 +1,202 @@
+/* Button. The tag is the box a page lays out; the <button> it renders fills that box.
+
+   On the tag:
+     data-variant="primary | soft | ghost | danger"   (none: the quiet, secondary button)
+     data-size="sm | lg"   (the foundation's: it resizes every control it is set on or around)
+
+   Text on a fill takes that fill's text colour, in every state. These are read where they are
+   used, with a fallback, so that each follows the values of the button it is on (its
+   variant's, or what a theme or a component sets on that button) rather than the root's:
+     --et-button-active-fg           the text on the pressed fill (default: the hover text)
+     --et-button-primary-hover-fg    the text of a variant under the pointer (default: its
+     --et-button-danger-hover-fg       text at rest); pressed, a variant keeps it, its pressed
+     --et-button-soft-hover-fg         fill being its hover fill (the ghost's is the plain
+     --et-button-ghost-hover-fg        button's: it takes --et-button-active-fg)
+     --et-button-primary-active-fg   the primary's text pressed (default: its hover text)
+     --et-button-focus-shadow        the shadow while the keyboard's focus is on it, pointed
+                                     at and pressed too: a glow under the ring (default: the
+                                     shadow of the state it is in)
+     --et-button-disabled-bg, -fg, -border-color, -shadow
+                                     a disabled button's own look (default: its variant's)
+     --et-button-disabled-opacity    how far a disabled one fades (default:
+                                     --et-disabled-opacity)
+     --et-button-font                its typeface (default: the text around it, inherited)
+   The parts other components draw like a button read them as well. */
+empty-tortilla-button {
+  display: inline-block;
+  vertical-align: middle;
+
+  &[data-variant='primary'] > [data-empty-tortilla-component-name='button'] {
+    --_et-bg: var(--et-button-primary-bg);
+    --_et-fg: var(--et-button-primary-fg);
+    --_et-border-color: var(--et-button-primary-border-color);
+    --_et-shadow: var(--et-button-primary-shadow);
+    --_et-hover-bg: var(--et-button-primary-hover-bg);
+    --_et-hover-fg: var(--et-button-primary-hover-fg, var(--et-button-primary-fg));
+    --_et-hover-border-color: var(--et-button-primary-border-color);
+    --_et-hover-shadow: var(--et-button-primary-hover-shadow);
+    --_et-active-bg: var(--et-button-primary-active-bg);
+    --_et-active-fg: var(--et-button-primary-active-fg, var(--_et-hover-fg));
+    --_et-active-shadow: var(--et-button-primary-active-shadow);
+  }
+  &[data-variant='danger'] > [data-empty-tortilla-component-name='button'] {
+    --_et-bg: var(--et-button-danger-bg);
+    --_et-fg: var(--et-button-danger-fg);
+    --_et-border-color: var(--et-button-danger-border-color);
+    --_et-shadow: var(--et-button-danger-shadow);
+    --_et-hover-bg: var(--et-button-danger-hover-bg);
+    --_et-hover-fg: var(--et-button-danger-hover-fg, var(--et-button-danger-fg));
+    --_et-hover-border-color: var(--et-button-danger-border-color);
+    --_et-hover-shadow: var(--et-button-danger-hover-shadow);
+    --_et-active-bg: var(--et-button-danger-hover-bg);
+    --_et-active-fg: var(--_et-hover-fg);
+    --_et-active-shadow: var(--et-button-danger-active-shadow);
+  }
+  &[data-variant='soft'] > [data-empty-tortilla-component-name='button'] {
+    --_et-bg: var(--et-button-soft-bg);
+    --_et-fg: var(--et-button-soft-fg);
+    --_et-border-color: var(--et-button-soft-border-color);
+    --_et-hover-bg: var(--et-button-soft-hover-bg);
+    --_et-hover-fg: var(--et-button-soft-hover-fg, var(--et-button-soft-fg));
+    --_et-hover-border-color: var(--et-button-soft-border-color);
+    --_et-active-bg: var(--et-button-soft-hover-bg);
+    --_et-active-fg: var(--_et-hover-fg);
+  }
+  /* Its shadows, with no more weight than the button's own: a theme's rule for a state (a
+     glow on focus) still reaches them, as it did when soft had no shadows of its own. */
+  &:where([data-variant='soft']) > [data-empty-tortilla-component-name='button'] {
+    --_et-shadow: var(--et-button-soft-shadow);
+    --_et-hover-shadow: var(--et-button-soft-hover-shadow);
+    --_et-active-shadow: var(--et-button-soft-active-shadow);
+  }
+  &[data-variant='ghost'] > [data-empty-tortilla-component-name='button'] {
+    --_et-bg: transparent;
+    --_et-fg: var(--et-button-ghost-fg);
+    --_et-border-color: transparent;
+    --_et-shadow: none;
+    --_et-hover-bg: var(--et-button-ghost-hover-bg);
+    --_et-hover-fg: var(--et-button-ghost-hover-fg, var(--et-button-ghost-fg));
+    --_et-hover-border-color: transparent;
+    --_et-hover-shadow: none;
+    --_et-active-bg: var(--et-button-active-bg);
+    --_et-active-fg: var(--et-button-active-fg, var(--_et-hover-fg));
+    --_et-active-shadow: none;
+    /* Disabled, it keeps no plate and no edge, whatever a theme gives a disabled button. */
+    --_et-disabled-bg: transparent;
+    --_et-disabled-border-color: transparent;
+    --_et-disabled-shadow: none;
+  }
+}
+
+[data-empty-tortilla-component-name='button'] {
+  /* What the variants and sizes above change. */
+  --_et-bg: var(--et-button-bg);
+  --_et-fg: var(--et-button-fg);
+  --_et-border-color: var(--et-button-border-color);
+  --_et-shadow: var(--et-button-shadow);
+  --_et-hover-bg: var(--et-button-hover-bg);
+  --_et-hover-fg: var(--et-button-hover-fg);
+  --_et-hover-border-color: var(--et-button-hover-border-color);
+  --_et-hover-shadow: var(--et-button-hover-shadow);
+  --_et-active-bg: var(--et-button-active-bg);
+  --_et-active-fg: var(--et-button-active-fg, var(--_et-hover-fg));
+  --_et-active-shadow: var(--et-button-active-shadow);
+  --_et-disabled-bg: var(--et-button-disabled-bg, var(--_et-bg));
+  --_et-disabled-fg: var(--et-button-disabled-fg, var(--_et-fg));
+  --_et-disabled-border-color: var(--et-button-disabled-border-color, var(--_et-border-color));
+  --_et-disabled-shadow: var(--et-button-disabled-shadow, var(--_et-shadow));
+  --_et-height: var(--et-control-height);
+  --_et-padding: var(--et-control-padding);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--et-control-gap);
+  inline-size: 100%;
+  min-block-size: var(--_et-height);
+  margin: 0;
+  padding: 0 var(--_et-padding);
+  border-width: var(--et-button-border-width);
+  border-style: var(--et-button-border-style);
+  border-color: var(--_et-border-color);
+  border-radius: var(--et-button-radius);
+  background: var(--_et-bg);
+  box-shadow: var(--_et-shadow);
+  color: var(--_et-fg);
+  font: inherit;
+  font-family: var(--et-button-font, inherit);
+  font-size: var(--et-control-font-size);
+  font-weight: var(--et-button-font-weight);
+  line-height: var(--et-leading-tight);
+  letter-spacing: var(--et-button-tracking);
+  text-transform: var(--et-button-transform);
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--et-duration-fast) var(--et-ease),
+    border-color var(--et-duration-fast) var(--et-ease),
+    color var(--et-duration-fast) var(--et-ease),
+    box-shadow var(--et-duration-fast) var(--et-ease),
+    translate var(--et-duration-fast) var(--et-ease),
+    scale var(--et-duration-fast) var(--et-ease);
+
+  /* `data-state` covers both ways of being disabled (`disabled`, and `aria-disabled` with
+     `focusableWhenDisabled`), so hover and press stay off either. */
+  &[data-state='default']:hover {
+    border-color: var(--_et-hover-border-color);
+    background: var(--_et-hover-bg);
+    box-shadow: var(--_et-hover-shadow);
+    color: var(--_et-hover-fg);
+    translate: var(--et-button-hover-translate);
+  }
+  &[data-state='default']:active {
+    background: var(--_et-active-bg);
+    box-shadow: var(--_et-active-shadow);
+    color: var(--_et-active-fg);
+    translate: var(--et-button-active-translate);
+    scale: var(--et-button-active-scale);
+  }
+  /* The keyboard's focus: the ring, and under it the theme's glow if it has one, which stays
+     while the button is pointed at or pressed, as the ring does. No more weight than the
+     rules above (`:where`): a theme's own rules for a focused button keep winning. */
+  &:where([data-state='default']:focus-visible) {
+    box-shadow: var(--et-button-focus-shadow, var(--_et-shadow));
+  }
+  &[data-state='default']:hover:where(:focus-visible) {
+    box-shadow: var(--et-button-focus-shadow, var(--_et-hover-shadow));
+  }
+  &[data-state='default']:active:where(:focus-visible) {
+    box-shadow: var(--et-button-focus-shadow, var(--_et-active-shadow));
+  }
+  &[data-state='disabled'] {
+    opacity: var(--et-button-disabled-opacity, var(--et-disabled-opacity));
+    cursor: not-allowed;
+  }
+  /* Its colours, with no more weight than the button's own: a theme's rules for the button
+     keep winning over these, as they did over the variant's. `:disabled` as well: a
+     <fieldset disabled> disables the <button> without its state saying so (form.css). */
+  &:where([data-state='disabled'], :disabled) {
+    border-color: var(--_et-disabled-border-color);
+    background: var(--_et-disabled-bg);
+    box-shadow: var(--_et-disabled-shadow);
+    color: var(--_et-disabled-fg);
+  }
+
+  /* The icon wrappers are always rendered: an unused one must not take a gap. */
+  > [data-part]:empty {
+    display: none;
+  }
+  /* A flex box, so an inline <svg> sits on the centre line, not on a baseline. */
+  > [data-part$='-icon'],
+  > [data-part$='-icon'] > * {
+    display: flex;
+    flex-shrink: 0;
+  }
+  /* An icon and no label: a square. */
+  &:has(> [data-part='label']:empty) {
+    min-inline-size: var(--_et-height);
+    padding: 0;
+  }
+}

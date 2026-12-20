@@ -1,0 +1,10 @@
+/* A table is a white card like any other: no frame, the faint shadow under it (from the
+   properties). Its rows are still ruled by hairlines. Forced colours drop the shadow: the
+   frame comes back there. */
+[data-empty-tortilla-component-name='data-table-primitive'] > [data-part='wrapper'] {
+  border-color: transparent;
+
+  @media (forced-colors: active) {
+    border-color: CanvasText;
+  }
+}

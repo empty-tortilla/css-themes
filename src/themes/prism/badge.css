@@ -1,0 +1,11 @@
+/* A badge is a solid fill with white words on it, the tone's own colour; `soft` is the
+   tint, `primary` the same fill, `ghost` the edge. */
+empty-tortilla-badge:not([data-variant]) > [data-empty-tortilla-component-name='badge'] {
+  --_et-bg: var(--_et-fill);
+  --_et-fg: var(--_et-on-fill);
+}
+
+[data-empty-tortilla-component-name='badge'] {
+  --_et-fill: var(--et-fg-muted);
+  --_et-on-fill: var(--et-theme-on-strong);
+}

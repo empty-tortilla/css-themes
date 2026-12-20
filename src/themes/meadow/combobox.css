@@ -1,0 +1,34 @@
+/* The button that opens the list is the drop-down button of a select (select.css): a pale
+   blue pillow inside the field's line, its arrow kept the right way up. */
+[data-empty-tortilla-component-name='combobox'] {
+  [data-part='input-wrapper'] > [data-part='trigger-button'] {
+    align-self: stretch;
+    inline-size: var(--et-theme-drop-button);
+    block-size: auto;
+    margin: 1px;
+    border: 1px solid var(--et-theme-drop-edge);
+    border-radius: 2px;
+    background: var(--et-theme-drop-face);
+    color: var(--et-theme-drop-arrow);
+
+    &:last-child {
+      margin-inline-end: 1px;
+    }
+    &:hover:not(:disabled) {
+      background: var(--et-theme-drop-face-hover);
+      color: var(--et-theme-drop-arrow);
+    }
+    &:active:not(:disabled),
+    &:has(> [data-open='true']) {
+      background: var(--et-theme-drop-face-pressed);
+    }
+  }
+  [data-part='input-wrapper']:has(> [data-part='chips']) > [data-part='trigger-button'] {
+    inset-inline-end: 0;
+    margin-block: 1px;
+    margin-inline-end: 1px;
+  }
+  [data-part='trigger-button'] > [data-part='chevron'][data-open='true'] {
+    rotate: none;
+  }
+}

@@ -1,0 +1,12 @@
+/* The head of a table is a black band with yellow type. The foot is not: it is a plain grey
+   band, read in the muted text colour (the shared sheet paints it as the head, and the
+   head's yellow does not read on grey). */
+[data-empty-tortilla-component-name='data-table-primitive']
+  > [data-part='wrapper']
+  > [data-part='table'] {
+  > tfoot > tr > td,
+  > tfoot > tr > th {
+    background: var(--et-muted);
+    color: var(--et-fg-muted);
+  }
+}

@@ -1,0 +1,5 @@
+/* A term names its value, as a label names a field: in the mono (its case and spacing are
+   the term's properties). */
+[data-empty-tortilla-component-name='descriptions'] > [data-part='item'] > [data-part='term'] {
+  font-family: var(--et-font-mono);
+}

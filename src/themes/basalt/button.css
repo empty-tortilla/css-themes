@@ -1,0 +1,41 @@
+/* What a bevel alone cannot say: the default button carries the return key's arrow after its
+   label, a pressed button's label goes in with the press, and a ghost button is flat until
+   the pointer finds it, then a button like the rest. */
+[data-empty-tortilla-component-name='button'] {
+  &[data-state='default']:active > [data-part] {
+    translate: 1px 1px;
+  }
+}
+
+empty-tortilla-button {
+  /* The default button: the one Return presses. Its arrow is drawn, in the label's colour,
+     at the end of the row; a button with no label (an icon alone) has no room for it. */
+  &[data-variant='primary'] > [data-empty-tortilla-component-name='button'] {
+    font-weight: var(--et-weight-bold);
+
+    &:not(:has(> [data-part='label']:empty))::after {
+      content: '';
+      flex: none;
+      inline-size: 0.8125em;
+      block-size: 0.625em;
+      margin-inline-start: 0.125rem;
+      background: currentColor;
+      clip-path: var(--et-theme-return);
+
+      @media (forced-colors: active) {
+        background: ButtonText;
+        forced-color-adjust: none;
+      }
+    }
+    &:not(:has(> [data-part='label']:empty)):dir(rtl)::after {
+      scale: -1 1;
+    }
+    &[data-state='default']:active::after {
+      translate: 1px 1px;
+    }
+  }
+  &[data-variant='ghost'] > [data-empty-tortilla-component-name='button'] {
+    --_et-hover-shadow: var(--et-theme-raised);
+    --_et-active-shadow: var(--et-theme-pressed);
+  }
+}

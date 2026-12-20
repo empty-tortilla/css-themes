@@ -1,0 +1,8 @@
+/* The boxes that choose rows are crossed, as a checkbox is. */
+[data-empty-tortilla-component-name='data-table'] {
+  [data-part='select-all'],
+  [data-part='select-checkbox'] {
+    --et-check-mark: var(--et-theme-cross);
+    --et-check-mark-scale: 0.86;
+  }
+}

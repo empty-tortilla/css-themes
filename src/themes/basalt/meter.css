@@ -1,0 +1,7 @@
+/* A meter is the same slot as a progress bar, its level lit inside it. */
+[data-empty-tortilla-component-name='meter'] {
+  > [data-part='meter'] > [data-part='track'] {
+    padding: 3px;
+    box-shadow: var(--et-theme-sunken);
+  }
+}

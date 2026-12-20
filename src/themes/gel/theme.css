@@ -1,0 +1,562 @@
+/* Gel: a desktop of the early 2000s, when everything you could press looked like a sweet you
+   could lick. Controls are lozenges of gel: a vertical gradient, a bright gloss across the
+   top half, a glow coming up from the bottom, a thin darker edge and a soft drop. The plain
+   one is clear, the default one a bright clear blue and slowly pulsing. A window has a
+   brushed grey bar with a centred title and the three round buttons (close, minimise, zoom)
+   at its start. The page is faint horizontal pinstripes; menus are translucent white with
+   the same stripes, and their selection is a blue gradient.
+
+   The dark scheme is the original's grey-blue alternative appearance (for the pros who found
+   blue distracting) taken down to a dark slate: the gel turns from blue to graphite, the
+   three window buttons go grey, and the stripes go dark. */
+:where(:root, [data-et-scope]) {
+  /* ── The gels ───────────────────────────────────────────────────────────────────────────
+     Each is a vertical gradient with a hard horizon at the middle: the top half bright (the
+     gloss), the bottom half deeper, lightening again at the foot (the glow). Text sits on
+     the horizon, where every one of them keeps 4.5:1 with its label. */
+  --et-theme-gel-clear: linear-gradient(
+    light-dark(#ffffff, #58626f) 0%,
+    light-dark(#f5f7fc, #4a5360) 46%,
+    light-dark(#e2e4e9, #343c47) 54%,
+    light-dark(#eaecf1, #39414c) 78%,
+    light-dark(#fcfdff, #49525f) 100%
+  );
+  --et-theme-gel-blue: linear-gradient(
+    light-dark(#dae9fe, #e2e8f1) 0%,
+    light-dark(#a2c5fa, #bfc5d3) 46%,
+    light-dark(#6698ef, #959eb2) 54%,
+    light-dark(#5989ea, #8a93a8) 72%,
+    light-dark(#88b9fe, #adb5c7) 100%
+  );
+  /* Pressed: the clear gel goes blue, and a blue one goes deeper (graphite goes darker). */
+  --et-theme-gel-pressed: linear-gradient(
+    light-dark(#b9d1f8, #596071) 0%,
+    light-dark(#86aef0, #4a505f) 46%,
+    light-dark(#547ee0, #353946) 54%,
+    light-dark(#5989ea, #3a3f4c) 72%,
+    light-dark(#6fa3f9, #4e5361) 100%
+  );
+  --et-theme-gel-soft: linear-gradient(
+    light-dark(#ffffff, #41495a) 0%,
+    light-dark(#f1f5ff, #394050) 46%,
+    light-dark(#dbe7fd, #2f3442) 54%,
+    light-dark(#e5edfd, #343a48) 78%,
+    light-dark(#f6fafe, #3f4656) 100%
+  );
+  /* Pressed, a clear or soft gel sinks: the same shape, a shade deeper. */
+  --et-theme-gel-clear-pressed: linear-gradient(
+    light-dark(#eff1f6, #4d5662) 0%,
+    light-dark(#e0e2e7, #414a56) 46%,
+    light-dark(#cdcfd4, #2d343d) 54%,
+    light-dark(#d4d6db, #323943) 78%,
+    light-dark(#e4e6eb, #3f4752) 100%
+  );
+  --et-theme-gel-soft-pressed: linear-gradient(
+    light-dark(#f3f8fe, #394050) 0%,
+    light-dark(#e4edfd, #313746) 46%,
+    light-dark(#d0e1fb, #242c36) 54%,
+    light-dark(#d8e6fc, #2b313f) 78%,
+    light-dark(#e8f2fe, #353c4c) 100%
+  );
+  /* The default button pressed: deeper blue in the light; in the dark a shade down, still
+     light enough for its black label. */
+  --et-theme-gel-blue-pressed: linear-gradient(
+    light-dark(#b9d1f8, #cad0e1) 0%,
+    light-dark(#86aef0, #a7aebe) 46%,
+    light-dark(#547ee0, #80899e) 54%,
+    light-dark(#5989ea, #778197) 72%,
+    light-dark(#6fa3f9, #98a1b5) 100%
+  );
+  /* The destructive button: clear gel with a red label in the light; in the dark a deep red
+     gel, since a light red label cannot be read on slate. */
+  --et-theme-gel-danger: linear-gradient(
+    light-dark(#ffffff, #7a311e) 0%,
+    light-dark(#f5f7fc, #682917) 46%,
+    light-dark(#e2e4e9, #4a1e11) 54%,
+    light-dark(#eaecf1, #512214) 78%,
+    light-dark(#fcfdff, #682917) 100%
+  );
+  --et-theme-gel-danger-pressed: linear-gradient(
+    light-dark(#eff1f6, #682918) 0%,
+    light-dark(#e0e2e7, #572213) 46%,
+    light-dark(#cdcfd4, #3b180d) 54%,
+    light-dark(#d4d6db, #421b10) 78%,
+    light-dark(#e4e6eb, #572213) 100%
+  );
+  /* The gloss: a pill of light across the top half of a lozenge (button.css). */
+  --et-theme-gloss: linear-gradient(
+    light-dark(rgb(255 255 255 / 0.95), rgb(255 255 255 / 0.22)),
+    light-dark(rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.03))
+  );
+  /* Gel poured into a groove: the same light, laid over whatever colour fills it. */
+  --et-theme-gel-fill: linear-gradient(
+    rgb(255 255 255 / 0.6),
+    rgb(255 255 255 / 0.2) 48%,
+    rgb(0 0 0 / 0.05) 52%,
+    rgb(255 255 255 / 0.25)
+  );
+  /* A menu's pinstripes, faint enough for the page under a translucent menu to show. */
+  --et-theme-menu-stripes: repeating-linear-gradient(
+    transparent 0 2px,
+    light-dark(rgb(0 0 0 / 0.03), rgb(255 255 255 / 0.025)) 2px 4px
+  );
+  --et-theme-gel-edge: light-dark(#898b90, #131820);
+  --et-theme-gel-blue-edge: light-dark(#4160b0, #515869);
+  --et-theme-gel-drop: 0 1px 2px light-dark(rgb(0 0 0 / 0.28), rgb(0 0 0 / 0.6));
+  /* The highlight of a menu: a blue gradient (graphite in the dark), white text on all of it. */
+  --et-theme-select: linear-gradient(light-dark(#506cda, #6a738a), light-dark(#3d55c5, #4f576b));
+  /* The pinstripes: two lines of one grey, two of a hair lighter. */
+  --et-theme-pinstripe: repeating-linear-gradient(
+    light-dark(#f0f2f7, #252a32) 0 2px,
+    light-dark(#e6e8ed, #20242b) 2px 4px
+  );
+  /* Brushed metal: a light grey bar, lighter at the top, with fine horizontal grain. */
+  --et-theme-brushed:
+    repeating-linear-gradient(
+      light-dark(rgb(255 255 255 / 0.35), rgb(255 255 255 / 0.05)) 0 1px,
+      transparent 1px 2px,
+      light-dark(rgb(0 0 0 / 0.03), rgb(0 0 0 / 0.12)) 2px 3px
+    ),
+    linear-gradient(light-dark(#e9ebf0, #49515d), light-dark(#c7c9ce, #343b46));
+  /* The window buttons: red, yellow, green gel (all graphite in the dark). */
+  --et-theme-close: light-dark(#ec5e32, #9298a6);
+  --et-theme-minimise: light-dark(#e6c43a, #9298a6);
+  --et-theme-zoom: light-dark(#24c366, #9298a6);
+  --et-theme-light-edge: light-dark(rgb(0 0 0 / 0.35), rgb(0 0 0 / 0.6));
+  /* The red one, as a button: a gloss over a gel that glows at its foot. */
+  --et-theme-close-gel:
+    radial-gradient(circle at 50% 26%, rgb(255 255 255 / 0.9), rgb(255 255 255 / 0) 42%),
+    radial-gradient(
+      circle at 50% 85%,
+      color-mix(in srgb, var(--et-theme-close), #ffffff 45%),
+      var(--et-theme-close) 70%
+    );
+  /* The yellow and the green beside it, drawn by its shadows: gloss, fill, rim. */
+  --et-theme-lights:
+    1.25rem -3px 0 -4px rgb(255 255 255 / 0.8), 1.25rem 0 0 -1px var(--et-theme-minimise),
+    1.25rem 0 0 0 var(--et-theme-light-edge), 2.5rem -3px 0 -4px rgb(255 255 255 / 0.8),
+    2.5rem 0 0 -1px var(--et-theme-zoom), 2.5rem 0 0 0 var(--et-theme-light-edge);
+  --et-theme-lights-rtl:
+    -1.25rem -3px 0 -4px rgb(255 255 255 / 0.8), -1.25rem 0 0 -1px var(--et-theme-minimise),
+    -1.25rem 0 0 0 var(--et-theme-light-edge), -2.5rem -3px 0 -4px rgb(255 255 255 / 0.8),
+    -2.5rem 0 0 -1px var(--et-theme-zoom), -2.5rem 0 0 0 var(--et-theme-light-edge);
+  /* All three as a bar's own background, where there is no close button to carry them. */
+  --et-theme-lights-bg:
+    radial-gradient(circle at 50% 26%, rgb(255 255 255 / 0.85), transparent 40%) 0.5rem 50% /
+      0.8125rem 0.8125rem no-repeat,
+    radial-gradient(
+        closest-side,
+        var(--et-theme-close) 84%,
+        var(--et-theme-light-edge) 88% 97%,
+        transparent
+      )
+      0.5rem 50% / 0.8125rem 0.8125rem no-repeat,
+    radial-gradient(circle at 50% 26%, rgb(255 255 255 / 0.85), transparent 40%) 1.75rem 50% /
+      0.8125rem 0.8125rem no-repeat,
+    radial-gradient(
+        closest-side,
+        var(--et-theme-minimise) 84%,
+        var(--et-theme-light-edge) 88% 97%,
+        transparent
+      )
+      1.75rem 50% / 0.8125rem 0.8125rem no-repeat,
+    radial-gradient(circle at 50% 26%, rgb(255 255 255 / 0.85), transparent 40%) 3rem 50% /
+      0.8125rem 0.8125rem no-repeat,
+    radial-gradient(
+        closest-side,
+        var(--et-theme-zoom) 84%,
+        var(--et-theme-light-edge) 88% 97%,
+        transparent
+      )
+      3rem 50% / 0.8125rem 0.8125rem no-repeat;
+  --et-theme-lights-bg-rtl:
+    radial-gradient(circle at 50% 26%, rgb(255 255 255 / 0.85), transparent 40%) right 0.5rem top
+      50% / 0.8125rem 0.8125rem no-repeat,
+    radial-gradient(
+        closest-side,
+        var(--et-theme-close) 84%,
+        var(--et-theme-light-edge) 88% 97%,
+        transparent
+      )
+      right 0.5rem top 50% / 0.8125rem 0.8125rem no-repeat,
+    radial-gradient(circle at 50% 26%, rgb(255 255 255 / 0.85), transparent 40%) right 1.75rem top
+      50% / 0.8125rem 0.8125rem no-repeat,
+    radial-gradient(
+        closest-side,
+        var(--et-theme-minimise) 84%,
+        var(--et-theme-light-edge) 88% 97%,
+        transparent
+      )
+      right 1.75rem top 50% / 0.8125rem 0.8125rem no-repeat,
+    radial-gradient(circle at 50% 26%, rgb(255 255 255 / 0.85), transparent 40%) right 3rem top
+      50% / 0.8125rem 0.8125rem no-repeat,
+    radial-gradient(
+        closest-side,
+        var(--et-theme-zoom) 84%,
+        var(--et-theme-light-edge) 88% 97%,
+        transparent
+      )
+      right 3rem top 50% / 0.8125rem 0.8125rem no-repeat;
+
+  /* ── Colour ─────────────────────────────────────────────────────────────────────────── */
+  --et-bg: light-dark(#eaecf1, #22272f);
+  --et-surface: light-dark(#ffffff, #2b313a);
+  --et-subtle: light-dark(#f3f5fa, #272c34);
+  --et-muted: light-dark(#e0e2e7, #343b46);
+  --et-emphasis: light-dark(#d1d3d8, #404855);
+
+  --et-fg: light-dark(#101114, #edf1f7);
+  --et-fg-muted: light-dark(#3b3c3f, #c6cdd8);
+  --et-fg-subtle: light-dark(#5b5c5f, #a4aebc);
+  --et-fg-disabled: light-dark(#989a9f, #6b7481);
+  --et-fg-hover: light-dark(#000000, #ffffff);
+
+  --et-line: light-dark(#c6c8cd, #444c58);
+  --et-line-strong: light-dark(#7c7e83, #828897);
+
+  --et-accent: light-dark(#466bd3, #acb7cc);
+  --et-accent-hover: light-dark(#3c5abb, #c6cedd);
+  --et-on-accent: light-dark(#ffffff, #10161e);
+  --et-accent-fg: light-dark(#3c5abb, #bcc6d9);
+  --et-accent-soft: light-dark(#dee8fd, #3d4455);
+  --et-ring: light-dark(#4e76dd, #a3b2cc);
+
+  --et-danger: light-dark(#ba3f04, #fc7f57);
+  --et-danger-hover: light-dark(#993204, #fc9e81);
+  --et-on-danger: light-dark(#ffffff, #280b03);
+  --et-danger-fg: light-dark(#a53806, #fe9677);
+  --et-danger-soft: light-dark(#fce4df, #49261d);
+  --et-success: light-dark(#017e45, #51d48e);
+  --et-success-hover: light-dark(#066435, #81e0a8);
+  --et-on-success: light-dark(#ffffff, #052416);
+  --et-success-fg: light-dark(#006c39, #71dca0);
+  --et-success-soft: light-dark(#ddf3e3, #1c412e);
+  --et-warning: light-dark(#8f6c01, #e0c649);
+  --et-warning-hover: light-dark(#745701, #e9d67c);
+  --et-on-warning: light-dark(#ffffff, #272001);
+  --et-warning-fg: light-dark(#7b5c01, #e4ce5f);
+  --et-warning-soft: light-dark(#f7f1d1, #423a1b);
+  --et-info: light-dark(#3f6cab, #98c1f6);
+  --et-info-hover: light-dark(#33568e, #b3d3f9);
+  --et-on-info: light-dark(#ffffff, #0c1f32);
+  --et-info-fg: light-dark(#365c95, #a4cbf6);
+  --et-info-soft: light-dark(#e2ebf9, #243951);
+
+  --et-highlight: light-dark(#f1f7a7, #625d17);
+  /* The colours of the labels the original's file browser could put on a file. */
+  --et-cat-1: light-dark(#466bd3, #98b5f0);
+  --et-cat-2: light-dark(#ba3f04, #fe8c6d);
+  --et-cat-3: light-dark(#017e45, #6ad598);
+  --et-cat-4: light-dark(#8f6c01, #e0c649);
+  --et-cat-5: light-dark(#893a9c, #d39fe3);
+  --et-cat-6: light-dark(#aa5d0a, #eaaa53);
+  --et-cat-7: light-dark(#5c6673, #b5bccd);
+  --et-cat-8: light-dark(#157a87, #64cede);
+
+  --et-overlay: light-dark(rgb(39 40 43 / 0.35), rgb(0 0 0 / 0.55));
+
+  /* ── Depth: soft, generous shadows; a window casts a large one. ──────────────────────── */
+  --et-shadow-color: light-dark(rgb(0 0 0 / 0.22), rgb(0 0 0 / 0.55));
+  --et-shadow-sm: 0 1px 2px var(--et-shadow-color);
+  --et-shadow: 0 3px 10px var(--et-shadow-color);
+  --et-shadow-lg:
+    0 12px 36px light-dark(rgb(0 0 0 / 0.42), rgb(0 0 0 / 0.75)),
+    0 0 0 1px light-dark(rgb(0 0 0 / 0.18), rgb(0 0 0 / 0.5));
+  --et-shadow-up: 0 -4px 14px var(--et-shadow-color);
+
+  /* ── Shape ──────────────────────────────────────────────────────────────────────────── */
+  --et-radius-sm: 3px;
+  --et-radius: 5px;
+  --et-radius-lg: 7px;
+  --et-radius-xl: 9px;
+
+  /* ── Type: the humanist sans of the system. ──────────────────────────────────────────
+     Istok Web, with the same open shapes, stands in for the original's own typeface. */
+  --et-font: 'Istok Web', sans-serif;
+  --et-font-mono: ui-monospace, monospace;
+  --et-text-xs: 0.6875rem;
+  --et-text-sm: 0.8125rem;
+  --et-text-md: 0.9375rem;
+  --et-text-lg: 1.0625rem;
+  --et-text-xl: 1.25rem;
+  --et-text-2xl: 1.5rem;
+  --et-text-3xl: 1.875rem;
+  --et-text-4xl: 2.25rem;
+  --et-leading: 1.4;
+  --et-leading-tight: 1.2;
+  --et-weight-medium: 400;
+  --et-weight-bold: 700;
+  --et-heading-weight: 700;
+  --et-heading-tracking: 0px;
+
+  /* ── Motion: smooth and a little slow, like a window being minimised. ──────────────── */
+  --et-duration-fast: 120ms;
+  --et-duration: 200ms;
+  --et-duration-slow: 340ms;
+  --et-ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --et-ease-out: cubic-bezier(0, 0, 0.3, 1);
+  --et-ease-spring: cubic-bezier(0.3, 1.4, 0.6, 1);
+
+  /* ── Focus: the blue halo hugging the control. ─────────────────────────────────────── */
+  --et-ring-width: 3px;
+  --et-ring-offset: 0px;
+
+  /* ── Controls ───────────────────────────────────────────────────────────────────────── */
+  --et-control-height-sm: 1.25rem;
+  --et-control-height: 1.5rem;
+  --et-control-height-lg: 1.875rem;
+  --et-control-padding-sm: 0.625rem;
+  --et-control-padding: 1rem;
+  --et-control-padding-lg: 1.25rem;
+  --et-control-radius: var(--et-radius);
+  --et-control-font-weight: 400;
+
+  /* Buttons: lozenges of gel. */
+  --et-button-bg: var(--et-theme-gel-clear);
+  --et-button-fg: light-dark(#000000, #f1f4fa);
+  --et-button-border-color: var(--et-theme-gel-edge);
+  --et-button-radius: var(--et-radius-full);
+  --et-button-shadow: var(--et-theme-gel-drop);
+  --et-button-hover-bg: var(--et-theme-gel-clear);
+  --et-button-active-bg: var(--et-theme-gel-pressed);
+  --et-button-active-shadow: inset 0 1px 3px light-dark(rgb(0 0 0 / 0.3), rgb(0 0 0 / 0.5));
+  --et-button-primary-bg: var(--et-theme-gel-blue);
+  --et-button-primary-fg: #000000;
+  --et-button-primary-border-color: var(--et-theme-gel-blue-edge);
+  --et-button-primary-hover-bg: var(--et-theme-gel-blue);
+  --et-button-primary-active-bg: var(--et-theme-gel-blue-pressed);
+  --et-button-danger-bg: var(--et-theme-gel-danger);
+  --et-button-danger-fg: light-dark(#993204, #fde2d9);
+  --et-button-danger-border-color: light-dark(#993204, #230c06);
+  --et-button-danger-hover-bg: var(--et-theme-gel-danger);
+  --et-button-soft-bg: var(--et-theme-gel-soft);
+  --et-button-soft-fg: light-dark(#3c5abb, #d6ddee);
+  --et-button-soft-border-color: light-dark(#9bb3e1, #131820);
+  --et-button-soft-hover-bg: var(--et-theme-gel-soft);
+  --et-button-ghost-hover-bg: light-dark(rgb(0 0 0 / 0.07), rgb(255 255 255 / 0.08));
+
+  --et-icon-button-size: 1.5rem;
+  --et-icon-button-radius: var(--et-radius-full);
+  --et-icon-button-fg: var(--et-fg-muted);
+  --et-icon-button-hover-bg: light-dark(rgb(0 0 0 / 0.07), rgb(255 255 255 / 0.08));
+  --et-icon-button-active-bg: light-dark(rgb(0 0 0 / 0.15), rgb(255 255 255 / 0.16));
+
+  --et-toggle-on-bg: var(--et-theme-gel-pressed);
+  --et-toggle-on-fg: light-dark(#000000, #ffffff);
+  --et-toggle-on-border-color: var(--et-theme-gel-blue-edge);
+  --et-toggle-on-shadow: inset 0 1px 3px light-dark(rgb(0 0 0 / 0.3), rgb(0 0 0 / 0.5));
+  --et-toggle-on-hover-bg: var(--et-theme-gel-pressed);
+
+  /* Fields: white, square-cornered, with the shadow of their top edge falling in. */
+  --et-field-padding: 0.375rem;
+  --et-field-bg: light-dark(#ffffff, #1a1f26);
+  --et-field-border-color: light-dark(#787a7f, #828897);
+  --et-field-radius: 1px;
+  --et-field-shadow: inset 0 1px 2px light-dark(rgb(0 0 0 / 0.25), rgb(0 0 0 / 0.6));
+  --et-field-hover-border-color: light-dark(#5b5c5f, #9da3b1);
+  --et-field-focus-border-color: light-dark(#6f93dd, #96a5bf);
+  --et-field-focus-shadow: var(--et-field-shadow);
+  --et-field-readonly-bg: light-dark(#f3f5fa, #252a32);
+  --et-label-font-weight: 400;
+
+  /* Checkboxes and radios: small clear gel, glossy blue when checked, a black mark. */
+  --et-check-size: 0.9375rem;
+  --et-check-radius: 3px;
+  --et-check-bg: var(--et-theme-gel-clear);
+  --et-check-border-width: 1px;
+  --et-check-border-color: light-dark(#787a7f, #828897);
+  --et-check-shadow: 0 1px 1px light-dark(rgb(0 0 0 / 0.2), rgb(0 0 0 / 0.5));
+  --et-check-hover-border-color: light-dark(#545558, #a4aebc);
+  --et-check-checked-bg: var(--et-theme-gel-blue);
+  --et-check-checked-border-color: var(--et-theme-gel-blue-edge);
+  --et-check-checked-fg: #000000;
+  --et-check-mark-scale: 0.7;
+  --et-radio-dot-size: 40%;
+
+  /* The switch: a groove with a gel bead in it, blue gel once it is on. */
+  --et-switch-width: 2.5rem;
+  --et-switch-height: 1.375rem;
+  --et-switch-padding: 2px;
+  --et-switch-bg: light-dark(#d0d2d7, #1c2128);
+  --et-switch-border: 1px solid light-dark(#787a7f, #828897);
+  --et-switch-shadow: inset 0 1px 3px light-dark(rgb(0 0 0 / 0.35), rgb(0 0 0 / 0.7));
+  --et-switch-checked-bg: var(--et-theme-gel-blue);
+  --et-switch-checked-border-color: var(--et-theme-gel-blue-edge);
+  --et-switch-thumb-bg: var(--et-theme-gel-clear);
+  --et-switch-thumb-checked-bg: var(--et-theme-gel-clear);
+  --et-switch-thumb-shadow:
+    0 0 0 1px light-dark(rgb(0 0 0 / 0.35), rgb(0 0 0 / 0.7)), 0 1px 2px rgb(0 0 0 / 0.35);
+
+  /* Sliders and progress: a sunken groove; the fill is blue gel (slider.css, progress.css). */
+  --et-track-size: 0.4375rem;
+  --et-track-bg: light-dark(#d4d6db, #1c2128);
+  --et-track-border: 1px solid light-dark(#7c7e83, #727887);
+  --et-fill-bg: var(--et-accent);
+  --et-thumb-size: 1.125rem;
+  --et-thumb-bg: var(--et-theme-gel-clear);
+  --et-thumb-border: 1px solid var(--et-theme-gel-edge);
+  --et-thumb-shadow: 0 1px 3px light-dark(rgb(0 0 0 / 0.35), rgb(0 0 0 / 0.7));
+
+  /* Cards: white panes with a hairline and a soft shadow. */
+  --et-card-border: 1px solid light-dark(#c0c2c7, #131820);
+  --et-card-radius: var(--et-radius-lg);
+  --et-card-shadow: 0 1px 3px light-dark(rgb(0 0 0 / 0.14), rgb(0 0 0 / 0.5));
+
+  /* Menus and popovers: translucent white (menu.css adds the pinstripes). */
+  --et-popup-bg: light-dark(rgb(255 255 255 / 0.93), rgb(43 49 58 / 0.94));
+  --et-popup-border: 1px solid light-dark(rgb(0 0 0 / 0.2), rgb(0 0 0 / 0.6));
+  --et-popup-radius: var(--et-radius);
+  --et-popup-shadow: 0 6px 18px light-dark(rgb(0 0 0 / 0.3), rgb(0 0 0 / 0.65));
+  --et-item-height: 1.375rem;
+  --et-item-padding: 1.125rem;
+  --et-item-radius: 0px;
+  --et-item-hover-bg: var(--et-theme-select);
+  --et-item-hover-fg: #ffffff;
+  --et-item-active-bg: var(--et-theme-select);
+  --et-item-active-fg: #ffffff;
+  --et-item-selected-fg: var(--et-fg);
+  --et-item-selected-font-weight: 400;
+  --et-item-selected-active-bg: var(--et-theme-select);
+  --et-item-selected-active-fg: #ffffff;
+  /* On a highlighted row the ring and the quiet text are white, as the row's text is: the
+     ring's blue and the grey vanish into the highlight. */
+  --et-item-ring: currentColor;
+  --et-item-filled-subtle-fg: currentColor;
+
+  /* A window: the pinstripes, a brushed bar (dialog.css), a large soft shadow. */
+  --et-modal-bg: light-dark(#eaecf1, #22272f);
+  --et-modal-border: 1px solid light-dark(rgb(0 0 0 / 0.25), rgb(0 0 0 / 0.6));
+  --et-modal-radius: var(--et-radius-lg);
+  --et-modal-padding: var(--et-space-5);
+  --et-title-font-size: var(--et-text-md);
+  --et-floating-panel-header-bg: var(--et-theme-brushed);
+  --et-floating-panel-header-fg: light-dark(#1b1c1f, #e8edf4);
+
+  /* Tooltips: the pale yellow of a sticky note. */
+  --et-tooltip-bg: light-dark(#f8ffe1, #393b28);
+  --et-tooltip-fg: light-dark(#000000, #f1f2d8);
+  --et-tooltip-border: 1px solid light-dark(#a1a57b, #686848);
+  --et-tooltip-radius: 0px;
+  --et-tooltip-shadow: 0 2px 6px light-dark(rgb(0 0 0 / 0.25), rgb(0 0 0 / 0.6));
+  --et-tooltip-padding: 0.1875rem 0.4375rem;
+
+  /* Badges: the grey-blue pill of an unread count. */
+  --et-badge-bg: light-dark(#667089, #5e6578);
+  --et-badge-fg: #ffffff;
+  --et-badge-font-weight: 700;
+  --et-badge-padding: 0 0.4375rem;
+  --et-chip-bg: var(--et-theme-gel-clear);
+  --et-chip-border: 1px solid var(--et-theme-gel-edge);
+  --et-chip-height: 1.375rem;
+  --et-chip-font-size: var(--et-text-xs);
+
+  /* Tabs: a segmented gel row centred over a sunken group box (tabs.css). */
+  --et-tabs-gap: 0px;
+  --et-tabs-list-width: fit-content;
+  --et-tabs-list-border-width: 0px;
+  --et-tab-padding: 0.875rem;
+  --et-tab-radius: 0px;
+  --et-tab-fg: var(--et-fg);
+  --et-tab-font-weight: 400;
+  --et-tab-hover-fg: var(--et-fg);
+  --et-tab-selected-bg: var(--et-theme-gel-blue);
+  --et-tab-selected-fg: #000000;
+  --et-tab-indicator-size: 0px;
+
+  /* Tables: the list view, with alternating blue-white rows and a blue selection. */
+  --et-table-border-color: light-dark(#c6c8cd, #131820);
+  --et-table-radius: 0px;
+  --et-table-cell-padding: 0.1875rem 0.5rem;
+  --et-table-header-bg: var(--et-theme-gel-clear);
+  --et-table-header-fg: var(--et-fg);
+  --et-table-header-font-weight: 400;
+  --et-table-header-font-size: var(--et-text-xs);
+  --et-table-stripe-bg: light-dark(#f0f2ff, #2f3640);
+  --et-table-row-hover-bg: light-dark(#e6ebfa, #353d49);
+  --et-table-row-selected-bg: light-dark(#c0d1f7, #4f576b);
+
+  --et-day-radius: var(--et-radius-full);
+  --et-day-selected-bg: var(--et-theme-gel-blue);
+  --et-day-selected-fg: #000000;
+  --et-day-hover-bg: light-dark(#e6ebfa, #3d4455);
+  --et-day-range-bg: light-dark(#d7e3fc, #3d4455);
+
+  --et-link-fg: light-dark(#3c5abb, #b0c5ee);
+  --et-link-hover-fg: light-dark(#2d469b, #ccdbf5);
+  --et-link-decoration: none;
+
+  --et-separator-color: light-dark(#c2c4c9, #131820);
+  --et-avatar-border: 1px solid light-dark(rgb(0 0 0 / 0.25), rgb(0 0 0 / 0.6));
+  --et-avatar-bg: light-dark(#dee3ed, #3d4455);
+  --et-kbd-bg: var(--et-theme-gel-clear);
+  --et-kbd-fg: var(--et-fg);
+  --et-kbd-border: 1px solid var(--et-theme-gel-edge);
+  --et-kbd-shadow: var(--et-theme-gel-drop);
+  --et-code-radius: var(--et-radius);
+  --et-skeleton-bg: light-dark(#dddfe4, #353c47);
+  --et-spinner-color: light-dark(#5b5c5f, #c6cdd8);
+  --et-spinner-track: transparent;
+  --et-spinner-thickness: 2px;
+
+  --et-alert-radius: var(--et-radius-lg);
+  --et-alert-shadow: 0 1px 3px light-dark(rgb(0 0 0 / 0.14), rgb(0 0 0 / 0.5));
+
+  /* A sunken groove, and in it a lozenge of blue gel with its gloss along the bar. */
+  /* A sunken groove, and in it a lozenge of blue gel with its gloss along the bar; an arrow
+     at each end. */
+  --et-scrollbar-inset: 1px;
+  --et-scrollbar-thumb: light-dark(#5989ea, #8a93a8);
+  --et-scrollbar-thumb-hover: light-dark(#6f9bf2, #9ea6b9);
+  --et-scrollbar-thumb-image: linear-gradient(
+    to right,
+    rgb(255 255 255 / 0.6),
+    rgb(255 255 255 / 0.2) 48%,
+    rgb(0 0 0 / 0.05) 52%,
+    rgb(255 255 255 / 0.25)
+  );
+  --et-scrollbar-thumb-image-x: var(--et-theme-gel-fill);
+  --et-scrollbar-thumb-shadow: inset 0 0 0 1px var(--et-theme-gel-blue-edge);
+  --et-scrollbar-track: light-dark(#eceef3, #1c2128);
+  --et-scrollbar-track-shadow: inset 0 1px 3px light-dark(rgb(0 0 0 / 0.25), rgb(0 0 0 / 0.6));
+  --et-scrollbar-track-radius: var(--et-radius-full);
+  --et-scrollbar-button-size: var(--et-scrollbar-size);
+  --et-scrollbar-button-bg: transparent;
+  --et-scrollbar-arrow: var(--et-fg-muted);
+  --et-scrollbar-arrow-size: 0.3125rem;
+  --et-scrollbar-corner: transparent;
+}
+
+/* The page: faint horizontal pinstripes. */
+:where([data-et-page]) {
+  background: var(--et-theme-pinstripe), var(--et-bg);
+}
+
+:where(
+  [data-et-page],
+  [data-et-page] *,
+  [data-empty-tortilla-component-name],
+  [data-empty-tortilla-component-name] *
+)::selection {
+  background: light-dark(#bed3fd, #5e6578);
+}
+
+/* The default button breathes: its gel brightens and dims, slowly (button.css). */
+@keyframes et-theme-gel-pulse {
+  50% {
+    filter: brightness(1.12) saturate(0.8);
+  }
+}
+/* A progress bar's stripes move along under the gloss (progress.css). */
+@keyframes et-theme-gel-pole {
+  to {
+    background-position: 1.75rem 0;
+  }
+}
+
+/* Forced colours: gel is gone; edges that were gradients or shadows come back as lines. */
+@media (forced-colors: active) {
+  :where(:root, [data-et-scope]) {
+    --et-switch-border: 1px solid ButtonText;
+    --et-track-border: 1px solid CanvasText;
+  }
+}

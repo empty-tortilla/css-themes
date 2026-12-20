@@ -1,0 +1,35 @@
+/* A radio is a pixel circle: the square's frame, with its corner pixels missing outside and
+   one more pixel of ink in each corner inside, so the hole is round. The dot is two pixels
+   square. Its own label is running text, as a checkbox's is. */
+[data-empty-tortilla-component-name='radio'] {
+  --et-label-font-size: var(--et-text-sm);
+  --et-label-transform: none;
+
+  [data-part='field'] [data-empty-tortilla-component-name='label'] {
+    font-family: var(--et-font);
+  }
+  [data-part='input'] {
+    margin-inline: 4px;
+
+    &,
+    &:checked,
+    &:checked:hover:not(:disabled) {
+      background-image:
+        linear-gradient(var(--et-theme-ink) 0 0), linear-gradient(var(--et-theme-ink) 0 0),
+        linear-gradient(var(--et-theme-ink) 0 0), linear-gradient(var(--et-theme-ink) 0 0);
+      background-position:
+        0 0,
+        100% 0,
+        0 100%,
+        100% 100%;
+      background-size: 4px 4px;
+      background-repeat: no-repeat;
+      background-origin: border-box;
+      background-clip: border-box;
+    }
+    &::before {
+      inline-size: 0.5rem;
+      block-size: 0.5rem;
+    }
+  }
+}

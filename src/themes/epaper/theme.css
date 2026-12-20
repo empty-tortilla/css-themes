@@ -1,0 +1,363 @@
+/* E-Paper: an e-paper reader. Off-white paper, black ink and four greys between them, and no
+   hue anywhere: pictures come out grey too (image.css, avatar.css, background-image.css).
+   Lines are crisp, one or two pixels of ink, with small square-ish corners; nothing casts a
+   shadow and nothing is graded. A reading serif, large and well leaded, and controls a
+   finger can hit.
+
+   The screen does not animate: every duration is next to nothing and every ease is a single
+   step, so a menu is there, then it is not. What must keep moving to mean anything (a
+   spinner, a bar with no value yet) ticks from place to place instead of gliding.
+
+   With no colour, a tone is told by its form (alert.css, badge.css): success is a solid
+   edge with a solid mark, danger is inverted inside a heavy edge, warning is dashed and
+   information is a double line. Choosing is inversion: the primary button, a selected item,
+   a chosen day, a pressed key.
+
+   Dark is the reader's night mode: the same page inverted, on a warm dark grey. */
+:where(:root, [data-et-scope]) {
+  /* ── Ink and paper ──────────────────────────────────────────────────────────────────────
+     Six values in all: the paper, the ink and four greys (tint, rule, pencil, graphite). */
+  --et-theme-paper: light-dark(#f4f4f0, #262522);
+  --et-theme-ink: light-dark(#121212, #ecebe6);
+  --et-theme-tint: light-dark(#e2e2dc, #35342f);
+  --et-theme-rule: light-dark(#b8b8b1, #55544e);
+  --et-theme-pencil: light-dark(#5a5a55, #aeada6);
+  --et-theme-graphite: light-dark(#3a3a36, #cfcec7);
+  /* The weight of a line: a hairline for what divides, a stroke for what can be used. */
+  --et-theme-hair: 1px solid var(--et-theme-ink);
+  --et-theme-stroke: 2px solid var(--et-theme-ink);
+  /* The marks a tone carries where there is no icon (clip-paths, cut from a square): a
+     tick, a cross, an exclamation mark and an "i". */
+  --et-theme-mark-tick: var(--et-check-mark);
+  --et-theme-mark-cross: polygon(
+    0 14%,
+    14% 0,
+    50% 36%,
+    86% 0,
+    100% 14%,
+    64% 50%,
+    100% 86%,
+    86% 100%,
+    50% 64%,
+    14% 100%,
+    0 86%,
+    36% 50%
+  );
+  --et-theme-mark-bang: polygon(
+    40% 4%,
+    60% 4%,
+    60% 62%,
+    40% 62%,
+    40% 76%,
+    60% 76%,
+    60% 96%,
+    40% 96%
+  );
+  --et-theme-mark-info: polygon(
+    40% 4%,
+    60% 4%,
+    60% 24%,
+    40% 24%,
+    40% 38%,
+    60% 38%,
+    60% 96%,
+    40% 96%
+  );
+
+  /* ── Colour ─────────────────────────────────────────────────────────────────────────── */
+  --et-bg: var(--et-theme-paper);
+  --et-surface: var(--et-theme-paper);
+  --et-subtle: var(--et-theme-paper);
+  --et-muted: var(--et-theme-tint);
+  --et-emphasis: var(--et-theme-rule);
+
+  --et-fg: var(--et-theme-ink);
+  --et-fg-muted: var(--et-theme-graphite);
+  --et-fg-subtle: var(--et-theme-pencil);
+  --et-fg-disabled: var(--et-theme-rule);
+  --et-fg-hover: var(--et-theme-graphite);
+
+  --et-line: var(--et-theme-rule);
+  --et-line-strong: var(--et-theme-ink);
+
+  /* Every tone is ink: its form says which it is. */
+  --et-accent: var(--et-theme-ink);
+  --et-accent-hover: var(--et-theme-graphite);
+  --et-on-accent: var(--et-theme-paper);
+  --et-accent-fg: var(--et-theme-ink);
+  --et-accent-soft: var(--et-theme-tint);
+  --et-ring: var(--et-theme-ink);
+
+  --et-danger: var(--et-theme-ink);
+  --et-danger-hover: var(--et-theme-graphite);
+  --et-on-danger: var(--et-theme-paper);
+  --et-danger-fg: var(--et-theme-ink);
+  --et-danger-soft: var(--et-theme-tint);
+
+  --et-success: var(--et-theme-ink);
+  --et-success-hover: var(--et-theme-graphite);
+  --et-on-success: var(--et-theme-paper);
+  --et-success-fg: var(--et-theme-ink);
+  --et-success-soft: var(--et-theme-tint);
+
+  --et-warning: var(--et-theme-ink);
+  --et-warning-hover: var(--et-theme-graphite);
+  --et-on-warning: var(--et-theme-paper);
+  --et-warning-fg: var(--et-theme-ink);
+  --et-warning-soft: var(--et-theme-tint);
+
+  --et-info: var(--et-theme-ink);
+  --et-info-hover: var(--et-theme-graphite);
+  --et-on-info: var(--et-theme-paper);
+  --et-info-fg: var(--et-theme-ink);
+  --et-info-soft: var(--et-theme-tint);
+
+  --et-highlight: var(--et-theme-tint);
+
+  /* A chart's series: ink and the greys, in turn. */
+  --et-cat-1: var(--et-theme-ink);
+  --et-cat-2: var(--et-theme-rule);
+  --et-cat-3: var(--et-theme-pencil);
+  --et-cat-4: var(--et-theme-tint);
+  --et-cat-5: var(--et-theme-graphite);
+  --et-cat-6: var(--et-theme-ink);
+  --et-cat-7: var(--et-theme-rule);
+  --et-cat-8: var(--et-theme-pencil);
+
+  /* Under a window the page fades, as a page about to be redrawn does: a veil of paper. */
+  --et-overlay: light-dark(rgb(244 244 240 / 0.78), rgb(38 37 34 / 0.8));
+
+  /* ── No shadows ─────────────────────────────────────────────────────────────────────── */
+  --et-shadow-color: transparent;
+  --et-shadow-sm: none;
+  --et-shadow: none;
+  --et-shadow-up: none;
+  --et-shadow-lg: none;
+
+  /* ── Shape: small corners, crisp lines. ─────────────────────────────────────────────── */
+  --et-radius-sm: 2px;
+  --et-radius: 2px;
+  --et-radius-lg: 2px;
+  --et-radius-xl: 3px;
+
+  /* ── Type: a reading serif, large and leaded. ───────────────────────────────────────── */
+  --et-font: 'Literata', ui-serif, serif;
+  --et-font-mono: ui-monospace, monospace;
+  --et-text-xs: 0.8125rem;
+  --et-text-sm: 0.9375rem;
+  --et-font-size: var(--et-text-md);
+  --et-page-font-size: var(--et-text-lg);
+  --et-leading: 1.6;
+  --et-leading-tight: 1.25;
+  --et-heading-weight: 650;
+  --et-heading-tracking: -0.005em;
+
+  /* ── Motion: none. The screen redraws; it does not move. ────────────────────────────── */
+  --et-duration-fast: 0.01ms;
+  --et-duration: 0.01ms;
+  --et-duration-slow: 0.01ms;
+  --et-ease: steps(1, end);
+  --et-ease-out: steps(1, end);
+  --et-ease-spring: steps(1, end);
+
+  /* ── Focus: a thick ring of ink, standing off. ──────────────────────────────────────── */
+  --et-ring-width: 3px;
+  --et-ring-offset: 2px;
+
+  --et-disabled-opacity: 0.42;
+
+  /* ── Controls: made for a finger. ───────────────────────────────────────────────────── */
+  --et-control-height-sm: 2.5rem;
+  --et-control-height: 3rem;
+  --et-control-height-lg: 3.5rem;
+  --et-control-padding-sm: 0.875rem;
+  --et-control-padding: 1.25rem;
+  --et-control-padding-lg: 1.625rem;
+  --et-control-gap: 0.625rem;
+  --et-control-font-weight: 600;
+
+  /* A button is paper in a stroke of ink; pressed, it inverts (button.css), and the primary
+     one is inverted to begin with. Danger is the heaviest edge and a mark (button.css).
+     What else is held down (a menu's trigger, an open menu of a bar) greys: a plain one to
+     the grey of a rule, a primary one to graphite under its paper words. */
+  --et-button-bg: var(--et-theme-paper);
+  --et-button-border-width: 2px;
+  --et-button-hover-bg: var(--et-theme-tint);
+  --et-button-active-bg: var(--et-theme-rule);
+  --et-button-primary-border-color: var(--et-theme-ink);
+  --et-button-primary-active-bg: var(--et-theme-graphite);
+  --et-button-danger-bg: var(--et-theme-paper);
+  --et-button-danger-fg: var(--et-theme-ink);
+  --et-button-danger-border-color: var(--et-theme-ink);
+  --et-button-danger-hover-bg: var(--et-theme-tint);
+  --et-button-soft-hover-bg: var(--et-theme-rule);
+  --et-button-ghost-hover-bg: var(--et-theme-tint);
+
+  --et-icon-button-size: 2.75rem;
+  --et-icon-button-fg: var(--et-theme-ink);
+  --et-icon-button-hover-bg: var(--et-theme-tint);
+  --et-icon-button-active-bg: var(--et-theme-rule);
+
+  --et-toggle-on-bg: var(--et-theme-ink);
+  --et-toggle-on-fg: var(--et-theme-paper);
+  --et-toggle-on-border-color: var(--et-theme-ink);
+  --et-toggle-on-hover-bg: var(--et-theme-graphite);
+
+  /* A field is paper in a hairline of ink; focused, the ring stands round it. A field in
+     error says so under it, in an inverted slip (field.css). */
+  --et-field-border-color: var(--et-theme-ink);
+  --et-field-hover-border-color: var(--et-theme-ink);
+  --et-field-placeholder: var(--et-theme-pencil);
+  --et-field-readonly-bg: var(--et-theme-tint);
+
+  --et-label-font-weight: 600;
+
+  --et-check-size: 1.375rem;
+  --et-check-border-width: 2px;
+  --et-check-hover-border-color: var(--et-theme-ink);
+  --et-check-mark-scale: 0.7;
+  --et-radio-dot-size: 40%;
+
+  /* The switch: a box of ink. Off, a grey block waits at the start; on, the box fills with
+     ink and the block, now paper, stands at the end. The block is half the box (switch.css). */
+  --et-switch-width: 3.5rem;
+  --et-switch-height: 1.625rem;
+  --et-switch-padding: 3px;
+  --et-switch-radius: 2px;
+  --et-switch-bg: var(--et-theme-paper);
+  --et-switch-border: var(--et-theme-stroke);
+  --et-switch-checked-bg: var(--et-theme-ink);
+  --et-switch-checked-border-color: var(--et-theme-ink);
+  --et-switch-thumb-bg: var(--et-theme-pencil);
+  --et-switch-thumb-checked-bg: var(--et-theme-paper);
+  --et-switch-thumb-radius: 1px;
+  --et-switch-thumb-shadow: none;
+
+  /* A bar is a frame of ink a hair thick; what fills it is ink. */
+  --et-track-size: 0.75rem;
+  --et-track-bg: var(--et-theme-paper);
+  --et-track-border: var(--et-theme-hair);
+  --et-track-radius: 0;
+  --et-fill-bg: var(--et-theme-ink);
+  --et-thumb-size: 1.375rem;
+  --et-thumb-bg: var(--et-theme-paper);
+  --et-thumb-border: var(--et-theme-stroke);
+  --et-thumb-shadow: none;
+  --et-slider-thumb-hover-shadow: none;
+
+  --et-card-border: var(--et-theme-hair);
+  --et-card-shadow: none;
+  --et-card-padding: var(--et-space-5);
+
+  /* What floats is framed: a stroke of ink round paper, and no shadow. */
+  --et-popup-border: var(--et-theme-stroke);
+  --et-popup-shadow: none;
+
+  /* Rows are tall enough for a finger. Pointed at, a row greys; chosen, it inverts. */
+  --et-item-height: 2.75rem;
+  --et-item-padding: 0.875rem;
+  --et-item-hover-bg: var(--et-theme-tint);
+  --et-item-active-bg: var(--et-theme-tint);
+  --et-item-selected-bg: var(--et-theme-ink);
+  --et-item-selected-fg: var(--et-theme-paper);
+  --et-item-selected-font-weight: 600;
+  --et-item-selected-active-bg: var(--et-theme-graphite);
+  --et-item-selected-active-fg: var(--et-theme-paper);
+  --et-group-label-fg: var(--et-theme-pencil);
+  /* Where the reader is, on a bar or in a list of a page's sections, is not chosen: ink,
+     with the bar of a selected tab under it or beside it. */
+  --et-navigation-menu-current-fg: var(--et-theme-ink);
+  --et-table-of-contents-active-fg: var(--et-theme-ink);
+
+  /* A window: paper in a stroke of ink, its title over a rule (dialog.css and the other
+     windows). */
+  --et-modal-border: var(--et-theme-stroke);
+  --et-modal-shadow: none;
+  --et-title-font-size: var(--et-text-xl);
+
+  --et-tooltip-shadow: none;
+  --et-tooltip-padding: 0.5rem 0.75rem;
+  --et-tooltip-font-size: var(--et-text-sm);
+
+  --et-badge-bg: var(--et-theme-paper);
+  --et-badge-border: var(--et-theme-hair);
+  --et-badge-radius: 2px;
+  --et-badge-padding: 0.125rem 0.5rem;
+  --et-badge-font-weight: 600;
+  --et-chip-bg: var(--et-theme-paper);
+  --et-chip-border: var(--et-theme-hair);
+  --et-chip-radius: 2px;
+  --et-chip-height: 2.25rem;
+
+  /* Tabs are a row of keys in a box of ink, as a reader's toolbar is: the chosen one greys,
+     goes bold and has a bar of ink under it (tabs.css draws the lines between them). */
+  --et-tabs-gap: 0;
+  --et-tabs-list-width: fit-content;
+  --et-tabs-list-border-width: 2px;
+  --et-tabs-list-vertical-border-width: 2px;
+  --et-tabs-list-border-color: var(--et-theme-ink);
+  --et-tabs-list-radius: 2px;
+  --et-tab-padding: 1.25rem;
+  --et-tab-radius: 0;
+  --et-tab-fg: var(--et-theme-graphite);
+  --et-tab-hover-bg: var(--et-theme-tint);
+  --et-tab-selected-bg: var(--et-theme-tint);
+  --et-tab-selected-fg: var(--et-theme-ink);
+  --et-tab-indicator-size: 4px;
+  --et-tab-indicator-bg: var(--et-theme-ink);
+  --et-tab-panel-gap: var(--et-space-3);
+
+  --et-table-border-color: var(--et-theme-rule);
+  --et-table-header-bg: var(--et-theme-paper);
+  --et-table-header-fg: var(--et-theme-ink);
+  --et-table-header-font-size: var(--et-text-sm);
+  --et-table-row-hover-bg: var(--et-theme-tint);
+  --et-table-row-selected-bg: var(--et-theme-tint);
+  --et-table-cell-padding: 0.75rem 0.875rem;
+
+  --et-day-size: 2.75rem;
+  --et-day-hover-bg: var(--et-theme-tint);
+  --et-day-today-border-color: var(--et-theme-ink);
+  --et-day-range-bg: var(--et-theme-tint);
+
+  --et-link-underline-offset: 0.2em;
+
+  --et-avatar-radius: 2px;
+  --et-avatar-fg: var(--et-theme-ink);
+  --et-avatar-border: var(--et-theme-hair);
+
+  --et-kbd-bg: var(--et-theme-paper);
+  --et-kbd-fg: var(--et-theme-ink);
+  --et-kbd-border: var(--et-theme-hair);
+  --et-kbd-shadow: none;
+
+  --et-code-border: 1px solid var(--et-theme-rule);
+
+  /* A placeholder is a grey block that stands still (skeleton.css). */
+  --et-skeleton-shine: transparent;
+
+  --et-spinner-color: var(--et-theme-ink);
+  --et-spinner-track: var(--et-theme-tint);
+  --et-spinner-thickness: 3px;
+  --et-spinner-duration: 1.2s;
+
+  --et-alert-radius: 2px;
+  --et-alert-shadow: none;
+
+  --et-rating-color: var(--et-theme-ink);
+  --et-rating-empty-color: var(--et-theme-rule);
+
+  --et-scrollbar-radius: 0px;
+  --et-scrollbar-thumb: var(--et-theme-pencil);
+}
+
+/* Choosing text inverts it, as everything chosen does. */
+:where(
+  [data-et-page],
+  [data-et-page] *,
+  [data-empty-tortilla-component-name],
+  [data-empty-tortilla-component-name] *
+)::selection {
+  background: var(--et-theme-ink);
+  color: var(--et-theme-paper);
+}

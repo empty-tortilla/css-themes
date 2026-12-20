@@ -1,0 +1,11 @@
+/* An invalid group: every circle still empty is ringed twice in the danger colour, as a box
+   in error is (checkbox.css), so the group is told by shape as well as colour. */
+[data-empty-tortilla-component-name='radio-group'] {
+  [data-empty-tortilla-component-name='fieldset'][data-state='invalid']
+    > [data-part='items']
+    [data-empty-tortilla-component-name='radio']
+    [data-part='input']:not(:checked, :disabled) {
+    border-width: 6px;
+    border-style: double;
+  }
+}

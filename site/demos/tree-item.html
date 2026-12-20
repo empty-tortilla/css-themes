@@ -1,0 +1,95 @@
+<section class="demo-section">
+  <h2 class="demo-title">Branch, leaf, selected and disabled</h2>
+  <empty-tortilla-tree
+    class="demo-narrow"
+    aria-label="Tonight's tables"
+    default-expanded="patio"
+    default-selected="table-4"
+  >
+    <empty-tortilla-tree-item value="patio" label="Patio (open branch)">
+      <empty-tortilla-tree-item
+        value="table-4"
+        label="Table 4 (selected)"
+      ></empty-tortilla-tree-item>
+      <empty-tortilla-tree-item value="table-5" label="Table 5"></empty-tortilla-tree-item>
+      <empty-tortilla-tree-item
+        value="table-6"
+        label="Table 6 (disabled)"
+        disabled
+      ></empty-tortilla-tree-item>
+    </empty-tortilla-tree-item>
+    <empty-tortilla-tree-item value="bar" label="Bar (closed branch)">
+      <empty-tortilla-tree-item value="stool-1" label="Stool 1"></empty-tortilla-tree-item>
+    </empty-tortilla-tree-item>
+    <empty-tortilla-tree-item value="counter" label="Counter (leaf)"></empty-tortilla-tree-item>
+  </empty-tortilla-tree>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Icon, label and indicator slots</h2>
+  <empty-tortilla-tree
+    class="demo-narrow"
+    aria-label="Orders"
+    default-expanded="kitchen"
+    default-selected="order-212"
+  >
+    <empty-tortilla-tree-item value="kitchen">
+      <empty-tortilla-icon
+        slot="indicator"
+        icon="lucide:chevron-right"
+        size="14"
+      ></empty-tortilla-icon>
+      <empty-tortilla-icon slot="icon" icon="lucide:chef-hat" size="16"></empty-tortilla-icon>
+      <span slot="label">In the kitchen</span>
+      <empty-tortilla-tree-item value="order-212">
+        <empty-tortilla-icon slot="icon" icon="lucide:receipt" size="16"></empty-tortilla-icon>
+        <span slot="label">Order 212, three carnitas</span>
+      </empty-tortilla-tree-item>
+      <empty-tortilla-tree-item value="order-213">
+        <empty-tortilla-icon slot="icon" icon="lucide:receipt" size="16"></empty-tortilla-icon>
+        <span slot="label"
+          >Order 213, a long one: six al pastor, two quesadillas, a litre of horchata</span
+        >
+      </empty-tortilla-tree-item>
+    </empty-tortilla-tree-item>
+    <empty-tortilla-tree-item value="delivery">
+      <empty-tortilla-icon
+        slot="indicator"
+        icon="lucide:chevron-right"
+        size="14"
+      ></empty-tortilla-icon>
+      <empty-tortilla-icon slot="icon" icon="lucide:bike" size="16"></empty-tortilla-icon>
+      <span slot="label">Out for delivery</span>
+      <empty-tortilla-tree-item value="order-209">
+        <empty-tortilla-icon slot="icon" icon="lucide:receipt" size="16"></empty-tortilla-icon>
+        <span slot="label">Order 209</span>
+      </empty-tortilla-tree-item>
+    </empty-tortilla-tree-item>
+  </empty-tortilla-tree>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Checkable: checked, mixed, unchecked</h2>
+  <empty-tortilla-tree
+    class="demo-narrow"
+    aria-label="Toppings"
+    checkable
+    default-expanded="salsas,fresh"
+    default-checked="verde,onion,cilantro"
+  >
+    <empty-tortilla-tree-item value="salsas" label="Salsas (mixed)">
+      <empty-tortilla-tree-item value="verde" label="Salsa verde"></empty-tortilla-tree-item>
+      <empty-tortilla-tree-item value="roja" label="Salsa roja"></empty-tortilla-tree-item>
+      <empty-tortilla-tree-item
+        value="habanero"
+        label="Habanero (sold out)"
+        disabled
+      ></empty-tortilla-tree-item>
+    </empty-tortilla-tree-item>
+    <empty-tortilla-tree-item value="fresh" label="Fresh (checked)">
+      <empty-tortilla-tree-item value="onion" label="Onion"></empty-tortilla-tree-item>
+      <empty-tortilla-tree-item value="cilantro" label="Cilantro"></empty-tortilla-tree-item>
+    </empty-tortilla-tree-item>
+    <empty-tortilla-tree-item value="lime" label="Lime (unchecked)"></empty-tortilla-tree-item>
+  </empty-tortilla-tree>
+</section>

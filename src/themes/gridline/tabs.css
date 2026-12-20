@@ -1,0 +1,21 @@
+/* The bar is over the selected tab, not under it: the labels stand on the hairline, and the
+   red marks the one that is open from above. A column of tabs keeps it at the side. */
+[data-empty-tortilla-component-name='tabs'] {
+  > [data-part='list'] [data-part='tab'][data-state='selected']::after {
+    inset-block: 0 auto;
+  }
+  > [data-part='list'][aria-orientation='vertical']
+    [data-part='tab'][data-state='selected']::after {
+    inset-block: 0;
+  }
+}
+@supports (anchor-name: --et-tab-selected) and (anchor-scope: --et-tab-selected) {
+  [data-empty-tortilla-component-name='tabs'] {
+    > [data-part='list'] > [data-part='indicator'] {
+      inset-block: 0 auto;
+    }
+    > [data-part='list'][aria-orientation='vertical'] > [data-part='indicator'] {
+      inset-block: anchor(--et-tab-selected start, 0px) auto;
+    }
+  }
+}

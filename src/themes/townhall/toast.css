@@ -1,0 +1,5 @@
+/* A toast is a banner made small: the five-pixel frame in its tone stays, the title is the
+   size of the text, in bold. */
+[data-empty-tortilla-component-name='toast'] {
+  --et-title-font-size: var(--et-text-md);
+}

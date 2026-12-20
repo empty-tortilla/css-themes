@@ -1,0 +1,4 @@
+/* A knob is an input, as a slider is: its arc fills in the blue of what is set. */
+[data-empty-tortilla-component-name='knob'] {
+  --et-fill-bg: var(--et-accent-fg);
+}

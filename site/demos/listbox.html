@@ -1,0 +1,48 @@
+<section class="demo-section">
+  <h2 class="demo-title">Single and multiple</h2>
+  <div class="demo-row start">
+    <empty-tortilla-listbox class="demo-narrow" aria-label="Filling" value="carnitas">
+      <empty-tortilla-listbox-option
+        value="carnitas"
+        label="Carnitas"
+      ></empty-tortilla-listbox-option>
+      <empty-tortilla-listbox-option
+        value="pastor"
+        label="Al pastor"
+      ></empty-tortilla-listbox-option>
+      <empty-tortilla-listbox-option
+        value="barbacoa"
+        label="Barbacoa"
+      ></empty-tortilla-listbox-option>
+      <empty-tortilla-listbox-option
+        value="nopales"
+        label="Nopales"
+        disabled
+      ></empty-tortilla-listbox-option>
+      <empty-tortilla-listbox-option
+        value="rajas"
+        label="Rajas con crema"
+      ></empty-tortilla-listbox-option>
+    </empty-tortilla-listbox>
+    <empty-tortilla-listbox
+      id="demo-listbox-grouped"
+      class="demo-narrow"
+      aria-label="Toppings"
+      multiple
+    ></empty-tortilla-listbox>
+  </div>
+</section>
+<script type="module">
+  const grouped = document.getElementById('demo-listbox-grouped');
+  grouped.options = [
+    { heading: 'Salsas', wrap: true },
+    { value: 'verde', label: 'Salsa verde' },
+    { value: 'roja', label: 'Salsa roja' },
+    { value: 'macha', label: 'Salsa macha' },
+    { heading: 'Fresh', wrap: true },
+    { value: 'onion', label: 'Onion and cilantro' },
+    { value: 'radish', label: 'Radish' },
+    { value: 'lime', label: 'Lime', disabled: true },
+  ];
+  grouped.value = ['verde', 'onion'];
+</script>

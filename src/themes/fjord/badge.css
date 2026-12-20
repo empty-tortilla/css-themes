@@ -1,0 +1,29 @@
+/* A badge is a small pill with a dot before its words, in the tone's colour: a status light,
+   not a sticker. A filled badge (a count that must be seen), one that carries its own icon
+   and a count beside a tab's label need no dot; an empty badge already is one. */
+[data-empty-tortilla-component-name='badge']:not(
+    :empty,
+    :has(> empty-tortilla-icon, > svg, > img),
+    [data-part='tab'] *
+  )::before {
+  content: '';
+  flex: none;
+  inline-size: var(--et-theme-dot);
+  block-size: var(--et-theme-dot);
+  margin-inline-end: 0.0625rem;
+  border-radius: var(--et-radius-full);
+  background: var(--_et-edge);
+}
+
+empty-tortilla-badge[data-variant='primary']
+  > [data-empty-tortilla-component-name='badge']::before {
+  content: none;
+}
+
+/* Forced colours drop the fill: the dot is drawn in the text's colour. */
+@media (forced-colors: active) {
+  [data-empty-tortilla-component-name='badge']::before {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
+}

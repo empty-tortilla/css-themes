@@ -1,0 +1,11 @@
+/* What floats has no edge, only its shadow; a menu standing on the page floats as well. Inside
+   a panel that floats, the panel casts it. */
+[data-empty-tortilla-component-name='menu'] {
+  box-shadow: var(--et-popup-shadow);
+}
+[data-empty-tortilla-component-name='popover']
+  > [data-part='panel']
+  > empty-tortilla-menu
+  > [data-empty-tortilla-component-name='menu'] {
+  box-shadow: none;
+}

@@ -1,0 +1,12 @@
+/* The two halves of a split button are one control: neither hops away from the other, and
+   the action wears no sparkle (it would sit on the joint). Pressed, they still squish. */
+[data-empty-tortilla-component-name='split-button'] {
+  empty-tortilla-button
+    > [data-empty-tortilla-component-name='button'][data-state='default']:hover {
+    animation: none;
+    translate: none;
+  }
+  empty-tortilla-button[data-variant] > [data-empty-tortilla-component-name='button']::after {
+    content: none;
+  }
+}

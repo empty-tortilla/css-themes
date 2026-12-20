@@ -1,0 +1,29 @@
+/* Toggle group item: one option of a toggle group. A wrapper `<div>` around a toggle, and
+   the toggle draws itself (toggle.css: unpressed a button, pressed `--et-toggle-on-*`,
+   whether the group makes it a pressed button or a radio).
+
+   The item only passes its box on: the tag, the wrapper and the toggle's tag each fill the
+   share of the group they are given, so the button is exactly that share. The shares are
+   equal where the group has the room (a group given a width); a group left to its own width
+   has none to spare, and each item is as wide as its label. An item is never squeezed under
+   its label.
+
+   What makes the items one control (shared edges, corners on the outer ends only) is the
+   group's doing: toggle-group.css. */
+empty-tortilla-toggle-group-item {
+  display: flex;
+  flex: 1 1 0px;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+[data-empty-tortilla-component-name='toggle-group-item'] {
+  display: flex;
+  flex: 1 1 auto;
+
+  > empty-tortilla-toggle {
+    flex: 1 1 auto;
+  }
+}

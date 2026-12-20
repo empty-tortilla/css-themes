@@ -1,0 +1,14 @@
+/* The selected tab is bold as well as standing on the accent's bar, so it is told by its
+   weight, not by a colour. A disabled tab is not faded: its label is in the disabled
+   colour, over a dashed line. */
+[data-empty-tortilla-component-name='tabs'] > [data-part='list'] [data-part='tab'] {
+  &[data-state='selected'] {
+    font-weight: var(--et-weight-bold);
+  }
+  &[data-state='disabled'] {
+    opacity: 1;
+    color: var(--et-fg-disabled);
+    text-decoration: underline dashed var(--et-theme-rule);
+    text-underline-offset: 0.3em;
+  }
+}

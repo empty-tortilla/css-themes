@@ -1,0 +1,10 @@
+{
+  "name": "Emboss",
+  "summary": "One cool grey for everything, pushed out by soft paired shadows or pressed into it. Buttons rise and sink when pressed; a clear blue marks what is on.",
+  "inspiredBy": "Neumorphism (soft UI)",
+  "group": "Movements",
+  "tags": ["soft", "neumorphic", "rounded", "monochrome"],
+  "fonts": ["https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"],
+  "fontNote": "Poppins, under the SIL Open Font License.",
+  "order": 401
+}

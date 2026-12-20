@@ -1,0 +1,19 @@
+/* The title of a step is its window's caption: on the glass above the pane the tour draws
+   (tour.css), dark with a white haze, on one line. */
+[data-empty-tortilla-component-name='tour-step'] > [data-part='title'] {
+  block-size: var(--_et-caption, 1.75rem);
+  margin: calc((var(--_et-caption, 1.75rem) + var(--_et-pad, var(--et-space-4))) * -1)
+    calc((var(--_et-frame, 0.375rem) + var(--_et-pad, var(--et-space-4))) * -1) var(--et-space-3);
+  padding-inline: calc(var(--_et-frame, 0.375rem) + 0.125rem);
+  color: var(--et-theme-glass-fg);
+  font-size: var(--et-text-md);
+  line-height: var(--_et-caption, 1.75rem);
+  text-shadow: var(--et-theme-glass-glow);
+  overflow: hidden;
+  overflow-wrap: normal;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+[data-empty-tortilla-component-name='tour-step'] > [data-part='title'] + [data-part='description'] {
+  margin-block-start: 0;
+}

@@ -1,0 +1,140 @@
+/* Meter: a level within a known range (stock left, tables taken, a temperature). It is drawn
+   as a progress bar is, from the same track and fill, and means something else: a level that
+   already exists and can move either way.
+
+     [meter]                      data-level: the band the value is in
+       [data-part="label"]        only with a label
+       [data-part="meter"]        role="meter", data-level
+         [data-part="track"]
+           [data-part="fill"]     its inline size is written inline
+       [data-part="value-text"]   only with a readout (`value-text`, or the slot)
+
+   The readout stands at the end of the label's line, over the track.
+
+   The band colours the fill, and the readout with it. `low` / `high` / `optimum` resolve to
+   `optimum`, `suboptimum` and `critical`: the success, warning and danger colours. Bands of
+   the page's own (`segments`) are named by the page; one named after a tone (`success`,
+   `warning`, `danger`, `info`, `accent`) takes that tone's colours, any other name keeps the
+   plain fill for a theme or the page to colour.
+
+   On the tag:
+     data-tone="accent | success | warning | danger | info"   the fill's colour, whatever the band
+     data-size="sm | lg"                                      a thinner or a thicker track */
+empty-tortilla-meter {
+  display: block;
+  min-inline-size: 0;
+
+  &[data-tone='accent'] > [data-empty-tortilla-component-name='meter'] {
+    --_et-fill: var(--et-accent);
+    --_et-value-fg: var(--et-accent-fg);
+  }
+  &[data-tone='success'] > [data-empty-tortilla-component-name='meter'] {
+    --_et-fill: var(--et-success);
+    --_et-value-fg: var(--et-success-fg);
+  }
+  &[data-tone='warning'] > [data-empty-tortilla-component-name='meter'] {
+    --_et-fill: var(--et-warning);
+    --_et-value-fg: var(--et-warning-fg);
+  }
+  &[data-tone='danger'] > [data-empty-tortilla-component-name='meter'] {
+    --_et-fill: var(--et-danger);
+    --_et-value-fg: var(--et-danger-fg);
+  }
+  &[data-tone='info'] > [data-empty-tortilla-component-name='meter'] {
+    --_et-fill: var(--et-info);
+    --_et-value-fg: var(--et-info-fg);
+  }
+  &[data-size='sm'] > [data-empty-tortilla-component-name='meter'] {
+    --_et-size: calc(var(--et-track-size) / 2);
+  }
+  &[data-size='lg'] > [data-empty-tortilla-component-name='meter'] {
+    --_et-size: calc(var(--et-track-size) * 1.5);
+  }
+}
+
+[data-empty-tortilla-component-name='meter'] {
+  /* What the bands, the tones and the sizes change. */
+  --_et-fill: var(--et-fill-bg);
+  --_et-value-fg: var(--et-meter-value-fg, var(--et-fg-subtle));
+  --_et-size: var(--et-track-size);
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--et-label-gap) var(--et-space-3);
+  align-items: baseline;
+  min-inline-size: 0;
+
+  &[data-level='optimum'],
+  &[data-level='success'] {
+    --_et-fill: var(--et-success);
+    --_et-value-fg: var(--et-success-fg);
+  }
+  &[data-level='suboptimum'],
+  &[data-level='warning'] {
+    --_et-fill: var(--et-warning);
+    --_et-value-fg: var(--et-warning-fg);
+  }
+  &[data-level='critical'],
+  &[data-level='danger'] {
+    --_et-fill: var(--et-danger);
+    --_et-value-fg: var(--et-danger-fg);
+  }
+  &[data-level='info'] {
+    --_et-fill: var(--et-info);
+    --_et-value-fg: var(--et-info-fg);
+  }
+  &[data-level='accent'] {
+    --_et-fill: var(--et-accent);
+    --_et-value-fg: var(--et-accent-fg);
+  }
+
+  > [data-part='label'] {
+    grid-area: 1 / 1;
+    color: var(--et-label-fg);
+    font-family: var(--et-label-font, inherit);
+    font-size: var(--et-label-font-size);
+    font-weight: var(--et-label-font-weight);
+    line-height: var(--et-leading-tight);
+    letter-spacing: var(--et-label-tracking);
+    text-transform: var(--et-label-transform);
+  }
+  > [data-part='value-text'] {
+    grid-area: 1 / 2;
+    color: var(--_et-value-fg);
+    font-size: var(--et-label-font-size);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--et-leading-tight);
+    text-align: end;
+  }
+  > [data-part='meter'] {
+    grid-area: 2 / 1 / auto / -1;
+    min-inline-size: 0;
+  }
+
+  > [data-part='meter'] > [data-part='track'] {
+    block-size: var(--_et-size);
+    border: var(--et-track-border);
+    border-radius: var(--et-track-radius);
+    background: var(--et-track-bg);
+    /* Fills are all a meter is, and forced-colors mode drops fills: these edges are what it
+       keeps (the fill's is as thick as the fill). */
+    outline: var(--et-border-width) solid transparent;
+    outline-offset: calc(var(--et-border-width) * -1);
+  }
+  > [data-part='meter'] > [data-part='track'] > [data-part='fill'] {
+    block-size: 100%;
+    border-radius: inherit;
+    background: var(--_et-fill);
+    outline: calc(var(--_et-size) / 2) solid transparent;
+    outline-offset: calc(var(--_et-size) / -2);
+    /* The component sets `inline-size`; the colour follows the band the value moves into. */
+    transition:
+      inline-size var(--et-duration-slow) var(--et-ease),
+      background-color var(--et-duration) var(--et-ease);
+
+    /* Nothing to draw at zero: the edge kept for forced colours would show as a dot. */
+    &[style*='size: 0%'] {
+      outline: 0;
+    }
+  }
+}

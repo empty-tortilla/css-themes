@@ -1,0 +1,12 @@
+{
+  "name": "Midnight",
+  "summary": "Night signage seen through a terminal: compact and hairline-thin, accent-outlined buttons, mono capitals for labels, tabs and badges, a glowing tab line.",
+  "inspiredBy": "The Tokyo Night colour scheme",
+  "group": "Palettes",
+  "tags": ["dark", "hairline", "compact", "glow", "cool"],
+  "fonts": [
+    "https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=JetBrains+Mono:wght@400..700&display=swap"
+  ],
+  "fontNote": "Inter and JetBrains Mono, both under the SIL Open Font License.",
+  "order": 305
+}

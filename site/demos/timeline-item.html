@@ -1,0 +1,69 @@
+<section class="demo-section">
+  <h2 class="demo-title">An event, the current one, a disabled one</h2>
+  <empty-tortilla-timeline class="demo-narrow" aria-label="States">
+    <empty-tortilla-timeline-item value="default" label="Table 4 seated">
+      <span slot="time">6:40 pm</span>
+    </empty-tortilla-timeline-item>
+    <empty-tortilla-timeline-item value="selected" label="Order taken (current)" selected>
+      <span slot="time">6:48 pm</span>
+    </empty-tortilla-timeline-item>
+    <empty-tortilla-timeline-item value="disabled" label="Dessert (disabled)" disabled>
+      <span slot="time">Later</span>
+    </empty-tortilla-timeline-item>
+    <empty-tortilla-timeline-item
+      value="last"
+      label="The last one has no connector"
+    ></empty-tortilla-timeline-item>
+  </empty-tortilla-timeline>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Tones, as dots</h2>
+  <empty-tortilla-timeline class="demo-narrow" aria-label="Tones">
+    <empty-tortilla-timeline-item
+      data-tone="accent"
+      value="accent"
+      label="Accent: reservation confirmed"
+    ></empty-tortilla-timeline-item>
+    <empty-tortilla-timeline-item
+      data-tone="success"
+      value="success"
+      label="Success: paid in full"
+    ></empty-tortilla-timeline-item>
+    <empty-tortilla-timeline-item
+      data-tone="warning"
+      value="warning"
+      label="Warning: kitchen is backed up"
+    ></empty-tortilla-timeline-item>
+    <empty-tortilla-timeline-item
+      data-tone="danger"
+      value="danger"
+      label="Danger: order cancelled"
+      selected
+    ></empty-tortilla-timeline-item>
+    <empty-tortilla-timeline-item
+      data-tone="info"
+      value="info"
+      label="Info: allergy noted"
+    ></empty-tortilla-timeline-item>
+  </empty-tortilla-timeline>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">A marker of your own, and more than a label</h2>
+  <empty-tortilla-timeline class="demo-narrow" aria-label="Rich content">
+    <empty-tortilla-timeline-item value="note">
+      <empty-tortilla-icon
+        slot="marker"
+        icon="lucide:message-square"
+        size="14"
+      ></empty-tortilla-icon>
+      <span slot="time">Lupita, 7:15 pm</span>
+      No onion on the second quesadilla, and the salsa on the side for the whole table.
+    </empty-tortilla-timeline-item>
+    <empty-tortilla-timeline-item value="star" data-tone="success" label="Five stars from table 4">
+      <empty-tortilla-icon slot="marker" icon="lucide:star" size="14"></empty-tortilla-icon>
+      <span slot="time">8:02 pm</span>
+    </empty-tortilla-timeline-item>
+  </empty-tortilla-timeline>
+</section>

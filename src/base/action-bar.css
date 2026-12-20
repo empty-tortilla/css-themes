@@ -1,0 +1,155 @@
+/* Action bar: the bar that appears while rows are selected ("3 selected: Print, Archive").
+
+     [action-bar]                     data-state="visible | hidden"
+       [data-part="status"]           the count for a screen reader; hides itself (inline)
+       [data-part="bar"]              role="group"; `hidden` with nothing selected
+         [data-part="label"]          the count, or the page's `label` slot
+         [data-part="actions"]        the page's controls
+         [data-part="dismiss-slot"]   only when `dismissible`
+           button[data-part="dismiss-button"]   empty: its mark is drawn here
+
+   With `toolbar` the three parts are inside a composed `empty-tortilla-toolbar`, itself in the
+   bar. The bar stays the box either way, and that toolbar is only the row its parts stand in.
+
+   It is a panel that floats (the popup family), but where it floats is the page's to say:
+   the tag is the box to place, at the foot of a table or fixed over the bottom of the window.
+
+   On the tag:
+     data-size="sm | lg"   the foundation's: it resizes the controls in the bar */
+empty-tortilla-action-bar {
+  display: block;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+}
+
+[data-empty-tortilla-component-name='action-bar'] {
+  > [data-part='bar'] {
+    padding: var(--et-action-bar-padding, var(--et-space-1));
+    border: var(--et-action-bar-border, var(--et-popup-border));
+    border-radius: var(--et-action-bar-radius, var(--et-popup-radius));
+    background: var(--et-action-bar-bg, var(--et-popup-bg));
+    box-shadow: var(--et-action-bar-shadow, var(--et-popup-shadow));
+    backdrop-filter: var(--et-popup-backdrop);
+    color: var(--et-popup-fg);
+    font-size: var(--et-font-size);
+    line-height: var(--et-leading-tight);
+    /* It comes with the selection: each time `hidden` goes, it rises into place. */
+    animation: et-action-bar-in var(--et-duration) var(--et-ease-out);
+  }
+
+  /* The composed toolbar is a bar of its own on a page; in this one it has no box. */
+  > [data-part='bar'] > empty-tortilla-toolbar {
+    inline-size: auto;
+
+    > [data-empty-tortilla-component-name='toolbar'] {
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+      color: inherit;
+    }
+  }
+
+  /* The row of parts: the bar itself, or the toolbar in it. */
+  > [data-part='bar'],
+  > [data-part='bar'] > empty-tortilla-toolbar > [data-empty-tortilla-component-name='toolbar'] {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: var(--et-space-2);
+
+    /* The count, set in from the bar's edge as far as a button's text is from its own. */
+    > [data-part='label'] {
+      padding-inline: var(--et-control-padding) var(--et-space-1);
+      font-size: var(--et-control-font-size);
+      font-weight: var(--et-weight-medium);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    /* The controls, after a rule that sets them apart from the count. On a narrow screen
+       they wrap inside their own box, and the count and the clear button stay beside it. */
+    > [data-part='actions'] {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--et-space-1);
+      min-inline-size: 0;
+      padding-inline-start: var(--et-space-2);
+      border-inline-start: var(--et-separator-size) var(--et-separator-style)
+        var(--et-separator-color);
+
+      &:empty {
+        display: none;
+      }
+    }
+    > [data-part='dismiss-slot'] {
+      display: flex;
+      flex: none;
+      margin-inline-start: auto;
+    }
+    /* The built-in button is the slot's fallback: its wrapper is no box of its own. */
+    > [data-part='dismiss-slot'] > slot-fb {
+      display: contents;
+    }
+
+    /* Clear the selection: an icon button. */
+    > [data-part='dismiss-slot'] > slot-fb > [data-part='dismiss-button'] {
+      display: inline-grid;
+      place-items: center;
+      flex: none;
+      inline-size: var(--et-icon-button-size);
+      block-size: var(--et-icon-button-size);
+      margin: 0;
+      padding: 0;
+      border: var(--et-icon-button-border);
+      border-radius: var(--et-icon-button-radius);
+      background: var(--et-icon-button-bg);
+      box-shadow: var(--et-icon-button-shadow);
+      color: var(--et-icon-button-fg);
+      font: inherit;
+      line-height: 1;
+      cursor: pointer;
+      transition:
+        background-color var(--et-duration-fast) var(--et-ease),
+        color var(--et-duration-fast) var(--et-ease);
+
+      &:hover {
+        background: var(--et-icon-button-hover-bg);
+        color: var(--et-icon-button-hover-fg);
+      }
+      &:active {
+        background: var(--et-icon-button-active-bg);
+        box-shadow: var(--et-icon-button-active-shadow);
+      }
+      /* It renders nothing: the mark is a box cut into a cross, as an alert's is. */
+      &::before {
+        content: '';
+        inline-size: calc(var(--et-icon-button-size) * 0.375);
+        block-size: calc(var(--et-icon-button-size) * 0.375);
+        background: currentColor;
+        clip-path: polygon(
+          0 8%,
+          8% 0,
+          50% 42%,
+          92% 0,
+          100% 8%,
+          58% 50%,
+          100% 92%,
+          92% 100%,
+          50% 58%,
+          8% 100%,
+          0 92%,
+          42% 50%
+        );
+      }
+    }
+  }
+}
+
+@keyframes et-action-bar-in {
+  from {
+    opacity: 0;
+    translate: 0 var(--et-space-2);
+  }
+}

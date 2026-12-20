@@ -1,0 +1,37 @@
+/* A progress bar is a player's scrubber: the thin bar, the pink stretch already played, and a
+   square head standing where it has got to. The head is the fill's end, in the ink colour; a
+   bar with no value yet has no head, only the pink crossing. */
+[data-empty-tortilla-component-name='progress']
+  > [data-part='track']
+  > [data-part='bar'][data-state='determinate'] {
+  --_et-head: max(0.625rem, calc(var(--_et-size) * 2.5));
+
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset-block-start: calc(50% - var(--_et-head) / 2);
+    inset-inline-end: calc(var(--_et-head) / -2);
+    inline-size: var(--_et-head);
+    block-size: var(--_et-head);
+    background: var(--et-fg);
+    pointer-events: none;
+
+    @media (forced-colors: active) {
+      background: CanvasText;
+      forced-color-adjust: none;
+    }
+  }
+}
+/* At the very start the head stands on the track's edge, not half off it. */
+[data-empty-tortilla-component-name='progress']
+  > [data-part='track'][data-percent='0']
+  > [data-part='bar'][data-state='determinate']::after {
+  inset-inline-end: calc(var(--_et-head) * -1);
+}
+[data-empty-tortilla-component-name='progress']
+  > [data-part='track'][data-percent='100']
+  > [data-part='bar'][data-state='determinate']::after {
+  inset-inline-end: 0;
+}

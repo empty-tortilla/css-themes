@@ -1,0 +1,19 @@
+/* The refresh button is a secondary button: its label at the start with room after it, focus
+   drawn inside it, and busy or disabled it goes the flat grey of a disabled button. */
+[data-empty-tortilla-component-name='pull-to-refresh'] {
+  > [data-part='refresh-button'] {
+    justify-content: flex-start;
+    padding-inline-end: calc(var(--et-control-padding) * 4);
+
+    &:focus-visible {
+      outline-offset: calc(var(--et-ring-width) * -1);
+      box-shadow: inset 0 0 0 calc(var(--et-ring-width) + 1px) var(--et-theme-focus-inset);
+    }
+    &[aria-busy='true'],
+    &:disabled {
+      background: var(--et-theme-disabled-bg);
+      color: var(--et-theme-disabled-fg);
+      opacity: 1;
+    }
+  }
+}

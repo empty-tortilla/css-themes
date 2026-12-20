@@ -1,0 +1,44 @@
+/* Each tab stands on a neon tube of its own, unlit; the selected one's lights up pink and
+   glows (the indicator, which slides from tube to tube). Labels are italic capitals; the
+   selected one blooms. */
+[data-empty-tortilla-component-name='tabs'] {
+  > [data-part='list'] [data-part='tab'] {
+    font-style: italic;
+
+    &[data-state='selected'] {
+      text-shadow: var(--et-theme-bloom);
+    }
+  }
+  > [data-part='list']:not([aria-orientation='vertical']) [data-part='tab'] {
+    box-shadow: inset 0 -2px 0 var(--et-line);
+  }
+  /* Tabs folded into a menu: its "more" button is one more tab, on a tube of its own. */
+  > [data-part='list']
+    [data-empty-tortilla-component-name='overflow-list']
+    [data-part='more']
+    > empty-tortilla-popover
+    > [data-empty-tortilla-component-name='popover']
+    > [data-part='trigger']
+    > [data-part='trigger-button'] {
+    --_et-shadow: inset 0 -2px 0 var(--et-line);
+    --_et-hover-shadow: inset 0 -2px 0 var(--et-line);
+
+    font-style: italic;
+  }
+
+  /* The lit tube: the indicator, or the selected tab's own bar where there is no anchor
+     positioning. The list scrolls, so it clips what is under it: the glow rises. */
+  > [data-part='list'] > [data-part='indicator'],
+  > [data-part='list'] [data-part='tab'][data-state='selected']::after {
+    box-shadow:
+      0 -1px 10px 1px light-dark(transparent, rgb(255 46 151 / 0.7)),
+      0 0 3px light-dark(rgb(214 0 111 / 0.4), rgb(255 46 151 / 0.9));
+  }
+}
+
+/* Forced colours drop the shadows the tubes are drawn with: the list gets its line back. */
+@media (forced-colors: active) {
+  [data-empty-tortilla-component-name='tabs'] {
+    --et-tabs-list-border-width: 0 0 1px;
+  }
+}

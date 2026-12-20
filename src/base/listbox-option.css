@@ -1,0 +1,95 @@
+/* Listbox option: one row slotted into a listbox. The listbox writes `data-state`
+   (`selected`, `active`, both, `disabled` or `default`) and `aria-selected` onto the <li>.
+
+   This is the item every list in a popup looks like: the rows a listbox renders itself from
+   `options`, menu items and commands repeat it in their own stylesheets.
+
+   The tick and the box. A row that is chosen ends with a tick (`::after`, clipped to
+   `--et-item-check-mark`), in a list of one choice and in a list of several alike. Where a
+   row is checked to be acted on (a select with `multiple`, a transfer), it starts with a box
+   instead: the box is the row's `::before`, drawn from the check's properties, and the tick
+   is moved into it and clipped to `--et-check-mark`, as a checkbox's is. So a theme gives the
+   tick of a list its own glyph with `--et-item-check-mark` and leaves the boxes alone. A rule
+   of its own for the boxes is anchored on what draws them (`[…='select']
+   [aria-multiselectable='true']`, `[…='transfer']`); one for the ticks, on the listbox. */
+empty-tortilla-listbox-option {
+  display: block;
+}
+
+[data-empty-tortilla-component-name='listbox-option'] {
+  display: flex;
+  align-items: center;
+  gap: var(--et-item-gap);
+  min-block-size: var(--et-item-height);
+  padding: var(--et-space-1) var(--et-item-padding);
+  border-width: var(--et-item-border-width);
+  border-style: var(--et-border-style);
+  border-color: var(--et-item-border-color);
+  border-radius: var(--et-item-radius);
+  color: var(--et-item-fg);
+  font-size: var(--et-item-font-size);
+  line-height: var(--et-leading-tight);
+  cursor: pointer;
+  user-select: none;
+
+  &:hover {
+    border-color: var(--et-item-active-border-color);
+    background: var(--et-item-hover-bg);
+    color: var(--et-item-hover-fg);
+  }
+  /* The keyboard's cursor. `~=`: the state may be "selected active". */
+  &[data-state~='active'] {
+    border-color: var(--et-item-active-border-color);
+    background: var(--et-item-active-bg);
+    color: var(--et-item-active-fg);
+  }
+  &[aria-selected='true'] {
+    border-color: var(--et-item-selected-border-color);
+    background: var(--et-item-selected-bg);
+    color: var(--et-item-selected-fg);
+    font-weight: var(--et-item-selected-font-weight);
+  }
+  &[aria-selected='true']:hover,
+  &[aria-selected='true'][data-state~='active'] {
+    border-color: var(--et-item-active-border-color);
+    background: var(--et-item-selected-active-bg);
+    color: var(--et-item-selected-active-fg);
+  }
+  /* The mark at the end of a selected row. It is always there, so selecting moves nothing. */
+  &::after {
+    content: '';
+    flex: none;
+    inline-size: var(--et-item-check-size);
+    block-size: var(--et-item-check-size);
+    margin-inline-start: auto;
+    background: currentColor;
+    clip-path: var(--et-item-check-mark);
+    opacity: 0;
+  }
+  &[aria-selected='true']::after {
+    opacity: 1;
+  }
+  &[aria-disabled='true'],
+  &[aria-disabled='true']:hover {
+    border-color: var(--et-item-border-color);
+    background: transparent;
+    color: var(--et-item-disabled-fg);
+    cursor: not-allowed;
+  }
+  /* Inside the row, in the colour a theme with strong fills gives it (`--et-item-ring`). */
+  &:focus-visible {
+    outline-color: var(--et-item-ring, var(--et-ring));
+    outline-offset: calc(var(--et-ring-width) * -1);
+  }
+
+  /* Forced colours drop the fill the tick is cut from: it is painted in the text's system
+     colour, which they keep. */
+  @media (forced-colors: active) {
+    &::after {
+      background: CanvasText;
+    }
+    &[aria-disabled='true']::after {
+      background: GrayText;
+    }
+  }
+}

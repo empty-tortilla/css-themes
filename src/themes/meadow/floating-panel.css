@@ -1,0 +1,42 @@
+/* A floating panel is a window like a dialog (dialog.css draws its frame): its bar is the
+   blue title bar, its close box the red one, and its grip a row of pale dots on the blue. */
+[data-empty-tortilla-component-name='floating-panel']
+  > empty-tortilla-dialog
+  > [data-empty-tortilla-component-name='dialog']
+  > [data-part='overlay']
+  > [data-part='panel'] {
+  > empty-tortilla-focus-trap > [data-empty-tortilla-component-name='focus-trap'] {
+    > [data-part='header'] {
+      min-block-size: 1.75rem;
+      padding: 0.1875rem 0.3125rem 0.1875rem 0.25rem;
+      border-block-end: 0;
+      background: var(--et-theme-title);
+      box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3);
+      color: #ffffff;
+
+      > [data-part='title'] {
+        font-size: var(--et-text-lg);
+        text-shadow: 1px 1px 0 light-dark(#23048a, #000000);
+      }
+      > [data-part='move-handle'] {
+        color: rgb(255 255 255 / 0.8);
+
+        &:hover,
+        &:focus-visible {
+          color: #ffffff;
+        }
+      }
+      > [data-part='move-handle']:focus-visible,
+      > [data-part='close-button']:focus-visible {
+        outline-color: #ffffff;
+      }
+    }
+    /* The footer and the step buttons stand on the face, clear of the frame. */
+    > [data-part='footer'],
+    > div:not([data-part]) > [data-part='step-controls'] {
+      margin-inline: 3px;
+      margin-block-end: 3px;
+      border-block-start-color: light-dark(#ccd1c1, #494a4d);
+    }
+  }
+}

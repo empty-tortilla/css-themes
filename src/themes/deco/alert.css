@@ -1,0 +1,10 @@
+/* An alert is framed twice in its tone, as a card is in gold, and its title is two sizes down
+   from a dialog's: a notice, not a heading. */
+[data-empty-tortilla-component-name='alert'] {
+  --et-title-font-size: var(--et-text-md);
+  --et-title-tracking: 0.14em;
+
+  box-shadow:
+    inset 0 0 0 3px var(--et-alert-bg),
+    inset 0 0 0 4px color-mix(in srgb, var(--_et-tone) 45%, transparent);
+}

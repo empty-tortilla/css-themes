@@ -1,0 +1,5 @@
+/* The scheduler is a raised card, and its bevel is drawn inside the card's edge: the grid,
+   and the scrollbar at the grid's side, keep off it. */
+[data-empty-tortilla-component-name='scheduler'] {
+  padding: 3px;
+}

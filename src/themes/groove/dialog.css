@@ -1,0 +1,31 @@
+/* A window's nameplate: the slab title, then three warm stripes running from it to the close
+   button, as they ran beside the name on the front of a seventies tape deck. The stripes are
+   the header's own ::after, so they take only the room the title leaves. Every dialog shares
+   it: alert dialogs and sheets are dialogs, and the floating panel, the popconfirm and the
+   tour step draw the same plate in their own files. */
+[data-empty-tortilla-component-name='dialog']
+  > [data-part='overlay']
+  > [data-part='panel']
+  > empty-tortilla-focus-trap
+  > [data-empty-tortilla-component-name='focus-trap'] {
+  > [data-part='header'] {
+    align-items: center;
+
+    > [data-part='title'] {
+      flex: 0 1 auto;
+    }
+    &::after {
+      content: '';
+      flex: 1 1 2rem;
+      order: 1;
+      min-inline-size: 2rem;
+      block-size: 0.5625rem;
+      background: var(--et-theme-stripes);
+      pointer-events: none;
+    }
+    > [data-part='close-button'] {
+      order: 2;
+      margin-inline-start: var(--et-space-1);
+    }
+  }
+}

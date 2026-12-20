@@ -1,0 +1,32 @@
+/* The bar is the wash at full strength, blue-violet through cyan to a warm pink, laid along
+   the whole track: the bar uncovers as much of it as it has reached (the track is the
+   container the bar's gradient is measured against). A tone keeps its own flat colour. */
+[data-empty-tortilla-component-name='progress'] > [data-part='track'] {
+  container-type: inline-size;
+}
+
+empty-tortilla-progress:not([data-tone])
+  > [data-empty-tortilla-component-name='progress']
+  > [data-part='track']
+  > [data-part='bar'][data-state='determinate'] {
+  background: var(--et-theme-spectrum) 0 0 / 100cqi 100% no-repeat;
+
+  /* From the right, where the bar starts. */
+  &:dir(rtl) {
+    background: linear-gradient(
+        270deg,
+        var(--et-theme-violet),
+        var(--et-theme-cyan) 55%,
+        var(--et-theme-pink)
+      )
+      100% 0 / 100cqi 100% no-repeat;
+  }
+}
+
+/* No value yet: the piece that crosses the track is the whole wash. */
+empty-tortilla-progress:not([data-tone])
+  > [data-empty-tortilla-component-name='progress']
+  > [data-part='track']
+  > [data-part='bar'][data-state='indeterminate']::before {
+  background: var(--et-theme-spectrum);
+}

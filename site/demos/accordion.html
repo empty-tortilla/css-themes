@@ -1,0 +1,90 @@
+<section class="demo-section">
+  <h2 class="demo-title">One open at a time</h2>
+  <empty-tortilla-accordion class="demo-medium" default-value="hours">
+    <empty-tortilla-accordion-item value="hours" trigger-text="When are you open?">
+      <p slot="content">
+        Tuesday to Sunday, noon to eleven. The kitchen takes its last orders at half past ten.
+      </p>
+    </empty-tortilla-accordion-item>
+    <empty-tortilla-accordion-item value="booking" trigger-text="Do I need to book?">
+      <p slot="content">Only for six or more. Smaller tables are first come, first served.</p>
+    </empty-tortilla-accordion-item>
+    <empty-tortilla-accordion-item value="allergens" trigger-text="What about allergens?">
+      <p slot="content">Peanuts and sesame in the mole. Everything else is free of nuts.</p>
+    </empty-tortilla-accordion-item>
+    <empty-tortilla-accordion-item
+      value="delivery"
+      trigger-text="Delivery (not this week)"
+      disabled
+    >
+      <p slot="content">Our rider is away until Monday.</p>
+    </empty-tortilla-accordion-item>
+  </empty-tortilla-accordion>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Several open, with icons of your own</h2>
+  <empty-tortilla-accordion class="demo-medium" multiple default-value="tacos,drinks">
+    <empty-tortilla-accordion-item value="tacos">
+      <span slot="trigger">Tacos</span>
+      <empty-tortilla-icon
+        slot="trigger-icon"
+        icon="lucide:chevron-down"
+        size="16"
+      ></empty-tortilla-icon>
+      <div slot="content" class="demo-stack">
+        <p class="demo-text">Al pastor, carnitas, barbacoa, nopales and rajas con crema.</p>
+        <div class="demo-row">
+          <empty-tortilla-button data-size="sm" label="See the fillings"></empty-tortilla-button>
+          <empty-tortilla-button
+            data-size="sm"
+            data-variant="ghost"
+            label="Order three"
+          ></empty-tortilla-button>
+        </div>
+      </div>
+    </empty-tortilla-accordion-item>
+    <empty-tortilla-accordion-item value="sides">
+      <span slot="trigger">Sides</span>
+      <empty-tortilla-icon
+        slot="trigger-icon"
+        icon="lucide:chevron-down"
+        size="16"
+      ></empty-tortilla-icon>
+      <p slot="content">Frijoles charros, arroz rojo, esquites and guacamole.</p>
+    </empty-tortilla-accordion-item>
+    <empty-tortilla-accordion-item value="drinks">
+      <span slot="trigger">Drinks</span>
+      <empty-tortilla-icon
+        slot="trigger-icon"
+        icon="lucide:chevron-down"
+        size="16"
+      ></empty-tortilla-icon>
+      <p slot="content">
+        Agua de jamaica, horchata, tamarindo, and beer from the fridge by the door.
+      </p>
+    </empty-tortilla-accordion-item>
+  </empty-tortilla-accordion>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Sizes</h2>
+  <div class="demo-grid">
+    <empty-tortilla-accordion data-size="sm" default-value="a">
+      <empty-tortilla-accordion-item value="a" trigger-text="Small">
+        <p slot="content">The headers follow the size of the controls around them.</p>
+      </empty-tortilla-accordion-item>
+      <empty-tortilla-accordion-item value="b" trigger-text="Salsas">
+        <p slot="content">Verde, roja and macha.</p>
+      </empty-tortilla-accordion-item>
+    </empty-tortilla-accordion>
+    <empty-tortilla-accordion data-size="lg" default-value="a">
+      <empty-tortilla-accordion-item value="a" trigger-text="Large">
+        <p slot="content">The headers follow the size of the controls around them.</p>
+      </empty-tortilla-accordion-item>
+      <empty-tortilla-accordion-item value="b" trigger-text="Salsas">
+        <p slot="content">Verde, roja and macha.</p>
+      </empty-tortilla-accordion-item>
+    </empty-tortilla-accordion>
+  </div>
+</section>

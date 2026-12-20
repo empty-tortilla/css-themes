@@ -1,0 +1,5 @@
+/* Stood on end, a row of pills would be a capsule as tall as the column: a column of buttons
+   is a rounded pane instead. */
+[data-empty-tortilla-component-name='button-group'][data-orientation='vertical'] {
+  --et-button-radius: var(--et-radius);
+}

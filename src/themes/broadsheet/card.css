@@ -1,0 +1,33 @@
+/* A card is an article: no box, a thick rule and a thin one over it, and its words set
+   flush with the ends of those rules. The padding at the sides becomes margin, so the
+   hairlines under the header and over the footer run exactly as wide as the column; the
+   two rules are painted at the top of the card across the same width. */
+[data-empty-tortilla-component-name='card'] {
+  --_et-rule-inset: var(--et-card-padding);
+  --_et-rule-width: calc(100% - 2 * var(--_et-rule-inset));
+  border: 0;
+  background:
+    linear-gradient(var(--et-theme-ink), var(--et-theme-ink)) var(--_et-rule-inset) 0 /
+      var(--_et-rule-width) var(--et-theme-rule-thick) no-repeat,
+    linear-gradient(var(--et-theme-ink), var(--et-theme-ink)) var(--_et-rule-inset)
+      calc(var(--et-theme-rule-thick) + var(--et-theme-rule-gap)) / var(--_et-rule-width)
+      var(--et-theme-rule-thin) no-repeat,
+    var(--et-card-bg);
+
+  > [data-part='header'],
+  > [data-part='body'],
+  > [data-part='footer'] {
+    margin-inline: var(--et-card-padding);
+    padding-inline: 0;
+  }
+  /* The headline clears the rules. */
+  > [data-part='header'] {
+    padding-block-start: calc(var(--et-card-padding) * 0.75 + var(--et-space-1));
+  }
+
+  /* Forced colours drop painted rules: the card keeps a real double one. */
+  @media (forced-colors: active) {
+    border-block-start: calc(var(--et-theme-rule-thick) + var(--et-theme-rule-gap) + 1px) double
+      CanvasText;
+  }
+}

@@ -1,0 +1,8 @@
+/* A meter is a gauge in a groove, its bar as shiny as progress's. */
+[data-empty-tortilla-component-name='meter'] > [data-part='meter'] > [data-part='track'] {
+  box-shadow: var(--et-theme-sunk);
+
+  > [data-part='fill'] {
+    background-image: var(--et-theme-gloss);
+  }
+}

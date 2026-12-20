@@ -1,0 +1,9 @@
+/* A checked radio is not filled: its ring turns blue round a blue dot, on the page's white. */
+[data-empty-tortilla-component-name='radio'] [data-part='input'] {
+  color: var(--et-accent);
+
+  &:checked,
+  &:checked:hover:not(:disabled) {
+    background: var(--et-check-bg);
+  }
+}

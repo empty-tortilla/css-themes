@@ -1,0 +1,8 @@
+/* Stood on end, a row of pills would be a capsule as tall as the column: a column of toggles
+   is a rounded pane instead. */
+[data-empty-tortilla-component-name='toggle-group'] {
+  &[aria-orientation='vertical'],
+  empty-tortilla-toggle-group[orientation='vertical'] > & {
+    --et-button-radius: var(--et-radius);
+  }
+}

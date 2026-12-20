@@ -1,0 +1,8 @@
+/* The two panes are soft panels told from the page by their tone: the edges are kept,
+   clear, for forced colours (and still take the accent while something is dragged over). */
+[data-empty-tortilla-component-name='transfer'] {
+  > [data-part='source-pane']:not([data-drag-over='true']),
+  > [data-part='target-pane']:not([data-drag-over='true']) {
+    border-color: transparent;
+  }
+}

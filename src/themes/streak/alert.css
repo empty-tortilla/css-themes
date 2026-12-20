@@ -1,0 +1,8 @@
+/* An alert is a tinted panel edged in its tone, standing on a ledge a shade darker than the
+   edge. */
+[data-empty-tortilla-component-name='alert'] {
+  --_et-ledge: color-mix(in srgb, var(--_et-tone) 78%, #000000);
+
+  border-block-end-color: var(--_et-ledge);
+  box-shadow: 0 var(--et-theme-lip) 0 var(--_et-ledge);
+}

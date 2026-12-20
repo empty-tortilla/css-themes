@@ -1,0 +1,9 @@
+/* The dropzone is a field, white in both schemes: its words take the light scheme's
+   colours. */
+[data-empty-tortilla-component-name='file-upload'] [data-part='dropzone'] {
+  --et-fg: #000000;
+  --et-fg-muted: #3f4043;
+  --et-accent-soft: #e0f0fe;
+  --et-accent-fg: #045c9a;
+  --et-ring: #000000;
+}

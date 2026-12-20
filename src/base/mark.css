@@ -1,0 +1,46 @@
+/* Mark: text that matters because of where the reader is (a search hit, the words a filter
+   matched, what changed in an order). One native <mark>; with `announce` it also holds two
+   spans of spoken text that the component hides itself (inline).
+
+   On the tag:
+     data-tone="accent | success | warning | danger | info"   (none: the highlighter)
+
+   The tag stays inline, as it is: a highlight breaks across lines with the sentence. */
+empty-tortilla-mark {
+  &[data-tone='accent'] > [data-empty-tortilla-component-name='mark'] {
+    --_et-bg: var(--et-accent-soft);
+    --_et-fg: var(--et-accent-fg);
+  }
+  &[data-tone='success'] > [data-empty-tortilla-component-name='mark'] {
+    --_et-bg: var(--et-success-soft);
+    --_et-fg: var(--et-success-fg);
+  }
+  &[data-tone='warning'] > [data-empty-tortilla-component-name='mark'] {
+    --_et-bg: var(--et-warning-soft);
+    --_et-fg: var(--et-warning-fg);
+  }
+  &[data-tone='danger'] > [data-empty-tortilla-component-name='mark'] {
+    --_et-bg: var(--et-danger-soft);
+    --_et-fg: var(--et-danger-fg);
+  }
+  &[data-tone='info'] > [data-empty-tortilla-component-name='mark'] {
+    --_et-bg: var(--et-info-soft);
+    --_et-fg: var(--et-info-fg);
+  }
+}
+
+[data-empty-tortilla-component-name='mark'] {
+  /* What the tones above change. The highlighter is made to sit behind `fg`: the mark sets
+     that colour itself, so a hit stays readable inside muted or coloured text. */
+  --_et-bg: var(--et-mark-bg, var(--et-highlight));
+  --_et-fg: var(--et-mark-fg, var(--et-fg));
+
+  /* In `em`: the room beside the words follows the size of the text they are in. */
+  padding: 0 var(--et-mark-padding, 0.15em);
+  border-radius: var(--et-mark-radius, var(--et-radius-sm));
+  background: var(--_et-bg);
+  color: var(--_et-fg);
+  /* A highlight that wraps keeps its padding and corners on every line. */
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}

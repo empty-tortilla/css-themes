@@ -1,0 +1,44 @@
+/* The ripple: let go of a button and a ring of its colour leaves the edge and fades. While it
+   is held the ring waits at the edge, faint and with no width; on release it eases out to six
+   pixels as it fades. It is a transition, so reduced motion makes it nothing. */
+[data-empty-tortilla-component-name='button'] {
+  --_et-wave: var(--et-theme-wave);
+
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: calc(var(--et-button-border-width) * -1);
+    border-radius: inherit;
+    box-shadow: 0 0 0 6px var(--_et-wave);
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      box-shadow calc(var(--et-duration-slow) * 1.4) var(--et-ease-out),
+      opacity calc(var(--et-duration-slow) * 2) var(--et-ease-out);
+  }
+  &[data-state='default']:active::after {
+    box-shadow: 0 0 0 0 var(--_et-wave);
+    opacity: 0.25;
+    transition: none;
+  }
+}
+
+empty-tortilla-button {
+  &[data-variant='danger'] > [data-empty-tortilla-component-name='button'] {
+    --_et-wave: var(--et-danger);
+    --_et-shadow: var(--et-theme-drop-danger);
+    --_et-hover-shadow: var(--et-theme-drop-danger);
+  }
+  /* Ghost: the text button, a grey fill under the pointer and a darker one pressed. */
+  &[data-variant='ghost'] > [data-empty-tortilla-component-name='button'] {
+    --_et-active-bg: var(--et-emphasis);
+  }
+  /* Soft: a tint of the blue with blue text, and no edge. */
+  &[data-variant='soft'] > [data-empty-tortilla-component-name='button'] {
+    --_et-shadow: none;
+    --_et-hover-shadow: none;
+    --_et-active-shadow: none;
+  }
+}

@@ -1,0 +1,9 @@
+/* The default (primary) button wears a thick black ring a pixel off its edge (the primary
+   shadow, which the shared sheet gives the danger button too: it is the default action of
+   the question it ends). The keyboard's ring goes round outside it. */
+empty-tortilla-button:is([data-variant='primary'], [data-variant='danger'])
+  > [data-empty-tortilla-component-name='button'] {
+  &:focus-visible {
+    outline-offset: 4px;
+  }
+}

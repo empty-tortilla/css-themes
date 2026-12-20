@@ -1,0 +1,26 @@
+/* A meter is drawn as progress is (progress.css): blocks as far as the level, a shaded dither
+   for the rest, between brackets. */
+[data-empty-tortilla-component-name='meter'] {
+  > [data-part='meter'] > [data-part='track'] {
+    padding: 2px 0.375rem;
+    border-color: transparent;
+    background:
+      var(--et-theme-brackets),
+      var(--et-theme-shade) content-box;
+  }
+  > [data-part='meter'] > [data-part='track'] > [data-part='fill'] {
+    background: repeating-linear-gradient(
+      90deg,
+      var(--_et-fill) 0 0.5rem,
+      transparent 0.5rem 0.625rem
+    );
+  }
+}
+
+/* A thin meter keeps the whole of its height for the blocks. */
+empty-tortilla-meter[data-size='sm']
+  > [data-empty-tortilla-component-name='meter']
+  > [data-part='meter']
+  > [data-part='track'] {
+  padding-block: 0;
+}

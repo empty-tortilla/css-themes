@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Components · empty-tortilla CSS themes</title>
+    <meta
+      name="description"
+      content="Every empty-tortilla element under every theme: a live demo, the stylesheet to import for it, its markup and its parts."
+    />
+    <link rel="canonical" href="%SITE_URL%components/" />
+    <meta property="og:url" content="%SITE_URL%components/" />
+    <meta property="og:title" content="Components · empty-tortilla CSS themes" />
+    <meta
+      property="og:description"
+      content="Every empty-tortilla element under every theme: a live demo, the stylesheet to import for it, its markup and its parts."
+    />
+    <!-- @include head -->
+    <link rel="stylesheet" href="../src/showcase.css" />
+  </head>
+  <body class="showcase-body">
+    <!-- @include header main=element -->
+
+    <div class="showcase">
+      <aside class="catalogue" aria-label="Catalogue">
+        <empty-tortilla-collapsible
+          id="catalogue"
+          class="catalogue-details"
+          trigger-class="catalogue-trigger"
+          content-class="catalogue-body"
+        >
+          <span slot="trigger">All components</span>
+          <div class="catalogue-inner">
+            <empty-tortilla-text-field
+              id="filter"
+              class="filter"
+              type="search"
+              aria-label="Filter components"
+              placeholder="Filter"
+              autocomplete="off"
+            ></empty-tortilla-text-field>
+            <!-- A live region from the start (it says nothing until there is a filter): one
+                 inserted at the moment its text appears is often missed. -->
+            <empty-tortilla-badge
+              id="filter-status"
+              class="filter-status"
+              role="status"
+              label=""
+            ></empty-tortilla-badge>
+            <nav id="catalogue-nav" aria-label="Components"></nav>
+          </div>
+        </empty-tortilla-collapsible>
+      </aside>
+
+      <main id="element" class="element" tabindex="-1">
+        <p class="loading">Loading…</p>
+      </main>
+    </div>
+
+    <!-- @include footer -->
+
+    <script type="module" src="../src/showcase.ts"></script>
+  </body>
+</html>

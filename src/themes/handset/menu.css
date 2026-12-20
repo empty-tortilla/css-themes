@@ -1,0 +1,18 @@
+/* A menu's rows touch each other and the edges of the glass; one set of them is parted from
+   the next by a thick band of shade rather than a line. */
+[data-empty-tortilla-component-name='menu'][data-orientation='vertical'] {
+  gap: 0;
+
+  > empty-tortilla-separator > [data-empty-tortilla-component-name='separator'] {
+    block-size: 0.5rem;
+    margin: 0;
+    border: 0;
+    background: light-dark(rgb(0 0 0 / 0.06), rgb(0 0 0 / 0.32));
+  }
+}
+
+/* Laid in a row, its items need no hairlines between them. */
+[data-empty-tortilla-component-name='menu'][data-orientation='horizontal']
+  [data-empty-tortilla-component-name='menu-item']::after {
+  content: none;
+}

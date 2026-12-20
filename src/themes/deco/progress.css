@@ -1,0 +1,22 @@
+/* A progress bar is a thin gold line on a fainter one, and where the value has got to a
+   diamond is strung on it. */
+[data-empty-tortilla-component-name='progress'] {
+  > [data-part='track'] {
+    margin-block: 0.3125rem;
+  }
+  > [data-part='track'] > [data-part='bar'][data-state='determinate'] {
+    position: relative;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset-block-start: calc(50% - 0.375rem);
+      inset-inline-end: -0.375rem;
+      inline-size: 0.75rem;
+      block-size: 0.75rem;
+      background: var(--_et-fill);
+      clip-path: var(--et-theme-diamond);
+      pointer-events: none;
+    }
+  }
+}

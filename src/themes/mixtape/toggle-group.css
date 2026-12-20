@@ -1,0 +1,15 @@
+/* Side by side, a toggle group is one pill. Stacked, a pill's ends would take half the first
+   and the last toggle: the column keeps smaller round corners instead. */
+[data-empty-tortilla-component-name='toggle-group'][aria-orientation='vertical'],
+empty-tortilla-toggle-group[orientation='vertical']
+  > [data-empty-tortilla-component-name='toggle-group'] {
+  --et-button-radius: calc(var(--et-control-height) / 2.5);
+}
+
+/* A button here is padded generously, and a row of four so padded does not fit a phone. In a
+   group the toggles are one control, not four buttons: each is padded less. */
+[data-empty-tortilla-component-name='toggle-group']
+  > empty-tortilla-toggle-group-item
+  [data-empty-tortilla-component-name='toggle'] {
+  padding-inline: min(var(--et-control-padding), 1.25rem);
+}

@@ -1,0 +1,41 @@
+/* The chevron is a triangle, pointing down; open, it turns over and points up. On the native
+   box it is the wrapper's ::after, a clipped block in place of two borders turned 45 degrees;
+   on the custom trigger it is the component's SVG, whose path is hidden and whose box is cut
+   into the triangle. */
+[data-empty-tortilla-component-name='select'] {
+  [data-part='select-wrapper'] {
+    &::after {
+      inset-block-start: 50%;
+      inset-inline-end: calc(var(--et-field-padding) + var(--_et-chevron) * 0.1875);
+      inline-size: calc(var(--_et-chevron) * 0.625);
+      block-size: calc(var(--_et-chevron) * 0.5);
+      border: 0;
+      background: var(--et-field-adornment-fg);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      translate: 0 -50%;
+      rotate: 0deg;
+
+      /* Forced colours would paint the block in the page's colour, and the triangle with it. */
+      @media (forced-colors: active) {
+        forced-color-adjust: none;
+        background: FieldText;
+      }
+    }
+    &:dir(rtl)::after {
+      rotate: 0deg;
+    }
+  }
+
+  [data-part='trigger-button'] > [data-part='chevron'] {
+    background: currentColor;
+    clip-path: var(--et-theme-triangle);
+
+    > path {
+      visibility: hidden;
+    }
+    @media (forced-colors: active) {
+      forced-color-adjust: none;
+      background: ButtonText;
+    }
+  }
+}

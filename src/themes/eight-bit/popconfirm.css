@@ -1,0 +1,36 @@
+/* The question is the window's title, cut into the top line of a frame drawn inside the
+   panel, as a dialog's is (see dialog.css). Without a question it is a plain framed box. */
+[data-empty-tortilla-component-name='popconfirm']
+  > empty-tortilla-popover
+  > [data-empty-tortilla-component-name='popover']
+  > [data-part='panel']:has(> [data-part='prompt'] > [data-part='heading']) {
+  padding-block-start: 0;
+  background: var(--et-theme-window);
+  box-shadow: none;
+
+  @media (forced-colors: active) {
+    border: 2px solid CanvasText;
+    background: Canvas;
+  }
+
+  > [data-part='prompt'] > [data-part='heading'] {
+    inline-size: fit-content;
+    margin-inline-start: -0.5rem;
+    padding-inline: 0.5rem;
+    background: var(--et-popup-bg);
+    line-height: 1.25rem;
+  }
+}
+
+/* Its two buttons are buttons: the words in the pixel face, as every button's. */
+[data-empty-tortilla-component-name='popconfirm']
+  > empty-tortilla-popover
+  > [data-empty-tortilla-component-name='popover']
+  > [data-part='panel']
+  > [data-part='prompt']
+  > [data-part='actions']
+  > :is([data-part='cancel-button'], [data-part='confirm-button']) {
+  font-family: var(--et-theme-pixel);
+  font-size: calc(var(--et-control-font-size) * 0.75);
+  line-height: 1;
+}

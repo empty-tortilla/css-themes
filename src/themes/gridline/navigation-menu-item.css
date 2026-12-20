@@ -1,0 +1,18 @@
+/* A title whose panel is open stays turned inside out, like the trigger of an open menu,
+   rather than going to the pressed grey. */
+[data-empty-tortilla-component-name='navigation-menu'][data-orientation='horizontal']
+  > [data-part='list']
+  > empty-tortilla-navigation-menu-item
+  > [data-empty-tortilla-component-name='navigation-menu-item'] {
+  > empty-tortilla-collapsible
+    > [data-empty-tortilla-component-name='collapsible']
+    > [data-part='heading']
+    > [data-part='trigger'],
+  > [data-part='trigger'] a {
+    &[aria-expanded='true'],
+    &[aria-expanded='true']:hover {
+      background: var(--et-fg);
+      color: var(--et-bg);
+    }
+  }
+}

@@ -1,0 +1,13 @@
+/* A toast stands on a block of its tone, as an alert does, and drops in at a tilt. */
+[data-empty-tortilla-component-name='toast'] {
+  box-shadow: 5px 5px 0 var(--_et-tone);
+  transition:
+    opacity var(--et-duration) var(--et-ease-out),
+    translate var(--et-duration) var(--et-ease-spring),
+    rotate var(--et-duration) var(--et-ease-spring),
+    scale var(--et-duration) var(--et-ease-out);
+
+  &[data-state='entering'] {
+    rotate: -3deg;
+  }
+}

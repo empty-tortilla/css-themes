@@ -1,0 +1,68 @@
+/* An editor's tabs: boxes side by side in a strip the colour of a well, a line between each
+   two. The open one is the page's colour, with the accent along its top, and nothing under
+   it: the strip's bottom line is drawn inside the strip (an inset shadow, painted under the
+   tabs), so the open tab's fill covers it and the tab runs on into the page below. */
+[data-empty-tortilla-component-name='tabs'] {
+  > [data-part='list']:not([aria-orientation='vertical']) {
+    box-shadow: inset 0 -1px 0 var(--et-line-strong);
+
+    [data-part='tab'] {
+      border-inline-end: 1px solid var(--et-line);
+    }
+    [data-part='tab'][data-state='selected'] {
+      border-inline-end-color: var(--et-line-strong);
+      box-shadow: inset 1px 0 0 var(--et-line-strong);
+      font-weight: var(--et-weight-bold);
+    }
+    [data-part='tab'][data-state='selected']:first-child {
+      box-shadow: none;
+    }
+    /* The accent goes along the top, as the open tab's does in an editor. */
+    [data-part='tab'][data-state='selected']::after {
+      inset-block: 0 auto;
+    }
+    > [data-part='indicator'] {
+      inset-block: 0 auto;
+    }
+    [data-empty-tortilla-component-name='overflow-list']
+      [data-part='more']
+      > empty-tortilla-popover
+      > [data-empty-tortilla-component-name='popover']
+      > [data-part='trigger']
+      > [data-part='trigger-button'] {
+      border-radius: 0;
+      box-shadow: inset 1px 0 0 var(--et-line);
+
+      &[data-selected='true']::before {
+        inset-block: 0 auto;
+      }
+    }
+  }
+
+  /* In a column the strip is the explorer: rows in the well, the open one the page's
+     colour with the accent down its start. */
+  > [data-part='list'][aria-orientation='vertical'] {
+    padding-block: var(--et-space-1);
+
+    [data-part='tab'][data-state='selected'] {
+      font-weight: var(--et-weight-bold);
+    }
+    [data-part='tab'][data-state='selected']::after {
+      inset-inline: 0 auto;
+    }
+    > [data-part='indicator'] {
+      inset-inline: 0 auto;
+    }
+  }
+
+  /* Forced colours paint the accent line out: the open tab keeps a real edge on top. */
+  @media (forced-colors: active) {
+    > [data-part='list']:not([aria-orientation='vertical'])
+      [data-part='tab'][data-state='selected'] {
+      border-block-start: 2px solid Highlight;
+    }
+    > [data-part='list'][aria-orientation='vertical'] [data-part='tab'][data-state='selected'] {
+      border-inline-start: 2px solid Highlight;
+    }
+  }
+}

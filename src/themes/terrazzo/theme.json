@@ -1,0 +1,12 @@
+{
+  "name": "Terrazzo",
+  "summary": "Hot pink, teal and yellow in black outlines on confetti-dotted mint, lopsided corners, coloured block shadows, tilted badges and tabs of every colour.",
+  "inspiredBy": "1980s postmodern design: squiggles, terrazzo and clashing colour",
+  "group": "Movements",
+  "tags": ["playful", "colourful", "patterned", "outlined"],
+  "fonts": [
+    "https://fonts.googleapis.com/css2?family=Righteous&family=Rubik:wght@400..800&display=swap"
+  ],
+  "fontNote": "Righteous for titles and Rubik for text, both under the SIL Open Font License.",
+  "order": 406
+}

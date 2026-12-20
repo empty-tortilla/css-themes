@@ -1,0 +1,28 @@
+/* The thumb carries a tick, in the track's own ink, while the switch is on: on is said by a
+   mark as well as by the fill. The tick is cut from the thumb's ::before, so it travels with
+   it and keeps to its middle. */
+[data-empty-tortilla-component-name='switch'] [data-part='thumb'] {
+  display: grid;
+  place-items: center;
+
+  &::before {
+    content: '';
+    inline-size: 50%;
+    block-size: 50%;
+    background: var(--et-switch-checked-bg);
+    clip-path: var(--et-check-mark);
+    scale: 0;
+    transition: scale var(--et-duration) var(--et-ease);
+  }
+}
+[data-empty-tortilla-component-name='switch'] [aria-checked='true'] > [data-part='thumb']::before {
+  scale: 1;
+}
+
+/* Forced colours paint the thumb in the text colour: the tick is cut in the page's. */
+@media (forced-colors: active) {
+  [data-empty-tortilla-component-name='switch'] [data-part='thumb']::before {
+    background: Canvas;
+    forced-color-adjust: none;
+  }
+}

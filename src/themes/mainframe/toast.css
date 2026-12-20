@@ -1,0 +1,52 @@
+/* A toast is a notification in high contrast: the inverse layer (dark grey on the light
+   page, light grey on the dark one), the status colours brightened to read on it, a bar of
+   the colour down the start, and its action an outline in the text colour. */
+[data-empty-tortilla-component-name='toast'] {
+  --_et-tone: var(--et-theme-inverse-info);
+
+  &[data-variant='success'] {
+    --_et-tone: var(--et-theme-inverse-success);
+  }
+  &[data-variant='warning'] {
+    --_et-tone: var(--et-theme-inverse-warning);
+  }
+  &[data-variant='error'] {
+    --_et-tone: var(--et-theme-inverse-danger);
+  }
+
+  > empty-tortilla-alert > [data-empty-tortilla-component-name='alert'] {
+    --_et-tone: var(--et-theme-inverse-info);
+    --_et-on-tone: var(--et-theme-inverse);
+    --et-alert-bg: var(--et-theme-inverse);
+    --et-alert-tint: 0;
+    --et-alert-border-color: var(--et-theme-inverse);
+    --et-description-fg: var(--et-theme-on-inverse);
+    --et-icon-button-fg: var(--et-theme-on-inverse);
+    --et-icon-button-hover-bg: light-dark(#4b4c4f, #dee0e5);
+    --et-icon-button-hover-fg: var(--et-theme-on-inverse);
+    --et-icon-button-active-bg: light-dark(#6b7071, #c4c6cb);
+    --et-button-bg: transparent;
+    --et-button-fg: var(--et-theme-on-inverse);
+    --et-button-border-color: var(--et-theme-on-inverse);
+    --et-button-hover-bg: var(--et-theme-on-inverse);
+    --et-button-hover-fg: var(--et-theme-inverse);
+    --et-button-hover-border-color: var(--et-theme-on-inverse);
+    --et-button-active-bg: var(--et-theme-on-inverse-muted);
+
+    color: var(--et-theme-on-inverse);
+
+    &[data-variant='success'] {
+      --_et-tone: var(--et-theme-inverse-success);
+    }
+    &[data-variant='warning'] {
+      --_et-tone: var(--et-theme-inverse-warning);
+    }
+    &[data-variant='error'] {
+      --_et-tone: var(--et-theme-inverse-danger);
+    }
+    > [data-part='close-button']:focus-visible,
+    > [data-part='actions'] > [data-part='action-button']:focus-visible {
+      outline-color: var(--et-theme-on-inverse);
+    }
+  }
+}

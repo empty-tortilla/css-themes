@@ -1,0 +1,89 @@
+/* A slider is a thin groove cut into the panel, the blue in it up to the value, and under it
+   a small triangle pointing up at the groove (beside it, pointing at it, when the slider
+   stands upright). The painted thumb is only the box the triangle is drawn in: it keeps the
+   keyboard's ring, which a clipped shape would cut. */
+empty-tortilla-slider {
+  > [data-empty-tortilla-component-name='slider'] {
+    --_et-track: 0.3125rem;
+  }
+  &[data-size='sm'] > [data-empty-tortilla-component-name='slider'] {
+    --_et-track: 0.25rem;
+  }
+  &[data-size='lg'] > [data-empty-tortilla-component-name='slider'] {
+    --_et-track: 0.4375rem;
+  }
+}
+
+[data-empty-tortilla-component-name='slider'] {
+  > [data-part='control'] > [data-part='track'] {
+    &::before {
+      background: light-dark(#bebdba, #1b1a17);
+      box-shadow: inset 1px 1px 0 light-dark(#8d8c89, #000000);
+    }
+    > [data-part='thumb'] {
+      border: 0;
+      border-radius: 0;
+      background: none;
+      box-shadow: none;
+
+      &::before,
+      &::after {
+        content: '';
+        position: absolute;
+        inset-block: calc(50% + var(--_et-track) / 2 - 1px) 0;
+        inset-inline: 14%;
+        pointer-events: none;
+      }
+      /* The triangle's dark edge, then its face a pixel inside it. */
+      &::before {
+        background: var(--et-theme-frame-edge);
+        clip-path: polygon(50% 0, 100% 100%, 0 100%);
+      }
+      &::after {
+        background: linear-gradient(light-dark(#ffffff, #b5b4b1), light-dark(#d0cfcc, #7d7c79));
+        clip-path: polygon(50% 2.5px, calc(100% - 2.5px) calc(100% - 1px), 2.5px calc(100% - 1px));
+      }
+    }
+  }
+
+  /* Under the pointer the triangle lights up a little. */
+  &[data-state='default']
+    > [data-part='control']:hover
+    > [data-part='track']
+    > [data-part='thumb']::after {
+    background: linear-gradient(light-dark(#ffffff, #d1d0cd), light-dark(#e7e6e3, #979693));
+  }
+
+  &[data-orientation='vertical']
+    > [data-part='control']
+    > [data-part='track']
+    > [data-part='thumb'] {
+    &::before,
+    &::after {
+      inset-block: 14%;
+      inset-inline: calc(50% + var(--_et-track) / 2 - 1px) 0;
+    }
+    &::before {
+      clip-path: polygon(0 50%, 100% 0, 100% 100%);
+    }
+    &::after {
+      clip-path: polygon(2.5px 50%, calc(100% - 1px) 2.5px, calc(100% - 1px) calc(100% - 2.5px));
+    }
+  }
+}
+
+/* With forced colours a fill is dropped: the triangle is drawn in the text colour. */
+@media (forced-colors: active) {
+  [data-empty-tortilla-component-name='slider']
+    > [data-part='control']
+    > [data-part='track']
+    > [data-part='thumb'] {
+    &::before {
+      forced-color-adjust: none;
+      background: CanvasText;
+    }
+    &::after {
+      display: none;
+    }
+  }
+}

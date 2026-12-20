@@ -1,0 +1,28 @@
+/* The newer release's check box: wider than it is tall, raised, a black tick of square
+   pixels (in the older one an orange box). The transparent border is a gap round the edge
+   that only an error fills; the box's fill keeps inside it. Disabled, it is ghosted. */
+[data-empty-tortilla-component-name='checkbox'] [data-part='input'] {
+  position: relative;
+  inline-size: calc(var(--et-check-size) * 1.2);
+  background-clip: padding-box;
+
+  &:disabled {
+    opacity: 1;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--et-theme-ghost);
+      pointer-events: none;
+    }
+  }
+}
+[data-empty-tortilla-component-name='checkbox']
+  [data-empty-tortilla-component-name='field']
+  > [data-part='helper'],
+[data-empty-tortilla-component-name='checkbox']
+  [data-empty-tortilla-component-name='field']
+  > [data-part='error'] {
+  padding-inline-start: calc(var(--et-check-size) * 1.2 + var(--et-space-2));
+}

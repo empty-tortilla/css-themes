@@ -1,0 +1,37 @@
+/* A step's title is the open tab across the top of the tour's card, as a dialog's title is:
+   the card's colour with the accent along its top, the rest of the strip after it in the
+   well's colour (its ::after, which takes the room the words leave). Out to the card's edge,
+   through the padding the tour gives it. */
+[data-empty-tortilla-component-name='tour-step'] > [data-part='title']:first-child {
+  --_et-pad: var(--et-tour-padding, var(--et-space-4));
+
+  display: flex;
+  margin: calc(var(--_et-pad) * -1) calc(var(--_et-pad) * -1) var(--et-space-3);
+  padding-block: var(--et-space-2);
+  padding-inline: var(--_et-pad) 0;
+  box-shadow: inset 0 2px 0 var(--et-accent);
+  font-size: var(--et-text-sm);
+
+  &::after {
+    content: '';
+    flex: 1 0 var(--et-space-6);
+    margin-block: calc(var(--et-space-2) * -1);
+    margin-inline-start: var(--_et-pad);
+    background: var(--et-subtle);
+    box-shadow:
+      inset 1px 0 0 var(--et-line-strong),
+      inset 0 -1px 0 var(--et-line-strong);
+  }
+  &:dir(rtl)::after {
+    box-shadow:
+      inset -1px 0 0 var(--et-line-strong),
+      inset 0 -1px 0 var(--et-line-strong);
+  }
+  /* The description is the buffer's first line, under the strip. */
+  & + [data-part='description'] {
+    margin-block-start: 0;
+  }
+  @media (forced-colors: active) {
+    border-block-start: 2px solid Highlight;
+  }
+}

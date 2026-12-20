@@ -1,0 +1,4 @@
+/* A knob is set as a range is (slider.css): its arc in blue. */
+[data-empty-tortilla-component-name='knob'] {
+  --et-fill-bg: var(--et-accent);
+}

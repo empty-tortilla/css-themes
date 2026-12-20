@@ -1,0 +1,38 @@
+/* Neither half of a split button carries the tag's variant (split-button.css dresses them
+   from the tag): what button.css adds to a primary and a danger button is added from here.
+   The primary halves press to paper; the danger ones take the third pixel, and the action
+   the exclamation mark. */
+empty-tortilla-split-button {
+  &[data-variant='primary'] [data-empty-tortilla-component-name='button'] {
+    --_et-press-fg: var(--et-theme-ink);
+
+    &[data-state='default']:active {
+      background: var(--et-theme-paper);
+    }
+  }
+  &[data-variant='danger']
+    :is(
+      [data-empty-tortilla-component-name='button'],
+      [data-empty-tortilla-component-name='dropdown-menu']
+        > empty-tortilla-popover
+        > [data-empty-tortilla-component-name='popover']
+        > [data-part='trigger']
+        > [data-part='trigger-button']
+    ) {
+    --_et-shadow: inset 0 0 0 1px var(--et-theme-ink);
+    --_et-hover-shadow: inset 0 0 0 1px var(--et-theme-ink);
+    --_et-active-shadow: inset 0 0 0 1px var(--et-theme-ink);
+  }
+  &[data-variant='danger']
+    > [data-empty-tortilla-component-name='split-button']
+    [data-part='action']
+    [data-empty-tortilla-component-name='button']:not(:has(> [data-part='label']:empty))::before {
+    content: '';
+    flex: none;
+    inline-size: 0.875em;
+    block-size: 0.875em;
+    background: currentColor;
+    clip-path: var(--et-theme-mark-bang);
+    forced-color-adjust: none;
+  }
+}

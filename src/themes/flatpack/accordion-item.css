@@ -1,0 +1,31 @@
+/* A section's header is a large bold title with a chevron at its end and room above and
+   below; under the pointer the title is underlined rather than filled. */
+[data-empty-tortilla-component-name='accordion-item']
+  > empty-tortilla-collapsible
+  > [data-empty-tortilla-component-name='collapsible'] {
+  --et-collapsible-trigger-hover-bg: transparent;
+
+  > [data-part='heading'] > [data-part='trigger'] {
+    padding-block: var(--et-space-5);
+    font-size: var(--et-text-lg);
+    font-weight: 700;
+    letter-spacing: var(--et-heading-tracking);
+
+    &:hover:not(:disabled) {
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.2em;
+    }
+    > [data-part='trigger-icon'] {
+      color: var(--et-fg);
+    }
+    > [data-part='trigger-icon']:empty::before {
+      inline-size: 0.5625rem;
+      block-size: 0.5625rem;
+      border-width: 0 0.125rem 0.125rem 0;
+    }
+  }
+  > [data-part='content'] {
+    padding-block-end: var(--et-space-6);
+  }
+}

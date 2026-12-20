@@ -1,0 +1,153 @@
+<section class="demo-section">
+  <h2 class="demo-title">Opens over the page: press a button</h2>
+  <div class="demo-row">
+    <empty-tortilla-dialog
+      id="demo-dialog-edit"
+      heading="Edit the dish"
+      description="Guests see the change on the menu as soon as you save."
+    >
+      <empty-tortilla-button slot="trigger" label="Edit the dish"></empty-tortilla-button>
+      <div class="demo-stack">
+        <empty-tortilla-text-field label="Name" value="Tacos al pastor"></empty-tortilla-text-field>
+        <empty-tortilla-text-field label="Price" value="4.50" inputmode="decimal">
+          <span slot="prefix">$</span>
+        </empty-tortilla-text-field>
+        <empty-tortilla-checkbox label="On the lunch menu" checked></empty-tortilla-checkbox>
+      </div>
+      <empty-tortilla-button slot="footer" label="Cancel"></empty-tortilla-button>
+      <empty-tortilla-button
+        slot="footer"
+        data-variant="primary"
+        label="Save"
+      ></empty-tortilla-button>
+    </empty-tortilla-dialog>
+
+    <empty-tortilla-dialog
+      id="demo-dialog-confirm"
+      variant="alertdialog"
+      hide-close-button
+      close-on-overlay-click="false"
+      heading="Cancel order 2048?"
+      description="The kitchen has already started on it. The guest is refunded in full."
+    >
+      <empty-tortilla-button slot="trigger" label="Cancel an order"></empty-tortilla-button>
+      <empty-tortilla-button slot="footer" label="Keep the order"></empty-tortilla-button>
+      <empty-tortilla-button
+        slot="footer"
+        data-variant="danger"
+        label="Cancel the order"
+      ></empty-tortilla-button>
+    </empty-tortilla-dialog>
+
+    <empty-tortilla-dialog id="demo-dialog-long" heading="Allergens, dish by dish">
+      <empty-tortilla-button slot="trigger" label="A long one"></empty-tortilla-button>
+      <div class="demo-stack">
+        <p class="demo-text">
+          Taller than the window, the panel scrolls: the page behind it does not.
+        </p>
+        <div class="demo-box">Tacos al pastor: pineapple, pork</div>
+        <div class="demo-box">Quesadilla de flor: dairy, gluten</div>
+        <div class="demo-box">Tostada de atún: fish, sesame</div>
+        <div class="demo-box">Mole poblano: peanuts, sesame, chocolate</div>
+        <div class="demo-box">Churros: gluten, dairy, egg</div>
+        <div class="demo-box">Horchata: rice, cinnamon, dairy</div>
+      </div>
+      <empty-tortilla-button
+        slot="footer"
+        data-variant="primary"
+        label="Done"
+      ></empty-tortilla-button>
+    </empty-tortilla-dialog>
+
+    <empty-tortilla-dialog id="demo-dialog-plain" label="Tonight's special" hide-close-button>
+      <empty-tortilla-button slot="trigger" label="No header"></empty-tortilla-button>
+      Tonight only: cochinita pibil, slow-cooked since this morning. Press Escape, or anywhere
+      outside, to close.
+    </empty-tortilla-dialog>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Drawers: a side for the panel</h2>
+  <div class="demo-row">
+    <empty-tortilla-dialog
+      id="demo-dialog-right"
+      side="right"
+      heading="Filters"
+      description="Narrow the list of orders."
+    >
+      <empty-tortilla-button slot="trigger" label="Right"></empty-tortilla-button>
+      <div class="demo-stack">
+        <empty-tortilla-checkbox label="Waiting" checked></empty-tortilla-checkbox>
+        <empty-tortilla-checkbox label="In the kitchen" checked></empty-tortilla-checkbox>
+        <empty-tortilla-checkbox label="Served"></empty-tortilla-checkbox>
+        <empty-tortilla-checkbox label="Paid"></empty-tortilla-checkbox>
+      </div>
+      <empty-tortilla-button slot="footer" label="Reset"></empty-tortilla-button>
+      <empty-tortilla-button
+        slot="footer"
+        data-variant="primary"
+        label="Show the orders"
+      ></empty-tortilla-button>
+    </empty-tortilla-dialog>
+
+    <empty-tortilla-dialog id="demo-dialog-left" side="left" heading="Sections">
+      <empty-tortilla-button slot="trigger" label="Left"></empty-tortilla-button>
+      <div class="demo-stack">
+        <div class="demo-box">Orders</div>
+        <div class="demo-box">Tables</div>
+        <div class="demo-box">Staff</div>
+      </div>
+    </empty-tortilla-dialog>
+
+    <empty-tortilla-dialog
+      id="demo-dialog-bottom"
+      side="bottom"
+      heading="Add a note for the kitchen"
+      description="It prints at the top of the ticket."
+    >
+      <empty-tortilla-button slot="trigger" label="Bottom"></empty-tortilla-button>
+      <empty-tortilla-text-field
+        label="Note"
+        multiline
+        placeholder="No onion on the second taco"
+      ></empty-tortilla-text-field>
+      <empty-tortilla-button slot="footer" label="Cancel"></empty-tortilla-button>
+      <empty-tortilla-button
+        slot="footer"
+        data-variant="primary"
+        label="Add the note"
+      ></empty-tortilla-button>
+    </empty-tortilla-dialog>
+
+    <empty-tortilla-dialog
+      id="demo-dialog-top"
+      side="top"
+      heading="The kitchen closes in ten minutes"
+    >
+      <empty-tortilla-button slot="trigger" label="Top"></empty-tortilla-button>
+      <p class="demo-text">Last orders are being taken now.</p>
+    </empty-tortilla-dialog>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Not modal: the page stays usable</h2>
+  <div class="demo-row">
+    <empty-tortilla-dialog id="demo-dialog-help" modal="false" heading="Reading a ticket">
+      <empty-tortilla-button slot="trigger" label="Open the help"></empty-tortilla-button>
+      <p class="demo-text">
+        The table number is at the top, then each dish with its changes. A star marks a rush order.
+      </p>
+    </empty-tortilla-dialog>
+  </div>
+</section>
+
+<script type="module">
+  // The actions in a footer close their dialog, as a page's own handlers would.
+  for (const dialog of document.querySelectorAll('empty-tortilla-dialog[id^="demo-dialog-"]')) {
+    for (const action of dialog.querySelectorAll('[slot="footer"]')) {
+      action.addEventListener('click', () => dialog.hide());
+    }
+  }
+</script>

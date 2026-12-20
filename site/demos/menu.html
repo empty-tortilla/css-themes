@@ -1,0 +1,69 @@
+<section class="demo-section">
+  <h2 class="demo-title">A list of actions</h2>
+  <div class="demo-row start">
+    <empty-tortilla-menu aria-label="Order 2048">
+      <empty-tortilla-menu-item value="edit">
+        <empty-tortilla-icon slot="icon" icon="lucide:pencil" size="16"></empty-tortilla-icon>
+        Edit order
+        <kbd slot="shortcut">⌘E</kbd>
+      </empty-tortilla-menu-item>
+      <empty-tortilla-menu-item value="duplicate">
+        <empty-tortilla-icon slot="icon" icon="lucide:copy" size="16"></empty-tortilla-icon>
+        Duplicate
+        <kbd slot="shortcut">⌘D</kbd>
+      </empty-tortilla-menu-item>
+      <empty-tortilla-menu-item value="print">
+        <empty-tortilla-icon slot="icon" icon="lucide:printer" size="16"></empty-tortilla-icon>
+        Print the ticket
+        <kbd slot="shortcut">⌘P</kbd>
+      </empty-tortilla-menu-item>
+      <empty-tortilla-menu-item value="refund" disabled>
+        <empty-tortilla-icon slot="icon" icon="lucide:undo-2" size="16"></empty-tortilla-icon>
+        Refund
+      </empty-tortilla-menu-item>
+      <empty-tortilla-separator decorative="false"></empty-tortilla-separator>
+      <empty-tortilla-menu-item value="rush" type="menuitemcheckbox" checked
+        >Rush order</empty-tortilla-menu-item
+      >
+      <empty-tortilla-menu-item value="receipt" href="#receipt">
+        <empty-tortilla-icon slot="icon" icon="lucide:receipt" size="16"></empty-tortilla-icon>
+        Open the receipt
+      </empty-tortilla-menu-item>
+      <empty-tortilla-separator decorative="false"></empty-tortilla-separator>
+      <empty-tortilla-menu-item value="cancel" data-variant="danger">
+        <empty-tortilla-icon slot="icon" icon="lucide:trash-2" size="16"></empty-tortilla-icon>
+        Cancel the order
+        <kbd slot="shortcut">⌫</kbd>
+      </empty-tortilla-menu-item>
+    </empty-tortilla-menu>
+
+    <empty-tortilla-menu aria-label="Table 7">
+      <empty-tortilla-menu-item value="seat">Seat the guests</empty-tortilla-menu-item>
+      <empty-tortilla-menu-item value="order">Take the order</empty-tortilla-menu-item>
+      <empty-tortilla-menu-item value="move">Move to another table</empty-tortilla-menu-item>
+      <empty-tortilla-separator decorative="false"></empty-tortilla-separator>
+      <empty-tortilla-menu-item value="bill">Bring the bill</empty-tortilla-menu-item>
+      <empty-tortilla-menu-item value="clear" disabled>Clear the table</empty-tortilla-menu-item>
+    </empty-tortilla-menu>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Horizontal</h2>
+  <div class="demo-row">
+    <empty-tortilla-menu orientation="horizontal" aria-label="Kitchen">
+      <empty-tortilla-menu-item value="orders">Orders</empty-tortilla-menu-item>
+      <empty-tortilla-menu-item value="tables">Tables</empty-tortilla-menu-item>
+      <empty-tortilla-menu-item value="menu">Menu</empty-tortilla-menu-item>
+      <empty-tortilla-menu-item value="staff" disabled>Staff</empty-tortilla-menu-item>
+      <empty-tortilla-separator
+        decorative="false"
+        orientation="vertical"
+      ></empty-tortilla-separator>
+      <empty-tortilla-menu-item value="close">
+        <empty-tortilla-icon slot="icon" icon="lucide:moon" size="16"></empty-tortilla-icon>
+        Close the kitchen
+      </empty-tortilla-menu-item>
+    </empty-tortilla-menu>
+  </div>
+</section>

@@ -1,0 +1,26 @@
+/* The box is crossed from corner to corner when checked, as the original's were. An invalid
+   one has a doubled frame: a second line a pixel inside the first. */
+[data-empty-tortilla-component-name='checkbox'] {
+  --et-check-mark: var(--et-theme-cross);
+  --et-check-mark-scale: 0.86;
+
+  [data-part='input'] {
+    &[data-state='invalid'] {
+      box-shadow: var(--et-theme-double);
+    }
+    /* Mixed: a bar across the middle, square-ended. */
+    &:indeterminate::before {
+      block-size: 2px;
+      border-radius: 0;
+    }
+    /* Forced colours drop the fill the mark is cut from (the shared box loses it too): the
+       mark asks for the text colour by name. */
+    @media (forced-colors: active) {
+      &:checked::before,
+      &:indeterminate::before {
+        background: CanvasText;
+        forced-color-adjust: none;
+      }
+    }
+  }
+}

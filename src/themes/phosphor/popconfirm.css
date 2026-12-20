@@ -1,0 +1,26 @@
+/* The question's two buttons are typed as the button component's are: [ KEEP IT ] [ DELETE ].
+   Pointed at, the one that holds back is shown in inverse video, its text turned dark with
+   the fill (the shared rule fills it and leaves the text the fill's colour). While the answer
+   is at work the confirm button's ::before is the shared turning ring, and no brackets. */
+[data-empty-tortilla-component-name='popconfirm']
+  > empty-tortilla-popover
+  > [data-empty-tortilla-component-name='popover']
+  > [data-part='panel']
+  > [data-part='prompt']
+  > [data-part='actions'] {
+  > [data-part='cancel-button'],
+  > [data-part='confirm-button'] {
+    &:not([aria-disabled='true'])::before {
+      content: '[' / '';
+    }
+    &:not([aria-disabled='true'])::after {
+      content: ']' / '';
+    }
+  }
+  > [data-part='cancel-button']:hover:not([aria-disabled='true']) {
+    color: var(--et-button-hover-fg);
+  }
+  > [data-part='confirm-button'] {
+    text-shadow: none;
+  }
+}

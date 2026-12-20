@@ -1,0 +1,35 @@
+/* The tab bar stands on a grey rail as thick as its bar: the selected tab's five pixels of
+   black lie on it, so the bar reads as a piece of the rail that has been inked. The rail is
+   an inset shadow, under the tabs and the indicator, and it stays put while the row scrolls. */
+[data-empty-tortilla-component-name='tabs'] {
+  > [data-part='list']:not([aria-orientation='vertical']) {
+    box-shadow: inset 0 calc(var(--et-theme-rail) * -1) 0 var(--et-tabs-list-border-color);
+
+    /* The label sits on the middle of what is above the rail; so does that of the "more"
+       tab a row folded into a menu has. */
+    [data-part='tab'],
+    [data-empty-tortilla-component-name='overflow-list']
+      [data-part='more']
+      > empty-tortilla-popover
+      > [data-empty-tortilla-component-name='popover']
+      > [data-part='trigger']
+      > [data-part='trigger-button'] {
+      padding-block-end: var(--et-theme-rail);
+    }
+
+    @media (forced-colors: active) {
+      border-block-end: 1px solid CanvasText;
+    }
+  }
+
+  /* A column: the rail runs down the side the panels are on, as thick. */
+  > [data-part='list'][aria-orientation='vertical'] {
+    &::before {
+      inline-size: var(--et-theme-rail);
+      max-inline-size: none;
+    }
+    [data-part='tab'] {
+      padding-inline-end: calc(var(--et-tab-padding) + var(--et-theme-rail));
+    }
+  }
+}

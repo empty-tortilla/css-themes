@@ -1,0 +1,45 @@
+<section class="demo-section">
+  <h2 class="demo-title">Closed and open</h2>
+  <div class="demo-grid">
+    <empty-tortilla-collapsible trigger-text="Allergens">
+      <p>Peanuts and sesame in the mole. Everything else on the menu is free of nuts.</p>
+    </empty-tortilla-collapsible>
+    <empty-tortilla-collapsible trigger-text="Opening hours" default-open>
+      <p>Tuesday to Sunday, noon to eleven. The kitchen takes its last orders at half past ten.</p>
+    </empty-tortilla-collapsible>
+    <empty-tortilla-collapsible trigger-text="Delivery (not this week)" disabled>
+      <p>Our rider is away until Monday.</p>
+    </empty-tortilla-collapsible>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">A header and an icon of your own</h2>
+  <div class="demo-grid">
+    <empty-tortilla-collapsible default-open heading-level="3">
+      <span slot="trigger">Order 2048 · table 7</span>
+      <empty-tortilla-icon
+        slot="trigger-icon"
+        icon="lucide:chevrons-up-down"
+        size="16"
+      ></empty-tortilla-icon>
+      <div class="demo-stack">
+        <p class="demo-text">Two tacos al pastor, no onion on the second. One horchata.</p>
+        <div class="demo-row">
+          <empty-tortilla-button data-size="sm" label="Print the ticket"></empty-tortilla-button>
+          <empty-tortilla-button
+            data-size="sm"
+            data-variant="ghost"
+            label="Mark as served"
+          ></empty-tortilla-button>
+        </div>
+      </div>
+    </empty-tortilla-collapsible>
+    <empty-tortilla-collapsible data-size="sm" trigger-text="Small">
+      <p>The header follows the size of the controls around it.</p>
+    </empty-tortilla-collapsible>
+    <empty-tortilla-collapsible data-size="lg" trigger-text="Large">
+      <p>The header follows the size of the controls around it.</p>
+    </empty-tortilla-collapsible>
+  </div>
+</section>

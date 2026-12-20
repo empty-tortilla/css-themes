@@ -1,0 +1,22 @@
+/* The rows a listbox renders itself (a select's, a combobox's): a selected one is marked by
+   a frost dot at its end, as a slotted option is (listbox-option.css). Not in a list that
+   takes several, where a select moves the tick into a box at the row's start. */
+[data-empty-tortilla-component-name='listbox']:not([aria-multiselectable='true'])
+  [data-part='option']::after {
+  inline-size: var(--et-theme-dot);
+  block-size: var(--et-theme-dot);
+  margin-inline-end: 0.125rem;
+  border-radius: var(--et-radius-full);
+  background: var(--et-accent-fg);
+  clip-path: none;
+  transition: opacity var(--et-duration) var(--et-ease);
+}
+
+/* Forced colours drop the fill: the dot is drawn in the text's colour. */
+@media (forced-colors: active) {
+  [data-empty-tortilla-component-name='listbox']:not([aria-multiselectable='true'])
+    [data-part='option']::after {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
+}

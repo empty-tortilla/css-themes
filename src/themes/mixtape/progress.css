@@ -1,0 +1,5 @@
+/* A progress bar is the slider's thin white line on grey, and goes green under the pointer, as
+   a playing bar does. A toned bar keeps its tone. */
+[data-empty-tortilla-component-name='progress']:hover {
+  --et-fill-bg: var(--et-accent);
+}

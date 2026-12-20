@@ -1,0 +1,7 @@
+/* A badge is a small puffed pill of its tone's pastel; one with only an edge stays flat. */
+[data-empty-tortilla-component-name='badge'] {
+  box-shadow: var(--et-theme-puff-sm);
+}
+empty-tortilla-badge[data-variant='ghost'] > [data-empty-tortilla-component-name='badge'] {
+  box-shadow: none;
+}

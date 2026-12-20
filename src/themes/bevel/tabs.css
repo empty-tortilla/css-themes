@@ -1,0 +1,48 @@
+/* Tabs are the pages of a property sheet: each a small raised card with its top corners
+   cut, standing on the top edge of the page. The selected one is taller, wider, and open at
+   the bottom, so it is the same piece of paper as the page under it (tab-panel.css). */
+[data-empty-tortilla-component-name='tabs'] {
+  > [data-part='list']:not([aria-orientation='vertical']) {
+    align-items: flex-end;
+    padding: 0 2px;
+    /* The page's top edge, where no tab stands on it. */
+    box-shadow: inset 0 -1px 0 var(--et-theme-hilight);
+
+    [data-part='tab'] {
+      --_et-edge:
+        inset 1px 1px 0 var(--et-theme-hilight), inset -1px 0 0 var(--et-theme-dark),
+        inset 2px 2px 0 var(--et-theme-light), inset -2px 0 0 var(--et-theme-shade);
+
+      margin-block-start: 2px;
+      border-radius: 3px 3px 0 0;
+      background: var(--et-theme-face);
+      box-shadow:
+        inset 0 -1px 0 var(--et-theme-hilight),
+        var(--_et-edge);
+    }
+    [data-part='tab'][data-state='selected'] {
+      z-index: 1;
+      min-block-size: calc(var(--et-tab-height) + 2px);
+      margin-block-start: 0;
+      margin-inline: -2px;
+      padding-inline: calc(var(--et-tab-padding) + 2px);
+      box-shadow: var(--_et-edge);
+    }
+    [data-part='tab']:focus-visible {
+      outline-offset: -4px;
+    }
+  }
+
+  /* Beside the page there is nothing to stand on: the column is a list, and its selected
+     row is selected as a row is. */
+  > [data-part='list'][aria-orientation='vertical'] {
+    padding: 2px;
+    background: var(--et-theme-paper);
+    box-shadow: var(--et-theme-sunken);
+
+    [data-part='tab'][data-state='selected'] {
+      background: var(--et-theme-select);
+      color: var(--et-theme-on-select);
+    }
+  }
+}

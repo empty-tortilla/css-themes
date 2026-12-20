@@ -1,0 +1,11 @@
+/* A chosen radio stays white: its ring turns the primary colour and a small dot of it sits in
+   the middle, where a checkbox fills. */
+[data-empty-tortilla-component-name='radio'] [data-part='input'] {
+  color: var(--et-accent);
+
+  &:checked,
+  &:checked:hover:not(:disabled) {
+    border-color: var(--et-accent);
+    background: var(--et-check-bg);
+  }
+}

@@ -1,0 +1,42 @@
+/* A card is a detail drawn on the sheet. Crop marks stand off each corner, in line with its
+   edges; its header is a title block, a ruled box in the top corner that is only as wide as
+   the title in it. The marks are drawn by one box a little larger than the card, from eight
+   strips of ink, and take no pointer. */
+[data-empty-tortilla-component-name='card'] {
+  --_et-mark: 0.5rem;
+  --_et-gap: 0.1875rem;
+  --_et-reach: calc(var(--_et-mark) + var(--_et-gap) + 1px);
+
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: calc(var(--_et-reach) * -1);
+    background:
+      linear-gradient(var(--et-theme-ink) 0 0) left 0 top calc(var(--_et-reach) - 1px) /
+        var(--_et-mark) 1px,
+      linear-gradient(var(--et-theme-ink) 0 0) left calc(var(--_et-reach) - 1px) top 0 / 1px
+        var(--_et-mark),
+      linear-gradient(var(--et-theme-ink) 0 0) right 0 top calc(var(--_et-reach) - 1px) /
+        var(--_et-mark) 1px,
+      linear-gradient(var(--et-theme-ink) 0 0) right calc(var(--_et-reach) - 1px) top 0 / 1px
+        var(--_et-mark),
+      linear-gradient(var(--et-theme-ink) 0 0) left 0 bottom calc(var(--_et-reach) - 1px) /
+        var(--_et-mark) 1px,
+      linear-gradient(var(--et-theme-ink) 0 0) left calc(var(--_et-reach) - 1px) bottom 0 / 1px
+        var(--_et-mark),
+      linear-gradient(var(--et-theme-ink) 0 0) right 0 bottom calc(var(--_et-reach) - 1px) /
+        var(--_et-mark) 1px,
+      linear-gradient(var(--et-theme-ink) 0 0) right calc(var(--_et-reach) - 1px) bottom 0 / 1px
+        var(--_et-mark);
+    background-repeat: no-repeat;
+    pointer-events: none;
+  }
+
+  > [data-part='header'] {
+    align-self: flex-start;
+    max-inline-size: 100%;
+    border-inline-end: var(--et-card-divider);
+  }
+}

@@ -1,0 +1,13 @@
+/* The floating button keeps even room around what it holds (button.css gives every other
+   button its wide end), and the soft one fills with blue under the pointer. */
+[data-empty-tortilla-component-name='fab'] {
+  [data-empty-tortilla-component-name='button'] {
+    padding-inline-end: var(--_et-padding);
+  }
+  &[data-variant='soft'] [data-empty-tortilla-component-name='button'] {
+    --_et-hover-bg: var(--et-theme-tertiary-fill);
+    --_et-hover-fg: var(--et-theme-on-tertiary);
+    --_et-hover-border-color: var(--et-theme-tertiary-fill);
+    --_et-active-bg: var(--et-theme-tertiary-press);
+  }
+}

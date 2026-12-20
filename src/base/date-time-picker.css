@@ -1,0 +1,17 @@
+/* Date-time picker: a date picker that always asks for the time too. One field to type a date
+   and a time into, and a panel that holds a calendar and a time picker's spin columns, and
+   stays open until both are picked.
+
+   It is a preset and draws nothing itself: the tag (which carries the component's name and a
+   `data-state` of its own: `closed`, `open`, `invalid`, `readonly`, `disabled`) has one child,
+   a date picker with `showTime`. The field box, the open button, the segments, the panel and
+   how it is divided between the calendar and the time (one under the other on a narrow
+   screen, side by side on a wide one), the footer: all of it is date-picker.css, with
+   calendar.css and time-picker.css under it, and `--et-date-picker-*` are the properties to
+   set.
+
+   What is here is the tag: a block that fills its line, as a date picker's is. */
+empty-tortilla-date-time-picker {
+  display: block;
+  min-inline-size: 0;
+}

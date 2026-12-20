@@ -1,0 +1,6 @@
+/* Its clear button is a button: the words in the pixel face, as every button's. */
+[data-empty-tortilla-component-name='signature-pad'] [data-part='clear-button'] {
+  font-family: var(--et-theme-pixel);
+  font-size: calc(var(--et-control-font-size) * 0.75);
+  line-height: 1;
+}

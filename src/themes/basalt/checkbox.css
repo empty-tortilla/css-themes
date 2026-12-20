@@ -1,0 +1,19 @@
+/* A checkbox is a small button: raised when off, pushed in when on, with its bold check.
+   Invalid, it is ringed in the danger colour outside its edge. */
+[data-empty-tortilla-component-name='checkbox'] [data-part='input'] {
+  &:checked,
+  &:indeterminate {
+    box-shadow: var(--et-theme-pressed);
+  }
+  &:checked::before,
+  &:indeterminate::before {
+    translate: 1px 1px;
+  }
+  &[data-state='invalid'] {
+    outline: 2px solid var(--et-danger);
+    outline-offset: 1px;
+  }
+  &[data-state='invalid']:focus-visible {
+    outline-color: var(--et-ring);
+  }
+}

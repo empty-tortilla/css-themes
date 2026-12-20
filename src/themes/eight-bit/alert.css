@@ -1,0 +1,26 @@
+/* A message box: framed like every box, in the tone's colour, with the tone's block beside
+   the first line. An error's mark is the pixel cross. */
+[data-empty-tortilla-component-name='alert'] {
+  margin: 4px;
+  box-shadow:
+    0 -4px 0 0 var(--_et-tone),
+    0 4px 0 0 var(--_et-tone),
+    -4px 0 0 0 var(--_et-tone),
+    4px 0 0 0 var(--_et-tone);
+
+  /* The pixel face fills its whole line box: a title on two lines needs the room between. */
+  > [data-part='title'] {
+    line-height: 1.5;
+  }
+  &[data-variant='error'] {
+    --_et-mark: var(--et-theme-cross);
+  }
+  > [data-part='close-button'] > slot-fb:not([hidden]) {
+    inline-size: 0.875rem;
+    block-size: 0.875rem;
+    clip-path: var(--et-theme-cross);
+  }
+  @media (forced-colors: active) {
+    border: 2px solid CanvasText;
+  }
+}

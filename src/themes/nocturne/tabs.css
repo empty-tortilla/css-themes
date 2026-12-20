@@ -1,0 +1,25 @@
+/* Tabs are pills; the selected one is a violet tint with an edge and a glow inside it
+   (`--et-tab-selected-*`). A focused tab glows inside its ring too, since the list clips
+   what is outside the tab.
+
+   Forced colours drop the tint and the glow: the selected pill takes the system highlight. */
+[data-empty-tortilla-component-name='tabs'] {
+  > [data-part='list'] [data-part='tab'] {
+    transition:
+      background-color var(--et-duration) var(--et-ease),
+      color var(--et-duration) var(--et-ease),
+      box-shadow var(--et-duration) var(--et-ease);
+
+    &:focus-visible {
+      box-shadow: inset 0 0 12px var(--et-theme-glow-color);
+    }
+  }
+
+  @media (forced-colors: active) {
+    > [data-part='list'] [data-part='tab'][data-state='selected'] {
+      forced-color-adjust: none;
+      background: Highlight;
+      color: HighlightText;
+    }
+  }
+}

@@ -1,0 +1,27 @@
+/* Laid out as the dialog is (dialog.css): the question in a grey band ruled off under it, and
+   the buttons on a footer ruled off over them, both out to the panel's edges. */
+[data-empty-tortilla-component-name='popconfirm']
+  > empty-tortilla-popover
+  > [data-empty-tortilla-component-name='popover']
+  > [data-part='panel']
+  > [data-part='prompt'] {
+  --_et-pad: var(--et-popconfirm-padding, var(--et-space-4));
+  --_et-corner: calc(var(--et-popup-radius) - 1px);
+
+  > [data-part='heading'] {
+    margin: calc(var(--_et-pad) * -1) calc(var(--_et-pad) * -1) var(--_et-pad);
+    padding: var(--et-space-3) var(--_et-pad);
+    border-block-end: 1px solid var(--et-line);
+    border-start-start-radius: var(--_et-corner);
+    border-start-end-radius: var(--_et-corner);
+    background: var(--et-theme-band);
+  }
+  > [data-part='heading'] + [data-part='description'] {
+    margin-block-start: 0;
+  }
+  > [data-part='actions'] {
+    margin: var(--_et-pad) calc(var(--_et-pad) * -1) calc(var(--_et-pad) * -1);
+    padding: var(--et-space-3) var(--_et-pad);
+    border-block-start: 1px solid var(--et-line);
+  }
+}

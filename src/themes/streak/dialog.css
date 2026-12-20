@@ -1,0 +1,16 @@
+/* A dialog stands on its shelf like a card (its bottom border is the shelf's colour, the flat
+   shadow under it from the properties), and its actions are big buttons that share the
+   width of the panel, the one that confirms last. */
+[data-empty-tortilla-component-name='dialog'] > [data-part='overlay'] > [data-part='panel'] {
+  border-block-end-color: var(--et-theme-shelf);
+
+  > empty-tortilla-focus-trap
+    > [data-empty-tortilla-component-name='focus-trap']
+    > [data-part='footer'] {
+    gap: var(--et-space-3);
+
+    > :is(empty-tortilla-button, button) {
+      flex: 1 1 auto;
+    }
+  }
+}

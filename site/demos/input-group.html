@@ -1,0 +1,148 @@
+<section class="demo-section">
+  <h2 class="demo-title">Text and icons around a control</h2>
+  <div class="demo-grid">
+    <empty-tortilla-input-group>
+      <span slot="start">$</span>
+      <input type="text" inputmode="decimal" aria-label="Price of a taco" value="38.00" />
+      <span slot="end">MXN</span>
+    </empty-tortilla-input-group>
+    <empty-tortilla-input-group>
+      <empty-tortilla-icon slot="start" icon="lucide:search" size="16"></empty-tortilla-icon>
+      <input type="text" aria-label="Search the menu" value="al pastor" />
+      <button slot="end" type="button" aria-label="Clear the search">
+        <empty-tortilla-icon icon="lucide:x" size="16"></empty-tortilla-icon>
+      </button>
+    </empty-tortilla-input-group>
+    <empty-tortilla-input-group>
+      <span slot="start">tacos.example/</span>
+      <empty-tortilla-text-field
+        aria-label="Page address"
+        placeholder="sucursal-centro"
+      ></empty-tortilla-text-field>
+    </empty-tortilla-input-group>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Joined controls, and a select as the control</h2>
+  <div class="demo-grid">
+    <empty-tortilla-input-group>
+      <empty-tortilla-icon
+        slot="start"
+        icon="lucide:ticket-percent"
+        size="16"
+      ></empty-tortilla-icon>
+      <input type="text" aria-label="Promo code" value="MARTES2X1" />
+      <empty-tortilla-button slot="end" label="Apply"></empty-tortilla-button>
+    </empty-tortilla-input-group>
+    <empty-tortilla-input-group>
+      <select slot="start" aria-label="Country">
+        <option>MX +52</option>
+        <option>US +1</option>
+        <option>ES +34</option>
+      </select>
+      <empty-tortilla-input-mask
+        aria-label="Phone number"
+        mask="99 9999 9999"
+        value="5555120042"
+        field-input-mode="tel"
+      ></empty-tortilla-input-mask>
+      <empty-tortilla-icon slot="end" icon="lucide:phone" size="16"></empty-tortilla-icon>
+    </empty-tortilla-input-group>
+    <empty-tortilla-input-group>
+      <input type="email" aria-label="Email for the receipt" placeholder="you@example.com" />
+      <empty-tortilla-button
+        slot="end"
+        data-variant="primary"
+        label="Send receipt"
+      ></empty-tortilla-button>
+    </empty-tortilla-input-group>
+    <empty-tortilla-input-group>
+      <input type="text" inputmode="decimal" aria-label="Masa to order" value="12.5" />
+      <empty-tortilla-select slot="end" aria-label="Unit" value="kg">
+        <option value="kg">kilos</option>
+        <option value="costal">costales</option>
+      </empty-tortilla-select>
+    </empty-tortilla-input-group>
+    <empty-tortilla-input-group>
+      <empty-tortilla-icon slot="start" icon="lucide:store" size="16"></empty-tortilla-icon>
+      <empty-tortilla-select aria-label="Branch" value="centro">
+        <option value="centro">Sucursal Centro</option>
+        <option value="roma">Sucursal Roma</option>
+        <option value="coyoacan">Sucursal Coyoacán</option>
+      </empty-tortilla-select>
+    </empty-tortilla-input-group>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">In a field, which looks through the group to the control</h2>
+  <div class="demo-grid">
+    <empty-tortilla-field label="Tip" helper-text="Goes to the kitchen and the floor, in full.">
+      <empty-tortilla-input-group>
+        <input type="text" inputmode="numeric" value="15" />
+        <span slot="end">%</span>
+      </empty-tortilla-input-group>
+    </empty-tortilla-field>
+    <empty-tortilla-field
+      label="Delivery fee"
+      invalid
+      error-text="The fee cannot be more than the order."
+    >
+      <empty-tortilla-input-group invalid>
+        <span slot="start">$</span>
+        <input type="text" inputmode="decimal" value="950.00" aria-invalid="true" />
+        <span slot="end">MXN</span>
+      </empty-tortilla-input-group>
+    </empty-tortilla-field>
+    <empty-tortilla-field label="Tortillas per order">
+      <empty-tortilla-input-group>
+        <select>
+          <option>Four, corn</option>
+          <option>Four, flour</option>
+          <option>Six, corn</option>
+        </select>
+        <span slot="end">per plate</span>
+      </empty-tortilla-input-group>
+    </empty-tortilla-field>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Read-only and disabled</h2>
+  <div class="demo-grid">
+    <empty-tortilla-input-group>
+      <span slot="start">Order</span>
+      <input type="text" aria-label="Order number" value="TQ-2048" readonly />
+      <empty-tortilla-button slot="end" data-variant="ghost" aria-label="Copy the order number">
+        <empty-tortilla-icon slot="start-icon" icon="lucide:copy" size="16"></empty-tortilla-icon>
+      </empty-tortilla-button>
+    </empty-tortilla-input-group>
+    <empty-tortilla-input-group disabled>
+      <span slot="start">$</span>
+      <input type="text" aria-label="Refund" value="120.00" disabled />
+      <empty-tortilla-button slot="end" label="Refund" disabled></empty-tortilla-button>
+    </empty-tortilla-input-group>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Sizes</h2>
+  <div class="demo-grid">
+    <empty-tortilla-input-group data-size="sm">
+      <span slot="start">$</span>
+      <input type="text" aria-label="Small" value="38.00" />
+      <empty-tortilla-button slot="end" label="Set"></empty-tortilla-button>
+    </empty-tortilla-input-group>
+    <empty-tortilla-input-group>
+      <span slot="start">$</span>
+      <input type="text" aria-label="Medium" value="38.00" />
+      <empty-tortilla-button slot="end" label="Set"></empty-tortilla-button>
+    </empty-tortilla-input-group>
+    <empty-tortilla-input-group data-size="lg">
+      <span slot="start">$</span>
+      <input type="text" aria-label="Large" value="38.00" />
+      <empty-tortilla-button slot="end" label="Set"></empty-tortilla-button>
+    </empty-tortilla-input-group>
+  </div>
+</section>

@@ -1,0 +1,19 @@
+/* A panel that floats is a frame like the others: its bottom end corner cut, its edge
+   following the cut, and the short bar of the ink colour along the top. Menus, selects and
+   pickers all open in it. */
+[data-empty-tortilla-component-name='popover'] > [data-part='panel'] {
+  --_et-cut: var(--et-theme-cut);
+
+  border-color: transparent;
+  background:
+    linear-gradient(var(--et-theme-ink) 0 0) 0 0 / 2rem 2px no-repeat border-box,
+    linear-gradient(315deg, transparent calc(var(--_et-cut) * 0.7071 - 0.4px), var(--et-popup-bg) 0)
+      padding-box,
+    linear-gradient(315deg, transparent calc(var(--_et-cut) * 0.7071), var(--et-line-strong) 0)
+      border-box;
+
+  /* The point takes the panel's colour, not its painted edge. */
+  > [data-part='arrow'] {
+    background: var(--et-popup-bg);
+  }
+}

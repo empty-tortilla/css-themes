@@ -1,0 +1,62 @@
+/* The switch of the time: a long pill that says what it is. ON, in white on the blue, shows
+   while it is on; OFF, in grey, while it is off; the metal knob covers the other word. The
+   words are decoration (their spoken text is empty): the switch says on or off itself. */
+[data-empty-tortilla-component-name='switch']
+  > [data-part='track']
+  > [data-empty-tortilla-component-name='toggle'] {
+  overflow: hidden;
+  background-image: linear-gradient(rgb(0 0 0 / 0.06), rgb(255 255 255 / 0) 60%);
+
+  &::before,
+  &::after {
+    position: absolute;
+    inset-block: 0;
+    display: grid;
+    place-items: center;
+    inline-size: calc(var(--et-switch-width) - var(--et-switch-height));
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    pointer-events: none;
+    transition: opacity var(--et-duration) var(--et-ease);
+  }
+  &::before {
+    content: 'ON' / '';
+    inset-inline-start: 0;
+    color: var(--et-on-accent);
+    text-shadow: 0 -1px 0 light-dark(rgb(0 0 0 / 0.35), rgb(255 255 255 / 0.3));
+    opacity: 0;
+  }
+  &::after {
+    content: 'OFF' / '';
+    inset-inline-end: 0;
+    color: light-dark(#58646e, #bfcad3);
+  }
+  &[aria-checked='true']::before {
+    opacity: 1;
+  }
+  &[aria-checked='true']::after {
+    opacity: 0;
+  }
+
+  @media (forced-colors: active) {
+    &::before,
+    &::after {
+      color: CanvasText;
+    }
+    &[aria-checked='true']::before {
+      color: HighlightText;
+    }
+  }
+}
+/* The knob: brushed metal, lit from above, a dark rim. */
+[data-empty-tortilla-component-name='switch'] [data-part='thumb'] {
+  z-index: 1;
+  background-image: radial-gradient(
+    circle at 50% 30%,
+    rgb(255 255 255 / 0.95),
+    rgb(255 255 255 / 0.2) 55%,
+    rgb(0 0 0 / 0.12) 100%
+  );
+}

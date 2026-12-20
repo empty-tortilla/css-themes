@@ -1,0 +1,69 @@
+/* A dialog (and the alert dialog and the sheet, which are dialogs) has a header band across
+   its top: the title in the middle of it, bold and small, the close cross at its start, and
+   a hairline under it to the panel's edges. The actions stand in a footer band on a hairline
+   of its own: with two or more, the first keeps to the start and the rest to the end. */
+[data-empty-tortilla-component-name='dialog']
+  > [data-part='overlay']
+  > [data-part='panel']
+  > empty-tortilla-focus-trap
+  > [data-empty-tortilla-component-name='focus-trap'] {
+  > [data-part='header'] {
+    align-items: center;
+    min-block-size: 4rem;
+    margin: calc(var(--et-modal-padding) * -1) calc(var(--et-modal-padding) * -1)
+      var(--et-modal-padding);
+    padding: var(--et-space-3) var(--et-modal-padding);
+    border-block-end: var(--et-border-width) var(--et-border-style) var(--et-line);
+
+    > [data-part='title'] {
+      font-size: var(--et-text-md);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      text-align: center;
+    }
+    /* The cross comes first, standing a little into the padding as it did at the end. */
+    > [data-part='close-button'] {
+      order: -1;
+      margin-block: 0;
+      margin-inline: calc(var(--et-space-2) * -1) 0;
+
+      > slot-fb:not([hidden]) {
+        clip-path: polygon(
+          0 6%,
+          6% 0,
+          50% 44%,
+          94% 0,
+          100% 6%,
+          56% 50%,
+          100% 94%,
+          94% 100%,
+          50% 56%,
+          6% 100%,
+          0 94%,
+          44% 50%
+        );
+      }
+    }
+    /* The title stays in the middle of the panel: as much room after it as the cross takes
+       before it. */
+    &:has(> [data-part='close-button']) > [data-part='title'] {
+      margin-inline-end: calc(var(--et-icon-button-size) + var(--et-space-3) - var(--et-space-2));
+    }
+  }
+  > [data-part='header'] + [data-part='description'] {
+    margin-block-start: 0;
+  }
+
+  > [data-part='footer'] {
+    align-items: center;
+    margin: var(--et-modal-padding) calc(var(--et-modal-padding) * -1)
+      calc(var(--et-modal-padding) * -1);
+    padding: var(--et-space-4) var(--et-modal-padding);
+    border-block-start: var(--et-border-width) var(--et-border-style) var(--et-line);
+    background: var(--et-modal-bg);
+
+    > :first-child:not(:only-child) {
+      margin-inline-end: auto;
+    }
+  }
+}

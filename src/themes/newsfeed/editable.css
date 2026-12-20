@@ -1,0 +1,8 @@
+/* Text edited in place may run over several lines: its box, and a textarea it turns into,
+   take 18px corners (text-field.css) rather than a pill's. */
+[data-empty-tortilla-component-name='editable'] {
+  [data-part='display'],
+  textarea[data-part='input'] {
+    border-radius: 18px;
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Floppy",
+  "summary": "A blue screen, white lines, orange for what is chosen; striped drag bars with square buttons, and a pixel face at double height.",
+  "inspiredBy": "A home computer's desktop of the late 1980s",
+  "group": "Desktops",
+  "tags": ["retro", "pixel", "four colours", "square"],
+  "fonts": ["https://fonts.googleapis.com/css2?family=Workbench&display=swap"],
+  "fontNote": "Workbench, an open stand-in for the original's own typeface, under the SIL Open Font License.",
+  "order": 206,
+  "contrastNotes": {
+    "check-checked-bg on bg": "A grey box like the screen, raised by a white and a black edge that draw its shape; the black tick says it is on."
+  }
+}

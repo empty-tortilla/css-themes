@@ -1,0 +1,5 @@
+/* A list on the page is a soft panel told from the page by its tone, as a popup is: the
+   edge is kept, clear, for forced colours. */
+[data-empty-tortilla-component-name='listbox'] {
+  border-color: transparent;
+}

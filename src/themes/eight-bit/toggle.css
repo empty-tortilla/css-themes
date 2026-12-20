@@ -1,0 +1,6 @@
+/* A toggle is a button: its label in the pixel face. Pressed, it stays down on its ledge. */
+[data-empty-tortilla-component-name='toggle']:not([role='switch']) {
+  font-family: var(--et-theme-pixel);
+  font-size: calc(var(--et-control-font-size) * 0.75);
+  line-height: 1;
+}

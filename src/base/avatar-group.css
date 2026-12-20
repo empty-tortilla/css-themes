@@ -1,0 +1,134 @@
+/* Avatar group: the people on something, as a row of faces that overlap. The page slots in
+   `empty-tortilla-avatar`s (or a <button> or <a> around each, to make a face pressable); the
+   avatar keeps its own stylesheet, and the group only stacks them and rings each one.
+
+   With `max`, the faces that do not fit are hidden by the component and counted on a last
+   face, which is a button:
+
+     button[data-part='overflow']
+       empty-tortilla-avatar            its face reads "+5"
+         [data-part='overflow-count'] and [data-part='overflow-collapse']
+                                        with overflow-action="expand": the two things it
+                                        reads, one of them `hidden`
+
+   With overflow-action="popover" or "dialog" that button is the trigger of a popover or a
+   dialog (each marked `data-overflow-ui`, and `display: contents`, by the component), whose
+   panel lists the hidden names:
+
+     ul[data-part='overflow-list'] > li[data-part='overflow-item']
+
+   The ring between two faces is a shadow in the colour behind the group,
+   `--et-avatar-group-ring-color`: the page's by default. Set it where a group sits on
+   another surface.
+
+   On the tag:
+     data-size="sm | lg"   (the avatar's own sizes) */
+empty-tortilla-avatar-group {
+  display: inline-block;
+  max-inline-size: 100%;
+  vertical-align: middle;
+}
+
+[data-empty-tortilla-component-name='avatar-group'] {
+  --_et-overlap: var(--et-avatar-group-overlap, calc(var(--et-avatar-size) * 0.15));
+  --_et-ring: 0 0 0 var(--et-avatar-group-ring-width, 2px)
+    var(--et-avatar-group-ring-color, var(--et-bg));
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  row-gap: var(--et-space-2);
+  /* Every face slides over the one before it; this puts the first one back on the edge, on
+     every row of a group that wraps. */
+  padding-inline-start: var(--_et-overlap);
+
+  > *,
+  > [data-overflow-ui] [data-part='overflow'] {
+    margin-inline-start: calc(var(--_et-overlap) * -1);
+  }
+
+  /* A face: an avatar, a pressable one, or the count. Not the avatars a page lists in the
+     panel (`overflow-content`), which are deeper. */
+  > empty-tortilla-avatar > [data-empty-tortilla-component-name='avatar'],
+  > :is(button, a) > empty-tortilla-avatar > [data-empty-tortilla-component-name='avatar'],
+  > [data-overflow-ui]
+    [data-part='overflow']
+    > empty-tortilla-avatar
+    > [data-empty-tortilla-component-name='avatar'] {
+    box-shadow: var(--_et-ring);
+  }
+
+  /* What the page wraps a face in, and the count: a button with nothing of a button's look. */
+  > :is(button, a),
+  > [data-overflow-ui] [data-part='overflow'] {
+    position: relative;
+    display: inline-flex;
+    margin-block: 0;
+    margin-inline-end: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--et-avatar-radius);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  /* The face under the pointer, and the one with the focus ring, come to the front. */
+  > :hover,
+  > :focus-visible,
+  > [data-overflow-ui] [data-part='overflow']:is(:hover, :focus-visible) {
+    z-index: 1;
+  }
+
+  /* The count. Its face grows with what it reads: "+5" is a circle, "Show fewer" a pill.
+     `--_et-size` is the avatar's own, on this element: its width at the size it was given.
+     It is an avatar at rest, in an avatar's two colours, so it reads wherever the faces do;
+     under the pointer or open it takes the neutral hover fill and the page's text colour.
+     `--et-avatar-group-overflow-bg`, `-fg`, `-hover-bg` and `-hover-fg` set the four. */
+  [data-part='overflow'] > empty-tortilla-avatar > [data-empty-tortilla-component-name='avatar'] {
+    inline-size: auto;
+    min-inline-size: var(--_et-size, var(--et-avatar-size));
+    padding-inline: var(--et-space-2);
+    background: var(--et-avatar-group-overflow-bg, var(--et-avatar-bg));
+    color: var(--et-avatar-group-overflow-fg, var(--et-avatar-fg));
+    font-size: var(--et-avatar-group-overflow-font-size, var(--et-text-sm));
+    white-space: nowrap;
+    transition: background-color var(--et-duration-fast) var(--et-ease);
+  }
+  [data-part='overflow']:hover
+    > empty-tortilla-avatar
+    > [data-empty-tortilla-component-name='avatar'],
+  [data-part='overflow'][data-state='open']
+    > empty-tortilla-avatar
+    > [data-empty-tortilla-component-name='avatar'] {
+    background: var(--et-avatar-group-overflow-hover-bg, var(--et-emphasis));
+    color: var(--et-avatar-group-overflow-hover-fg, var(--et-fg));
+  }
+
+  /* The names behind the count, in the popover's panel or the dialog's. Capped, so a long
+     list scrolls; the component makes it a tab stop while it does. */
+  [data-part='overflow-list'] {
+    --et-scrollbar-round: var(--et-popup-radius);
+
+    display: flex;
+    flex-direction: column;
+    max-block-size: var(--et-avatar-group-list-max-height, 15rem);
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    color: var(--et-fg);
+    font-size: var(--et-font-size);
+    line-height: var(--et-leading);
+    list-style: none;
+
+    > [data-part='overflow-item'] {
+      padding-block: var(--et-space-1);
+    }
+  }
+  /* The popover's panel: never as narrow as its shortest name. */
+  > [data-overflow-ui] > [data-empty-tortilla-component-name='popover'] > [data-part='panel'] {
+    min-inline-size: var(--et-avatar-group-panel-min-width, 12rem);
+  }
+}

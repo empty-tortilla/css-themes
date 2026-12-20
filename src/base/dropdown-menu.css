@@ -1,0 +1,222 @@
+/* Dropdown menu: a button that opens a menu of actions. It is a popover (the trigger and the
+   panel that floats) around a menu (the rows). Both keep their own stylesheets: here is the
+   button this component renders itself, and how the panel and the menu meet.
+
+   The tag is the component's outer element: it carries the name and `data-state`.
+
+     empty-tortilla-dropdown-menu[data-state="open | closed"]
+       popover
+         [data-part="trigger"]
+           button[data-part="trigger-button"]     (or whatever the page slots as `trigger`)
+         [data-part="panel"]
+           menu, holding the page's menu items
+
+   A context menu and a menubar's menus are this component opened another way, so the panel
+   they show is the one drawn here.
+
+   On the tag:
+     data-variant="primary | soft | ghost | danger"   the built-in button's, as on a button
+     data-size="sm | lg"
+
+   The built-in button reads button.css's properties, the ones read with a fallback too
+   (pressed text, focus shadow, disabled look, typeface): it is a button, in every state. */
+empty-tortilla-dropdown-menu {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+[data-empty-tortilla-component-name='dropdown-menu'] {
+  > empty-tortilla-popover > [data-empty-tortilla-component-name='popover'] {
+    /* The built-in trigger: a button, with a chevron after its text that says it opens. */
+    > [data-part='trigger'] > [data-part='trigger-button'] {
+      /* What the variants below change. */
+      --_et-bg: var(--et-button-bg);
+      --_et-fg: var(--et-button-fg);
+      --_et-border-color: var(--et-button-border-color);
+      --_et-shadow: var(--et-button-shadow);
+      --_et-hover-bg: var(--et-button-hover-bg);
+      --_et-hover-fg: var(--et-button-hover-fg);
+      --_et-hover-border-color: var(--et-button-hover-border-color);
+      --_et-hover-shadow: var(--et-button-hover-shadow);
+      --_et-active-bg: var(--et-button-active-bg);
+      --_et-active-fg: var(--et-button-active-fg, var(--_et-hover-fg));
+      --_et-active-shadow: var(--et-button-active-shadow);
+      --_et-disabled-bg: var(--et-button-disabled-bg, var(--_et-bg));
+      --_et-disabled-fg: var(--et-button-disabled-fg, var(--_et-fg));
+      --_et-disabled-border-color: var(--et-button-disabled-border-color, var(--_et-border-color));
+      --_et-disabled-shadow: var(--et-button-disabled-shadow, var(--_et-shadow));
+
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--et-control-gap);
+      min-block-size: var(--et-control-height);
+      margin: 0;
+      padding: 0 var(--et-control-padding);
+      border-width: var(--et-button-border-width);
+      border-style: var(--et-button-border-style);
+      border-color: var(--_et-border-color);
+      border-radius: var(--et-button-radius);
+      background: var(--_et-bg);
+      box-shadow: var(--_et-shadow);
+      color: var(--_et-fg);
+      font: inherit;
+      font-family: var(--et-button-font, inherit);
+      font-size: var(--et-control-font-size);
+      font-weight: var(--et-button-font-weight);
+      line-height: var(--et-leading-tight);
+      letter-spacing: var(--et-button-tracking);
+      text-transform: var(--et-button-transform);
+      white-space: nowrap;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition:
+        background-color var(--et-duration-fast) var(--et-ease),
+        border-color var(--et-duration-fast) var(--et-ease),
+        color var(--et-duration-fast) var(--et-ease),
+        box-shadow var(--et-duration-fast) var(--et-ease);
+
+      /* Two borders of a small box turned 45 degrees, lifted so its point sits on the centre
+         line. */
+      &::after {
+        content: '';
+        flex: none;
+        inline-size: 0.4375rem;
+        block-size: 0.4375rem;
+        margin-block-start: -0.1875rem;
+        border: solid currentColor;
+        border-width: 0 0.09375rem 0.09375rem 0;
+        rotate: 45deg;
+      }
+      &:hover:not(:disabled) {
+        border-color: var(--_et-hover-border-color);
+        background: var(--_et-hover-bg);
+        box-shadow: var(--_et-hover-shadow);
+        color: var(--_et-hover-fg);
+      }
+      /* Held down while its menu is open: the pressed fill, and its text. */
+      &:active:not(:disabled),
+      &[data-state='open'] {
+        background: var(--_et-active-bg);
+        box-shadow: var(--_et-active-shadow);
+        color: var(--_et-active-fg);
+      }
+      /* The keyboard's focus: the button's glow, if the theme gives one (button.css). */
+      &:where(:focus-visible) {
+        box-shadow: var(--et-button-focus-shadow, var(--_et-shadow));
+      }
+      &:hover:not(:disabled):where(:focus-visible) {
+        box-shadow: var(--et-button-focus-shadow, var(--_et-hover-shadow));
+      }
+      &[data-state='open']:where(:focus-visible),
+      &:active:not(:disabled):where(:focus-visible) {
+        box-shadow: var(--et-button-focus-shadow, var(--_et-active-shadow));
+      }
+      /* Disabled as a button is (button.css): faded, and in a theme's disabled colours and
+         shadow if it has them. The colours with no more weight than the rules above. */
+      &:disabled {
+        opacity: var(--et-button-disabled-opacity, var(--et-disabled-opacity));
+        cursor: not-allowed;
+      }
+      &:where(:disabled) {
+        border-color: var(--_et-disabled-border-color);
+        background: var(--_et-disabled-bg);
+        box-shadow: var(--_et-disabled-shadow);
+        color: var(--_et-disabled-fg);
+      }
+      /* No text (it is named by `trigger-aria-label`): a square around the chevron. */
+      &:empty {
+        min-inline-size: var(--et-control-height);
+        padding: 0;
+      }
+    }
+
+    /* The menu is all the panel holds: the panel is the box, the menu only the rows, never
+       narrower than a menu reads well and never taller than the window. */
+    > [data-part='panel'] {
+      padding: var(--et-popup-inset);
+
+      > empty-tortilla-menu > [data-empty-tortilla-component-name='menu'] {
+        min-inline-size: var(--et-dropdown-menu-min-width, 11rem);
+        max-block-size: var(--et-menu-max-height, min(32rem, calc(100dvh - var(--et-space-8))));
+        border: 0;
+        background: transparent;
+      }
+    }
+  }
+
+  /* The variants, said on the tag, are the built-in button's. */
+  &[data-variant='primary']
+    > empty-tortilla-popover
+    > [data-empty-tortilla-component-name='popover']
+    > [data-part='trigger']
+    > [data-part='trigger-button'] {
+    --_et-bg: var(--et-button-primary-bg);
+    --_et-fg: var(--et-button-primary-fg);
+    --_et-border-color: var(--et-button-primary-border-color);
+    --_et-shadow: var(--et-button-primary-shadow);
+    --_et-hover-bg: var(--et-button-primary-hover-bg);
+    --_et-hover-fg: var(--et-button-primary-hover-fg, var(--et-button-primary-fg));
+    --_et-hover-border-color: var(--et-button-primary-border-color);
+    --_et-hover-shadow: var(--et-button-primary-hover-shadow);
+    --_et-active-bg: var(--et-button-primary-active-bg);
+    --_et-active-fg: var(--et-button-primary-active-fg, var(--_et-hover-fg));
+    --_et-active-shadow: var(--et-button-primary-active-shadow);
+  }
+  &[data-variant='danger']
+    > empty-tortilla-popover
+    > [data-empty-tortilla-component-name='popover']
+    > [data-part='trigger']
+    > [data-part='trigger-button'] {
+    --_et-bg: var(--et-button-danger-bg);
+    --_et-fg: var(--et-button-danger-fg);
+    --_et-border-color: var(--et-button-danger-border-color);
+    --_et-shadow: var(--et-button-danger-shadow);
+    --_et-hover-bg: var(--et-button-danger-hover-bg);
+    --_et-hover-fg: var(--et-button-danger-hover-fg, var(--et-button-danger-fg));
+    --_et-hover-border-color: var(--et-button-danger-border-color);
+    --_et-hover-shadow: var(--et-button-danger-hover-shadow);
+    --_et-active-bg: var(--et-button-danger-hover-bg);
+    --_et-active-fg: var(--_et-hover-fg);
+    --_et-active-shadow: var(--et-button-danger-active-shadow);
+  }
+  &[data-variant='soft']
+    > empty-tortilla-popover
+    > [data-empty-tortilla-component-name='popover']
+    > [data-part='trigger']
+    > [data-part='trigger-button'] {
+    --_et-bg: var(--et-button-soft-bg);
+    --_et-fg: var(--et-button-soft-fg);
+    --_et-border-color: var(--et-button-soft-border-color);
+    --_et-shadow: var(--et-button-soft-shadow);
+    --_et-hover-bg: var(--et-button-soft-hover-bg);
+    --_et-hover-fg: var(--et-button-soft-hover-fg, var(--et-button-soft-fg));
+    --_et-hover-border-color: var(--et-button-soft-border-color);
+    --_et-hover-shadow: var(--et-button-soft-hover-shadow);
+    --_et-active-bg: var(--et-button-soft-hover-bg);
+    --_et-active-fg: var(--_et-hover-fg);
+    --_et-active-shadow: var(--et-button-soft-active-shadow);
+  }
+  &[data-variant='ghost']
+    > empty-tortilla-popover
+    > [data-empty-tortilla-component-name='popover']
+    > [data-part='trigger']
+    > [data-part='trigger-button'] {
+    --_et-bg: transparent;
+    --_et-fg: var(--et-button-ghost-fg);
+    --_et-border-color: transparent;
+    --_et-shadow: none;
+    --_et-hover-bg: var(--et-button-ghost-hover-bg);
+    --_et-hover-fg: var(--et-button-ghost-hover-fg, var(--et-button-ghost-fg));
+    --_et-hover-border-color: transparent;
+    --_et-hover-shadow: none;
+    --_et-active-bg: var(--et-button-active-bg);
+    --_et-active-fg: var(--et-button-active-fg, var(--_et-hover-fg));
+    --_et-active-shadow: none;
+    /* Disabled, it keeps no plate and no edge, whatever a theme gives a disabled button. */
+    --_et-disabled-bg: transparent;
+    --_et-disabled-border-color: transparent;
+    --_et-disabled-shadow: none;
+  }
+}

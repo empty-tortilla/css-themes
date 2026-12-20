@@ -1,0 +1,21 @@
+/* A toggle is a choice, not an action: a grey hairline until the pointer is on it (ink), and
+   pressed it is outlined twice as thick in ink on a pale grey. One that stands alone is a
+   pill, as a filter is; in a group the toggles keep the group's corners (toggle-group.css).
+   A toolbar's ghost toggle has no edge until it is pressed, and then the same ink one. */
+[data-empty-tortilla-component-name='toggle']:not([role='switch']) {
+  --_et-border-color: var(--et-line-strong);
+  --_et-hover-border-color: var(--et-theme-ink);
+}
+
+empty-tortilla-toggle:not(:has(> [role='switch'])) {
+  &:not(empty-tortilla-toggle-group-item *)
+    > [data-empty-tortilla-component-name='toggle']:not([role='switch']) {
+    border-radius: var(--et-radius-full);
+  }
+  &[data-variant='ghost'] > [data-empty-tortilla-component-name='toggle'] {
+    --_et-border-color: transparent;
+    --_et-hover-border-color: transparent;
+    --_et-on-border-color: var(--et-toggle-on-border-color);
+    --_et-on-shadow: var(--et-toggle-on-shadow);
+  }
+}

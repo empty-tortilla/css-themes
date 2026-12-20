@@ -1,0 +1,68 @@
+/* Tooltip: a few words about a control, shown while the pointer or the keyboard's focus is on
+   it. It is a popover the component opens itself (popover.css places the panel and brings it
+   in), dressed in the tooltip's own colours.
+
+     empty-tortilla-tooltip
+       popover                        data-state="open | closed"
+         …what the page slots as `trigger`, with no wrapper around it…
+         [data-part="panel"]          the positioned box; it carries the shadow only
+           [tooltip]                  role="tooltip": the bubble, with the words in it;
+                                      `hidden` while closed
+           [data-part="arrow"]        beside the bubble, not inside it; placed by the
+                                      component on the edge that faces the trigger
+
+   The bubble is drawn by the tooltip element and not by the panel, so that the arrow (a
+   square turned 45 degrees, which the panel keeps behind what it holds) is half hidden
+   behind it on whichever side it stands: an edged tooltip gets an edged point, with no line
+   across the bubble. The shadow is the panel's, so it falls under the arrow instead of
+   across it; an inset shadow would be covered by the bubble and is not for tooltips.
+
+   The pointer may move onto the bubble to keep it open, so nothing here takes pointer
+   events away.
+
+   The panel's backdrop filter is none (it would blur a box round the arrow, too): a
+   see-through bubble takes one of its own from `--et-tooltip-backdrop` (none). */
+empty-tortilla-tooltip {
+  display: inline-block;
+  max-inline-size: 100%;
+}
+
+empty-tortilla-tooltip
+  > empty-tortilla-popover
+  > [data-empty-tortilla-component-name='popover']
+  > [data-part='panel'] {
+  z-index: var(--et-z-tooltip);
+  max-inline-size: min(var(--et-tooltip-max-width, 16rem), calc(100vw - 1rem));
+  padding: 0;
+  border: 0;
+  border-radius: var(--et-tooltip-radius);
+  background: transparent;
+  box-shadow: var(--et-tooltip-shadow);
+  backdrop-filter: none;
+  color: var(--et-tooltip-fg);
+
+  > [data-empty-tortilla-component-name='tooltip'] {
+    padding: var(--et-tooltip-padding);
+    border: var(--et-tooltip-border);
+    border-radius: inherit;
+    background: var(--et-tooltip-bg);
+    backdrop-filter: var(--et-tooltip-backdrop, none);
+    font-size: var(--et-tooltip-font-size);
+    font-weight: var(--et-tooltip-font-weight, var(--et-weight-medium));
+    line-height: var(--et-leading);
+    letter-spacing: var(--et-tracking);
+    text-align: start;
+    text-transform: none;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  /* The component moves it out of the panel by 4px, half of this size: its middle stands
+     on the bubble's edge. */
+  > [data-part='arrow'] {
+    inline-size: 0.5rem;
+    block-size: 0.5rem;
+    border: var(--et-tooltip-border);
+    background: var(--et-tooltip-bg);
+  }
+}

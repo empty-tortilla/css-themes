@@ -1,0 +1,22 @@
+/* A floating panel's bar is the black bar (theme.css colours it), but a window's: one short
+   line at the size of any title, as tall as its buttons need, without the dialog's larger
+   type and height (dialog.css), and ruled off by nothing but its own black. */
+[data-empty-tortilla-component-name='floating-panel']
+  > empty-tortilla-dialog
+  > [data-empty-tortilla-component-name='dialog']
+  > [data-part='overlay']
+  > [data-part='panel']
+  > empty-tortilla-focus-trap
+  > [data-empty-tortilla-component-name='focus-trap']
+  > [data-part='header'] {
+  min-block-size: 0;
+  border-block-end-color: transparent;
+
+  > [data-part='title'] {
+    font-size: var(--et-title-font-size);
+  }
+  > [data-part='move-handle']:focus-visible {
+    outline-color: var(--et-theme-on-bar);
+    outline-offset: calc(var(--et-ring-width) * -1);
+  }
+}

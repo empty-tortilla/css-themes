@@ -1,0 +1,10 @@
+/* A meter is a groove like a progress bar's, its level gel of the band's colour. It never
+   moves on its own: only a progress bar works. */
+[data-empty-tortilla-component-name='meter'] > [data-part='meter'] > [data-part='track'] {
+  box-shadow: inset 0 1px 2px light-dark(rgb(0 0 0 / 0.25), rgb(0 0 0 / 0.6));
+
+  > [data-part='fill'] {
+    background: var(--et-theme-gel-fill), var(--_et-fill);
+    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.15);
+  }
+}

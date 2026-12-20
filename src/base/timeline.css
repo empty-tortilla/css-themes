@@ -1,0 +1,65 @@
+/* Timeline: a sequence of events, each an `empty-tortilla-timeline-item` slotted into the
+   `list`. The events, their markers and the lines between them are the item's: see
+   timeline-item.css. What is here is what the timeline decides for all of them:
+
+     orientation="horizontal"   the events side by side, the marker above its text and the
+                                connector running across to the next marker. They share the
+                                width equally, and the list scrolls sideways once they would
+                                be narrower than `--et-timeline-item-min-size`.
+
+   A disabled timeline marks each of its items disabled, so nothing is needed for that. */
+empty-tortilla-timeline {
+  display: block;
+  min-inline-size: 0;
+}
+
+[data-empty-tortilla-component-name='timeline'] {
+  min-inline-size: 0;
+
+  > [data-part='list'] {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+  }
+
+  &[data-orientation='horizontal'] {
+    /* Room for a focus ring inside the box that scrolls, and the same taken back outside it,
+       so the timeline is no larger for it. */
+    --_et-ring-room: calc(var(--et-ring-width) + var(--et-ring-offset));
+
+    > [data-part='list'] {
+      flex-direction: row;
+      margin: calc(var(--_et-ring-room) * -1);
+      padding: var(--_et-ring-room);
+      overflow-x: auto;
+    }
+    [data-empty-tortilla-component-name='timeline-item'] {
+      flex: 1 0 var(--et-timeline-item-min-size, 7rem);
+      min-inline-size: 0;
+      padding-block-end: 0;
+      padding-inline-end: var(--_et-gap);
+
+      &[data-last] {
+        padding-inline-end: 0;
+      }
+      > [data-part='item'] {
+        flex-direction: column;
+        gap: var(--et-space-1);
+        block-size: 100%;
+      }
+      > [data-part='item'] > [data-part='content'] {
+        flex: none;
+        padding-block-start: 0;
+      }
+      /* From beside this marker to before the next one, through the middle of both. */
+      > [data-part='connector'] {
+        inset-block: calc(var(--_et-pad-y) + (var(--_et-box) - var(--_et-rail)) / 2) auto;
+        inset-inline: calc(var(--_et-pad-x) + var(--_et-box) - var(--_et-slack) + var(--_et-break))
+          calc(var(--_et-break) - var(--_et-pad-x) - var(--_et-slack));
+        border-inline-start: 0;
+        border-block-start: var(--_et-rail) var(--et-border-style)
+          var(--et-timeline-connector-color, var(--et-line));
+      }
+    }
+  }
+}

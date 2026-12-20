@@ -1,0 +1,26 @@
+/* A table is one framed box: the frame round it is the theme's (it takes no room, so the box
+   keeps a pixel of margin for it), the line inside it goes, and the rows part with a thin
+   line while the head stands on a thick one in ink. Column names are in the pixel face. */
+[data-empty-tortilla-component-name='data-table-primitive'] {
+  > [data-part='wrapper'] {
+    margin: 4px;
+    border-width: 0;
+  }
+  > [data-part='wrapper'] > [data-part='table'] {
+    > thead > tr > th,
+    > thead > tr > td {
+      border-block-end-color: var(--et-theme-ink);
+      font-family: var(--et-theme-pixel);
+    }
+    > tbody > tr > td,
+    > tbody > tr > th {
+      border-block-end-width: 2px;
+    }
+  }
+
+  @media (forced-colors: active) {
+    > [data-part='wrapper'] {
+      border: 2px solid CanvasText;
+    }
+  }
+}

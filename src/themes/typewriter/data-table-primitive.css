@@ -1,0 +1,9 @@
+/* A chosen row is not filled in: the words in it are underlined in the ribbon's red. */
+[data-empty-tortilla-component-name='data-table-primitive']
+  > [data-part='wrapper']
+  > [data-part='table'] {
+  > tbody > tr[aria-selected='true'] > :is(td, th) {
+    text-decoration: underline 2px var(--et-theme-ribbon);
+    text-underline-offset: 0.25em;
+  }
+}

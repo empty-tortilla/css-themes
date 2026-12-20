@@ -1,0 +1,39 @@
+/* A button pressed fills with the chosen pen, and its words turn black to read on it; the
+   primary one, which is the chosen pen already, turns to its complement. A ghost button is
+   flat until the pointer is on it. A disabled one is ghosted: every other tall pixel of it
+   is painted over in the screen's pen, as the original's window system did. */
+[data-empty-tortilla-component-name='button'] {
+  --_et-active-fg: var(--et-theme-on-select);
+
+  position: relative;
+
+  &[data-state='default']:active {
+    color: var(--_et-active-fg);
+  }
+  &[data-state='disabled'] {
+    opacity: 1;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--et-theme-ghost);
+      pointer-events: none;
+    }
+  }
+}
+
+empty-tortilla-button {
+  &[data-variant='primary'] > [data-empty-tortilla-component-name='button'] {
+    --_et-active-fg: var(--et-theme-on-select-pressed);
+  }
+  &[data-variant='danger'] > [data-empty-tortilla-component-name='button'] {
+    --_et-active-fg: var(--et-on-danger);
+  }
+  &[data-variant='ghost'] > [data-empty-tortilla-component-name='button'] {
+    --_et-hover-bg: var(--et-theme-back);
+    --_et-hover-shadow: var(--et-theme-raised);
+    --_et-active-bg: var(--et-theme-select);
+    --_et-active-shadow: var(--et-theme-pressed);
+  }
+}

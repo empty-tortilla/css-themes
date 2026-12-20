@@ -1,0 +1,19 @@
+/* A step's title is the drag bar of the card it stands in: across the top, out to the card's
+   edge, the words on a patch of plain bar and the lines after them. */
+[data-empty-tortilla-component-name='tour-step'] > [data-part='title'] {
+  --_et-pad: var(--et-tour-padding, var(--et-space-4));
+
+  display: flex;
+  gap: var(--et-space-2);
+  margin: calc(var(--_et-pad) * -1) calc(var(--_et-pad) * -1) var(--et-space-3);
+  padding: 0.375rem 0 0.375rem var(--et-space-2);
+  background: var(--et-theme-bar-fill);
+  color: var(--et-theme-bar-fg);
+
+  &::after {
+    content: '';
+    flex: 1 0 1.5rem;
+    margin-block: -0.375rem;
+    background: var(--et-theme-bar);
+  }
+}

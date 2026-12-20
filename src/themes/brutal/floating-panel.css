@@ -1,0 +1,16 @@
+/* The bar is the yellow band (theme.css): its grip is ink on the yellow, as the title is. */
+[data-empty-tortilla-component-name='floating-panel']
+  > empty-tortilla-dialog
+  > [data-empty-tortilla-component-name='dialog']
+  > [data-part='overlay']
+  > [data-part='panel']
+  > empty-tortilla-focus-trap
+  > [data-empty-tortilla-component-name='focus-trap']
+  > [data-part='header']
+  > [data-part='move-handle'] {
+  &,
+  &:hover,
+  &:focus-visible {
+    color: var(--et-on-accent);
+  }
+}

@@ -1,0 +1,55 @@
+<section class="demo-section">
+  <h2 class="demo-title">Any shape, and a fixed one with buttons</h2>
+  <div class="demo-row start">
+    <empty-tortilla-image-cropper
+      label="Photo for the menu"
+      alt="Three tacos al pastor on a plate"
+      src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='800' viewBox='0 0 480 320'%3E%3Crect width='480' height='320' fill='%23c9683a'/%3E%3Ccircle cx='240' cy='160' r='128' fill='%23f4ecdc'/%3E%3Ccircle cx='240' cy='160' r='104' fill='%23ebe0cb'/%3E%3Cg fill='%23e3b04b' stroke='%23c98f2e' stroke-width='4'%3E%3Cellipse cx='178' cy='150' rx='34' ry='62' transform='rotate(-18 178 150)'/%3E%3Cellipse cx='240' cy='160' rx='34' ry='62'/%3E%3Cellipse cx='302' cy='150' rx='34' ry='62' transform='rotate(18 302 150)'/%3E%3C/g%3E%3Cg fill='%238c3b22'%3E%3Ccircle cx='176' cy='136' r='9'/%3E%3Ccircle cx='184' cy='164' r='8'/%3E%3Ccircle cx='238' cy='142' r='9'/%3E%3Ccircle cx='244' cy='174' r='8'/%3E%3Ccircle cx='300' cy='134' r='8'/%3E%3Ccircle cx='298' cy='164' r='9'/%3E%3C/g%3E%3Cg fill='%234f8a3c'%3E%3Ccircle cx='170' cy='156' r='5'/%3E%3Ccircle cx='246' cy='158' r='5'/%3E%3Ccircle cx='308' cy='150' r='5'/%3E%3Ccircle cx='232' cy='186' r='4'/%3E%3C/g%3E%3Ccircle cx='408' cy='64' r='30' fill='%23f4ecdc'/%3E%3Ccircle cx='408' cy='64' r='22' fill='%235f9a45'/%3E%3C/svg%3E"
+      default-value="230,90,760,620"
+      helper-text="Drag the frame or its handles. With the keyboard: arrows move it, Ctrl with arrows resizes."
+    ></empty-tortilla-image-cropper>
+    <empty-tortilla-image-cropper
+      label="Square, for the delivery app"
+      alt="Guacamole with totopos"
+      src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='800' viewBox='0 0 480 320'%3E%3Crect width='480' height='320' fill='%232f5d50'/%3E%3Ccircle cx='200' cy='170' r='112' fill='%233a2f2a'/%3E%3Ccircle cx='200' cy='170' r='92' fill='%238fb34a'/%3E%3Cg fill='%236f9433'%3E%3Ccircle cx='170' cy='150' r='12'/%3E%3Ccircle cx='226' cy='192' r='14'/%3E%3Ccircle cx='220' cy='140' r='8'/%3E%3C/g%3E%3Cg fill='%23d9534a'%3E%3Ccircle cx='186' cy='188' r='6'/%3E%3Ccircle cx='238' cy='160' r='5'/%3E%3Ccircle cx='160' cy='176' r='5'/%3E%3C/g%3E%3Cg fill='%23e6b54e' stroke='%23c98f2e' stroke-width='3' stroke-linejoin='round'%3E%3Cpath d='M330 70l88 24-62 60z'/%3E%3Cpath d='M352 190l96-18-40 84z'/%3E%3Cpath d='M318 236l60 44-78 8z'/%3E%3C/g%3E%3C/svg%3E"
+      aspect-ratio="1"
+      default-value="220,145,560,560"
+      show-controls
+    ></empty-tortilla-image-cropper>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">States</h2>
+  <div class="demo-row start">
+    <empty-tortilla-image-cropper
+      label="Invalid"
+      alt="Three tacos al pastor on a plate"
+      src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='800' viewBox='0 0 480 320'%3E%3Crect width='480' height='320' fill='%23c9683a'/%3E%3Ccircle cx='240' cy='160' r='128' fill='%23f4ecdc'/%3E%3Ccircle cx='240' cy='160' r='104' fill='%23ebe0cb'/%3E%3Cg fill='%23e3b04b' stroke='%23c98f2e' stroke-width='4'%3E%3Cellipse cx='178' cy='150' rx='34' ry='62' transform='rotate(-18 178 150)'/%3E%3Cellipse cx='240' cy='160' rx='34' ry='62'/%3E%3Cellipse cx='302' cy='150' rx='34' ry='62' transform='rotate(18 302 150)'/%3E%3C/g%3E%3Cg fill='%238c3b22'%3E%3Ccircle cx='176' cy='136' r='9'/%3E%3Ccircle cx='184' cy='164' r='8'/%3E%3Ccircle cx='238' cy='142' r='9'/%3E%3Ccircle cx='244' cy='174' r='8'/%3E%3Ccircle cx='300' cy='134' r='8'/%3E%3Ccircle cx='298' cy='164' r='9'/%3E%3C/g%3E%3Cg fill='%234f8a3c'%3E%3Ccircle cx='170' cy='156' r='5'/%3E%3Ccircle cx='246' cy='158' r='5'/%3E%3Ccircle cx='308' cy='150' r='5'/%3E%3Ccircle cx='232' cy='186' r='4'/%3E%3C/g%3E%3Ccircle cx='408' cy='64' r='30' fill='%23f4ecdc'/%3E%3Ccircle cx='408' cy='64' r='22' fill='%235f9a45'/%3E%3C/svg%3E"
+      default-value="60,40,420,300"
+      invalid
+      error-text="The tacos are out of the frame."
+    ></empty-tortilla-image-cropper>
+    <empty-tortilla-image-cropper
+      label="Read-only"
+      alt="Guacamole with totopos"
+      src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='800' viewBox='0 0 480 320'%3E%3Crect width='480' height='320' fill='%232f5d50'/%3E%3Ccircle cx='200' cy='170' r='112' fill='%233a2f2a'/%3E%3Ccircle cx='200' cy='170' r='92' fill='%238fb34a'/%3E%3Cg fill='%236f9433'%3E%3Ccircle cx='170' cy='150' r='12'/%3E%3Ccircle cx='226' cy='192' r='14'/%3E%3Ccircle cx='220' cy='140' r='8'/%3E%3C/g%3E%3Cg fill='%23d9534a'%3E%3Ccircle cx='186' cy='188' r='6'/%3E%3Ccircle cx='238' cy='160' r='5'/%3E%3Ccircle cx='160' cy='176' r='5'/%3E%3C/g%3E%3Cg fill='%23e6b54e' stroke='%23c98f2e' stroke-width='3' stroke-linejoin='round'%3E%3Cpath d='M330 70l88 24-62 60z'/%3E%3Cpath d='M352 190l96-18-40 84z'/%3E%3Cpath d='M318 236l60 44-78 8z'/%3E%3C/g%3E%3C/svg%3E"
+      default-value="150,100,700,560"
+      readonly
+    ></empty-tortilla-image-cropper>
+    <empty-tortilla-image-cropper
+      label="Disabled"
+      alt="Three tacos al pastor on a plate"
+      src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='800' viewBox='0 0 480 320'%3E%3Crect width='480' height='320' fill='%23c9683a'/%3E%3Ccircle cx='240' cy='160' r='128' fill='%23f4ecdc'/%3E%3Ccircle cx='240' cy='160' r='104' fill='%23ebe0cb'/%3E%3Cg fill='%23e3b04b' stroke='%23c98f2e' stroke-width='4'%3E%3Cellipse cx='178' cy='150' rx='34' ry='62' transform='rotate(-18 178 150)'/%3E%3Cellipse cx='240' cy='160' rx='34' ry='62'/%3E%3Cellipse cx='302' cy='150' rx='34' ry='62' transform='rotate(18 302 150)'/%3E%3C/g%3E%3Cg fill='%238c3b22'%3E%3Ccircle cx='176' cy='136' r='9'/%3E%3Ccircle cx='184' cy='164' r='8'/%3E%3Ccircle cx='238' cy='142' r='9'/%3E%3Ccircle cx='244' cy='174' r='8'/%3E%3Ccircle cx='300' cy='134' r='8'/%3E%3Ccircle cx='298' cy='164' r='9'/%3E%3C/g%3E%3Cg fill='%234f8a3c'%3E%3Ccircle cx='170' cy='156' r='5'/%3E%3Ccircle cx='246' cy='158' r='5'/%3E%3Ccircle cx='308' cy='150' r='5'/%3E%3Ccircle cx='232' cy='186' r='4'/%3E%3C/g%3E%3Ccircle cx='408' cy='64' r='30' fill='%23f4ecdc'/%3E%3Ccircle cx='408' cy='64' r='22' fill='%235f9a45'/%3E%3C/svg%3E"
+      default-value="230,90,760,620"
+      show-controls
+      disabled
+    ></empty-tortilla-image-cropper>
+    <empty-tortilla-image-cropper
+      label="No photo yet"
+      required
+      invalid
+      error-text="Choose a photo of the dish first."
+    ></empty-tortilla-image-cropper>
+  </div>
+</section>

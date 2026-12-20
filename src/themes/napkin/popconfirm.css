@@ -1,0 +1,18 @@
+/* The question is titled as a dialog is: in the quicker hand, swiped with the highlighter
+   across the lower half of its words, and only as wide as they are. */
+[data-empty-tortilla-component-name='popconfirm']
+  > empty-tortilla-popover
+  > [data-empty-tortilla-component-name='popover']
+  > [data-part='panel']
+  > [data-part='prompt']
+  > [data-part='heading'] {
+  inline-size: fit-content;
+  padding-inline: 0.25rem;
+  background: linear-gradient(
+      178deg,
+      transparent 50%,
+      var(--et-theme-swipe) 50% 88%,
+      transparent 88%
+    )
+    0 0 / 100% 1lh repeat-y;
+}

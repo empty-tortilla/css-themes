@@ -1,0 +1,36 @@
+/* An alert dialog is a dialog (dialog.css): the bar across its top is yellow, unless the
+   question has a tone; then the bar is the tone, and the mark before the title is cut out of
+   a square of the bar's text colour. */
+[data-empty-tortilla-component-name='alert-dialog'][data-tone]
+  > empty-tortilla-dialog
+  > [data-empty-tortilla-component-name='dialog']
+  > [data-part='overlay']
+  > [data-part='panel']
+  > empty-tortilla-focus-trap
+  > [data-empty-tortilla-component-name='focus-trap']
+  > [data-part='header'] {
+  flex-wrap: nowrap;
+  padding-block: var(--et-space-4);
+  background: linear-gradient(
+    225deg,
+    transparent calc(var(--et-theme-cut-lg) * 0.7071 - 0.4px),
+    var(--_et-tone) 0
+  );
+  color: var(--_et-on-tone);
+
+  &::before {
+    border-radius: 0;
+    background: var(--_et-on-tone);
+  }
+  &::after {
+    background: var(--_et-tone);
+  }
+  > [data-part='close-button'] {
+    color: var(--_et-on-tone);
+
+    &:hover {
+      background: var(--_et-on-tone);
+      color: var(--_et-tone);
+    }
+  }
+}

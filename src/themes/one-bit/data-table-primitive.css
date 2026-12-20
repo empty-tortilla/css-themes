@@ -1,0 +1,28 @@
+/* A list view, as the original's file browser drew one: column titles over a double rule,
+   rows that are inverted when chosen. A sort caret that does not apply is grey: a dither. */
+[data-empty-tortilla-component-name='data-table-primitive']
+  > [data-part='wrapper']
+  > [data-part='table'] {
+  > thead > tr > th,
+  > thead > tr > td {
+    border-block-end: 3px double var(--et-table-border-color);
+  }
+  > thead > tr > th[aria-sort]:not(:has([data-part='sort-indicator']))::after {
+    background: var(--et-theme-dither);
+  }
+  > thead > tr > th[aria-sort='ascending']:not(:has([data-part='sort-indicator']))::after {
+    background: linear-gradient(currentColor 50%, transparent 0), var(--et-theme-dither);
+  }
+  > thead > tr > th[aria-sort='descending']:not(:has([data-part='sort-indicator']))::after {
+    background: linear-gradient(transparent 50%, currentColor 0), var(--et-theme-dither);
+  }
+  > tbody > tr[aria-selected='true'] {
+    background: var(--et-theme-ink);
+    color: var(--et-theme-paper);
+
+    &:focus-visible,
+    > :focus-visible {
+      outline-color: var(--et-theme-paper);
+    }
+  }
+}

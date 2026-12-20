@@ -1,0 +1,38 @@
+/* Tabs are folder tabs: each a box with its top corners rounded, standing on the list's line,
+   its sides shared with its neighbours'. The selected one is inverted, as every selection
+   here is; the keyboard's ring inside it is drawn in paper. */
+[data-empty-tortilla-component-name='tabs'] {
+  > [data-part='list']:not([aria-orientation='vertical']) {
+    align-items: flex-end;
+    padding-inline: 0.5rem;
+
+    [data-part='tab'] {
+      margin-inline-end: -1px;
+      border: 1px solid var(--et-theme-ink);
+      border-block-end: 0;
+      background: var(--et-theme-paper);
+    }
+    [data-part='tab'][data-state='selected'] {
+      background: var(--et-tab-selected-bg);
+    }
+  }
+  > [data-part='list'] [data-part='tab'][data-state='selected']:focus-visible {
+    outline-color: var(--et-theme-paper);
+  }
+
+  /* Beside the panels the tabs are a list in a box: rows edge to edge, the chosen one
+     inverted. */
+  > [data-part='list'][aria-orientation='vertical'] {
+    border: 1px solid var(--et-theme-ink);
+    background: var(--et-theme-paper);
+    box-shadow: var(--et-theme-drop);
+    margin-inline-end: var(--et-space-3);
+
+    &::before {
+      content: none;
+    }
+    [data-part='tab'] {
+      border-radius: 0;
+    }
+  }
+}

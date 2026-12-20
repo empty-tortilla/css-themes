@@ -1,0 +1,111 @@
+<empty-tortilla-skip-nav
+  target="#{{main}}"
+  hide-until-focus="false"
+  link-class="skip"
+></empty-tortilla-skip-nav>
+<header class="top">
+  <!-- The wordmark is two links: the library's name goes to the library's site, "css themes"
+       to this site's first page. -->
+  <span class="brand">
+    <empty-tortilla-link href="https://empty-tortilla.com/" outer-class="wordmark">
+      <!-- The mark from empty-tortilla's logo, inline so it takes the page's colours. -->
+      <svg viewBox="4 4 56 56" width="24" height="24" aria-hidden="true">
+        <path d="M55.65 40.1A25 25 0 1 1 23.9 8.35L24.94 12.22A23 23 0 0 0 51.78 39.06Z" />
+        <path class="fold" d="M23.9 8.35A25 25 0 0 0 55.65 40.1Z" />
+      </svg>
+      empty-tortilla
+    </empty-tortilla-link>
+    <empty-tortilla-link
+      class="brand-sub"
+      href="{{root}}"
+      outer-class="wordmark wordmark-sub"
+      label="css themes"
+    ></empty-tortilla-link>
+  </span>
+  <nav aria-label="Site">
+    <empty-tortilla-link
+      data-nav="themes"
+      href="{{root}}#themes"
+      label="Themes"
+    ></empty-tortilla-link>
+    <empty-tortilla-link
+      data-nav="components"
+      href="{{root}}components/"
+      label="Components"
+    ></empty-tortilla-link>
+    <empty-tortilla-link data-nav="demo" href="{{root}}demo/" label="Demo"></empty-tortilla-link>
+    <empty-tortilla-link
+      data-nav="guides"
+      href="{{root}}guides/"
+      label="Guides"
+    ></empty-tortilla-link>
+    <empty-tortilla-link external href="https://empty-tortilla.com/" label="empty-tortilla"
+      ><span slot="end-icon" class="external-mark"
+        ><empty-tortilla-icon icon="lucide:external-link" size="14"></empty-tortilla-icon
+        ><span class="visually-hidden"> (opens in a new tab)</span></span
+      ></empty-tortilla-link
+    >
+    <!-- The two pickers are one item of the row: when the links wrap, they move together. -->
+    <span class="pickers">
+      <!-- The theme picker. src/theme-choice.ts fills it from the catalogue, in groups. Its
+             list is the component's own (`native="false"`): a pick is made with Enter or a
+             click, where a native select would repaint every frame at each arrow key. -->
+      <empty-tortilla-select
+        id="css-theme"
+        class="version-host theme-pick-host"
+        aria-label="Theme"
+        outer-class="version theme-pick"
+        native="false"
+        placement="bottom-end"
+      ></empty-tortilla-select>
+      <!-- The version picker. src/versions.ts fills it: this build's version, then the
+             released ones. -->
+      <empty-tortilla-select
+        id="version"
+        class="version-host"
+        aria-label="Version"
+        outer-class="version"
+        native="false"
+        placement="bottom-end"
+      ></empty-tortilla-select>
+    </span>
+  </nav>
+  <empty-tortilla-toggle-group
+    id="theme"
+    class="theme-host"
+    type="single"
+    value="system"
+    aria-label="Colour scheme"
+    outer-class="theme"
+  >
+    <empty-tortilla-toggle-group-item
+      value="system"
+      aria-label="System colour scheme"
+      title="System colour scheme"
+    >
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+        <rect x="1.75" y="2.75" width="12.5" height="8.5" rx="1.25" />
+        <path d="M5.5 13.75h5M8 11.25v2.5" />
+      </svg>
+    </empty-tortilla-toggle-group-item>
+    <empty-tortilla-toggle-group-item value="light" aria-label="Light" title="Light">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+        <circle cx="8" cy="8" r="2.75" />
+        <path
+          d="M8 1.5V3M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1"
+        />
+      </svg>
+    </empty-tortilla-toggle-group-item>
+    <empty-tortilla-toggle-group-item value="dark" aria-label="Dark" title="Dark">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+        <path d="M13.25 9.6A5.75 5.75 0 0 1 6.4 2.75a5.75 5.75 0 1 0 6.85 6.85Z" />
+      </svg>
+    </empty-tortilla-toggle-group-item>
+  </empty-tortilla-toggle-group>
+  <script>
+    // The stored choice is selected before the header paints, like the scheme itself.
+    document
+      .getElementById('theme')
+      .setAttribute('value', document.documentElement.dataset.themeSetting);
+  </script>
+</header>

@@ -1,0 +1,67 @@
+/* Tabs are a segmented control. The words are small, the chosen one a weight heavier; a
+   hairline stands between two segments neither of which is chosen; and where the browser
+   can tie a box to the chosen tab, the white card is that box and slides from segment to
+   segment instead of jumping. */
+[data-empty-tortilla-component-name='tabs'] {
+  > [data-part='list'] {
+    -webkit-backdrop-filter: var(--et-theme-blur);
+    backdrop-filter: var(--et-theme-blur);
+  }
+
+  > [data-part='list'] [data-part='tab'] {
+    font-size: var(--et-text-xs);
+
+    &[data-state='selected'] {
+      font-weight: var(--et-weight-bold);
+    }
+    &:active:not([data-state='selected'], [data-state='disabled']) {
+      opacity: 0.6;
+    }
+  }
+
+  /* The hairline: at the start of a segment that follows another, unless either is chosen. */
+  > [data-part='list']:not([aria-orientation='vertical'])
+    > [data-part='tab']
+    + [data-part='tab']:not([data-state='selected'])::before {
+    content: '';
+    position: absolute;
+    inset-block: 25%;
+    inset-inline-start: -0.5px;
+    inline-size: 1px;
+    background: var(--et-theme-hairline);
+    pointer-events: none;
+  }
+  > [data-part='list'] > [data-part='tab'][data-state='selected'] + [data-part='tab']::before {
+    content: none;
+  }
+
+  /* A column of segments: the same track and card, the words at the start. */
+  > [data-part='list'][aria-orientation='vertical'] {
+    --et-tabs-list-vertical-border-width: 0;
+
+    &::before {
+      content: none;
+    }
+  }
+
+  @supports (anchor-name: --et-tab-selected) and (anchor-scope: --et-tab-selected) {
+    > [data-part='list'] [data-part='tab'] {
+      z-index: 1;
+
+      &[data-state='selected'] {
+        background: transparent;
+        box-shadow: none;
+      }
+    }
+    > [data-part='list'] > [data-part='indicator'],
+    > [data-part='list'][aria-orientation='vertical'] > [data-part='indicator'] {
+      z-index: 0;
+      inset: anchor(--et-tab-selected top, 0px) auto auto anchor(--et-tab-selected left, 0px);
+      inline-size: anchor-size(--et-tab-selected inline, 0px);
+      block-size: anchor-size(--et-tab-selected block, 0px);
+      border-radius: var(--et-tab-radius);
+      background: var(--et-tab-selected-bg);
+      box-shadow: var(--et-tab-selected-shadow);
+    }
+  }
+}

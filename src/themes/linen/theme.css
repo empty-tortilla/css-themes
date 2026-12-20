@@ -1,0 +1,355 @@
+/* Linen: the first smartphone years, when every surface was a material. The page is woven
+   linen; dialogs and sheets carry a glossy blue-grey bar with an embossed title over a body of
+   pinstripes; buttons are convex and shiny, with a bright top edge and a dark rim, and sink
+   when pressed; cards are paper (black leather in the dark) with a stitched seam a few pixels
+   in; the switch says ON and OFF; text is letterpressed into the page. */
+:where(:root, [data-et-scope]) {
+  /* ── Helpers ───────────────────────────────────────────────────────────────────────── */
+  /* The shine over anything convex: bright at the top, a hard line half way down, then a
+     little light again at the bottom edge. Laid over a plain colour. */
+  --et-theme-gloss: linear-gradient(
+    rgb(255 255 255 / 0.42),
+    rgb(255 255 255 / 0.14) 50%,
+    rgb(255 255 255 / 0) 50%,
+    rgb(255 255 255 / 0.1)
+  );
+  /* The same, gentler, for small things (a box, a knob) and pressed ones. */
+  --et-theme-gloss-soft: linear-gradient(rgb(255 255 255 / 0.3), rgb(255 255 255 / 0) 60%);
+  --et-theme-gloss-pressed: linear-gradient(rgb(0 0 0 / 0.12), rgb(0 0 0 / 0) 55%);
+  /* The rim's highlight and the drop under a raised thing. */
+  --et-theme-raised:
+    inset 0 1px 0 light-dark(rgb(255 255 255 / 0.85), rgb(255 255 255 / 0.18)),
+    0 1px 2px light-dark(rgb(0 0 0 / 0.28), rgb(0 0 0 / 0.6));
+  --et-theme-sunk:
+    inset 0 1px 3px light-dark(rgb(0 0 0 / 0.3), rgb(0 0 0 / 0.7)),
+    0 1px 0 light-dark(rgb(255 255 255 / 0.7), rgb(255 255 255 / 0.08));
+  /* A navigation bar: blue-grey, lighter at the top, a bright line along its top edge and a
+     dark one under it. Its title is dark with a light line under it in the light scheme,
+     light with a dark line over it in the dark. */
+  --et-theme-bar: linear-gradient(
+    light-dark(#dae6f1, #586672),
+    light-dark(#b6c6d2, #38444e) 50%,
+    light-dark(#a6b8c7, #2f3a42) 50%,
+    light-dark(#9bafc1, #25313b)
+  );
+  --et-theme-bar-edge: light-dark(#576c80, #0a0e14);
+  --et-theme-bar-fg: light-dark(#192935, #f1f5fd);
+  --et-theme-bar-emboss:
+    0 1px 0 light-dark(rgb(255 255 255 / 0.65), rgb(0 0 0 / 0)),
+    0 -1px 0 light-dark(rgb(0 0 0 / 0), rgb(0 0 0 / 0.65));
+  /* A button on such a bar: darker blue-grey, white glyph. */
+  --et-theme-bar-button: linear-gradient(
+    light-dark(#8ba1b7, #61707d),
+    light-dark(#66849e, #404c55) 50%,
+    light-dark(#587793, #37424a) 50%,
+    light-dark(#63819c, #3f4b54)
+  );
+  /* The pinstripes behind grouped lists: a dialog's body. */
+  --et-theme-pinstripes: repeating-linear-gradient(
+    90deg,
+    light-dark(#c3d0db, #1a1e26) 0 5px,
+    light-dark(#c9d6e0, #1e222b) 5px 8px
+  );
+  /* A tapped row: the blue, lighter at the top. */
+  --et-theme-row-gloss: linear-gradient(
+    rgb(255 255 255 / 0.22),
+    rgb(255 255 255 / 0) 55%,
+    rgb(0 0 0 / 0.12)
+  );
+  /* Text pressed into the material: a light line under dark text, a dark one under light. */
+  --et-theme-letterpress: 0 1px 0 light-dark(rgb(255 255 255 / 0.7), rgb(0 0 0 / 0.7));
+  /* White text on a coloured, glossy fill: a dark line over it. */
+  --et-theme-engraved: 0 -1px 0 rgb(0 0 0 / 0.35);
+
+  /* ── Palette ───────────────────────────────────────────────────────────────────────── */
+  --et-bg: light-dark(#e0d8cf, #2a2c32);
+  --et-surface: light-dark(#ffffff, #212329);
+  --et-subtle: light-dark(#f5f3ec, #282c34);
+  --et-muted: light-dark(#dfe8ef, #323740);
+  --et-emphasis: light-dark(#cad6e0, #404650);
+
+  --et-fg: light-dark(#19242a, #eaeef6);
+  --et-fg-muted: light-dark(#37444c, #bfcad3);
+  --et-fg-subtle: light-dark(#4c5a62, #9eabb5);
+  --et-fg-disabled: light-dark(#909da8, #66727c);
+
+  --et-line: light-dark(#bec9d3, #404a52);
+  --et-line-strong: light-dark(#5f6d7a, #7a8792);
+
+  --et-accent: light-dark(#0269b6, #429fec);
+  --et-accent-hover: light-dark(#035495, #6eb4f2);
+  --et-on-accent: light-dark(#ffffff, #061b2d);
+  --et-accent-fg: light-dark(#075ba0, #74b6f2);
+  --et-accent-soft: light-dark(#d9e7f4, #13334d);
+
+  --et-danger: light-dark(#c4233d, #f16471);
+  --et-danger-hover: light-dark(#a01a2f, #f38991);
+  --et-on-danger: light-dark(#ffffff, #29090d);
+  --et-danger-fg: light-dark(#ad1f34, #fe8c94);
+  --et-danger-soft: light-dark(#f7e0e1, #462024);
+
+  --et-success: light-dark(#44781a, #7dc150);
+  --et-success-hover: light-dark(#365d14, #97d077);
+  --et-on-success: light-dark(#ffffff, #13230c);
+  --et-success-fg: light-dark(#3c6a18, #95d172);
+  --et-success-soft: light-dark(#e4efde, #243918);
+
+  --et-warning: light-dark(#8d5c0e, #ebab47);
+  --et-warning-hover: light-dark(#734909, #f8bf69);
+  --et-on-warning: light-dark(#ffffff, #2c1e02);
+  --et-warning-fg: light-dark(#7c500a, #f8bf69);
+  --et-warning-soft: light-dark(#fce8c7, #423014);
+
+  --et-info: light-dark(#1a6983, #4db3d3);
+  --et-info-hover: light-dark(#10536b, #74c5e2);
+  --et-on-info: light-dark(#ffffff, #01212c);
+  --et-info-fg: light-dark(#155e75, #74c5e2);
+  --et-info-soft: light-dark(#dcebf3, #123543);
+
+  --et-fg-hover: light-dark(#2f3b42, #d3dde5);
+  --et-highlight: light-dark(#ffe0a3, #725112);
+
+  --et-cat-1: light-dark(#0269b6, #429fec);
+  --et-cat-2: light-dark(#c4233d, #f16471);
+  --et-cat-3: light-dark(#44781a, #7dc150);
+  --et-cat-4: light-dark(#8d5c0e, #ebab47);
+  --et-cat-5: light-dark(#5f4ea7, #a59eec);
+  --et-cat-6: light-dark(#1a6983, #4db3d3);
+  --et-cat-7: light-dark(#a1422f, #f49777);
+  --et-cat-8: light-dark(#5b6c7a, #9eabb5);
+
+  --et-overlay: light-dark(rgb(15 27 35 / 0.5), rgb(0 0 0 / 0.65));
+
+  /* ── Depth ─────────────────────────────────────────────────────────────────────────── */
+  --et-shadow-color: light-dark(rgb(0 0 0 / 0.3), rgb(0 0 0 / 0.6));
+  --et-shadow-sm: 0 1px 2px var(--et-shadow-color);
+  --et-shadow: 0 4px 12px var(--et-shadow-color), 0 1px 2px var(--et-shadow-color);
+  --et-shadow-lg:
+    0 12px 32px light-dark(rgb(0 0 0 / 0.4), rgb(0 0 0 / 0.7)), 0 2px 6px var(--et-shadow-color);
+
+  /* ── Shape ─────────────────────────────────────────────────────────────────────────── */
+  --et-radius-sm: 4px;
+  --et-radius: 6px;
+  --et-radius-lg: 9px;
+  --et-radius-xl: 10px;
+
+  /* ── Type ──────────────────────────────────────────────────────────────────────────── */
+  --et-font: Arimo, sans-serif;
+  --et-font-mono: ui-monospace, monospace;
+  --et-weight-medium: 700;
+  --et-heading-weight: 700;
+  --et-heading-tracking: 0px;
+  --et-leading: 1.4;
+
+  /* ── Focus ─────────────────────────────────────────────────────────────────────────── */
+  --et-ring: light-dark(#0269b6, #6eb4f2);
+  --et-ring-width: 3px;
+  --et-ring-offset: 1px;
+
+  /* ── Controls ──────────────────────────────────────────────────────────────────────── */
+  --et-control-height: 2.375rem;
+  --et-control-font-weight: 700;
+
+  /* Buttons: convex, a rim darker than the face, shining at the top; pressed they darken
+     and sink a pixel. */
+  --et-button-bg: light-dark(#eaeef6, #39444d);
+  --et-button-border-color: light-dark(#8a97a0, #0d1417);
+  --et-button-shadow: var(--et-theme-raised);
+  --et-button-hover-bg: light-dark(#dbe5ed, #434f59);
+  --et-button-active-bg: light-dark(#c1cdd8, #2a303a);
+  --et-button-active-shadow: inset 0 2px 4px light-dark(rgb(0 0 0 / 0.3), rgb(0 0 0 / 0.65));
+  --et-button-active-translate: 0 1px;
+  --et-button-primary-bg: light-dark(#025fa6, #016ab8);
+  --et-button-primary-fg: #ffffff;
+  --et-button-primary-border-color: light-dark(#01427b, #012246);
+  --et-button-primary-hover-bg: light-dark(#015293, #0675c8);
+  --et-button-primary-active-bg: light-dark(#03447c, #01559a);
+  --et-button-danger-bg: light-dark(#c4233d, #c32f44);
+  --et-button-danger-fg: #ffffff;
+  --et-button-danger-border-color: light-dark(#7e1125, #4e0d16);
+  --et-button-danger-hover-bg: light-dark(#a91b34, #a92539);
+  --et-button-soft-border-color: light-dark(#95b6db, #204d77);
+  --et-button-ghost-hover-bg: light-dark(rgb(0 0 0 / 0.07), rgb(255 255 255 / 0.08));
+
+  --et-icon-button-hover-bg: light-dark(rgb(0 0 0 / 0.07), rgb(255 255 255 / 0.08));
+  --et-icon-button-active-bg: light-dark(rgb(0 0 0 / 0.14), rgb(255 255 255 / 0.14));
+
+  /* A toggle that is on is a button held in: the blue of a selected segment, sunk. */
+  --et-toggle-on-bg: light-dark(#0269b6, #016ab8);
+  --et-toggle-on-fg: #ffffff;
+  --et-toggle-on-border-color: light-dark(#01427b, #012246);
+  --et-toggle-on-shadow: inset 0 1px 3px rgb(0 0 0 / 0.45);
+  --et-toggle-on-hover-bg: light-dark(#055ea3, #0675c8);
+  --et-toggle-on-translate: 0 1px;
+
+  /* Fields: white, a dark rim, a shadow along the inside of the top edge. */
+  --et-field-bg: light-dark(#ffffff, #17191e);
+  --et-field-border-color: light-dark(#8c9aa7, #0a0c10);
+  --et-field-shadow: var(--et-theme-sunk);
+  --et-field-hover-border-color: light-dark(#6c7982, #000000);
+  --et-field-readonly-bg: light-dark(#f4efea, #242830);
+
+  --et-label-font-weight: 700;
+
+  /* Boxes and radios: shiny, sunk a little; checked they turn the blue. */
+  --et-check-size: 1.25rem;
+  --et-check-bg: light-dark(#fdfbf6, #282d35);
+  --et-check-border-width: 1px;
+  --et-check-border-color: light-dark(#8a97a0, #0a0c10);
+  --et-check-shadow: var(--et-theme-raised);
+  --et-check-hover-border-color: light-dark(#5c6972, #000000);
+  --et-check-checked-border-color: light-dark(#01427b, #02538f);
+  --et-check-mark-scale: 0.7;
+
+  /* The switch: a long pill that says ON or OFF, with a metal knob as tall as it. */
+  --et-switch-width: 4.75rem;
+  --et-switch-height: 1.75rem;
+  --et-switch-padding: 0px;
+  --et-switch-bg: light-dark(#eeedea, #383d46);
+  --et-switch-border: 1px solid light-dark(#8996a1, #0a0c10);
+  --et-switch-shadow: inset 0 2px 4px light-dark(rgb(0 0 0 / 0.3), rgb(0 0 0 / 0.7));
+  --et-switch-checked-bg: var(--et-accent);
+  --et-switch-checked-border-color: light-dark(#01427b, #02538f);
+  --et-switch-thumb-bg: light-dark(#f5f4f1, #d7dbe3);
+  --et-switch-thumb-checked-bg: light-dark(#f5f4f1, #d7dbe3);
+  --et-switch-thumb-shadow: 0 0 0 1px light-dark(#85919b, #12191c), 0 1px 3px rgb(0 0 0 / 0.4);
+
+  /* Tracks are grooves; thumbs are metal knobs. */
+  --et-track-size: 0.5625rem;
+  --et-track-bg: light-dark(#c8d3dd, #13151a);
+  --et-track-border: 1px solid light-dark(#8593a0, #090804);
+  --et-thumb-size: 1.5rem;
+  --et-thumb-bg: light-dark(#f3f2ef, #d2d6de);
+  --et-thumb-border: 1px solid light-dark(#7a8793, #0d1417);
+  --et-thumb-shadow: 0 2px 3px rgb(0 0 0 / 0.35);
+
+  /* Cards: paper (black leather in the dark), with the seam drawn in card.css. */
+  --et-card-bg: light-dark(#fef5e9, #1d1b17);
+  --et-card-border: 1px solid light-dark(#ccbea8, #060502);
+  --et-card-shadow:
+    0 1px 3px light-dark(rgb(0 0 0 / 0.3), rgb(0 0 0 / 0.7)),
+    inset 0 1px 0 light-dark(rgb(255 255 255 / 0.8), rgb(255 255 255 / 0.06));
+
+  /* Popups: white, a dark hairline rim, a drop shadow. */
+  --et-popup-border: 1px solid light-dark(rgb(0 0 0 / 0.35), #000000);
+  --et-popup-radius: 8px;
+  --et-popup-shadow: var(--et-shadow);
+  --et-popup-padding: 0.3125rem;
+
+  /* Rows of a list: the keyboard's row is the blue gradient of a tapped row (item files),
+     a chosen one reads in the slate blue of a chosen value, with its check. */
+  --et-item-height: 2.25rem;
+  --et-item-hover-bg: light-dark(#e1ecf6, #2f3b45);
+  --et-item-active-bg: light-dark(#006bbd, #016ab8);
+  --et-item-active-fg: #ffffff;
+  --et-item-selected-fg: light-dark(#1d5082, #91bfeb);
+  --et-item-selected-font-weight: 700;
+  --et-item-selected-active-fg: #ffffff;
+  --et-item-check-size: 0.875rem;
+  --et-group-label-fg: light-dark(#47535e, #a5b2bd);
+  --et-group-label-font-size: 0.8125rem;
+
+  /* Dialogs and sheets: a glossy bar on top (dialog.css), pinstripes behind the rest. */
+  --et-modal-bg: light-dark(#c6d3dd, #1c2028);
+  --et-modal-border: 1px solid light-dark(#4c5f70, #000000);
+  --et-modal-padding: 1.25rem;
+  --et-description-fg: light-dark(#2f3b43, #bfcad3);
+  --et-floating-panel-header-bg: var(--et-theme-bar);
+  --et-floating-panel-header-fg: var(--et-theme-bar-fg);
+
+  /* Tooltips: the black glossy callout. */
+  --et-tooltip-bg: light-dark(#1b2029, #0a0c10);
+  --et-tooltip-fg: #ffffff;
+  --et-tooltip-border: 1px solid light-dark(#000000, #556069);
+  --et-tooltip-radius: 6px;
+  --et-tooltip-padding: 0.4375rem 0.6875rem;
+
+  --et-badge-font-weight: 700;
+  --et-chip-border: 1px solid light-dark(#a3b1bd, #11181b);
+
+  /* Tabs: a segmented control. Glossy segments in one rim; the chosen one is the blue,
+     pressed in (tabs.css draws the shine and the dividers). */
+  --et-tabs-gap: 0px;
+  --et-tabs-list-width: fit-content;
+  --et-tabs-list-bg: light-dark(#eaeef6, #39444d);
+  --et-tabs-list-radius: 6px;
+  --et-tabs-list-border-width: 1px;
+  --et-tabs-list-border-color: light-dark(#8a97a0, #0d1417);
+  --et-tab-height: var(--et-control-height);
+  --et-tab-radius: 0px;
+  --et-tab-fg: light-dark(#2f3b43, #d8e2ea);
+  --et-tab-font-weight: 700;
+  --et-tab-hover-bg: light-dark(#dbe5ed, #434f59);
+  --et-tab-selected-bg: light-dark(#0269b6, #016ab8);
+  --et-tab-selected-fg: #ffffff;
+  --et-tab-selected-shadow: inset 0 1px 3px rgb(0 0 0 / 0.45);
+  --et-tab-indicator-size: 0px;
+
+  /* Tables: a grouped table, its head a pale bar. */
+  --et-table-radius: 9px;
+  --et-table-header-bg: light-dark(#dde7ef, #2f353f);
+  --et-table-header-fg: light-dark(#2f3b43, #ced9e2);
+  --et-table-row-selected-bg: light-dark(#d9e7f4, #13334d);
+
+  --et-day-radius: 5px;
+  --et-day-selected-bg: light-dark(#0269b6, #016ab8);
+  --et-day-selected-fg: #ffffff;
+
+  --et-link-fg: light-dark(#075ba0, #74b6f2);
+
+  --et-avatar-radius: 6px;
+  --et-avatar-bg: light-dark(#c3d1de, #39444d);
+  --et-avatar-fg: light-dark(#2a363e, #dce6ee);
+  --et-avatar-border: 1px solid light-dark(#8a97a0, #0d1417);
+
+  --et-kbd-bg: light-dark(#fbf6f2, #39444d);
+  --et-kbd-fg: light-dark(#2a363e, #e3ecf3);
+  --et-kbd-border: 1px solid light-dark(#95a3b0, #0d1417);
+  --et-kbd-shadow:
+    0 1px 0 light-dark(#8a97a0, #000000), inset 0 1px 0 light-dark(#ffffff, rgb(255 255 255 / 0.15));
+
+  --et-code-bg: light-dark(#f9f0e3, #191b20);
+  --et-code-border: 1px solid light-dark(#d2c5b0, #000000);
+
+  --et-spinner-color: light-dark(#5c6972, #bfcad3);
+  --et-spinner-track: transparent;
+  --et-spinner-thickness: 3px;
+
+  --et-alert-radius: 9px;
+  --et-alert-shadow:
+    0 1px 2px var(--et-shadow-color),
+    inset 0 1px 0 light-dark(rgb(255 255 255 / 0.8), rgb(255 255 255 / 0.06));
+
+  --et-scrollbar-thumb: light-dark(rgb(0 0 0 / 0.45), rgb(255 255 255 / 0.4));
+}
+
+/* The page: linen, woven of fine threads both ways, a little irregular. */
+:where([data-et-page]) {
+  background-color: var(--et-bg);
+  background-image:
+    repeating-linear-gradient(0deg, rgb(255 255 255 / 0.08) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgb(0 0 0 / 0.045) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(0deg, rgb(0 0 0 / 0.035) 0 1px, transparent 1px 5px),
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.06) 0 1px, transparent 1px 7px),
+    repeating-linear-gradient(0deg, rgb(0 0 0 / 0.03) 0 2px, transparent 2px 11px);
+  /* Letterpress: text is pressed into the material. */
+  text-shadow: var(--et-theme-letterpress);
+}
+
+/* Forced colours drop the shine, the shadows and the textures: edges are borders already. */
+@media (forced-colors: active) {
+  :where([data-et-page]) {
+    background-image: none;
+  }
+}
+
+:where(
+  [data-et-page],
+  [data-et-page] *,
+  [data-empty-tortilla-component-name],
+  [data-empty-tortilla-component-name] *
+)::selection {
+  background: light-dark(#afcff1, #1a5282);
+  color: var(--et-fg);
+  text-shadow: none;
+}

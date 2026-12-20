@@ -1,0 +1,11 @@
+/* A tooltip is a speech bubble: its point is half as big again, a tail rather than a tick.
+   It grows round its middle, which the component stands on the bubble's edge; its outline is
+   drawn thinner by as much, so it scales back to the bubble's two pixels. */
+empty-tortilla-tooltip
+  > empty-tortilla-popover
+  > [data-empty-tortilla-component-name='popover']
+  > [data-part='panel']
+  > [data-part='arrow'] {
+  border-width: calc(2px / 1.5);
+  scale: 1.5;
+}

@@ -1,0 +1,4 @@
+/* A chip is a pebble standing on the grey. */
+[data-empty-tortilla-component-name='chip'] {
+  box-shadow: var(--et-theme-raised-sm);
+}

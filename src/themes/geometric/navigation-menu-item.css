@@ -1,0 +1,7 @@
+/* The tabs have no indicator (the selected tab is a block of ink), but a link to the page
+   the reader is on has no block: it gets a red bar, under it in a bar of links and beside it
+   in a column. */
+[data-empty-tortilla-component-name='navigation-menu-item'] {
+  --et-tab-indicator-size: 0.25rem;
+  --et-tab-indicator-bg: var(--et-theme-red);
+}

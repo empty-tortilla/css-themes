@@ -1,0 +1,72 @@
+/* Toast provider: where the toasts stand. It draws nothing itself: every toast in it is
+   toast.css's. This file says in which corner of the window the stack floats, how far the
+   toasts stand apart, and from which side a new one comes in.
+
+     [toast-provider]         role="region"; data-placement="top | bottom"-"left | center |
+                              right", always physical: `top-end` is written as the side it
+                              lands on in the page's direction. `data-paused` while the
+                              countdowns are held. Focusable by its hotkey only.
+       toast …                in the order they were added (toast.css)
+     [data-part="status"]     beside the region: what a screen reader is read; hides itself
+                              (inline)
+
+   The stack is as wide as its toasts (`--et-toast-width`, toast.css) and never wider than
+   the window less its offsets. The newest toast is the last one: nearest the edge at the
+   bottom, under the others at the top, so the order read is the order seen.
+
+   The region floats over the page and takes no pointer of its own: what is between and
+   beside the toasts stays reachable. */
+empty-tortilla-toast-provider {
+  /* Nothing of it stands in the page's flow: the region floats, the announcer hides. */
+  display: contents;
+}
+
+[data-empty-tortilla-component-name='toast-provider'] {
+  --_et-offset: var(--et-toast-provider-offset, var(--et-space-4));
+  /* Where a toast comes in from: under its place, for a stack at the bottom. */
+  --_et-from: var(--et-space-2);
+
+  position: fixed;
+  z-index: var(--et-z-toast);
+  display: flex;
+  flex-direction: column;
+  gap: var(--et-toast-provider-gap, var(--et-space-2));
+  inline-size: fit-content;
+  max-inline-size: calc(100% - var(--_et-offset) * 2);
+  pointer-events: none;
+
+  > empty-tortilla-toast {
+    pointer-events: auto;
+  }
+
+  /* `data-placement` names physical sides, so these are physical too: the component has
+     already turned `start` and `end` into the side the page's direction gives them. The
+     offsets stay clear of a notch or a home indicator. */
+  &[data-placement^='top'] {
+    --_et-from: calc(var(--et-space-2) * -1);
+
+    top: calc(var(--_et-offset) + env(safe-area-inset-top, 0px));
+  }
+  &[data-placement^='bottom'] {
+    bottom: calc(var(--_et-offset) + env(safe-area-inset-bottom, 0px));
+  }
+  &[data-placement$='left'] {
+    left: calc(var(--_et-offset) + env(safe-area-inset-left, 0px));
+    align-items: flex-start;
+  }
+  &[data-placement$='right'] {
+    right: calc(var(--_et-offset) + env(safe-area-inset-right, 0px));
+    align-items: flex-end;
+  }
+  &[data-placement$='center'] {
+    right: var(--_et-offset);
+    left: var(--_et-offset);
+    align-items: center;
+    margin-inline: auto;
+  }
+
+  /* A new toast travels from the edge its stack hangs on (toast.css fades it in). */
+  > empty-tortilla-toast > [data-empty-tortilla-component-name='toast'][data-state='entering'] {
+    translate: 0 var(--_et-from);
+  }
+}

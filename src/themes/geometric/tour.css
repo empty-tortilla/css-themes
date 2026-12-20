@@ -1,0 +1,7 @@
+/* A step of a tour wears the modal's red bar along its top edge (dialog.css). */
+[data-empty-tortilla-component-name='tour']
+  > empty-tortilla-popover
+  > [data-empty-tortilla-component-name='popover']
+  > [data-part='panel'] {
+  border-block-start: 0.625rem solid var(--et-theme-red);
+}

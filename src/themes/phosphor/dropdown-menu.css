@@ -1,0 +1,12 @@
+/* While its menu is open the trigger stays in inverse video, as it is when pointed at (the
+   shared rule gives it the pressed fill and leaves the text the colour it has at rest). */
+[data-empty-tortilla-component-name='dropdown-menu']
+  > empty-tortilla-popover
+  > [data-empty-tortilla-component-name='popover']
+  > [data-part='trigger']
+  > [data-part='trigger-button'][data-state='open'] {
+  border-color: var(--_et-hover-border-color);
+  background: var(--_et-hover-bg);
+  color: var(--_et-hover-fg);
+  text-shadow: none;
+}

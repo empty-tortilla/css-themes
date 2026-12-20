@@ -1,0 +1,21 @@
+/* A star not given is grey, and grey is a dither: the empty stars are a 50% pattern of ink,
+   the given ones solid. */
+[data-empty-tortilla-component-name='rating'] {
+  [data-part='item'] {
+    &::before {
+      background: var(--et-theme-dither);
+    }
+    &[data-state='filled']::before {
+      background: currentColor;
+    }
+  }
+  &[data-state='default'],
+  &[data-state='invalid'] {
+    [data-part='stars']:hover > [data-part='item']::before {
+      background: currentColor;
+    }
+    [data-part='stars'] > [data-part='item']:hover ~ [data-part='item']::before {
+      background: var(--et-theme-dither);
+    }
+  }
+}

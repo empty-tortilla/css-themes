@@ -1,0 +1,6 @@
+/* The ring that turns while options load stays round: a shape, not a corner to cut. */
+[data-empty-tortilla-component-name='combobox']
+  [data-part='panel']
+  > [data-part='loading']::before {
+  corner-shape: round;
+}

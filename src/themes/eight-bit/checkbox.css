@@ -1,0 +1,25 @@
+/* The box is framed like everything else; its border, inside the frame, is the fill's colour
+   until the box is invalid. Its own label is running text, not a menu label. */
+[data-empty-tortilla-component-name='checkbox'] {
+  --et-label-font-size: var(--et-text-sm);
+  --et-label-transform: none;
+
+  [data-part='field'] [data-empty-tortilla-component-name='label'] {
+    font-family: var(--et-font);
+  }
+  [data-part='input'] {
+    /* The frame takes no room: keep its four pixels clear of the edge and of the label. */
+    margin-inline: 4px;
+
+    /* Mixed: a bar of whole pixels. */
+    &:indeterminate::before {
+      inline-size: 0.625rem;
+      block-size: 4px;
+      border-radius: 0;
+    }
+  }
+  [data-empty-tortilla-component-name='field'] > [data-part='helper'],
+  [data-empty-tortilla-component-name='field'] > [data-part='error'] {
+    padding-inline-start: calc(var(--et-check-size) + 8px + var(--et-space-2));
+  }
+}

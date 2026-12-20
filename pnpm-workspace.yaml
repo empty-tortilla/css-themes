@@ -1,0 +1,7 @@
+# Which dependencies may run a script of their own when they are installed. Everything else
+# is installed without running anything.
+allowBuilds:
+  # Checks that the binary for this platform is the one that was installed.
+  esbuild: true
+  # Comes with a prebuilt binary; its build script would compile it again.
+  '@parcel/watcher': false

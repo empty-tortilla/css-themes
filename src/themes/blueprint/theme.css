@@ -1,0 +1,424 @@
+/* Blueprint: a technical drawing. Everything is drawn, nothing is painted: one-pixel lines in
+   the drawing's ink on a sheet ruled with a fine grid, and where a drawing would fill a
+   shape it hatches it instead. Nothing is rounded but what is a circle, nothing casts a
+   shadow; what floats is drawn with a second frame round it. Labels are lettered by hand in
+   capitals, text and values are a clean mono.
+
+   The dark scheme (the home) is the blueprint: white on cyanotype blue. The light one is
+   the whiteprint that replaced it: blue lines on white paper, a pale blue grid. */
+:where(:root, [data-et-scope]) {
+  /* ── The drawing ────────────────────────────────────────────────────────────────────────
+     The ink every line is drawn in, the paper's grid, and the hatching that stands in for
+     a fill (at three densities: a hint, a fill, a solid). */
+  --et-theme-ink: light-dark(#1d4e89, #f2f7fd);
+  --et-theme-grid-minor: light-dark(rgb(29 78 137 / 0.075), rgb(255 255 255 / 0.07));
+  --et-theme-grid-major: light-dark(rgb(29 78 137 / 0.17), rgb(255 255 255 / 0.16));
+  --et-theme-hatch-ink: light-dark(rgb(29 78 137 / 0.32), rgb(255 255 255 / 0.34));
+  --et-theme-hatch-faint: repeating-linear-gradient(
+    -45deg,
+    light-dark(rgb(29 78 137 / 0.14), rgb(255 255 255 / 0.13)) 0 1px,
+    transparent 1px 6px
+  );
+  --et-theme-hatch: repeating-linear-gradient(
+    -45deg,
+    var(--et-theme-hatch-ink) 0 1px,
+    transparent 1px 5px
+  );
+  --et-theme-hatch-dense: repeating-linear-gradient(
+    -45deg,
+    var(--et-theme-hatch-ink) 0 1px,
+    transparent 1px 3px
+  );
+  /* A second frame round what floats over the sheet: a margin of paper, then a line. */
+  --et-theme-frame: 0 0 0 3px var(--et-surface), 0 0 0 4px var(--et-theme-ink);
+  --et-theme-frame-lg: 0 0 0 5px var(--et-surface), 0 0 0 6px var(--et-theme-ink);
+  /* The lettering: a draughtsman's capitals, and a plain sans-serif without them. */
+  --et-theme-hand: 'Architects Daughter', sans-serif;
+  /* The yellow pencil (ochre on the whiteprint) that marks where the keyboard is. */
+  --et-theme-pencil: light-dark(#9c4f00, #ffd84d);
+
+  /* ── Colour ─────────────────────────────────────────────────────────────────────────── */
+  --et-bg: light-dark(#f5f8fc, #1d4e89);
+  --et-surface: light-dark(#ffffff, #1a4780);
+  --et-subtle: light-dark(#edf3fa, #1b4983);
+  --et-muted: light-dark(#e0eaf6, #24599a);
+  --et-emphasis: light-dark(#cddcef, #2d65a8);
+
+  --et-fg: light-dark(#0f3463, #ffffff);
+  --et-fg-muted: light-dark(#224a7c, #e0eaf7);
+  --et-fg-subtle: light-dark(#395e8e, #c3d6ee);
+  --et-fg-disabled: light-dark(#8aa3c2, #86a5cc);
+  --et-fg-hover: light-dark(#224a7c, #e0eaf7);
+
+  --et-line: light-dark(#a3bbd9, #6f95c4);
+  --et-line-strong: var(--et-theme-ink);
+
+  --et-accent: light-dark(#1d4e89, #ffffff);
+  --et-accent-hover: light-dark(#143c6c, #dce8f7);
+  --et-on-accent: light-dark(#ffffff, #1a4780);
+  --et-accent-fg: light-dark(#1d4e89, #ffffff);
+  --et-accent-soft: light-dark(#e2ecf8, #2b5f9f);
+  --et-ring: var(--et-theme-pencil);
+
+  /* Corrections are in red pencil, notes in the other colours a drawing was marked up in. */
+  --et-danger: light-dark(#bf2232, #ffa4ab);
+  --et-danger-hover: light-dark(#9a1a27, #ffc2c6);
+  --et-on-danger: light-dark(#ffffff, #3b0a12);
+  --et-danger-fg: light-dark(#a51d2c, #ffbcc1);
+  --et-danger-soft: light-dark(#fbe7e9, #433f6d);
+
+  --et-success: light-dark(#13734a, #7fe8b6);
+  --et-success-hover: light-dark(#0e5a3a, #a6f0cb);
+  --et-on-success: light-dark(#ffffff, #07301c);
+  --et-success-fg: light-dark(#0f6641, #98f0c5);
+  --et-success-soft: light-dark(#e1f3ea, #1f566a);
+
+  --et-warning: light-dark(#8a5a00, #ffd866);
+  --et-warning-hover: light-dark(#6c4600, #ffe48f);
+  --et-on-warning: light-dark(#ffffff, #2e2100);
+  --et-warning-fg: light-dark(#7a4f00, #ffe07f);
+  --et-warning-soft: light-dark(#f8edd2, #3d5468);
+
+  --et-info: light-dark(#0b65a3, #8edaff);
+  --et-info-hover: light-dark(#084f80, #b5e7ff);
+  --et-on-info: light-dark(#ffffff, #062a40);
+  --et-info-fg: light-dark(#095a92, #a4e2ff);
+  --et-info-soft: light-dark(#e0eff9, #1d5687);
+
+  --et-highlight: light-dark(#ffe7a3, #7a6317);
+
+  --et-cat-1: light-dark(#1d4e89, #ffffff);
+  --et-cat-2: light-dark(#8a5a00, #ffd866);
+  --et-cat-3: light-dark(#bf2232, #ffa4ab);
+  --et-cat-4: light-dark(#0b65a3, #8edaff);
+  --et-cat-5: light-dark(#6a3fae, #d2bcff);
+  --et-cat-6: light-dark(#a24800, #ffb27a);
+  --et-cat-7: light-dark(#13734a, #7fe8b6);
+  --et-cat-8: light-dark(#a2286c, #ff9ed6);
+
+  --et-overlay: light-dark(rgb(15 52 99 / 0.3), rgb(8 26 52 / 0.62));
+
+  /* ── Elevation: none. A drawing has no light in it. ─────────────────────────────────── */
+  --et-shadow-color: transparent;
+  --et-shadow-sm: none;
+  --et-shadow: var(--et-theme-frame);
+  --et-shadow-up: none;
+  --et-shadow-lg: var(--et-theme-frame-lg);
+
+  /* ── Shape ──────────────────────────────────────────────────────────────────────────── */
+  --et-radius-sm: 0px;
+  --et-radius: 0px;
+  --et-radius-lg: 0px;
+  --et-radius-xl: 0px;
+  --et-border-width: 1px;
+
+  /* ── Type ───────────────────────────────────────────────────────────────────────────── */
+  --et-font: 'B612 Mono', ui-monospace, monospace;
+  --et-font-heading: var(--et-theme-hand);
+  --et-font-mono: 'B612 Mono', ui-monospace, monospace;
+  --et-text-xs: 0.71875rem;
+  --et-text-sm: 0.8125rem;
+  --et-text-md: 0.9375rem;
+  --et-text-lg: 1.0625rem;
+  --et-text-xl: 1.25rem;
+  --et-page-font-size: var(--et-text-sm);
+  --et-leading: 1.5;
+  --et-weight-normal: 400;
+  --et-weight-medium: 400;
+  --et-weight-bold: 700;
+  --et-heading-weight: 400;
+  --et-heading-tracking: 0.06em;
+  --et-heading-transform: uppercase;
+
+  /* ── Motion: a pen across the sheet, at an even speed. ──────────────────────────────── */
+  --et-duration-fast: 70ms;
+  --et-duration: 130ms;
+  --et-duration-slow: 220ms;
+  --et-ease: linear;
+  --et-ease-out: cubic-bezier(0.25, 0, 0.25, 1);
+  --et-ease-spring: cubic-bezier(0.25, 0, 0.25, 1);
+
+  /* ── Focus: a dashed pencil line round the thing. ───────────────────────────────────── */
+  --et-ring-width: 2px;
+  --et-ring-style: dashed;
+  --et-ring-offset: 3px;
+
+  --et-disabled-opacity: 0.6;
+
+  /* ── Controls ───────────────────────────────────────────────────────────────────────── */
+  --et-control-height-sm: 1.75rem;
+  --et-control-height: 2.25rem;
+  --et-control-height-lg: 2.75rem;
+  --et-control-padding: 0.875rem;
+  --et-control-font-weight: 400;
+
+  /* A button is an outlined rectangle; pointed at, it is hatched; the primary one is drawn
+     solid. Ghost buttons are dashed, disabled ones dashed and hatched (button.css). */
+  --et-button-bg: transparent;
+  --et-button-border-color: var(--et-theme-ink);
+  --et-button-font-weight: 400;
+  --et-button-transform: uppercase;
+  --et-button-tracking: 0.08em;
+  --et-button-hover-bg: var(--et-theme-hatch);
+  --et-button-active-bg: var(--et-theme-hatch-dense);
+  --et-button-primary-border-color: var(--et-accent);
+  --et-button-primary-active-bg: var(--et-emphasis);
+  --et-button-danger-bg: transparent;
+  --et-button-danger-fg: var(--et-danger-fg);
+  --et-button-danger-border-color: var(--et-danger);
+  --et-button-danger-hover-bg: repeating-linear-gradient(
+    -45deg,
+    color-mix(in srgb, var(--et-danger) 34%, transparent) 0 1px,
+    transparent 1px 5px
+  );
+  --et-button-soft-bg: var(--et-theme-hatch-faint);
+  --et-button-soft-fg: var(--et-fg);
+  --et-button-soft-border-color: var(--et-theme-ink);
+  --et-button-soft-hover-bg: var(--et-theme-hatch);
+  --et-button-ghost-hover-bg: var(--et-theme-hatch-faint);
+
+  --et-icon-button-fg: var(--et-fg);
+  --et-icon-button-hover-bg: var(--et-theme-hatch);
+  --et-icon-button-hover-fg: var(--et-fg);
+  --et-icon-button-active-bg: var(--et-theme-hatch-dense);
+
+  /* A pressed toggle is drawn in reverse. */
+  --et-toggle-on-bg: var(--et-accent);
+  --et-toggle-on-fg: var(--et-on-accent);
+  --et-toggle-on-border-color: var(--et-accent);
+  --et-toggle-on-hover-bg: var(--et-accent-hover);
+
+  /* A field is a ruled box on the sheet, nothing in it but what is typed. */
+  --et-field-bg: transparent;
+  --et-field-border-color: var(--et-theme-ink);
+  --et-field-placeholder: var(--et-fg-subtle);
+  --et-field-hover-border-color: var(--et-fg);
+  --et-field-hover-bg: var(--et-theme-hatch-faint);
+  --et-field-focus-bg: transparent;
+  --et-field-focus-border-color: var(--et-fg);
+  --et-field-invalid-border-color: var(--et-danger);
+  --et-field-readonly-bg: var(--et-theme-hatch-faint);
+  --et-field-adornment-fg: var(--et-fg-subtle);
+
+  --et-label-font-size: var(--et-text-sm);
+  --et-label-font-weight: 400;
+  --et-label-transform: uppercase;
+  --et-label-tracking: 0.07em;
+  --et-helper-fg: var(--et-fg-subtle);
+
+  --et-check-size: 1rem;
+  --et-check-bg: transparent;
+  --et-check-border-width: 1px;
+  --et-check-border-color: var(--et-theme-ink);
+  --et-check-hover-border-color: var(--et-fg);
+  --et-check-mark: polygon(12% 50%, 4% 58%, 38% 92%, 96% 18%, 88% 10%, 38% 76%);
+  --et-check-mark-scale: 0.72;
+  --et-radio-dot-size: 40%;
+
+  /* A switch: a slot with a square block in it, hollow when off; on, the block is solid
+     and the slot hatched behind it. */
+  --et-switch-width: 2.75rem;
+  --et-switch-height: 1.375rem;
+  --et-switch-padding: 0.1875rem;
+  --et-switch-radius: 0px;
+  --et-switch-bg: transparent;
+  --et-switch-border: 1px solid var(--et-theme-ink);
+  --et-switch-checked-bg: var(--et-theme-hatch);
+  --et-switch-checked-border-color: var(--et-theme-ink);
+  --et-switch-thumb-bg: transparent;
+  --et-switch-thumb-checked-bg: var(--et-theme-ink);
+  --et-switch-thumb-radius: 0px;
+  --et-switch-thumb-shadow: inset 0 0 0 1px var(--et-theme-ink);
+
+  /* Tracks are outlined strips; a fill is hatched (progress.css, slider.css), and a slider
+     is a scale with ticks. */
+  --et-track-size: 0.625rem;
+  --et-track-bg: transparent;
+  --et-track-border: 1px solid var(--et-theme-ink);
+  --et-track-radius: 0px;
+  --et-thumb-size: 1.25rem;
+  --et-thumb-bg: var(--et-bg);
+  --et-thumb-border: 1px solid var(--et-theme-ink);
+  --et-thumb-radius: 0px;
+  --et-thumb-shadow: none;
+  /* Pointed at or held, the cursor is drawn solid. */
+  --et-slider-thumb-hover-shadow: inset 0 0 0 1rem var(--et-theme-ink);
+  --et-slider-thumb-active-scale: 1;
+  --et-slider-mark-bg: var(--et-theme-ink);
+  --et-slider-mark-on-bg: var(--et-theme-ink);
+  /* A knob is a protractor, graduated round its arc (knob.css). */
+  --et-knob-track-size: 0.4375rem;
+
+  /* A card is a rectangle drawn on the sheet, with crop marks at its corners (card.css). */
+  --et-card-bg: transparent;
+  --et-card-border: 1px solid var(--et-theme-ink);
+  --et-card-shadow: none;
+  --et-card-divider: 1px solid var(--et-theme-ink);
+
+  --et-popup-border: 1px solid var(--et-theme-ink);
+  --et-popup-shadow: var(--et-theme-frame);
+  --et-popup-padding: 0.25rem;
+
+  /* A row under the pointer or the keyboard is drawn in reverse. */
+  --et-item-height: 2rem;
+  --et-item-radius: 0px;
+  --et-item-hover-bg: var(--et-accent);
+  --et-item-hover-fg: var(--et-on-accent);
+  --et-item-active-bg: var(--et-accent);
+  --et-item-active-fg: var(--et-on-accent);
+  --et-item-selected-fg: var(--et-fg);
+  --et-item-selected-font-weight: 700;
+  --et-item-selected-active-bg: var(--et-accent);
+  --et-item-selected-active-fg: var(--et-on-accent);
+  /* On a reversed row the ring, the quiet text and a box's edge are the row's own ink: the
+     pencil and the ink would vanish into it. */
+  --et-item-ring: currentColor;
+  --et-item-filled-subtle-fg: currentColor;
+  --et-item-check-border-color: currentColor;
+  --et-group-label-fg: var(--et-fg-subtle);
+  --et-group-label-transform: uppercase;
+  --et-group-label-tracking: 0.1em;
+
+  /* A modal is a sheet: a frame and a trim line round it, crop marks outside, and a title
+     block across its head (dialog.css). */
+  --et-modal-border: 1px solid var(--et-theme-ink);
+  --et-modal-shadow: var(--et-theme-frame-lg);
+  --et-modal-padding: var(--et-space-5);
+
+  --et-title-font-size: var(--et-text-lg);
+
+  /* A tooltip is a note on the drawing: a ruled box, the sheet's colours. */
+  --et-tooltip-bg: var(--et-surface);
+  --et-tooltip-fg: var(--et-fg);
+  --et-tooltip-border: 1px solid var(--et-theme-ink);
+  --et-tooltip-shadow: none;
+  --et-tooltip-padding: 0.3125rem 0.5rem;
+  --et-tooltip-font-weight: 400;
+
+  --et-badge-bg: transparent;
+  --et-badge-border: 1px solid var(--et-theme-ink);
+  --et-badge-radius: 0px;
+  --et-badge-padding: 0 0.375rem;
+  --et-badge-font-weight: 400;
+  --et-badge-transform: uppercase;
+  --et-badge-tracking: 0.06em;
+  --et-chip-bg: transparent;
+  --et-chip-border: 1px solid var(--et-theme-ink);
+  --et-chip-radius: 0px;
+  --et-chip-font-size: var(--et-text-xs);
+
+  /* Tabs are the cells of a ruled strip; the selected one is hatched (tabs.css). */
+  --et-tabs-gap: 0;
+  --et-tabs-list-border-color: var(--et-theme-ink);
+  --et-tab-radius: 0px;
+  --et-tab-fg: var(--et-fg-muted);
+  --et-tab-font-weight: 400;
+  --et-tab-transform: uppercase;
+  --et-tab-tracking: 0.08em;
+  --et-tab-hover-bg: var(--et-theme-hatch-faint);
+  --et-tab-selected-bg: var(--et-theme-hatch);
+  --et-tab-selected-fg: var(--et-fg);
+  --et-tab-indicator-size: 0;
+
+  /* A schedule on a drawing: every cell ruled, the heads lettered over a double rule. */
+  --et-table-bg: transparent;
+  --et-table-border-color: var(--et-line);
+  --et-table-cell-padding: 0.5rem 0.75rem;
+  /* Plain paper behind the heads, so a head that stays put while the rows scroll hides
+     them. */
+  --et-table-header-bg: var(--et-bg);
+  --et-table-header-fg: var(--et-fg);
+  --et-table-header-font-size: var(--et-text-sm);
+  --et-table-header-font-weight: 400;
+  --et-table-header-transform: uppercase;
+  --et-table-header-tracking: 0.08em;
+  --et-table-row-hover-bg: var(--et-theme-hatch-faint);
+  --et-table-row-selected-bg: var(--et-theme-hatch);
+
+  --et-day-hover-bg: var(--et-theme-hatch);
+  --et-day-today-fg: var(--et-fg);
+  --et-day-today-border-color: var(--et-theme-ink);
+  --et-day-range-bg: var(--et-theme-hatch-faint);
+
+  --et-link-fg: var(--et-accent-fg);
+  --et-link-hover-fg: var(--et-fg);
+  --et-link-underline-offset: 0.22em;
+
+  /* A rule is a dimension line, with a tick at each end (separator.css). */
+  --et-separator-color: var(--et-line);
+  --et-separator-spacing: var(--et-space-2);
+
+  /* People are drawn as detail bubbles: a circle, a reference in it. */
+  --et-avatar-bg: transparent;
+  --et-avatar-fg: var(--et-fg);
+  --et-avatar-border: 1px solid var(--et-theme-ink);
+  --et-avatar-font-weight: 400;
+
+  --et-kbd-bg: transparent;
+  --et-kbd-fg: var(--et-fg);
+  --et-kbd-border: 1px solid var(--et-theme-ink);
+  --et-kbd-shadow: none;
+
+  --et-code-bg: var(--et-subtle);
+  --et-code-border: 1px solid var(--et-line);
+
+  /* What is still to be drawn is hatched in. */
+  --et-skeleton-bg: var(--et-theme-hatch);
+  --et-skeleton-shine: transparent;
+
+  --et-spinner-color: var(--et-theme-ink);
+  --et-spinner-track: var(--et-line);
+  --et-spinner-thickness: 1px;
+
+  /* A note on the drawing: a ruled box in the note's colour, with a hatched margin. */
+  --et-alert-bg: transparent;
+  --et-alert-stripe: 0.5rem;
+  --et-alert-padding: var(--et-space-3) var(--et-space-4) var(--et-space-3) var(--et-space-5);
+
+  /* Drawn: a ruled trough and a filled bar in it. */
+  /* Drawn: a ruled trough and a filled bar in it. */
+  --et-scrollbar-inset: 2px;
+  --et-scrollbar-radius: 0px;
+  --et-scrollbar-thumb: var(--et-line);
+  --et-scrollbar-track-shadow: inset 0 0 0 1px var(--et-line);
+}
+
+/* The sheet: a minor grid every five millimetres and a major one every five squares. */
+:where([data-et-page]) {
+  background-color: var(--et-bg);
+  background-image:
+    linear-gradient(var(--et-theme-grid-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--et-theme-grid-major) 1px, transparent 1px),
+    linear-gradient(var(--et-theme-grid-minor) 1px, transparent 1px),
+    linear-gradient(90deg, var(--et-theme-grid-minor) 1px, transparent 1px);
+  background-size:
+    6.25rem 6.25rem,
+    6.25rem 6.25rem,
+    1.25rem 1.25rem,
+    1.25rem 1.25rem;
+  background-position: -1px -1px;
+}
+
+/* Forced colours drop the hatching that says a thing is on or chosen, and the frames drawn
+   with shadows: give those back as edges and the system's highlight. */
+@media (forced-colors: active) {
+  :root,
+  [data-et-scope] {
+    --et-popup-border: 3px double CanvasText;
+    --et-modal-border: 3px double CanvasText;
+    --et-switch-checked-bg: Highlight;
+    --et-tab-selected-bg: Highlight;
+    --et-tab-selected-fg: HighlightText;
+    --et-table-row-selected-bg: Highlight;
+  }
+}
+
+:where(
+  [data-et-page],
+  [data-et-page] *,
+  [data-empty-tortilla-component-name],
+  [data-empty-tortilla-component-name] *
+)::selection {
+  background: var(--et-accent);
+  color: var(--et-on-accent);
+}

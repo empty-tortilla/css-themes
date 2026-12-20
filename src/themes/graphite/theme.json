@@ -1,0 +1,12 @@
+{
+  "name": "Graphite",
+  "summary": "Cool greys and nothing else: hairline borders, quiet shadows, near-black buttons, tabs on a grey track, and a grey halo for focus.",
+  "inspiredBy": "A copy-and-paste component collection",
+  "group": "Design systems",
+  "tags": ["minimal", "neutral", "monochrome", "hairline"],
+  "fonts": [
+    "https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap"
+  ],
+  "fontNote": "Geist and Geist Mono (variable), under the SIL Open Font License.",
+  "order": 112
+}

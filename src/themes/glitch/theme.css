@@ -1,0 +1,441 @@
+/* Glitch: a heads-up display from a city that never switched its lights off. Hazard yellow on
+   black, a cyan for the machine's own voice and a red for what went wrong. Nothing is
+   rounded: corners are cut off at forty-five degrees, and the thin edge of a thing follows
+   the cut (the edge is painted inside the box, by gradients, so the box itself is never
+   clipped and its focus ring is never cut). Frames carry small machine labels in their
+   corners; focus is a targeting box, an outline with heavy corner brackets.
+
+   The glitch itself is short and only on purpose: a button pointed at splits its label into
+   red and cyan copies for a moment and settles. Nothing moves on its own, and under reduced
+   motion nothing splits at all.
+
+   The light scheme is the same street by day: pale concrete, black ink, the same yellow on
+   the things you press. */
+:where(:root, [data-et-scope]) {
+  /* ── The theme's own ──────────────────────────────────────────────────────────────────── */
+  /* The yellow is the same in both schemes: it is paint, not light. */
+  --et-theme-yellow: #fcee0a;
+  --et-theme-on-yellow: #0a0b0d;
+  --et-theme-ink: light-dark(#0a0b0d, #fcee0a);
+  /* The machine's voice: labels, serials, focus. */
+  --et-theme-cyan: light-dark(#00646d, #00f0ff);
+  /* The split a glitch makes of a label. */
+  --et-theme-split-a: light-dark(rgb(200 0 45 / 0.7), rgb(255 42 79 / 0.85));
+  --et-theme-split-b: light-dark(rgb(0 120 130 / 0.7), rgb(0 240 255 / 0.85));
+  /* How much is cut off a corner. */
+  --et-theme-cut-sm: 0.3125rem;
+  --et-theme-cut: 0.5rem;
+  --et-theme-cut-lg: 0.875rem;
+  /* Four L-shaped corners in the current colour: the targeting box around what has focus. */
+  --et-theme-brackets:
+    linear-gradient(currentColor 0 0) 0 0 / 0.5rem 3px no-repeat,
+    linear-gradient(currentColor 0 0) 0 0 / 3px 0.5rem no-repeat,
+    linear-gradient(currentColor 0 0) 100% 0 / 0.5rem 3px no-repeat,
+    linear-gradient(currentColor 0 0) 100% 0 / 3px 0.5rem no-repeat,
+    linear-gradient(currentColor 0 0) 0 100% / 0.5rem 3px no-repeat,
+    linear-gradient(currentColor 0 0) 0 100% / 3px 0.5rem no-repeat,
+    linear-gradient(currentColor 0 0) 100% 100% / 0.5rem 3px no-repeat,
+    linear-gradient(currentColor 0 0) 100% 100% / 3px 0.5rem no-repeat;
+  /* Hazard tape, yellow and black in both schemes, for what needs care. */
+  --et-theme-hazard: repeating-linear-gradient(
+    -45deg,
+    var(--et-theme-yellow) 0 0.3125rem,
+    var(--et-theme-on-yellow) 0.3125rem 0.625rem
+  );
+
+  /* ── Colour ─────────────────────────────────────────────────────────────────────────── */
+  --et-bg: light-dark(#dcdcd6, #0a0b0d);
+  --et-surface: light-dark(#ecece7, #121418);
+  --et-subtle: light-dark(#e4e4de, #0f1114);
+  --et-muted: light-dark(#cdcdc6, #1c1f25);
+  --et-emphasis: light-dark(#babab2, #2a2e36);
+
+  --et-fg: light-dark(#0a0b0d, #eceae0);
+  --et-fg-muted: light-dark(#2a2c30, #c3c4c8);
+  --et-fg-subtle: light-dark(#45474c, #9ea1a9);
+  --et-fg-disabled: light-dark(#8a8b88, #5b5f68);
+  --et-fg-hover: light-dark(#2a2c30, #c3c4c8);
+
+  --et-line: light-dark(#acada6, #2b2f37);
+  --et-line-strong: light-dark(#5b5d62, #767b88);
+
+  /* By day the ink is the accent and the yellow is what it writes; by night the yellow is
+     the accent and black is what it writes. */
+  --et-accent: light-dark(#0a0b0d, #fcee0a);
+  --et-accent-hover: light-dark(#2c2f35, #fff566);
+  --et-on-accent: light-dark(#fcee0a, #0a0b0d);
+  --et-accent-fg: light-dark(#0a0b0d, #fcee0a);
+  --et-accent-soft: light-dark(#f4ec8c, #2a2700);
+  --et-ring: var(--et-theme-cyan);
+
+  --et-danger: light-dark(#c8002d, #ff2a4f);
+  --et-danger-hover: light-dark(#9e0024, #ff5a72);
+  --et-on-danger: light-dark(#ffffff, #0a0b0d);
+  --et-danger-fg: light-dark(#a00024, #ff6078);
+  --et-danger-soft: light-dark(#f2d0d6, #3a0912);
+
+  --et-success: light-dark(#00703c, #2dffa0);
+  --et-success-hover: light-dark(#00582f, #7affc2);
+  --et-on-success: light-dark(#ffffff, #0a0b0d);
+  --et-success-fg: light-dark(#005c31, #4dffae);
+  --et-success-soft: light-dark(#cdeedb, #062a19);
+
+  --et-warning: light-dark(#a04f00, #ff9f1a);
+  --et-warning-hover: light-dark(#7f3f00, #ffb54d);
+  --et-on-warning: light-dark(#ffffff, #0a0b0d);
+  --et-warning-fg: light-dark(#7f3f00, #ffb04a);
+  --et-warning-soft: light-dark(#f5dcbf, #33200a);
+
+  --et-info: light-dark(#00646d, #00f0ff);
+  --et-info-hover: light-dark(#004d54, #66f6ff);
+  --et-on-info: light-dark(#ffffff, #0a0b0d);
+  --et-info-fg: light-dark(#005660, #4df4ff);
+  --et-info-soft: light-dark(#cbeaec, #002a2e);
+
+  --et-highlight: light-dark(#fcee0a, #5c5600);
+
+  --et-cat-1: light-dark(#0a0b0d, #fcee0a);
+  --et-cat-2: light-dark(#00646d, #00f0ff);
+  --et-cat-3: light-dark(#c8002d, #ff2a4f);
+  --et-cat-4: light-dark(#a04f00, #ff9f1a);
+  --et-cat-5: light-dark(#6b2fb3, #c08bff);
+  --et-cat-6: light-dark(#00703c, #2dffa0);
+  --et-cat-7: light-dark(#a0006a, #ff4fd0);
+  --et-cat-8: light-dark(#4f5258, #9ea1a9);
+
+  --et-overlay: light-dark(rgb(10 11 13 / 0.55), rgb(0 0 0 / 0.78));
+
+  /* ── Elevation: none. What floats is told by its edge, not by a shadow. ──────────────── */
+  --et-shadow-color: transparent;
+  --et-shadow-sm: none;
+  --et-shadow: none;
+  --et-shadow-up: none;
+  --et-shadow-lg: none;
+
+  /* ── Shape: no curve anywhere. ──────────────────────────────────────────────────────── */
+  --et-radius-sm: 0px;
+  --et-radius: 0px;
+  --et-radius-lg: 0px;
+  --et-radius-xl: 0px;
+
+  /* ── Type ───────────────────────────────────────────────────────────────────────────── */
+  --et-font: 'Chakra Petch', system-ui, sans-serif;
+  --et-font-heading: 'Rajdhani', 'Chakra Petch', sans-serif;
+  --et-font-mono: 'Share Tech Mono', ui-monospace, monospace;
+  --et-leading: 1.4;
+  --et-weight-normal: 400;
+  --et-weight-medium: 500;
+  --et-weight-bold: 600;
+  --et-heading-weight: 700;
+  --et-heading-tracking: 0.08em;
+  --et-heading-transform: uppercase;
+
+  /* ── Motion: quick, and what opens comes on in a few hard steps, like a screen waking. ─ */
+  --et-duration-fast: 80ms;
+  --et-duration: 140ms;
+  --et-duration-slow: 220ms;
+  --et-ease: cubic-bezier(0.1, 0.8, 0.2, 1);
+  --et-ease-out: steps(4, end);
+  --et-ease-spring: cubic-bezier(0.2, 1.6, 0.4, 1);
+
+  /* ── Focus: a cyan outline, and the brackets each control draws at its corners. ─────── */
+  --et-ring-width: 2px;
+  --et-ring-offset: 3px;
+
+  --et-disabled-opacity: 0.45;
+
+  /* ── Controls ───────────────────────────────────────────────────────────────────────── */
+  --et-control-height: 2.375rem;
+  --et-control-padding: 1rem;
+  --et-control-padding-lg: 1.375rem;
+  --et-control-font-weight: 600;
+
+  /* A button is a plate with its corner cut (button.css paints the plate and its edge). */
+  --et-button-border-color: var(--et-line-strong);
+  --et-button-font-weight: 600;
+  --et-button-transform: uppercase;
+  --et-button-tracking: 0.12em;
+  --et-button-hover-bg: var(--et-muted);
+  --et-button-hover-fg: var(--et-accent-fg);
+  --et-button-hover-border-color: var(--et-theme-ink);
+  --et-button-active-bg: var(--et-emphasis);
+  --et-button-primary-bg: var(--et-theme-yellow);
+  --et-button-primary-fg: var(--et-theme-on-yellow);
+  --et-button-primary-border-color: light-dark(#0a0b0d, #fcee0a);
+  --et-button-primary-hover-bg: #fff566;
+  --et-button-primary-active-bg: #e3d500;
+  --et-button-danger-border-color: var(--et-danger);
+  --et-button-soft-bg: var(--et-accent-soft);
+  --et-button-soft-fg: var(--et-accent-fg);
+  --et-button-soft-border-color: light-dark(#8c8420, #6b6300);
+  --et-button-soft-hover-bg: light-dark(#ece172, #3a3500);
+  --et-button-ghost-fg: var(--et-fg);
+  --et-button-ghost-hover-bg: var(--et-muted);
+
+  --et-icon-button-size: 2rem;
+  --et-icon-button-fg: var(--et-fg-muted);
+  --et-icon-button-hover-bg: var(--et-muted);
+  --et-icon-button-hover-fg: var(--et-accent-fg);
+
+  --et-toggle-on-bg: var(--et-accent-soft);
+  --et-toggle-on-fg: var(--et-accent-fg);
+  --et-toggle-on-border-color: var(--et-theme-ink);
+  --et-toggle-on-hover-bg: light-dark(#ece172, #3a3500);
+
+  /* A field is a dark slot, edged on three sides and heavier along its foot. */
+  --et-field-bg: light-dark(#f4f4f0, #07080a);
+  --et-field-border-width: 1px 1px 2px;
+  --et-field-border-color: var(--et-line-strong);
+  --et-field-placeholder: light-dark(#55575c, #8d9098);
+  --et-field-hover-border-color: var(--et-fg-subtle);
+  --et-field-focus-border-color: var(--et-theme-ink);
+  --et-field-invalid-border-color: var(--et-danger);
+  --et-field-readonly-bg: var(--et-subtle);
+  --et-field-adornment-fg: var(--et-fg-subtle);
+
+  --et-label-fg: var(--et-fg-muted);
+  --et-label-font-size: var(--et-text-xs);
+  --et-label-font-weight: 600;
+  --et-label-transform: uppercase;
+  --et-label-tracking: 0.14em;
+  --et-helper-fg: var(--et-fg-subtle);
+
+  --et-check-size: 1.125rem;
+  --et-check-bg: var(--et-field-bg);
+  --et-check-border-width: 1px;
+  --et-check-border-color: var(--et-line-strong);
+  --et-check-hover-border-color: var(--et-theme-ink);
+  --et-check-checked-bg: var(--et-accent);
+  --et-check-checked-border-color: var(--et-accent);
+  --et-check-checked-fg: var(--et-on-accent);
+  /* A square tick, all right angles. */
+  --et-check-mark: polygon(0 50%, 18% 50%, 18% 72%, 82% 12%, 100% 28%, 18% 100%, 0 100%);
+  --et-check-mark-scale: 0.6;
+  --et-radio-dot-size: 50%;
+  --et-radio-radius: 0px;
+
+  /* A switch is a slot with a square block in it. */
+  --et-switch-width: 2.75rem;
+  --et-switch-height: 1.375rem;
+  --et-switch-padding: 0.1875rem;
+  --et-switch-radius: 0px;
+  --et-switch-bg: var(--et-field-bg);
+  --et-switch-border: 1px solid var(--et-line-strong);
+  --et-switch-checked-bg: var(--et-accent);
+  --et-switch-checked-border-color: var(--et-accent);
+  --et-switch-thumb-bg: var(--et-line-strong);
+  --et-switch-thumb-checked-bg: var(--et-on-accent);
+  --et-switch-thumb-radius: 0px;
+  --et-switch-thumb-shadow: none;
+
+  --et-track-size: 0.5rem;
+  --et-track-bg: var(--et-muted);
+  --et-track-radius: 0px;
+  --et-thumb-size: 1.125rem;
+  --et-thumb-bg: var(--et-theme-yellow);
+  --et-thumb-border: 2px solid var(--et-theme-on-yellow);
+  --et-thumb-radius: 0px;
+  --et-thumb-shadow: 0 0 0 1px var(--et-theme-ink);
+
+  /* Frames: a cut corner, a thin edge, a short bar of yellow along the top (card.css). */
+  --et-card-bg: var(--et-surface);
+  --et-card-border: 1px solid var(--et-line);
+  --et-card-shadow: none;
+  --et-card-padding: var(--et-space-5);
+
+  --et-popup-bg: light-dark(#f4f4f0, #0d0f12);
+  --et-popup-border: 1px solid var(--et-line-strong);
+  --et-popup-padding: 0.25rem;
+
+  /* A row under the cursor is lit yellow, a chosen one is marked with a bar. */
+  --et-item-height: 2.125rem;
+  --et-item-padding: 0.75rem;
+  --et-item-hover-bg: var(--et-accent-soft);
+  --et-item-hover-fg: var(--et-accent-fg);
+  --et-item-active-bg: var(--et-accent-soft);
+  --et-item-active-fg: var(--et-accent-fg);
+  --et-item-selected-bg: transparent;
+  --et-item-selected-fg: var(--et-accent-fg);
+  --et-item-selected-font-weight: 700;
+  --et-item-selected-active-bg: var(--et-accent-soft);
+  --et-item-selected-active-fg: var(--et-accent-fg);
+  --et-group-label-fg: var(--et-theme-cyan);
+  --et-group-label-transform: uppercase;
+  --et-group-label-tracking: 0.16em;
+
+  --et-modal-bg: var(--et-surface);
+  --et-modal-border: 1px solid var(--et-theme-ink);
+  --et-modal-padding: var(--et-space-6);
+  --et-modal-width: 30rem;
+  --et-floating-panel-header-bg: var(--et-theme-yellow);
+  --et-floating-panel-header-fg: var(--et-theme-on-yellow);
+
+  --et-title-font-size: var(--et-text-xl);
+  --et-description-fg: var(--et-fg-muted);
+
+  --et-tooltip-bg: var(--et-theme-yellow);
+  --et-tooltip-fg: var(--et-theme-on-yellow);
+  --et-tooltip-radius: 0px;
+  --et-tooltip-padding: 0.3125rem 0.625rem;
+  --et-tooltip-font-weight: 600;
+
+  /* Badges are tags printed in the machine's type. */
+  --et-badge-bg: var(--et-muted);
+  --et-badge-border: 1px solid var(--et-line-strong);
+  --et-badge-radius: 0px;
+  --et-badge-padding: 0.0625rem 0.5rem;
+  --et-badge-font-weight: 400;
+  --et-badge-transform: uppercase;
+  --et-badge-tracking: 0.08em;
+  --et-chip-bg: var(--et-muted);
+  --et-chip-border: 1px solid var(--et-line-strong);
+  --et-chip-radius: 0px;
+
+  /* Tabs: plates along a line, the selected one yellow (tabs.css cuts them). */
+  --et-tabs-gap: 0.25rem;
+  --et-tabs-list-border-width: 0 0 2px;
+  --et-tabs-list-border-color: var(--et-theme-ink);
+  --et-tab-padding: 1rem;
+  --et-tab-fg: var(--et-fg-muted);
+  --et-tab-font-weight: 600;
+  --et-tab-transform: uppercase;
+  --et-tab-tracking: 0.12em;
+  --et-tab-hover-bg: var(--et-muted);
+  --et-tab-hover-fg: var(--et-fg);
+  --et-tab-selected-bg: var(--et-theme-ink);
+  --et-tab-selected-fg: light-dark(#fcee0a, #0a0b0d);
+  --et-tab-indicator-size: 0px;
+
+  --et-table-bg: var(--et-surface);
+  --et-table-border-color: var(--et-line);
+  --et-table-header-bg: light-dark(#0a0b0d, #1c1f25);
+  --et-table-header-fg: light-dark(#fcee0a, #fcee0a);
+  /* The sorted heading, and one under the pointer, stay yellow on the black band: the caret
+     says which column is sorted. */
+  --et-table-header-active-fg: var(--et-table-header-fg);
+  --et-table-header-font-weight: 600;
+  --et-table-header-transform: uppercase;
+  --et-table-header-tracking: 0.14em;
+  --et-table-row-hover-bg: var(--et-muted);
+  --et-table-row-selected-bg: var(--et-accent-soft);
+  /* A group's band in a data table is a grey band, not the head's black, and its words are
+     in the text colour, not the head's yellow. */
+  --et-data-table-group-bg: var(--et-muted);
+  --et-data-table-group-fg: var(--et-fg);
+
+  --et-day-hover-bg: var(--et-muted);
+  --et-day-today-fg: var(--et-theme-cyan);
+  --et-day-today-border-color: var(--et-theme-cyan);
+  --et-day-selected-bg: var(--et-accent);
+  --et-day-selected-fg: var(--et-on-accent);
+  --et-day-range-bg: var(--et-accent-soft);
+
+  --et-link-fg: var(--et-theme-cyan);
+  --et-link-hover-fg: var(--et-accent-fg);
+  --et-link-underline-thickness: 1px;
+  --et-link-underline-offset: 0.22em;
+
+  --et-separator-color: var(--et-line);
+
+  --et-rating-color: var(--et-accent);
+  --et-rating-empty-color: var(--et-emphasis);
+
+  --et-avatar-radius: 0px;
+  --et-avatar-bg: var(--et-muted);
+  --et-avatar-fg: var(--et-accent-fg);
+  --et-avatar-border: 1px solid var(--et-line-strong);
+
+  --et-kbd-bg: var(--et-surface);
+  --et-kbd-fg: var(--et-fg);
+  --et-kbd-border: 1px solid var(--et-line-strong);
+  --et-kbd-shadow: 0 2px 0 var(--et-line-strong);
+
+  --et-code-bg: light-dark(#e4e4de, #07080a);
+  --et-code-border: 1px solid var(--et-line);
+
+  --et-skeleton-bg: var(--et-muted);
+  --et-skeleton-shine: light-dark(rgb(255 255 255 / 0.5), rgb(252 238 10 / 0.08));
+
+  --et-spinner-color: var(--et-accent-fg);
+  --et-spinner-track: var(--et-muted);
+  --et-spinner-thickness: 3px;
+
+  --et-alert-bg: var(--et-surface);
+  --et-alert-border-width: 1px;
+  --et-alert-stripe: 4px;
+  --et-alert-tint: 0.35;
+
+  /* A hard strip with a colour split down either edge. */
+  /* A hard strip with a colour split down either edge. */
+  --et-scrollbar-inset: 0px;
+  --et-scrollbar-radius: 0px;
+  --et-scrollbar-thumb: var(--et-line-strong);
+  --et-scrollbar-thumb-shadow:
+    inset 2px 0 0 var(--et-theme-split-a), inset -2px 0 0 var(--et-theme-split-b);
+
+  /* The action button is a plate like every other button: cut, not round. */
+  --et-fab-radius: 0px;
+}
+
+/* The page: a faint grid of points, as on a display's glass. */
+:where([data-et-page]) {
+  background:
+    radial-gradient(
+        circle at 1px 1px,
+        light-dark(rgb(10 11 13 / 0.09), rgb(236 234 224 / 0.06)) 1px,
+        transparent 0
+      )
+      0 0 / 1.5rem 1.5rem,
+    var(--et-bg);
+}
+
+:where(
+  [data-et-page],
+  [data-et-page] *,
+  [data-empty-tortilla-component-name],
+  [data-empty-tortilla-component-name] *
+)::selection {
+  background: var(--et-theme-yellow);
+  color: var(--et-theme-on-yellow);
+}
+
+/* The glitch: the label splits into a red and a cyan copy, jumps twice, and settles. It runs
+   once each time the pointer arrives, in about a fifth of a second. */
+@keyframes et-theme-glitch {
+  0% {
+    text-shadow:
+      -2px 0 var(--et-theme-split-a),
+      2px 0 var(--et-theme-split-b);
+    translate: 1px 0;
+  }
+  25% {
+    text-shadow:
+      2px 0 var(--et-theme-split-a),
+      -2px 0 var(--et-theme-split-b);
+    translate: -1px 0;
+  }
+  50% {
+    text-shadow:
+      -1px 0 var(--et-theme-split-a),
+      1px 0 var(--et-theme-split-b);
+    translate: 0 0;
+  }
+  100% {
+    text-shadow: none;
+    translate: 0 0;
+  }
+}
+
+/* Forced colours drop every gradient, and the edges here are painted with them: give the
+   boxes real borders back, in the reader's colours. */
+@media (forced-colors: active) {
+  :root,
+  [data-et-scope] {
+    --et-card-border: 1px solid CanvasText;
+    --et-popup-border: 1px solid CanvasText;
+    --et-modal-border: 1px solid CanvasText;
+    --et-badge-border: 1px solid CanvasText;
+    --et-alert-border-width: 1px;
+    --et-tooltip-border: 1px solid CanvasText;
+  }
+}

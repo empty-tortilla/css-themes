@@ -1,0 +1,11 @@
+/* The same groove and puffed roll as a progress bar. */
+[data-empty-tortilla-component-name='meter'] {
+  > [data-part='meter'] > [data-part='track'] {
+    box-shadow: var(--et-theme-well-sm);
+  }
+  > [data-part='meter'] > [data-part='track'] > [data-part='fill'] {
+    box-shadow:
+      inset 0 2px 1px var(--et-theme-gloss),
+      inset 0 -2px 2px var(--et-theme-dent-deep);
+  }
+}

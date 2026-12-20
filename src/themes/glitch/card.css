@@ -1,0 +1,31 @@
+/* A card is a frame with two corners cut, the top end one deep and the bottom start one
+   shallow, its thin edge following both cuts. Along the top, from the start, runs a short
+   bar of the ink colour and three ticks after it: the tech line every frame here carries. */
+[data-empty-tortilla-component-name='card'] {
+  --_et-cut: var(--et-theme-cut-lg);
+  --_et-cut-end: var(--et-theme-cut-sm);
+
+  border-color: transparent;
+  background:
+    linear-gradient(var(--et-theme-ink) 0 0) 0 0 / 2.5rem 3px no-repeat border-box,
+    repeating-linear-gradient(90deg, var(--et-theme-ink) 0 0.25rem, transparent 0.25rem 0.5rem)
+      2.875rem 0 / 1.25rem 3px no-repeat border-box,
+    linear-gradient(
+        225deg,
+        transparent calc(var(--_et-cut) * 0.7071 - 0.4px),
+        var(--et-card-bg) 0 calc(100% - var(--_et-cut-end) * 0.7071 + 0.4px),
+        transparent 0
+      )
+      padding-box,
+    linear-gradient(
+        225deg,
+        transparent calc(var(--_et-cut) * 0.7071),
+        var(--et-line-strong) 0 calc(100% - var(--_et-cut-end) * 0.7071),
+        transparent 0
+      )
+      border-box;
+
+  > [data-part='header'] {
+    padding-block-start: calc(var(--_et-band-padding) + 0.125rem);
+  }
+}

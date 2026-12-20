@@ -1,0 +1,5 @@
+/* A field's label is small, bold and grey-blue; the words beside a box are body text. */
+[data-empty-tortilla-component-name='checkbox'] {
+  --et-label-font-size: var(--et-text-sm);
+  --et-label-fg: var(--et-fg);
+}

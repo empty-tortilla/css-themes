@@ -1,0 +1,38 @@
+/* A button is framed twice: its gold edge, a gap, and a thinner line inside, cut at the same
+   angle (the inner radius is shorter, so the diagonals run parallel). The inner line is the
+   label's own colour, faded: gold on the plain button, dark on gilt, pale on lacquer red.
+   Pointed at, it comes up to full strength. The soft button has only the inner line; the
+   ghost has neither until it is pointed at. */
+[data-empty-tortilla-component-name='button'] {
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    border: 1px solid color-mix(in srgb, currentColor 45%, transparent);
+    border-radius: max(0px, calc(var(--et-button-radius) - 2.5px));
+    pointer-events: none;
+    transition: border-color var(--et-duration-fast) var(--et-ease);
+  }
+  &[data-state='default']:hover::before {
+    border-color: currentColor;
+  }
+}
+
+empty-tortilla-button {
+  &[data-variant='soft'] > [data-empty-tortilla-component-name='button']::before {
+    border-color: color-mix(in srgb, currentColor 70%, transparent);
+  }
+  &[data-variant='ghost'] > [data-empty-tortilla-component-name='button']::before {
+    border-color: transparent;
+  }
+  &[data-variant='ghost']
+    > [data-empty-tortilla-component-name='button'][data-state='default']:hover::before {
+    border-color: color-mix(in srgb, currentColor 55%, transparent);
+  }
+  /* Small buttons keep the gap in proportion. */
+  &[data-size='sm'] > [data-empty-tortilla-component-name='button']::before {
+    inset: 2px;
+  }
+}

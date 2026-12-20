@@ -1,0 +1,60 @@
+<section class="demo-section">
+  <h2 class="demo-title">A link, a step and the current page</h2>
+  <empty-tortilla-breadcrumb>
+    <empty-tortilla-breadcrumb-item href="#menu" label="A link"></empty-tortilla-breadcrumb-item>
+    <empty-tortilla-breadcrumb-item label="No href: plain text"></empty-tortilla-breadcrumb-item>
+    <empty-tortilla-breadcrumb-item
+      label="The current page"
+      current
+    ></empty-tortilla-breadcrumb-item>
+  </empty-tortilla-breadcrumb>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Content of its own</h2>
+  <empty-tortilla-breadcrumb aria-label="Menu">
+    <empty-tortilla-breadcrumb-item href="#menu">
+      <empty-tortilla-icon icon="lucide:utensils" size="16"></empty-tortilla-icon>
+      Menu
+    </empty-tortilla-breadcrumb-item>
+    <empty-tortilla-breadcrumb-item href="#tacos">Tacos</empty-tortilla-breadcrumb-item>
+    <empty-tortilla-breadcrumb-item current>
+      Al pastor
+      <empty-tortilla-badge data-tone="accent" label="House special"></empty-tortilla-badge>
+    </empty-tortilla-breadcrumb-item>
+  </empty-tortilla-breadcrumb>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Separators the page slots in</h2>
+  <div class="demo-stack">
+    <empty-tortilla-breadcrumb aria-label="Orders">
+      <empty-tortilla-breadcrumb-item href="#orders">Orders</empty-tortilla-breadcrumb-item>
+      <empty-tortilla-breadcrumb-item href="#friday">
+        <empty-tortilla-icon
+          slot="separator"
+          icon="lucide:chevron-right"
+          size="14"
+        ></empty-tortilla-icon>
+        Friday
+      </empty-tortilla-breadcrumb-item>
+      <empty-tortilla-breadcrumb-item current>
+        <empty-tortilla-icon
+          slot="separator"
+          icon="lucide:chevron-right"
+          size="14"
+        ></empty-tortilla-icon>
+        Order #2048
+      </empty-tortilla-breadcrumb-item>
+    </empty-tortilla-breadcrumb>
+    <empty-tortilla-breadcrumb aria-label="Staff">
+      <empty-tortilla-breadcrumb-item href="#staff">Staff</empty-tortilla-breadcrumb-item>
+      <empty-tortilla-breadcrumb-item href="#kitchen"
+        ><span slot="separator">·</span>Kitchen</empty-tortilla-breadcrumb-item
+      >
+      <empty-tortilla-breadcrumb-item current
+        ><span slot="separator">·</span>Lucía Hernández</empty-tortilla-breadcrumb-item
+      >
+    </empty-tortilla-breadcrumb>
+  </div>
+</section>

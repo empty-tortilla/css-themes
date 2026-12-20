@@ -1,0 +1,29 @@
+/* A floating panel is a window like a dialog (dialog.css): the brushed bar, the title in its
+   middle, the three window buttons at its start. The grip that moves it with the keyboard
+   stands at the other end of the bar. */
+[data-empty-tortilla-component-name='floating-panel']
+  > empty-tortilla-dialog
+  > [data-empty-tortilla-component-name='dialog']
+  > [data-part='overlay']
+  > [data-part='panel']
+  > empty-tortilla-focus-trap
+  > [data-empty-tortilla-component-name='focus-trap']
+  > [data-part='header'] {
+  justify-content: center;
+  min-block-size: 1.375rem;
+  padding: 0.125rem 4.25rem;
+  border-block-end-color: light-dark(rgb(0 0 0 / 0.3), rgb(0 0 0 / 0.65));
+
+  > [data-part='close-button'] {
+    margin: -0.40625rem 0 0;
+  }
+  > [data-part='move-handle'] {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-end: 0.375rem;
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    margin-block-start: -0.625rem;
+    font-size: 0.875rem;
+  }
+}

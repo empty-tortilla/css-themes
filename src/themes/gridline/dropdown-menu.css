@@ -1,0 +1,11 @@
+/* The trigger of an open menu stays turned inside out, as a plain button is under the
+   pointer, rather than going to the pressed grey. */
+[data-empty-tortilla-component-name='dropdown-menu'] {
+  > empty-tortilla-popover > [data-empty-tortilla-component-name='popover'] {
+    > [data-part='trigger'] > [data-part='trigger-button'][data-state='open'] {
+      border-color: var(--et-fg);
+      background: var(--et-fg);
+      color: var(--et-bg);
+    }
+  }
+}

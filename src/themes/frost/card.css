@@ -1,0 +1,26 @@
+/* A card is a pane of glass: the page is blurred and brightened through it, and light
+   catches its top corner.
+
+   A blur makes the pane a box of its own for what is fixed or layered inside it. So while a
+   dialog opened from inside a card is open, the card lets go of its blur (the dialog's
+   overlay would otherwise be held inside the card); and while a menu or a list opened from
+   inside it is open, the card is lifted above the cards after it, which would otherwise be
+   painted over the menu. */
+[data-empty-tortilla-component-name='card'] {
+  background:
+    radial-gradient(
+      120% 70% at 0% 0%,
+      light-dark(rgb(255 255 255 / 0.5), rgb(255 255 255 / 0.08)),
+      transparent 60%
+    ),
+    var(--et-card-bg);
+  backdrop-filter: var(--et-theme-blur);
+
+  &:has([data-empty-tortilla-component-name='popover'] > [data-part='panel']:not([hidden])) {
+    position: relative;
+    z-index: 1;
+  }
+  &:has([data-empty-tortilla-component-name='dialog'] > [data-part='overlay']:not([hidden])) {
+    backdrop-filter: none;
+  }
+}

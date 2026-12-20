@@ -1,0 +1,23 @@
+/* Code sits on a deep navy panel in both schemes (theme.css gives it its colours): the bar of
+   actions over it, the rule beside the line numbers and the scrollbar are drawn in the
+   panel's own pale lines, not the page's. */
+[data-empty-tortilla-component-name='code-block'] {
+  --et-scrollbar-thumb: rgb(214 224 255 / 0.28);
+  --et-scrollbar-track: transparent;
+
+  box-shadow: var(--et-theme-lift-sm);
+
+  /* A quiet button there (a copy button) is pale violet on the navy, as a keyword is. */
+  > [data-part='actions'] {
+    --et-button-ghost-fg: #c6c1ff;
+    --et-button-ghost-hover-bg: rgb(214 224 255 / 0.1);
+    --et-button-active-bg: rgb(214 224 255 / 0.16);
+    --et-copy-button-copied-fg: #7ee0c0;
+
+    border-block-end-color: var(--et-theme-ink-line);
+    color: var(--et-theme-on-ink-muted);
+  }
+  > [data-part='pre'] > [data-part='line-numbers'] {
+    border-inline-end-color: var(--et-theme-ink-line);
+  }
+}

@@ -1,0 +1,9 @@
+/* The radio shines like a bead; chosen, it is the blue with a white dot. */
+[data-empty-tortilla-component-name='radio'] [data-part='input'] {
+  background-image: var(--et-theme-gloss-soft);
+
+  &:checked,
+  &:checked:hover:not(:disabled) {
+    background-image: var(--et-theme-gloss);
+  }
+}

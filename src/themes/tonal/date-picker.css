@@ -1,0 +1,12 @@
+/* A date picker that drops from its field is not a menu: its panel is the high container with
+   large (16px) corners, at level 3. */
+[data-empty-tortilla-component-name='date-picker'] {
+  [data-empty-tortilla-component-name='popover'] > [data-part='panel'] {
+    border-radius: 1rem;
+    background: var(--et-theme-container-high);
+    box-shadow: var(--et-theme-level-3);
+  }
+  [data-part='panel'] empty-tortilla-calendar > [data-empty-tortilla-component-name='calendar'] {
+    background: transparent;
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "Geometric",
+  "summary": "Red squares, blue circles and black triangles on off-white paper and yellow bands, ruled in two-pixel black: flat, square, with spaced capital titles.",
+  "inspiredBy": "The geometric modernism of 1920s German design schools",
+  "group": "Movements",
+  "tags": ["geometric", "primary colours", "flat", "square"],
+  "fonts": [
+    "https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400..700;1,400..700&display=swap"
+  ],
+  "fontNote": "Jost, under the SIL Open Font License.",
+  "order": 405,
+  "contrastNotes": {
+    "switch-checked-bg on bg": "The track is a rectangle ruled in a two-pixel black line in both states, and the blue thumb crosses to the other end: the yellow says it is on, it does not draw the track."
+  }
+}

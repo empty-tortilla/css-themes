@@ -1,0 +1,19 @@
+/* A toast is the balloon that rose from beside the clock: pale yellow, well rounded, in a
+   thin dark line, its title in bold. The tone is its mark and its countdown, not its edge. */
+[data-empty-tortilla-component-name='toast'] {
+  border-radius: 7px;
+
+  > empty-tortilla-alert > [data-empty-tortilla-component-name='alert'] {
+    border-color: var(--et-theme-balloon-line);
+    border-radius: 7px;
+    background: var(--et-theme-balloon-paper);
+
+    > [data-part='title'] {
+      font-family: var(--et-font);
+      font-size: var(--et-text-sm);
+    }
+    > [data-part='description'] {
+      color: var(--et-fg);
+    }
+  }
+}

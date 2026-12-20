@@ -1,0 +1,25 @@
+/* An inline time picker in error says so as a field does (field.css): an inverted slip
+   with a cross. */
+[data-empty-tortilla-component-name='time-picker'] > [data-part='error']:not(:empty, [hidden]) {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4em;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  padding: 0.125rem 0.5rem;
+  border-radius: var(--et-radius-sm);
+  background: var(--et-theme-ink);
+  color: var(--et-theme-paper);
+  font-weight: 600;
+
+  &::before {
+    content: '';
+    flex: none;
+    inline-size: 0.625em;
+    block-size: 0.625em;
+    background: currentColor;
+    clip-path: var(--et-theme-mark-cross);
+    /* Forced colours would drop the fill the mark is made of; it takes the text's colour. */
+    forced-color-adjust: none;
+  }
+}

@@ -1,0 +1,4 @@
+/* A figure's title is a window's: italic capitals. */
+[data-empty-tortilla-component-name='figure'] > [data-part='header'] > [data-part='title'] {
+  font-style: italic;
+}

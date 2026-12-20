@@ -1,0 +1,23 @@
+/* A rule is a row of dashes, as a listing ruled one off: dash-long marks a character's width
+   apart. Drawn as a background, so forced colours (which drop it) get the border back. */
+[data-empty-tortilla-component-name='separator'] {
+  border-block-start-color: transparent;
+  background: repeating-linear-gradient(
+      90deg,
+      var(--et-separator-color) 0 0.5ch,
+      transparent 0.5ch 1ch
+    )
+    0 0 / 100% var(--et-separator-size) no-repeat;
+  background-origin: border-box;
+
+  &[data-orientation='vertical'] {
+    border-inline-start-color: transparent;
+    background: repeating-linear-gradient(
+        180deg,
+        var(--et-separator-color) 0 0.5em,
+        transparent 0.5em 0.75em
+      )
+      0 0 / var(--et-separator-size) 100% no-repeat;
+    background-origin: border-box;
+  }
+}

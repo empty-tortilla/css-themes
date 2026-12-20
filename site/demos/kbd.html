@@ -1,0 +1,58 @@
+<section class="demo-section">
+  <h2 class="demo-title">Keys</h2>
+  <div class="demo-row">
+    <empty-tortilla-kbd label="K"></empty-tortilla-kbd>
+    <empty-tortilla-kbd label="Esc"></empty-tortilla-kbd>
+    <empty-tortilla-kbd label="Enter"></empty-tortilla-kbd>
+    <empty-tortilla-kbd label="Shift"></empty-tortilla-kbd>
+    <empty-tortilla-kbd label="⌘K" aria-label="Command K"></empty-tortilla-kbd>
+    <empty-tortilla-kbd label="Ctrl+S" aria-label="Control S"></empty-tortilla-kbd>
+    <empty-tortilla-kbd aria-label="Up arrow">↑</empty-tortilla-kbd>
+    <empty-tortilla-kbd aria-label="Down arrow">↓</empty-tortilla-kbd>
+    <empty-tortilla-kbd label="F2"></empty-tortilla-kbd>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">In a line of text</h2>
+  <p class="demo-text demo-medium">
+    Press <empty-tortilla-kbd label="N"></empty-tortilla-kbd> to start an order,
+    <empty-tortilla-kbd label="Tab"></empty-tortilla-kbd> to move between tables, and
+    <empty-tortilla-kbd label="⌘" aria-label="Command"></empty-tortilla-kbd>
+    <empty-tortilla-kbd label="Enter"></empty-tortilla-kbd> to send the ticket to the kitchen. A
+    ticket sent by mistake comes back with
+    <empty-tortilla-kbd label="⌘Z" aria-label="Command Z"></empty-tortilla-kbd>
+    for as long as nobody has started cooking it.
+  </p>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Shortcuts at the till</h2>
+  <empty-tortilla-card class="demo-narrow">
+    <empty-tortilla-descriptions
+      orientation="horizontal"
+      items='[
+        {"term": "New order", "slot": "new"},
+        {"term": "Find a dish", "slot": "find"},
+        {"term": "Send to the kitchen", "slot": "send"},
+        {"term": "Print the bill", "slot": "print"},
+        {"term": "Close the table", "slot": "close"}
+      ]'
+    >
+      <empty-tortilla-kbd slot="new" label="N"></empty-tortilla-kbd>
+      <empty-tortilla-kbd slot="find" label="⌘K" aria-label="Command K"></empty-tortilla-kbd>
+      <span slot="send" class="demo-row">
+        <empty-tortilla-kbd label="⌘" aria-label="Command"></empty-tortilla-kbd>
+        <empty-tortilla-kbd label="Enter"></empty-tortilla-kbd>
+      </span>
+      <span slot="print" class="demo-row">
+        <empty-tortilla-kbd label="⌘" aria-label="Command"></empty-tortilla-kbd>
+        <empty-tortilla-kbd label="P"></empty-tortilla-kbd>
+      </span>
+      <span slot="close" class="demo-row">
+        <empty-tortilla-kbd label="Shift"></empty-tortilla-kbd>
+        <empty-tortilla-kbd label="Esc"></empty-tortilla-kbd>
+      </span>
+    </empty-tortilla-descriptions>
+  </empty-tortilla-card>
+</section>

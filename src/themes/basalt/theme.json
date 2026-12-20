@@ -1,0 +1,14 @@
+{
+  "name": "Basalt",
+  "summary": "Charcoal and grey under solid black title bars, heavy white-and-black bevels, dimpled knobs, and a selection that lights up white instead of coloured.",
+  "inspiredBy": "A workstation desktop of the late 1980s",
+  "group": "Desktops",
+  "tags": ["retro", "bevelled", "greyscale", "square"],
+  "fonts": ["https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&display=swap"],
+  "fontNote": "Arimo, an open stand-in for the original's own typeface, under the Apache License 2.0.",
+  "order": 205,
+  "contrastNotes": {
+    "check-checked-bg on bg": "A checked box is the grey face pushed into a two-pixel bevel: its black edge is 9:1 on the light grey page, its light edge over 4.5:1 on the charcoal one, and the bold check on it over 4.5:1.",
+    "switch-checked-bg on bg": "On the light grey page the white slot is cut in by a two-pixel black edge at 9:1, and the raised knob crosses to its other end; the white is the lit state, not the outline."
+  }
+}

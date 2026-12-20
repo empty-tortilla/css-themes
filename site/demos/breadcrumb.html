@@ -1,0 +1,77 @@
+<section class="demo-section">
+  <h2 class="demo-title">A trail</h2>
+  <empty-tortilla-breadcrumb>
+    <empty-tortilla-breadcrumb-item href="#menu">Menu</empty-tortilla-breadcrumb-item>
+    <empty-tortilla-breadcrumb-item href="#tacos">Tacos</empty-tortilla-breadcrumb-item>
+    <empty-tortilla-breadcrumb-item current>Al pastor</empty-tortilla-breadcrumb-item>
+  </empty-tortilla-breadcrumb>
+</section>
+
+<section class="demo-section demo-room">
+  <h2 class="demo-title">A long trail, collapsed (the menu is open)</h2>
+  <empty-tortilla-breadcrumb
+    id="demo-breadcrumb-collapsed"
+    max-visible="3"
+    aria-label="Where this order is"
+  >
+    <empty-tortilla-breadcrumb-item href="#taqueria">La Taquería</empty-tortilla-breadcrumb-item>
+    <empty-tortilla-breadcrumb-item href="#orders">Orders</empty-tortilla-breadcrumb-item>
+    <empty-tortilla-breadcrumb-item href="#friday">Friday</empty-tortilla-breadcrumb-item>
+    <empty-tortilla-breadcrumb-item href="#evening">Evening service</empty-tortilla-breadcrumb-item>
+    <empty-tortilla-breadcrumb-item href="#table-4">Table 4</empty-tortilla-breadcrumb-item>
+    <empty-tortilla-breadcrumb-item current>Order #2048</empty-tortilla-breadcrumb-item>
+  </empty-tortilla-breadcrumb>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">With icons, and a separator of the page's own</h2>
+  <empty-tortilla-breadcrumb aria-label="Kitchen">
+    <empty-tortilla-breadcrumb-item href="#home">
+      <empty-tortilla-icon icon="lucide:house" size="16"></empty-tortilla-icon>
+      Home
+    </empty-tortilla-breadcrumb-item>
+    <empty-tortilla-breadcrumb-item href="#kitchen">
+      <empty-tortilla-icon
+        slot="separator"
+        icon="lucide:chevron-right"
+        size="14"
+      ></empty-tortilla-icon>
+      <empty-tortilla-icon icon="lucide:chef-hat" size="16"></empty-tortilla-icon>
+      Kitchen
+    </empty-tortilla-breadcrumb-item>
+    <empty-tortilla-breadcrumb-item href="#salsas">
+      <empty-tortilla-icon
+        slot="separator"
+        icon="lucide:chevron-right"
+        size="14"
+      ></empty-tortilla-icon>
+      Salsas
+    </empty-tortilla-breadcrumb-item>
+    <empty-tortilla-breadcrumb-item current>
+      <empty-tortilla-icon
+        slot="separator"
+        icon="lucide:chevron-right"
+        size="14"
+      ></empty-tortilla-icon>
+      Salsa macha
+    </empty-tortilla-breadcrumb-item>
+  </empty-tortilla-breadcrumb>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Steps that are not links</h2>
+  <empty-tortilla-breadcrumb aria-label="Checkout">
+    <empty-tortilla-breadcrumb-item label="Your order"></empty-tortilla-breadcrumb-item>
+    <empty-tortilla-breadcrumb-item label="Delivery"></empty-tortilla-breadcrumb-item>
+    <empty-tortilla-breadcrumb-item label="Payment" current></empty-tortilla-breadcrumb-item>
+  </empty-tortilla-breadcrumb>
+</section>
+<script type="module">
+  // Shown open: the menu of collapsed crumbs is the part that needed styling.
+  const collapsed = document.getElementById('demo-breadcrumb-collapsed');
+  await customElements.whenDefined('empty-tortilla-breadcrumb');
+  await collapsed.componentOnReady?.();
+  requestAnimationFrame(() => {
+    collapsed.querySelector('[data-part="overflow"] [data-part="trigger-button"]')?.click();
+  });
+</script>

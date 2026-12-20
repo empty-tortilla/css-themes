@@ -1,0 +1,64 @@
+/* A button is drawn: its outline is a pencil line on a ::before, with corners that wobble,
+   set a degree off true, and the box under it only holds the fill. So the label stays level
+   and crisp while the line around it is crooked, and the fill and the line do not quite
+   agree at the corners, as a highlighter and a pencil never do. Pointed at, the line
+   straightens (in the contract's time, so not at all under reduced motion). Each variant
+   leans its own way; a soft button is dashed, a ghost has no line until it is pointed at, a
+   disabled one is dashed. Forced colours keep the box's own straight border instead. */
+[data-empty-tortilla-component-name='button'] {
+  position: relative;
+  border-color: transparent;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: calc(var(--et-button-border-width) * -1);
+    border: 2px solid var(--_et-border-color);
+    border-radius: var(--et-theme-wobble-control);
+    rotate: -1deg;
+    pointer-events: none;
+    transition:
+      rotate var(--et-duration) var(--et-ease-spring),
+      border-color var(--et-duration-fast) var(--et-ease);
+  }
+  &[data-state='default']:hover {
+    border-color: transparent;
+  }
+  &[data-state='default']:hover::before {
+    border-color: var(--_et-hover-border-color);
+    rotate: 0deg;
+  }
+  &[data-state='disabled']::before {
+    border-style: dashed;
+  }
+
+  @media (forced-colors: active) {
+    &::before {
+      display: none;
+    }
+  }
+}
+
+empty-tortilla-button {
+  &[data-variant='primary'] > [data-empty-tortilla-component-name='button']::before {
+    border-radius: var(--et-theme-wobble-control-alt);
+    rotate: 1.2deg;
+  }
+  &[data-variant='danger'] > [data-empty-tortilla-component-name='button']::before {
+    border-radius: var(--et-theme-wobble-field);
+    rotate: -0.7deg;
+  }
+  &[data-variant='soft'] > [data-empty-tortilla-component-name='button']::before {
+    border-style: dashed;
+    rotate: 0.8deg;
+  }
+  /* A ghost is a word in ballpoint; pointed at, a dashed line is sketched round it. */
+  &[data-variant='ghost'] > [data-empty-tortilla-component-name='button']::before {
+    border-style: dashed;
+    border-color: transparent;
+  }
+  &[data-variant='ghost']
+    > [data-empty-tortilla-component-name='button'][data-state='default']:hover::before {
+    border-color: currentColor;
+  }
+}

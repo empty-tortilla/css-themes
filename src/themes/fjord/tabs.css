@@ -1,0 +1,19 @@
+/* Tabs are plain labels. The selected one is marked by a frost dot under it (the indicator,
+   drawn as a disc by `--et-tab-indicator-bg`), which glides to the next as the selection
+   moves; in a column the dot sits on the hairline beside the selected label.
+
+   Forced colours drop the dot's gradient: the selected label is underlined there instead. */
+[data-empty-tortilla-component-name='tabs'] {
+  > [data-part='list'] [data-part='tab'] {
+    transition:
+      background-color var(--et-duration) var(--et-ease),
+      color var(--et-duration) var(--et-ease);
+  }
+
+  @media (forced-colors: active) {
+    > [data-part='list'] [data-part='tab'][data-state='selected'] {
+      text-decoration: underline 2px;
+      text-underline-offset: 0.35em;
+    }
+  }
+}

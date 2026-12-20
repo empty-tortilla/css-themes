@@ -1,0 +1,257 @@
+/* Stepper item: one step of a stepper.
+
+     [stepper-item]                  role="listitem"
+       button[data-part="item"]      data-state="active | completed | upcoming | disabled",
+                                     `aria-current="step"`; `disabled` with the item, and
+                                     in a `linear` stepper while the step is still ahead
+         [data-part="indicator"]     the page's `indicator` slot; empty without one
+         [data-part="content"]
+           [data-part="label"]
+           [data-part="description"] only with a `description`
+       [data-part="separator"]       the line to the next step,
+                                     data-state="completed | upcoming"
+
+   The indicator is drawn with the check family: a ring that fills, with the family's mark in
+   it, once the step is behind the reader. An empty indicator shows the step's number until
+   then; an icon slotted in it stays, whatever the state.
+
+   The current step is told by its ring and halo and the colour of its text. A theme whose
+   ring and halo are faint gives its name a heavier weight as well,
+   `--et-stepper-current-font-weight` (the other steps' weight by default), so it is not told
+   by colour alone.
+
+   The stepper publishes the orientation, so the two layouts are written from its root:
+   horizontal, the text sits under the indicator and the line runs from indicator to
+   indicator; vertical, the text sits beside it and the line runs down. */
+empty-tortilla-stepper-item {
+  display: block;
+  min-inline-size: 0;
+}
+
+[data-empty-tortilla-component-name='stepper-item'] {
+  /* The indicator's size follows the controls', so `data-size` on the stepper resizes it. */
+  --_et-size: var(--et-stepper-indicator-size, calc(var(--et-control-height) - 0.25rem));
+  /* The line to the next step: at least two hairlines, or a theme's own heavy border. */
+  --_et-line: var(--et-stepper-line-size, max(var(--et-border-width), 0.125rem));
+  /* What the button keeps around the indicator, and what the line keeps clear of it. */
+  --_et-pad: var(--et-space-1);
+  --_et-gap: var(--et-space-1);
+
+  position: relative;
+  counter-increment: et-stepper;
+
+  > [data-part='item'] {
+    display: flex;
+    gap: var(--et-space-3);
+    max-inline-size: 100%;
+    margin: 0;
+    padding: var(--_et-pad);
+    border: 0;
+    border-radius: var(--et-control-radius);
+    background: transparent;
+    color: var(--et-stepper-fg, var(--et-fg-muted));
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: color var(--et-duration-fast) var(--et-ease);
+
+    &:hover:not(:disabled),
+    &[data-state='active'],
+    &[data-state='completed'] {
+      color: var(--et-stepper-current-fg, var(--et-fg));
+    }
+    /* Locked, by the item or by a linear stepper. Only the item's own `disabled` dims it: a
+       step that is merely still ahead reads as any upcoming step does. */
+    &:disabled {
+      cursor: not-allowed;
+    }
+    &[data-state='disabled'] {
+      opacity: var(--et-disabled-opacity);
+    }
+
+    > [data-part='indicator'] {
+      display: grid;
+      place-items: center;
+      flex: none;
+      inline-size: var(--_et-size);
+      block-size: var(--_et-size);
+      border: var(--et-check-border-width) solid var(--et-check-border-color);
+      border-radius: var(--et-stepper-indicator-radius, var(--et-radius-full));
+      background: var(--et-check-bg);
+      box-shadow: var(--et-check-shadow);
+      color: inherit;
+      font-size: var(--et-control-font-size);
+      font-weight: var(--et-weight-bold);
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+      transition:
+        background-color var(--et-duration-fast) var(--et-ease),
+        border-color var(--et-duration-fast) var(--et-ease),
+        box-shadow var(--et-duration-fast) var(--et-ease);
+
+      /* A slotted icon is a box, not a letter on a line of text. */
+      > * {
+        display: flex;
+      }
+      /* Nothing slotted: the step's number. */
+      &:empty::before {
+        content: counter(et-stepper);
+      }
+    }
+    &[data-state='upcoming']:hover:not(:disabled) > [data-part='indicator'] {
+      border-color: var(--et-check-hover-border-color);
+    }
+    /* The current step: the ring in the accent, and a halo of its tint. */
+    &[data-state='active'] > [data-part='indicator'] {
+      border-color: var(--et-check-checked-border-color);
+      box-shadow:
+        0 0 0 var(--et-stepper-halo-size, 0.1875rem)
+          var(--et-stepper-halo-color, var(--et-accent-soft)),
+        var(--et-check-shadow);
+      color: var(--et-accent-fg);
+    }
+    /* Behind the reader: filled, the number replaced by the check family's mark. */
+    &[data-state='completed'] > [data-part='indicator'] {
+      border-color: var(--et-check-checked-border-color);
+      background: var(--et-check-checked-bg);
+      color: var(--et-check-checked-fg);
+
+      &:empty::before {
+        content: '';
+        inline-size: calc(var(--_et-size) * 0.42);
+        block-size: calc(var(--_et-size) * 0.42);
+        background: currentColor;
+        clip-path: var(--et-check-mark);
+      }
+    }
+    /* Forced colours drop the fill, the halo and the mark cut from a fill: a step behind the
+       reader is filled in the system's selection colours, the current one ringed in them. */
+    @media (forced-colors: active) {
+      &[data-state='completed'] > [data-part='indicator'] {
+        border-color: Highlight;
+        background: Highlight;
+        color: HighlightText;
+        forced-color-adjust: none;
+      }
+      &[data-state='active'] > [data-part='indicator'] {
+        border-color: Highlight;
+        outline: var(--et-ring-width) solid Highlight;
+        outline-offset: var(--et-ring-width);
+      }
+    }
+
+    > [data-part='content'] {
+      display: flex;
+      flex-direction: column;
+      gap: 0.125rem;
+      min-inline-size: 0;
+    }
+    > [data-part='content'] > [data-part='label'] {
+      font-weight: var(--et-weight-medium);
+      overflow-wrap: anywhere;
+    }
+    &[data-state='active'] > [data-part='content'] > [data-part='label'] {
+      font-weight: var(--et-stepper-current-font-weight, var(--et-weight-medium));
+    }
+    > [data-part='content'] > [data-part='description'] {
+      color: var(--et-stepper-description-fg, var(--et-fg-subtle));
+      font-size: var(--et-text-xs);
+      overflow-wrap: anywhere;
+    }
+  }
+
+  /* The line to the next step: neutral, and the accent once this step is behind the reader. */
+  > [data-part='separator'] {
+    position: absolute;
+    border-radius: var(--et-radius-full);
+    background: var(--et-stepper-line-color, var(--et-line));
+    pointer-events: none;
+    transition: background-color var(--et-duration) var(--et-ease);
+    /* A fill is all it is, and forced-colors mode drops fills: this edge is what it keeps. */
+    outline: calc(var(--_et-line) / 2) solid transparent;
+    outline-offset: calc(var(--_et-line) / -2);
+
+    &[data-state='completed'] {
+      background: var(--et-stepper-line-completed-color, var(--et-accent));
+
+      @media (forced-colors: active) {
+        outline-color: Highlight;
+      }
+    }
+  }
+}
+
+/* The last step leads nowhere. */
+empty-tortilla-stepper-item:last-child
+  > [data-empty-tortilla-component-name='stepper-item']
+  > [data-part='separator'] {
+  display: none;
+}
+
+/* In a row: equal shares of the width, the text centred under the indicator, and the line
+   from this indicator to the next (one whole share further along). */
+[data-empty-tortilla-component-name='stepper'][data-orientation='horizontal']
+  > [data-part='list']
+  > empty-tortilla-stepper-item {
+  flex: 1 1 0;
+
+  > [data-empty-tortilla-component-name='stepper-item'] {
+    display: flex;
+    justify-content: center;
+
+    > [data-part='item'] {
+      flex-direction: column;
+      align-items: center;
+      gap: var(--et-space-2);
+      padding-inline: var(--et-space-2);
+      text-align: center;
+    }
+    > [data-part='item'] > [data-part='content'] {
+      align-items: center;
+    }
+    > [data-part='separator'] {
+      inset-block-start: calc(var(--_et-pad) + (var(--_et-size) - var(--_et-line)) / 2);
+      inset-inline: calc(50% + var(--_et-size) / 2 + var(--_et-gap) * 2)
+        calc(-50% + var(--_et-size) / 2 + var(--_et-gap) * 2);
+      block-size: var(--_et-line);
+    }
+
+    /* A narrow screen has no room for every step's text: the current step keeps its own,
+       the others keep theirs for a screen reader only. */
+    @media (max-width: 30rem) {
+      > [data-part='item']:not([data-state='active']) > [data-part='content'] {
+        position: absolute;
+        inline-size: 1px;
+        block-size: 1px;
+        margin: -1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+    }
+  }
+}
+
+/* In a column: the text beside the indicator, level with its middle, and the line down to
+   the next indicator through the room each step leaves under itself. */
+[data-empty-tortilla-component-name='stepper'][data-orientation='vertical']
+  > [data-part='list']
+  > empty-tortilla-stepper-item {
+  &:not(:last-child) > [data-empty-tortilla-component-name='stepper-item'] {
+    padding-block-end: var(--et-stepper-gap, var(--et-space-4));
+  }
+
+  > [data-empty-tortilla-component-name='stepper-item'] {
+    > [data-part='item'] > [data-part='content'] {
+      justify-content: center;
+      min-block-size: var(--_et-size);
+    }
+    > [data-part='separator'] {
+      inset-block: calc(var(--_et-pad) + var(--_et-size) + var(--_et-gap))
+        calc(var(--_et-gap) - var(--_et-pad));
+      inset-inline-start: calc(var(--_et-pad) + (var(--_et-size) - var(--_et-line)) / 2);
+      inline-size: var(--_et-line);
+    }
+  }
+}

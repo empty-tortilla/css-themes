@@ -1,0 +1,18 @@
+/* The accent badge is a tag: square corners, the yellow, bold black words. The only square
+   thing in the theme. Its ghost form, with no fill, keeps the round corners and an edge and
+   words in the blue, since yellow carries no words and draws no line on white. */
+empty-tortilla-badge {
+  &[data-tone='accent'] > [data-empty-tortilla-component-name='badge'] {
+    --_et-soft: var(--et-theme-yellow);
+    --_et-ink: var(--et-theme-on-yellow);
+    --_et-fill: var(--et-theme-yellow);
+    --_et-on-fill: var(--et-theme-on-yellow);
+    --_et-edge: var(--et-accent-fg);
+  }
+  &[data-tone='accent']:not([data-variant='ghost']) > [data-empty-tortilla-component-name='badge'] {
+    border-radius: 0px;
+  }
+  &[data-tone='accent'][data-variant='ghost'] > [data-empty-tortilla-component-name='badge'] {
+    --_et-ink: var(--et-accent-fg);
+  }
+}

@@ -1,0 +1,23 @@
+/* Where the reader is. A title of the section of the current page is held down, as a
+   toolbar's button that stays pressed (the toggle family's look); a link in a panel is
+   selected, navy with white text, as a row of a menu is. (With no tab indicator and the
+   item family's unfilled selection, neither said anything here.) */
+[data-empty-tortilla-component-name='navigation-menu-item'] {
+  --et-item-selected-bg: var(--et-theme-select);
+  --et-item-selected-fg: var(--et-theme-on-select);
+  --et-item-selected-active-bg: var(--et-theme-select);
+  --et-item-selected-active-fg: var(--et-theme-on-select);
+  --et-navigation-menu-current-fg: var(--et-fg);
+
+  > empty-tortilla-collapsible
+    > [data-empty-tortilla-component-name='collapsible']
+    > [data-part='heading']
+    > [data-part='trigger'],
+  > [data-part='trigger'] a {
+    &[aria-current]:not([aria-current='false']),
+    &[aria-current]:not([aria-current='false']):hover:not(:disabled) {
+      background: var(--et-toggle-on-bg);
+      box-shadow: var(--et-theme-thin-sunken);
+    }
+  }
+}

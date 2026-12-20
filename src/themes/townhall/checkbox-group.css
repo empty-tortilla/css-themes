@@ -1,0 +1,9 @@
+/* A group with an error has the red bar down its start edge, as a single field does (the
+   shared rule takes the fieldset's own border and padding away, so they are given back
+   here, on the start side only). */
+[data-empty-tortilla-component-name='checkbox-group']
+  > empty-tortilla-fieldset
+  > [data-empty-tortilla-component-name='fieldset'][data-state='invalid'] {
+  padding-inline-start: 0.9375rem;
+  border-inline-start: var(--et-theme-error-bar) solid var(--et-danger);
+}

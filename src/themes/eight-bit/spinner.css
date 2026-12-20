@@ -1,0 +1,21 @@
+/* The spinner is a square of four pixel sides with its corners cut, one side lit, and the
+   light jumps a quarter turn at a time. (It keeps turning under reduced motion, slower: the
+   shared stylesheet sees to that.) */
+[data-empty-tortilla-component-name='spinner'] {
+  border-radius: 0;
+  clip-path: polygon(
+    0 4px,
+    4px 4px,
+    4px 0,
+    calc(100% - 4px) 0,
+    calc(100% - 4px) 4px,
+    100% 4px,
+    100% calc(100% - 4px),
+    calc(100% - 4px) calc(100% - 4px),
+    calc(100% - 4px) 100%,
+    4px 100%,
+    4px calc(100% - 4px),
+    0 calc(100% - 4px)
+  );
+  animation-timing-function: steps(4, end);
+}

@@ -1,0 +1,59 @@
+<section class="demo-section">
+  <h2 class="demo-title">The four states of a step: completed, current, upcoming, disabled</h2>
+  <empty-tortilla-stepper class="demo-medium" aria-label="A catering order" default-step="1">
+    <empty-tortilla-stepper-item
+      value="menu"
+      label="Menu"
+      description="Completed"
+    ></empty-tortilla-stepper-item>
+    <empty-tortilla-stepper-item
+      value="guests"
+      label="Guests"
+      description="The current step"
+    ></empty-tortilla-stepper-item>
+    <empty-tortilla-stepper-item
+      value="venue"
+      label="Venue"
+      description="Still ahead"
+    ></empty-tortilla-stepper-item>
+    <empty-tortilla-stepper-item
+      value="invoice"
+      label="Invoice"
+      description="Disabled"
+      disabled
+    ></empty-tortilla-stepper-item>
+  </empty-tortilla-stepper>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">A label alone, a description, an icon in place of the number</h2>
+  <div class="demo-grid">
+    <empty-tortilla-stepper orientation="vertical" aria-label="A new dish" default-step="1">
+      <empty-tortilla-stepper-item value="name" label="Name the dish"></empty-tortilla-stepper-item>
+      <empty-tortilla-stepper-item
+        value="price"
+        label="Set its price"
+        description="Shown on the menu and on the till"
+      ></empty-tortilla-stepper-item>
+      <empty-tortilla-stepper-item
+        value="photo"
+        label="Add a photo"
+        description="Later, from the kitchen tablet"
+        disabled
+      ></empty-tortilla-stepper-item>
+      <empty-tortilla-stepper-item value="publish" label="Publish"></empty-tortilla-stepper-item>
+    </empty-tortilla-stepper>
+
+    <empty-tortilla-stepper orientation="vertical" aria-label="A delivery" default-step="1">
+      <empty-tortilla-stepper-item value="packed" label="Packed" description="Two bags">
+        <empty-tortilla-icon slot="indicator" icon="lucide:package" size="16"></empty-tortilla-icon>
+      </empty-tortilla-stepper-item>
+      <empty-tortilla-stepper-item value="road" label="On the road" description="Ten minutes away">
+        <empty-tortilla-icon slot="indicator" icon="lucide:bike" size="16"></empty-tortilla-icon>
+      </empty-tortilla-stepper-item>
+      <empty-tortilla-stepper-item value="door" label="At your door">
+        <empty-tortilla-icon slot="indicator" icon="lucide:house" size="16"></empty-tortilla-icon>
+      </empty-tortilla-stepper-item>
+    </empty-tortilla-stepper>
+  </div>
+</section>

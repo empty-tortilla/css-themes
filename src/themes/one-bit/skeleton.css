@@ -1,0 +1,5 @@
+/* A placeholder is a quarter dither and stands still: no shine sweeps across it (its loop is
+   timed in the theme's durations, which are next to nothing here). */
+[data-empty-tortilla-component-name='skeleton']::after {
+  animation: none;
+}

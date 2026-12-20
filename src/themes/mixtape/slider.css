@@ -1,0 +1,34 @@
+/* A slider is a thin white line on grey with no thumb in sight. Under the pointer, or with the
+   keyboard's focus, the line goes green and its thumb, a small white disc, comes up (and the
+   ring goes around it). Where nothing can hover (a touch screen) and when colours are forced,
+   the thumb is always there. The colour picker's strips are sliders too: their thumb is a
+   ring over a colour, and stays. */
+[data-empty-tortilla-component-name='slider']:not(
+  [data-empty-tortilla-component-name='color-picker'] *
+) {
+  > [data-part='control'] > [data-part='track'] > [data-part='range'] {
+    transition: background-color var(--et-duration-fast) var(--et-ease);
+  }
+  > [data-part='control'] > [data-part='track'] > [data-part='thumb'] {
+    opacity: 0;
+    transition:
+      opacity var(--et-duration-fast) var(--et-ease),
+      box-shadow var(--et-duration-fast) var(--et-ease),
+      scale var(--et-duration-fast) var(--et-ease);
+  }
+
+  &[data-state='default'] > [data-part='control']:hover > [data-part='track'],
+  & > [data-part='control']:focus-within > [data-part='track'] {
+    --et-fill-bg: var(--et-accent);
+
+    > [data-part='thumb'] {
+      opacity: 1;
+    }
+  }
+
+  @media (hover: none), (forced-colors: active) {
+    > [data-part='control'] > [data-part='track'] > [data-part='thumb'] {
+      opacity: 1;
+    }
+  }
+}

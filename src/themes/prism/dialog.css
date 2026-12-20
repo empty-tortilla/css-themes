@@ -1,0 +1,25 @@
+/* A dialog's heading is set large and extra bold, and ruled off from what it says by a
+   hairline across the panel; the description then opens the body. The actions keep their
+   distance at the bottom. Sheets and alert dialogs are this dialog, and take the same. */
+[data-empty-tortilla-component-name='dialog']
+  > [data-part='overlay']
+  > [data-part='panel']
+  > empty-tortilla-focus-trap
+  > [data-empty-tortilla-component-name='focus-trap'] {
+  > [data-part='header'] {
+    padding-block-end: var(--et-space-4);
+    border-block-end: var(--et-border-width) var(--et-border-style) var(--et-line);
+    margin-block-end: var(--et-space-5);
+
+    > [data-part='title'] {
+      font-size: var(--et-text-xl);
+    }
+  }
+  > [data-part='header'] + [data-part='description'] {
+    margin-block-start: 0;
+  }
+  > [data-part='footer'] {
+    gap: var(--et-space-3);
+    margin-block-start: var(--et-space-8);
+  }
+}

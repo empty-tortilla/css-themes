@@ -1,0 +1,23 @@
+/* The activity indicator of the time: twelve spokes round a hollow middle, fading behind the
+   brightest, which jumps from spoke to spoke. (It keeps turning under reduced motion, slower:
+   the shared stylesheet sees to that.) */
+[data-empty-tortilla-component-name='spinner'] {
+  border: 0;
+  background: conic-gradient(
+    from 15deg,
+    color-mix(in srgb, var(--et-spinner-color) 15%, transparent),
+    var(--et-spinner-color)
+  );
+  mask:
+    repeating-conic-gradient(from -6deg, #000000 0 12deg, transparent 12deg 30deg),
+    radial-gradient(circle closest-side, transparent 0 46%, #000000 48% 98%, transparent 100%);
+  mask-composite: intersect;
+  animation-timing-function: steps(12, end);
+
+  @media (forced-colors: active) {
+    border: var(--et-spinner-thickness) solid CanvasText;
+    border-block-start-style: none;
+    background: none;
+    mask: none;
+  }
+}

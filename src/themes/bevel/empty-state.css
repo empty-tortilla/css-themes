@@ -1,0 +1,8 @@
+/* The icon of an empty folder or a finished task stands on its own, in the colour of its
+   status, as a message box's did: no disc behind it. */
+[data-empty-tortilla-component-name='empty-state']
+  > [data-part='icon']:has(> empty-tortilla-icon, > svg) {
+  border-radius: 0;
+  background: none;
+  font-size: var(--et-text-3xl);
+}

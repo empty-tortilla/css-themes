@@ -1,0 +1,22 @@
+/* A button's label is lettered. A ghost button is a dashed outline, the line a drawing uses
+   for what is not there yet; a disabled one, whatever its variant, is dashed and hatched
+   over: struck out. */
+[data-empty-tortilla-component-name='button'] {
+  font-family: var(--et-theme-hand);
+
+  &[data-state='disabled'] {
+    border-style: dashed;
+    border-color: var(--et-theme-ink);
+    background: var(--et-theme-hatch);
+    color: var(--et-fg);
+  }
+}
+
+empty-tortilla-button {
+  &[data-variant='ghost'] > [data-empty-tortilla-component-name='button'] {
+    --_et-border-color: var(--et-line);
+    --_et-hover-border-color: var(--et-theme-ink);
+
+    border-style: dashed;
+  }
+}

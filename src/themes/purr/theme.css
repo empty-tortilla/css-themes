@@ -1,0 +1,330 @@
+/* Purr: soft and cosy, in the Catppuccin palette. There are no borders: a surface is told
+   from what it sits on by its tone alone (the page's tone, then three steps of surface as
+   things come forward), and every corner is round. Buttons are pills that squash a little
+   under the finger and spring back; switches are round and overshoot; checkboxes are soft
+   squares with a rounded tick; sliders are fat, with a round mauve thumb. Tabs are folder
+   tabs that flow into their page. Badges are pastel pills. Focus is a mauve ring with a gap.
+
+   The dark scheme is home (Mocha); the light one is Latte. Latte's green, yellow, sea blue
+   and red are taken a step darker where text or a shape has to read on them. */
+:where(:root, [data-et-scope]) {
+  /* ── The tones of things you work ───────────────────────────────────────────────────────
+     A field and a button sit a tone forward of both the page and a card, so they read on
+     either without an edge. */
+  --et-theme-field: light-dark(#dce0e8, #45475a);
+  --et-theme-field-hover: light-dark(#d3d7e1, #4e5065);
+  --et-theme-key: light-dark(#ccd0da, #45475a);
+  --et-theme-key-hover: light-dark(#c3c7d2, #585b70);
+  /* The ring that sets a round thumb off the fill it stands on. */
+  --et-theme-halo: light-dark(#eff1f5, #1e1e2e);
+  /* How far a button gives under the finger. */
+  --et-theme-squash: 0.95;
+
+  /* ── Colour ─────────────────────────────────────────────────────────────────────────── */
+  --et-bg: light-dark(#eff1f5, #1e1e2e);
+  --et-surface: light-dark(#f9fafc, #313244);
+  --et-subtle: light-dark(#e6e9ef, #11111b);
+  --et-muted: light-dark(#dce0e8, #3e4055);
+  --et-emphasis: light-dark(#ccd0da, #45475a);
+
+  --et-fg: light-dark(#4c4f69, #cdd6f4);
+  --et-fg-muted: light-dark(#535670, #bac2de);
+  --et-fg-subtle: light-dark(#5c5f77, #a6adc8);
+  --et-fg-disabled: light-dark(#9ca0b0, #6c7086);
+  --et-fg-hover: light-dark(#5c5f77, #bac2de);
+
+  --et-line: light-dark(#ccd0da, #45475a);
+  --et-line-strong: light-dark(#7c7f93, #7f849c);
+
+  --et-accent: light-dark(#8839ef, #cba6f7);
+  --et-accent-hover: light-dark(#7a2fe0, #d6b8f9);
+  --et-on-accent: light-dark(#ffffff, #11111b);
+  --et-accent-fg: light-dark(#7a2fe0, #cba6f7);
+  --et-accent-soft: light-dark(#e4d6fa, #413956);
+  --et-ring: var(--et-accent);
+
+  --et-danger: light-dark(#d20f39, #f38ba8);
+  --et-danger-hover: light-dark(#b00c30, #f5a3ba);
+  --et-on-danger: light-dark(#ffffff, #11111b);
+  --et-danger-fg: light-dark(#b00c30, #f38ba8);
+  --et-danger-soft: light-dark(#eed3dd, #493446);
+
+  --et-success: light-dark(#2e7d1e, #a6e3a1);
+  --et-success-hover: light-dark(#256618, #bbe9b7);
+  --et-on-success: light-dark(#ffffff, #11111b);
+  --et-success-fg: light-dark(#276a19, #a6e3a1);
+  --et-success-soft: light-dark(#d3e4d5, #394545);
+
+  --et-warning: light-dark(#a15c07, #f9e2af);
+  --et-warning-hover: light-dark(#874c05, #fbebc6);
+  --et-on-warning: light-dark(#ffffff, #11111b);
+  --et-warning-fg: light-dark(#8f5306, #f9e2af);
+  --et-warning-soft: light-dark(#ecdfce, #4a4548);
+
+  --et-info: light-dark(#136f84, #74c7ec);
+  --et-info-hover: light-dark(#0f5a6b, #93d4f1);
+  --et-on-info: light-dark(#ffffff, #11111b);
+  --et-info-fg: light-dark(#116a7e, #74c7ec);
+  --et-info-soft: light-dark(#cee4eb, #2f4054);
+
+  --et-highlight: light-dark(#f9e2af, #605955);
+
+  /* The colours the tones leave: the mauve, then the palette's pinks, blues and maroon. */
+  --et-cat-1: light-dark(#8839ef, #cba6f7);
+  --et-cat-2: light-dark(#c64fa8, #f5c2e7);
+  --et-cat-3: light-dark(#1e66f5, #89b4fa);
+  --et-cat-4: light-dark(#0284b8, #89dceb);
+  --et-cat-5: light-dark(#c25555, #f2cdcd);
+  --et-cat-6: light-dark(#5a6ff0, #b4befe);
+  --et-cat-7: light-dark(#d23347, #eba0ac);
+  --et-cat-8: light-dark(#b8604c, #f5e0dc);
+
+  --et-overlay: light-dark(rgb(76 79 105 / 0.4), rgb(17 17 27 / 0.7));
+  --et-overlay-backdrop: blur(3px);
+
+  /* ── Elevation: soft, wide and low. ─────────────────────────────────────────────────── */
+  --et-shadow-color: light-dark(rgb(76 79 105 / 0.12), rgb(17 17 27 / 0.5));
+  --et-shadow-sm: 0 1px 2px var(--et-shadow-color), 0 3px 10px var(--et-shadow-color);
+  --et-shadow: 0 2px 6px var(--et-shadow-color), 0 8px 24px var(--et-shadow-color);
+  --et-shadow-up: 0 -8px 28px var(--et-shadow-color);
+  --et-shadow-lg: 0 8px 20px var(--et-shadow-color), 0 24px 56px var(--et-shadow-color);
+
+  /* ── Shape: round everywhere. ───────────────────────────────────────────────────────── */
+  --et-radius-sm: 8px;
+  --et-radius: 12px;
+  --et-radius-lg: 16px;
+  --et-radius-xl: 16px;
+  --et-border-width: 1px;
+
+  /* ── Type ───────────────────────────────────────────────────────────────────────────── */
+  --et-font: 'Nunito', ui-rounded, system-ui, sans-serif;
+  --et-font-heading: var(--et-font);
+  --et-font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --et-leading: 1.5;
+  --et-weight-medium: 600;
+  --et-weight-bold: 700;
+  --et-heading-weight: 800;
+  --et-heading-tracking: 0;
+
+  /* ── Motion: springy. Things overshoot a little and settle. ─────────────────────────── */
+  --et-duration-fast: 120ms;
+  --et-duration: 200ms;
+  --et-duration-slow: 380ms;
+  --et-ease: cubic-bezier(0.3, 0, 0.2, 1);
+  --et-ease-out: cubic-bezier(0.2, 0.8, 0.3, 1);
+  --et-ease-spring: cubic-bezier(0.34, 1.7, 0.6, 1);
+
+  /* A mauve ring, with a gap between it and what it rings. */
+  --et-ring-width: 2px;
+  --et-ring-offset: 2px;
+
+  /* ── Controls: plump. ───────────────────────────────────────────────────────────────── */
+  --et-control-height-sm: 2rem;
+  --et-control-height: 2.5rem;
+  --et-control-height-lg: 3rem;
+  --et-control-padding-sm: 0.75rem;
+  --et-control-padding: 1.125rem;
+  --et-control-padding-lg: 1.375rem;
+  --et-control-font-weight: 700;
+
+  /* Pills. The edges are there but clear, so forced colours can still draw them. */
+  --et-button-bg: var(--et-theme-key);
+  --et-button-border-color: transparent;
+  --et-button-radius: var(--et-radius-full);
+  --et-button-hover-bg: var(--et-theme-key-hover);
+  --et-button-hover-border-color: transparent;
+  --et-button-active-bg: var(--et-theme-key-hover);
+  --et-button-soft-hover-bg: light-dark(#dacaf7, #4c4266);
+  --et-button-ghost-hover-bg: var(--et-muted);
+
+  --et-icon-button-radius: var(--et-radius-full);
+  --et-icon-button-hover-bg: var(--et-muted);
+  --et-icon-button-active-bg: var(--et-emphasis);
+
+  /* A toggle that is on is filled with mauve: far from its off tone in lightness, not only
+     in hue. */
+  --et-toggle-on-bg: var(--et-accent);
+  --et-toggle-on-fg: var(--et-on-accent);
+  --et-toggle-on-hover-bg: var(--et-accent-hover);
+  --et-toggle-on-border-color: transparent;
+
+  /* A field is a soft, filled box a tone forward; its edge only shows to say it is wrong. */
+  --et-field-bg: var(--et-theme-field);
+  --et-field-border-width: 2px;
+  --et-field-border-color: transparent;
+  --et-field-radius: var(--et-radius);
+  /* In Latte the tones are close: a little soft shade inside the top edge keeps a field
+     readable on anything. */
+  --et-field-shadow: inset 0 2px 3px -2px light-dark(rgb(76 79 105 / 0.3), transparent);
+  --et-field-placeholder: light-dark(#5c5f77, #b4bbd6);
+  --et-field-hover-bg: var(--et-theme-field-hover);
+  --et-field-hover-border-color: transparent;
+  --et-field-focus-bg: var(--et-theme-field);
+  --et-field-focus-border-color: transparent;
+  --et-field-readonly-bg: light-dark(#e6e9ef, #313244);
+  --et-field-adornment-fg: light-dark(#5c5f77, #b4bbd6);
+
+  --et-label-font-weight: 700;
+
+  /* A soft square with a rounded tick (the polygon is a stroke with round ends and join). */
+  --et-check-size: 1.25rem;
+  --et-check-radius: 7px;
+  --et-check-bg: var(--et-theme-field);
+  --et-check-border-width: 2px;
+  --et-check-border-color: var(--et-line-strong);
+  --et-check-hover-border-color: var(--et-fg-subtle);
+  --et-check-mark: polygon(
+    16.7% 45.3%,
+    37.6% 66.2%,
+    82.9% 15.7%,
+    85.9% 13.4%,
+    89.5% 12.5%,
+    93.2% 13%,
+    96.3% 14.9%,
+    98.6% 17.9%,
+    99.5% 21.5%,
+    99% 25.2%,
+    97.1% 28.3%,
+    45.1% 86.3%,
+    42% 88.6%,
+    38.3% 89.5%,
+    34.5% 88.8%,
+    31.3% 86.7%,
+    3.3% 58.7%,
+    1.2% 55.6%,
+    0.5% 52%,
+    1.2% 48.4%,
+    3.3% 45.3%,
+    6.4% 43.2%,
+    10% 42.5%,
+    13.6% 43.2%
+  );
+  --et-check-mark-scale: 0.64;
+  --et-radio-dot-size: 46%;
+
+  --et-switch-width: 2.875rem;
+  --et-switch-height: 1.625rem;
+  --et-switch-padding: 0.1875rem;
+  --et-switch-bg: light-dark(#bcc0cc, #585b70);
+  --et-switch-thumb-bg: light-dark(#f9fafc, #cdd6f4);
+  --et-switch-thumb-checked-bg: light-dark(#ffffff, #1e1e2e);
+  --et-switch-thumb-shadow: 0 1px 3px light-dark(rgb(76 79 105 / 0.35), rgb(17 17 27 / 0.45));
+
+  /* Fat tracks, and a round mauve thumb set off its fill by a ring of the page. */
+  --et-track-size: 0.75rem;
+  --et-track-bg: light-dark(#ccd0da, #45475a);
+  --et-thumb-size: 1.5rem;
+  --et-thumb-bg: var(--et-accent);
+  --et-thumb-border: 3px solid var(--et-theme-halo);
+  --et-thumb-shadow: 0 2px 6px var(--et-shadow-color);
+
+  --et-card-border: 1px solid transparent;
+  --et-card-radius: var(--et-radius-lg);
+  --et-card-shadow:
+    0 1px 2px light-dark(rgb(76 79 105 / 0.06), transparent),
+    0 4px 14px light-dark(rgb(76 79 105 / 0.06), transparent);
+  --et-card-padding: var(--et-space-5);
+
+  --et-popup-border: 1px solid transparent;
+  --et-popup-radius: var(--et-radius-lg);
+  --et-popup-padding: 0.375rem;
+  --et-item-height: 2.125rem;
+  --et-item-radius: 10px;
+  --et-item-selected-font-weight: 800;
+  --et-group-label-font-size: var(--et-text-xs);
+
+  --et-modal-border: 1px solid transparent;
+  --et-modal-padding: var(--et-space-6);
+
+  --et-title-font-size: var(--et-text-xl);
+
+  /* The deepest of the page's tones, and round. */
+  --et-tooltip-bg: light-dark(#dce0e8, #11111b);
+  --et-tooltip-fg: var(--et-fg);
+  --et-tooltip-border: 1px solid transparent;
+  --et-tooltip-radius: 10px;
+  --et-tooltip-padding: 0.375rem 0.75rem;
+
+  /* Pastel pills: the tone's tint, and the tone for the words. */
+  --et-badge-bg: var(--et-muted);
+  --et-badge-fg: var(--et-fg-muted);
+  --et-badge-padding: 0.125rem 0.5625rem;
+  --et-badge-font-weight: 800;
+  /* A tone forward of a field, so a chip reads inside one. */
+  --et-chip-bg: light-dark(#ccd0da, #585b70);
+  --et-chip-border: 1px solid transparent;
+
+  /* Folder tabs (tabs.css gives the selected one its feet). */
+  --et-tabs-gap: 0.125rem;
+  --et-tabs-list-border-width: 0;
+  --et-tab-padding: 1.125rem;
+  --et-tab-radius: var(--et-radius) var(--et-radius) 0 0;
+  --et-tab-font-weight: 700;
+  --et-tab-hover-bg: var(--et-muted);
+  --et-tab-selected-bg: var(--et-surface);
+  --et-tab-selected-fg: var(--et-fg);
+  --et-tab-indicator-size: 0;
+
+  /* Rows told apart by a gutter of the page between them. */
+  --et-table-border-color: var(--et-bg);
+  --et-table-radius: var(--et-radius-lg);
+  --et-table-header-bg: var(--et-muted);
+  --et-table-header-fg: var(--et-fg-muted);
+  --et-table-header-font-weight: 800;
+  --et-table-row-hover-bg: var(--et-muted);
+
+  --et-day-radius: var(--et-radius-full);
+
+  --et-link-fg: var(--et-accent-fg);
+  --et-link-hover-fg: var(--et-accent-hover);
+  --et-link-underline-thickness: 2px;
+  --et-link-underline-offset: 0.2em;
+
+  --et-separator-color: var(--et-line);
+  --et-separator-size: 2px;
+
+  --et-avatar-bg: var(--et-emphasis);
+  --et-avatar-fg: var(--et-fg);
+
+  --et-kbd-bg: var(--et-muted);
+  --et-kbd-fg: var(--et-fg);
+  --et-kbd-border: 1px solid transparent;
+  --et-kbd-radius: 7px;
+  --et-kbd-shadow: 0 2px 0 var(--et-emphasis);
+
+  --et-code-border: 1px solid transparent;
+  --et-code-radius: var(--et-radius-lg);
+  --et-code-keyword-fg: var(--et-accent-fg);
+  --et-code-string-fg: var(--et-success-fg);
+  --et-code-function-fg: light-dark(#1a56d6, #89b4fa);
+  --et-code-number-fg: light-dark(#a8380a, #fab387);
+  --et-code-comment-fg: light-dark(#5c5f77, #9399b2);
+
+  --et-skeleton-radius: var(--et-radius-sm);
+
+  --et-spinner-thickness: 3px;
+
+  --et-alert-border-color: transparent;
+  --et-alert-radius: var(--et-radius-lg);
+  --et-alert-tint: 1;
+
+  --et-scrollbar-thumb: light-dark(#acb0be, #585b70);
+}
+
+/* No edges in colour means none at all here: give back the ones a switch and a box need. */
+@media (forced-colors: active) {
+  :root,
+  [data-et-scope] {
+    --et-switch-border: 1px solid ButtonText;
+  }
+}
+
+:where(
+  [data-et-page],
+  [data-et-page] *,
+  [data-empty-tortilla-component-name],
+  [data-empty-tortilla-component-name] *
+)::selection {
+  background: light-dark(#dacdf6, #4b3f66);
+  color: var(--et-fg);
+}

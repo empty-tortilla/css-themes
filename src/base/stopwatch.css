@@ -1,0 +1,46 @@
+/* Stopwatch: a clock that counts up, as text. A <time> (`display`) holding one `unit` per part
+   (hours when there are any, minutes, seconds, tenths with `showMilliseconds`) with
+   `separator`s between them. The laps are the page's to draw.
+
+   It is a clock face and nothing more: the monospace font and tabular figures, so nothing
+   moves sideways as it counts, and the tenths smaller than the rest.
+
+   States, on the outer element: `idle`, `running` and `paused` (dimmed: it is not counting).
+
+   On the tag: data-size="sm | lg" for a smaller or a larger face. */
+empty-tortilla-stopwatch {
+  display: inline-block;
+
+  &[data-size='sm'] > [data-empty-tortilla-component-name='stopwatch'] {
+    --_et-size: var(--et-font-size);
+  }
+  &[data-size='lg'] > [data-empty-tortilla-component-name='stopwatch'] {
+    --_et-size: var(--et-text-4xl);
+  }
+}
+
+[data-empty-tortilla-component-name='stopwatch'] {
+  --_et-size: var(--et-stopwatch-font-size, var(--et-text-2xl));
+
+  > [data-part='display'] {
+    display: inline-flex;
+    align-items: baseline;
+    font-family: var(--et-font-mono);
+    font-size: var(--_et-size);
+    font-weight: var(--et-weight-medium);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--et-leading-tight);
+    transition: color var(--et-duration) var(--et-ease);
+  }
+  > [data-part='display'] > [data-part='separator'] {
+    color: var(--et-fg-subtle);
+  }
+  > [data-part='display'] > [data-unit='milliseconds'] {
+    color: var(--et-fg-subtle);
+    font-size: 0.6em;
+  }
+
+  &[data-state='paused'] > [data-part='display'] {
+    color: var(--et-fg-subtle);
+  }
+}

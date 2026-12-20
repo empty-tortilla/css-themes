@@ -1,0 +1,39 @@
+/* A knob is a protractor: its arc is graduated every nine degrees, drawn solid from where
+   the range starts to the value, and the thumb is a small circle riding it. The graduation
+   is a repeating conic gradient, cut to the ring and to the sweep by two masks laid one on
+   the other. */
+[data-empty-tortilla-component-name='knob'] {
+  [data-part='dial'] > [data-part='track'] {
+    background:
+      conic-gradient(
+        from var(--_et-start),
+        var(--et-theme-ink)
+          calc(var(--empty-tortilla-knob-angle, var(--_et-start)) - var(--_et-start)),
+        transparent 0
+      ),
+      repeating-conic-gradient(
+        from var(--_et-start),
+        var(--et-theme-ink) 0 1deg,
+        transparent 1deg 9deg
+      );
+    mask-image:
+      radial-gradient(
+        farthest-side,
+        transparent calc(100% - var(--_et-track) - 0.5px),
+        currentColor calc(100% - var(--_et-track))
+      ),
+      conic-gradient(
+        from var(--_et-start),
+        currentColor calc(var(--_et-sweep) + 1deg),
+        transparent 0
+      );
+    mask-composite: intersect;
+
+    &::before {
+      background: transparent;
+    }
+  }
+  [data-part='dial'] > [data-part='indicator']::before {
+    border-radius: 50%;
+  }
+}

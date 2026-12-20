@@ -1,0 +1,5 @@
+/* Rows run from edge to edge of a menu, touching, so its padding is above and below only. */
+[data-empty-tortilla-component-name='menu'][data-orientation='vertical'] {
+  gap: 0;
+  padding-block: var(--et-space-2);
+}

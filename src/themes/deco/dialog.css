@@ -1,0 +1,76 @@
+/* A dialog is a stepped window in a double gold frame (--et-modal-border and the hairline of
+   --et-modal-shadow), and everything in it keeps to the centre line. Its title rises under a
+   sunburst (a half sun and its rays, drawn in the header's background) and stands between
+   two rules that end in diamonds. The close button is taken out of the line, so the title
+   is centred on the window and not on what is left beside the button.
+
+   Sheets and alert dialogs are this dialog, so they take all of it. */
+[data-empty-tortilla-component-name='dialog'] > [data-part='overlay'] > [data-part='panel'] {
+  corner-shape: notch;
+
+  /* A drawer touches its edge of the window: there the steps are not cut. */
+  &[data-side] {
+    corner-shape: bevel;
+  }
+
+  > empty-tortilla-focus-trap > [data-empty-tortilla-component-name='focus-trap'] {
+    > [data-part='header'] {
+      position: relative;
+      padding-block-start: 2.625rem;
+      background:
+        radial-gradient(circle at 50% 100%, var(--et-theme-gold) 0 0.5rem, transparent 0.5625rem)
+          50% 0.5rem / 6rem 1.875rem no-repeat,
+        radial-gradient(circle at 50% 100%, transparent 0 1.875rem, var(--et-modal-bg) 1.9375rem)
+          50% 0.5rem / 6rem 1.875rem no-repeat,
+        repeating-conic-gradient(
+            from -90deg at 50% 100%,
+            var(--et-theme-gold-soft) 0deg 3deg,
+            transparent 3deg 15deg
+          )
+          50% 0.5rem / 6rem 1.875rem no-repeat;
+
+      > [data-part='title'] {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: var(--et-space-3);
+        color: var(--et-accent-fg);
+        text-align: center;
+
+        &::before,
+        &::after {
+          content: '';
+          flex: 0 1 2.75rem;
+          min-inline-size: 1.25rem;
+          block-size: 0.75rem;
+          background: var(--et-theme-gold);
+          clip-path: var(--et-theme-rule-end);
+        }
+        &::after,
+        &:dir(rtl)::before {
+          scale: -1 1;
+        }
+        &:dir(rtl)::after {
+          scale: 1 1;
+        }
+      }
+
+      > [data-part='close-button'] {
+        position: absolute;
+        inset-block-start: calc(var(--et-modal-padding) * -0.5);
+        inset-inline-end: calc(var(--et-modal-padding) * -0.5);
+        margin: 0;
+      }
+    }
+
+    > [data-part='description'] {
+      text-align: center;
+    }
+    > [data-part='header'] + [data-part='description'] {
+      margin-block-start: 0;
+    }
+    > [data-part='footer'] {
+      justify-content: center;
+    }
+  }
+}

@@ -1,0 +1,69 @@
+<section class="demo-section">
+  <h2 class="demo-title">Default</h2>
+  <div class="demo-grid">
+    <empty-tortilla-number-field
+      label="Tacos"
+      value="3"
+      min="1"
+      max="24"
+      helper-text="Up to 24 an order."
+    ></empty-tortilla-number-field>
+    <empty-tortilla-number-field
+      label="Tip"
+      value="2.5"
+      min="0"
+      step="0.5"
+      decimals="2"
+      number-format='{"style":"currency","currency":"USD"}'
+    ></empty-tortilla-number-field>
+    <empty-tortilla-number-field
+      label="Guests"
+      value="8"
+      min="1"
+      max="8"
+      required
+    ></empty-tortilla-number-field>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">States</h2>
+  <div class="demo-grid">
+    <empty-tortilla-number-field
+      label="Limes (kg)"
+      value="40"
+      invalid
+      error-text="The supplier sells 25 kg at most."
+    ></empty-tortilla-number-field>
+    <empty-tortilla-number-field label="Table" value="12" readonly></empty-tortilla-number-field>
+    <empty-tortilla-number-field label="Covers" value="64" disabled></empty-tortilla-number-field>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Sizes, and icons of your own</h2>
+  <div class="demo-grid">
+    <empty-tortilla-number-field
+      data-size="sm"
+      label="Small"
+      value="1"
+    ></empty-tortilla-number-field>
+    <empty-tortilla-number-field
+      data-size="lg"
+      label="Large"
+      value="6"
+    ></empty-tortilla-number-field>
+    <empty-tortilla-number-field label="Heat" value="2" min="0" max="5">
+      <empty-tortilla-icon
+        slot="decrement-icon"
+        icon="lucide:snowflake"
+        size="16"
+      ></empty-tortilla-icon>
+      <empty-tortilla-icon
+        slot="increment-icon"
+        icon="lucide:flame"
+        size="16"
+      ></empty-tortilla-icon>
+    </empty-tortilla-number-field>
+  </div>
+</section>

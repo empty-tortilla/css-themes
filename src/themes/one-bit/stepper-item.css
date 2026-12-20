@@ -1,0 +1,8 @@
+/* The current step is inverted, as a chosen thing is: its number in paper on an ink disc. */
+[data-empty-tortilla-component-name='stepper-item']
+  > [data-part='item'][data-state='active']
+  > [data-part='indicator'] {
+  background: var(--et-theme-ink);
+  box-shadow: none;
+  color: var(--et-theme-paper);
+}

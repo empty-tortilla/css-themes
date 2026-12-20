@@ -1,0 +1,17 @@
+/* Icon: one inline <svg>, `1em` high and drawn in `currentColor`. The component sizes it
+   itself (`size` becomes the svg's font size, inline) and colours it itself (`color`), so all
+   that is left is how it sits beside text.
+
+   The tag is a flex box: the svg is held with no line box around it, so the icon is exactly
+   as tall as it is drawn, and never leaves room under itself for descenders. */
+empty-tortilla-icon {
+  display: inline-flex;
+  /* Beside a label an icon keeps its size; the label is what gives way. */
+  flex: none;
+  vertical-align: middle;
+}
+
+[data-empty-tortilla-component-name='icon'] {
+  display: block;
+  flex: none;
+}

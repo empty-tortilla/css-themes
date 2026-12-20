@@ -1,0 +1,99 @@
+<section class="demo-section">
+  <h2 class="demo-title">Beside a label</h2>
+  <div class="demo-row">
+    <empty-tortilla-status status="online" label="Kitchen open"></empty-tortilla-status>
+    <empty-tortilla-status status="away" label="Rider on a break"></empty-tortilla-status>
+    <empty-tortilla-status status="busy" label="Grill at capacity"></empty-tortilla-status>
+    <empty-tortilla-status status="offline" label="Patio closed"></empty-tortilla-status>
+    <empty-tortilla-status label="Not scheduled"></empty-tortilla-status>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Tones, for a status of your own</h2>
+  <div class="demo-row">
+    <empty-tortilla-status
+      status="prepping"
+      data-tone="accent"
+      label="Prepping"
+    ></empty-tortilla-status>
+    <empty-tortilla-status
+      status="served"
+      data-tone="success"
+      label="Served"
+    ></empty-tortilla-status>
+    <empty-tortilla-status
+      status="late"
+      data-tone="warning"
+      label="Running late"
+    ></empty-tortilla-status>
+    <empty-tortilla-status
+      status="refunded"
+      data-tone="danger"
+      label="Refunded"
+    ></empty-tortilla-status>
+    <empty-tortilla-status
+      status="reserved"
+      data-tone="info"
+      label="Reserved"
+    ></empty-tortilla-status>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Dot only (the words are still read)</h2>
+  <div class="demo-row">
+    <empty-tortilla-status status="online" status-label="Kitchen open"></empty-tortilla-status>
+    <empty-tortilla-status status="away" status-label="Rider on a break"></empty-tortilla-status>
+    <empty-tortilla-status status="busy" status-label="Grill at capacity"></empty-tortilla-status>
+    <empty-tortilla-status status="offline" status-label="Patio closed"></empty-tortilla-status>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Indicator: pinned to a corner</h2>
+  <div class="demo-row">
+    <empty-tortilla-status indicator status="online" status-label="Lupita is on shift">
+      <empty-tortilla-avatar name="Lupita Reyes"></empty-tortilla-avatar>
+    </empty-tortilla-status>
+    <empty-tortilla-status indicator status="away" status-label="Memo is on a break">
+      <empty-tortilla-avatar name="Memo Ortiz"></empty-tortilla-avatar>
+    </empty-tortilla-status>
+    <empty-tortilla-status
+      indicator
+      status="busy"
+      placement="top-end"
+      status-label="Chayo is at the grill"
+    >
+      <empty-tortilla-avatar name="Chayo Luna"></empty-tortilla-avatar>
+    </empty-tortilla-status>
+    <empty-tortilla-status
+      indicator
+      status="offline"
+      placement="bottom-start"
+      status-label="Beto is off today"
+    >
+      <empty-tortilla-avatar name="Beto Salas"></empty-tortilla-avatar>
+    </empty-tortilla-status>
+    <empty-tortilla-status
+      indicator
+      status="unread"
+      placement="top-end"
+      status-label="3 new orders"
+    >
+      <empty-tortilla-button aria-label="Orders">
+        <empty-tortilla-icon slot="start-icon" icon="lucide:bell" size="16"></empty-tortilla-icon>
+      </empty-tortilla-button>
+      <span slot="dot">3</span>
+    </empty-tortilla-status>
+    <empty-tortilla-status
+      indicator
+      status="new"
+      data-tone="accent"
+      placement="top-end"
+      status-label="New on the menu"
+    >
+      <empty-tortilla-button label="Specials"></empty-tortilla-button>
+    </empty-tortilla-status>
+  </div>
+</section>

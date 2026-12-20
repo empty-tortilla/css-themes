@@ -1,0 +1,12 @@
+{
+  "name": "Nocturne",
+  "summary": "Night-violet slate, cream by day. Purple-to-pink gradient buttons with dark ink, soft glows on focus and selection, pill tabs, cards edged in faint violet.",
+  "inspiredBy": "The Dracula colour theme, and Alucard, its light variant",
+  "group": "Palettes",
+  "tags": ["theatrical", "vivid", "glow", "rounded"],
+  "fonts": [
+    "https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Fira+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+  ],
+  "fontNote": "Fira Sans and Fira Code, both under the SIL Open Font License.",
+  "order": 302
+}

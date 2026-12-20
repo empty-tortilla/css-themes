@@ -1,0 +1,61 @@
+/* A toast is the page turned over: a near-black slab with white words (light on the dark
+   page), no strip and no tint. Its icon is a disc of the text colour with the variant's mark
+   cut out, so the kind is told by the mark; an error turns the whole slab red. */
+[data-empty-tortilla-component-name='toast'] {
+  --_et-ink: var(--et-theme-ink);
+  --_et-on-ink: var(--et-theme-on-ink);
+
+  &[data-variant='error'] {
+    --_et-ink: var(--et-theme-band-danger);
+    --_et-on-ink: var(--et-theme-on-band-danger);
+  }
+
+  > empty-tortilla-alert > [data-empty-tortilla-component-name='alert'] {
+    --et-alert-tint: 0;
+
+    background: var(--_et-ink);
+    color: var(--_et-on-ink);
+
+    > [data-part='title'] {
+      font-size: var(--et-text-sm);
+      font-weight: var(--et-weight-medium);
+    }
+    > [data-part='description'] {
+      color: color-mix(in srgb, var(--_et-on-ink) 82%, var(--_et-ink));
+    }
+    > [data-part='icon'] {
+      color: var(--_et-on-ink);
+
+      &:empty {
+        background: var(--_et-on-ink);
+      }
+      &:empty::before {
+        background: var(--_et-ink);
+      }
+    }
+    > [data-part='close-button'] {
+      color: var(--_et-on-ink);
+
+      &:hover,
+      &:active {
+        background: color-mix(in srgb, var(--_et-on-ink) 14%, transparent);
+        color: var(--_et-on-ink);
+      }
+    }
+    > [data-part='actions'] > [data-part='action-button'] {
+      border-color: transparent;
+      background: transparent;
+      box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--_et-on-ink) 45%, transparent);
+      color: var(--_et-on-ink);
+
+      &:hover,
+      &:active {
+        background: color-mix(in srgb, var(--_et-on-ink) 12%, transparent);
+        box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--_et-on-ink) 60%, transparent);
+      }
+    }
+  }
+  > [data-part='progress-bar'] {
+    background: color-mix(in srgb, var(--_et-on-ink) 45%, transparent);
+  }
+}

@@ -1,0 +1,16 @@
+/* A field is a dark slot, heavier along its foot. Typed into, its edge turns the ink colour,
+   and the cyan outline gets the targeting box's corners. */
+[data-empty-tortilla-component-name='text-field'] [data-part='input-wrapper'] {
+  position: relative;
+
+  &:focus-within::after {
+    content: '';
+    position: absolute;
+    inset: calc(
+      (var(--et-field-focus-outline-offset) + var(--et-ring-width)) * -1 - var(--et-border-width)
+    );
+    background: var(--et-theme-brackets);
+    color: var(--et-ring);
+    pointer-events: none;
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "Intranet",
+  "summary": "White panels on a grey console, hairlines that turn blue under the pointer, a soft blue halo on focus, small tinted tags and pale table headers.",
+  "inspiredBy": "An enterprise admin component library",
+  "group": "Design systems",
+  "tags": ["enterprise", "blue", "dense", "hairline"],
+  "fonts": [],
+  "order": 107
+}

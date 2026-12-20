@@ -1,0 +1,15 @@
+/* A step of a tour wears a dialog's band (dialog.css): its title bold and centred across the
+   top of the card, over a hairline that runs out to the card's edges. The card holds one
+   step at a time, the step first. */
+[data-empty-tortilla-component-name='tour-step'] {
+  > [data-part='title']:first-child {
+    margin: calc(var(--et-tour-padding, var(--et-space-4)) * -1)
+      calc(var(--et-tour-padding, var(--et-space-4)) * -1) var(--et-space-3);
+    padding: var(--et-space-3) var(--et-tour-padding, var(--et-space-4));
+    border-block-end: var(--et-border-width) var(--et-border-style) var(--et-line);
+    text-align: center;
+  }
+  > [data-part='title']:first-child + [data-part='description'] {
+    margin-block-start: 0;
+  }
+}

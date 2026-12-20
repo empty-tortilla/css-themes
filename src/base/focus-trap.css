@@ -1,0 +1,18 @@
+/* Focus trap: keeps Tab inside its children while `active`. Behaviour, not a look: it is a
+   plain wrapper <div> (`data-state="active | inactive"`) and draws nothing, so what is
+   trapped looks the same trapped or not.
+
+   With `contents` the library sets `display: contents` inline on the tag and on the wrapper
+   (a dialog's panel composes it that way): there is then no box here at all. */
+empty-tortilla-focus-trap {
+  display: block;
+  min-inline-size: 0;
+}
+
+[data-empty-tortilla-component-name='focus-trap'] {
+  /* With nothing focusable inside, the wrapper holds focus itself. Its ring is pulled inside
+     its edge, where a container that clips cannot cut it off. */
+  &:focus-visible {
+    outline-offset: calc(var(--et-ring-width) * -1);
+  }
+}

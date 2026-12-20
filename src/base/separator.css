@@ -1,0 +1,32 @@
+/* Separator: a rule between two things. One empty <div>, so the line is its border: a theme
+   can dash it (`--et-separator-style`), and forced-colors mode still draws it.
+
+   `orientation="vertical"` stands it upright between neighbours in a row: the tag stretches
+   to the row's height, and in a line of text it is one line tall.
+
+   It brings no space of its own (the layout around it has a gap); a theme that wants its
+   rules to breathe sets `--et-separator-spacing`. */
+empty-tortilla-separator {
+  display: block;
+
+  /* A flex box, so the rule inside is as tall as the tag with no height to work out. */
+  &:has(> [data-orientation='vertical']) {
+    display: inline-flex;
+    align-self: stretch;
+    min-block-size: 1em;
+    vertical-align: middle;
+  }
+}
+
+[data-empty-tortilla-component-name='separator'] {
+  margin: var(--et-separator-spacing, 0) 0;
+  border: 0;
+  border-block-start: var(--et-separator-size) var(--et-separator-style) var(--et-separator-color);
+
+  &[data-orientation='vertical'] {
+    margin: 0 var(--et-separator-spacing, 0);
+    border-block-start: 0;
+    border-inline-start: var(--et-separator-size) var(--et-separator-style)
+      var(--et-separator-color);
+  }
+}

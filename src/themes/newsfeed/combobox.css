@@ -1,0 +1,10 @@
+/* Chips picked into the box can wrap it onto several lines: the corners stay at half a
+   field's height (a pill's, measured once), not a stadium's. */
+[data-empty-tortilla-component-name='combobox'] [data-part='input-wrapper'] {
+  border-radius: calc(var(--et-field-height) / 2);
+}
+
+/* Values picked into the box are white pills on the grey fill, as a tag input's are. */
+[data-empty-tortilla-component-name='combobox'] {
+  --et-chip-bg: var(--et-surface);
+}

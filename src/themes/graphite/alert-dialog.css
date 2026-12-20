@@ -1,0 +1,19 @@
+/* The mark before the question is drawn as an alert's is: a ring and the mark, both in the
+   tone, with nothing filled. */
+[data-empty-tortilla-component-name='alert-dialog'][data-tone]
+  > empty-tortilla-dialog
+  > [data-empty-tortilla-component-name='dialog']
+  > [data-part='overlay']
+  > [data-part='panel']
+  > empty-tortilla-focus-trap
+  > [data-empty-tortilla-component-name='focus-trap']
+  > [data-part='header'] {
+  &::before {
+    box-sizing: border-box;
+    border: 1.5px solid var(--_et-tone);
+    background: transparent;
+  }
+  &::after {
+    background: var(--_et-tone);
+  }
+}

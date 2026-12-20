@@ -1,0 +1,176 @@
+<section class="demo-section">
+  <h2 class="demo-title">With limits: the list stays between a fifth and a half</h2>
+  <div
+    class="demo-medium"
+    style="
+      block-size: 10rem;
+      box-sizing: border-box;
+      border: var(--et-card-border);
+      border-radius: var(--et-card-radius);
+      background: var(--et-card-bg);
+      overflow: hidden;
+    "
+  >
+    <empty-tortilla-resizable-group>
+      <empty-tortilla-resizable-panel default-size="30" min-size="20" max-size="50">
+        <div class="demo-stack" style="padding: var(--et-space-4)">
+          <empty-tortilla-text weight="bold">Salsas</empty-tortilla-text>
+          <p class="demo-text">Verde</p>
+          <p class="demo-text">Roja</p>
+          <p class="demo-text">Macha</p>
+        </div>
+      </empty-tortilla-resizable-panel>
+      <empty-tortilla-resizable-handle
+        resize-label="Resize the salsas"
+      ></empty-tortilla-resizable-handle>
+      <empty-tortilla-resizable-panel>
+        <div class="demo-stack" style="padding: var(--et-space-4)">
+          <empty-tortilla-text weight="bold">Salsa verde</empty-tortilla-text>
+          <p class="demo-text">
+            Tomatillo, serrano, coriander and a little raw onion. Made twice a day.
+          </p>
+        </div>
+      </empty-tortilla-resizable-panel>
+    </empty-tortilla-resizable-group>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Collapsible: open, and folded down to a rail (Enter on the handle)</h2>
+  <div class="demo-stack">
+    <div
+      class="demo-medium"
+      style="
+        block-size: 10rem;
+        box-sizing: border-box;
+        border: var(--et-card-border);
+        border-radius: var(--et-card-radius);
+        background: var(--et-card-bg);
+        overflow: hidden;
+      "
+    >
+      <empty-tortilla-resizable-group>
+        <empty-tortilla-resizable-panel
+          collapsible
+          collapsed-size="9"
+          default-size="40"
+          min-size="30"
+        >
+          <div class="demo-stack" style="padding: var(--et-space-4) var(--et-space-3)">
+            <span
+              style="
+                display: flex;
+                align-items: center;
+                gap: var(--et-space-6);
+                white-space: nowrap;
+              "
+              ><empty-tortilla-icon icon="lucide:receipt" size="16"></empty-tortilla-icon>
+              Tickets</span
+            >
+            <span
+              style="
+                display: flex;
+                align-items: center;
+                gap: var(--et-space-6);
+                white-space: nowrap;
+              "
+              ><empty-tortilla-icon icon="lucide:utensils" size="16"></empty-tortilla-icon>
+              Tables</span
+            >
+            <span
+              style="
+                display: flex;
+                align-items: center;
+                gap: var(--et-space-6);
+                white-space: nowrap;
+              "
+              ><empty-tortilla-icon icon="lucide:chef-hat" size="16"></empty-tortilla-icon>
+              Kitchen</span
+            >
+          </div>
+        </empty-tortilla-resizable-panel>
+        <empty-tortilla-resizable-handle
+          resize-label="Resize the navigation"
+        ></empty-tortilla-resizable-handle>
+        <empty-tortilla-resizable-panel>
+          <div style="padding: var(--et-space-4)">
+            <p class="demo-text">Drag the handle towards the edge and the navigation snaps shut.</p>
+          </div>
+        </empty-tortilla-resizable-panel>
+      </empty-tortilla-resizable-group>
+    </div>
+    <div
+      class="demo-medium"
+      style="
+        block-size: 10rem;
+        box-sizing: border-box;
+        border: var(--et-card-border);
+        border-radius: var(--et-card-radius);
+        background: var(--et-card-bg);
+        overflow: hidden;
+      "
+    >
+      <empty-tortilla-resizable-group>
+        <empty-tortilla-resizable-panel
+          id="demo-resizable-rail"
+          collapsible
+          collapsed-size="9"
+          default-size="40"
+          min-size="30"
+        >
+          <div class="demo-stack" style="padding: var(--et-space-4) var(--et-space-3)">
+            <span
+              style="
+                display: flex;
+                align-items: center;
+                gap: var(--et-space-6);
+                white-space: nowrap;
+              "
+              ><empty-tortilla-icon icon="lucide:receipt" size="16"></empty-tortilla-icon>
+              Tickets</span
+            >
+            <span
+              style="
+                display: flex;
+                align-items: center;
+                gap: var(--et-space-6);
+                white-space: nowrap;
+              "
+              ><empty-tortilla-icon icon="lucide:utensils" size="16"></empty-tortilla-icon>
+              Tables</span
+            >
+            <span
+              style="
+                display: flex;
+                align-items: center;
+                gap: var(--et-space-6);
+                white-space: nowrap;
+              "
+              ><empty-tortilla-icon icon="lucide:chef-hat" size="16"></empty-tortilla-icon>
+              Kitchen</span
+            >
+          </div>
+        </empty-tortilla-resizable-panel>
+        <empty-tortilla-resizable-handle
+          resize-label="Resize the navigation rail"
+        ></empty-tortilla-resizable-handle>
+        <empty-tortilla-resizable-panel>
+          <div style="padding: var(--et-space-4)">
+            <p class="demo-text">
+              Folded: what is left of the panel is its first few pixels, here the icons.
+            </p>
+          </div>
+        </empty-tortilla-resizable-panel>
+      </empty-tortilla-resizable-group>
+    </div>
+  </div>
+</section>
+<script type="module">
+  // The second group starts with its navigation folded, so the page shows the rail.
+  const rail = document.getElementById('demo-resizable-rail');
+  await customElements.whenDefined('empty-tortilla-resizable-panel');
+  await customElements.whenDefined('empty-tortilla-resizable-group');
+  await rail.closest('empty-tortilla-resizable-group').componentOnReady?.();
+  await rail.componentOnReady?.();
+  requestAnimationFrame(() => rail.collapse?.());
+</script>

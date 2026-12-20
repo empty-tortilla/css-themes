@@ -1,0 +1,49 @@
+/* Menubar: the row of menu titles along the top of an application. The outer <div> is only
+   a wrapper; the bar is its `list`, the `role="menubar"`, which the page fills with
+   `empty-tortilla-menubar-menu` (see its stylesheet for a title and the menu it opens).
+
+     [menubar]
+       [data-part="list"]   role="menubar": one Tab stop, the arrow keys move along it
+
+   It is the bar a toolbar is, so it reads the toolbar's properties (`--et-toolbar-*`) wherever
+   it is given none of its own: a theme that restyles one bar restyles both. The tag is as wide
+   as the bar; give the tag a width and the bar fills it.
+
+   On the tag:
+     data-size="sm | lg"   the foundation's: smaller or larger titles */
+empty-tortilla-menubar {
+  display: block;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+}
+
+[data-empty-tortilla-component-name='menubar'] {
+  > [data-part='list'] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--et-menubar-gap, var(--et-toolbar-gap, var(--et-space-1)));
+    padding: var(--et-menubar-padding, var(--et-toolbar-padding, var(--et-space-1)));
+    border: var(--et-menubar-border, var(--et-toolbar-border, var(--et-card-border)));
+    border-radius: var(--et-menubar-radius, var(--et-toolbar-radius, var(--et-card-radius)));
+    background: var(--et-menubar-bg, var(--et-toolbar-bg, var(--et-card-bg)));
+    box-shadow: var(--et-menubar-shadow, var(--et-toolbar-shadow, var(--et-card-shadow)));
+    color: var(--et-card-fg);
+    font-size: var(--et-font-size);
+
+    /* A separator between two sets of menus stands upright across the bar, whatever its own
+       orientation says, a little clear of the bar's edges. */
+    > empty-tortilla-separator {
+      display: flex;
+      align-self: stretch;
+      min-block-size: 0;
+
+      > [data-empty-tortilla-component-name='separator'] {
+        margin: var(--et-space-1);
+        border: 0;
+        border-inline-start: var(--et-separator-size) var(--et-separator-style)
+          var(--et-separator-color);
+      }
+    }
+  }
+}

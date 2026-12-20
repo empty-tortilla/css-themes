@@ -1,0 +1,19 @@
+/* A field says its state with its frame, not with a colour: invalid, the frame is doubled (a
+   second line a pixel inside the first); read-only, it is dotted, a line of 50% grey. The
+   placeholder is written in grey too: a dither of the ink. */
+[data-empty-tortilla-component-name='text-field'] {
+  [data-part='input-wrapper'] {
+    &[data-state='invalid'],
+    &[data-state='invalid']:hover {
+      box-shadow: var(--et-theme-double);
+    }
+    &[data-state='readonly'] {
+      border-style: dotted;
+    }
+  }
+  [data-part='input']::placeholder {
+    background: var(--et-theme-dither);
+    background-clip: text;
+    color: transparent;
+  }
+}

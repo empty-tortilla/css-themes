@@ -1,0 +1,15 @@
+/* The card's etched edge is inset shadows: the day headers and the all-day row, which stay in
+   sight on the card's own colour, would paint over it. The card keeps two pixels clear for
+   it, so the whole grid sits inside the groove. */
+[data-empty-tortilla-component-name='scheduler'] {
+  padding: 2px;
+}
+
+/* The day numbers of a month are squares, as the days of the date and time panel were: today
+   filled navy, the day on view a lighter square. */
+[data-empty-tortilla-component-name='scheduler']
+  > [data-part='month']
+  [data-part='day-cell']
+  > [data-part='day-button'] {
+  border-radius: 0;
+}

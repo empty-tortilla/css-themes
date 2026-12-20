@@ -1,0 +1,40 @@
+/* Carousel slide: one slide of a carousel. The tag is what the carousel lays out; the
+   element it renders (`role="group"`, `data-state="active | inactive"`) holds what the page
+   slots in.
+
+   The carousel marks every slide but the one showing `aria-hidden="true"` and `inert`, on
+   the tag. It never takes them out of the layout, and neither does this: the slides share
+   one cell of the carousel's viewport (see carousel.css), so the carousel is as tall as its
+   tallest slide and nothing under it moves when the slide changes. They cross-fade. */
+empty-tortilla-carousel-slide {
+  display: block;
+  min-inline-size: 0;
+  transition:
+    opacity var(--et-duration-slow) var(--et-ease),
+    visibility 0s;
+
+  /* Not painted and not hit, once it has faded out. */
+  &[aria-hidden='true'] {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      opacity var(--et-duration-slow) var(--et-ease),
+      visibility 0s var(--et-duration-slow);
+
+    /* The library's lazy loader gives every tag it has rendered `visibility: inherit`, in a
+       rule of the page: outside the package's layer, so it wins over the line above. What the
+       slide renders is hidden as well, which that rule does not reach, and the tag lets the
+       pointer through, so a slide that has faded out is out of the way with either build. */
+    > [data-empty-tortilla-component-name='carousel-slide'] {
+      visibility: hidden;
+      transition: visibility 0s var(--et-duration-slow);
+    }
+  }
+}
+
+[data-empty-tortilla-component-name='carousel-slide'] {
+  /* A slide shorter than the tallest one still fills the cell. */
+  block-size: 100%;
+  min-inline-size: 0;
+}

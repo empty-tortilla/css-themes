@@ -1,0 +1,117 @@
+<section class="demo-section">
+  <h2 class="demo-title">One value, and a range</h2>
+  <div class="demo-grid">
+    <empty-tortilla-slider label="Heat" value="60" show-output></empty-tortilla-slider>
+    <empty-tortilla-slider
+      label="Price"
+      range
+      min="0"
+      max="40"
+      show-output
+      number-format='{"style":"currency","currency":"EUR","maximumFractionDigits":0}'
+      id="demo-slider-price"
+    ></empty-tortilla-slider>
+    <empty-tortilla-slider aria-label="Volume" value="35"></empty-tortilla-slider>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Marks</h2>
+  <div class="demo-grid">
+    <empty-tortilla-slider
+      label="Tortillas"
+      min="0"
+      max="12"
+      value="6"
+      show-output
+      marks="[0, 2, 4, 6, 8, 10, 12]"
+    ></empty-tortilla-slider>
+    <empty-tortilla-slider
+      label="Spice"
+      min="0"
+      max="4"
+      value="2"
+      restrict-to-marks
+      marks='[{"value":0,"label":"None"},{"value":1,"label":"Mild"},{"value":2,"label":"Medium"},{"value":3,"label":"Hot"},{"value":4,"label":"Fire"}]'
+    ></empty-tortilla-slider>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Sizes</h2>
+  <div class="demo-grid">
+    <empty-tortilla-slider data-size="sm" label="Small" value="30"></empty-tortilla-slider>
+    <empty-tortilla-slider label="Medium" value="50"></empty-tortilla-slider>
+    <empty-tortilla-slider data-size="lg" label="Large" value="70"></empty-tortilla-slider>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Read-only, and disabled</h2>
+  <div class="demo-grid">
+    <empty-tortilla-slider
+      label="Read-only"
+      value="45"
+      show-output
+      readonly
+    ></empty-tortilla-slider>
+    <empty-tortilla-slider label="Disabled" value="45" show-output disabled></empty-tortilla-slider>
+    <empty-tortilla-slider
+      id="demo-slider-disabled-range"
+      label="Disabled range"
+      range
+      disabled
+    ></empty-tortilla-slider>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Vertical</h2>
+  <div class="demo-row end">
+    <empty-tortilla-slider
+      orientation="vertical"
+      label="Bass"
+      value="70"
+      show-output
+    ></empty-tortilla-slider>
+    <empty-tortilla-slider
+      orientation="vertical"
+      label="Mid"
+      value="45"
+      show-output
+    ></empty-tortilla-slider>
+    <empty-tortilla-slider
+      orientation="vertical"
+      label="Treble"
+      value="55"
+      show-output
+    ></empty-tortilla-slider>
+    <empty-tortilla-slider
+      id="demo-slider-vertical-range"
+      orientation="vertical"
+      label="Band"
+      range
+    ></empty-tortilla-slider>
+    <empty-tortilla-slider
+      orientation="vertical"
+      label="Off"
+      value="30"
+      disabled
+    ></empty-tortilla-slider>
+    <empty-tortilla-slider
+      orientation="vertical"
+      label="Oven"
+      min="0"
+      max="300"
+      step="50"
+      value="200"
+      marks='[{"value":0,"label":"Off"},{"value":100,"label":"100 °C"},{"value":200,"label":"200 °C"},{"value":300,"label":"300 °C"}]'
+    ></empty-tortilla-slider>
+  </div>
+</section>
+<script type="module">
+  // A range's value is a pair, which an attribute cannot hold.
+  document.getElementById('demo-slider-price').value = [8, 26];
+  document.getElementById('demo-slider-disabled-range').value = [20, 65];
+  document.getElementById('demo-slider-vertical-range').value = [25, 80];
+</script>

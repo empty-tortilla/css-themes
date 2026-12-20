@@ -1,0 +1,25 @@
+/* The tone's mark is a square block, cut into the frame's top line beside the title. */
+[data-empty-tortilla-component-name='alert-dialog'][data-tone]
+  > empty-tortilla-dialog
+  > [data-empty-tortilla-component-name='dialog']
+  > [data-part='overlay']
+  > [data-part='panel']
+  > empty-tortilla-focus-trap
+  > [data-empty-tortilla-component-name='focus-trap']
+  > [data-part='header'] {
+  --_et-size: 1.25rem;
+
+  &::before {
+    margin-block: 0;
+    /* A patch of the window's black on either side, so the block is cut into the line. */
+    box-shadow:
+      -0.5rem 0 0 0 var(--et-modal-bg),
+      0.25rem 0 0 0 var(--et-modal-bg);
+  }
+  &::after {
+    margin-block: 0;
+  }
+  > [data-part='title'] {
+    margin-inline-start: 0.25rem;
+  }
+}

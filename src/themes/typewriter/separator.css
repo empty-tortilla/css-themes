@@ -1,0 +1,13 @@
+/* A rule is a typed row of hyphens; standing up, a column of them. */
+[data-empty-tortilla-component-name='separator'] {
+  border-image: var(--et-theme-hyphens) 1;
+
+  &[data-orientation='vertical'] {
+    border-image: repeating-linear-gradient(
+        180deg,
+        var(--et-separator-color) 0 0.4em,
+        transparent 0.4em 0.6em
+      )
+      1;
+  }
+}

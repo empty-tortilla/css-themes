@@ -1,0 +1,5 @@
+/* It must keep moving to say anything, so it ticks round a quarter at a time instead of
+   turning: a screen that redraws, not one that animates. */
+[data-empty-tortilla-component-name='spinner'] {
+  animation-timing-function: steps(4, end);
+}

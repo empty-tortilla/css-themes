@@ -1,0 +1,55 @@
+/* Tabs are glossy like buttons: two-tone grey in a grey line with rounded tops, sky blue
+   under the pointer. The one in front is white, two pixels taller, and covers the line the
+   page below draws along its top (tab-panel.css). A column of tabs is a navigation pane:
+   the picked one sits in the pale blue box, as a picked row does. */
+[data-empty-tortilla-component-name='tabs'] {
+  > [data-part='list']:not([aria-orientation='vertical']) {
+    align-items: flex-end;
+    padding: 0 2px;
+    /* The page's top edge, painted under the tabs: the one in front hides it. */
+    box-shadow: inset 0 -1px 0 var(--et-theme-tab-line);
+
+    [data-part='tab'] {
+      margin-block: 2px 0;
+      margin-inline-end: -1px;
+      border: 1px solid var(--et-theme-tab-line);
+      border-block-end-color: transparent;
+      background: var(--et-theme-gloss);
+      box-shadow: var(--et-theme-shine);
+    }
+    [data-part='tab'][data-state='default']:hover {
+      z-index: 1;
+      border-color: var(--et-theme-edge-hot);
+      border-block-end-color: transparent;
+      background: var(--et-theme-gloss-hot);
+    }
+    [data-part='tab'][data-state='selected'] {
+      z-index: 2;
+      min-block-size: calc(var(--et-tab-height) + 2px);
+      margin-block: 0;
+      margin-inline: -2px -1px;
+      padding-inline: calc(var(--et-tab-padding) + 2px);
+      background: var(--et-tab-selected-bg);
+      box-shadow: none;
+    }
+    [data-part='tab']:focus-visible {
+      outline-offset: -3px;
+    }
+  }
+
+  > [data-part='list'][aria-orientation='vertical'] {
+    gap: 1px;
+
+    [data-part='tab'] {
+      min-block-size: var(--et-item-height);
+      border-radius: 3px;
+    }
+    [data-part='tab'][data-state='default']:hover {
+      background: var(--et-theme-hot);
+    }
+    [data-part='tab'][data-state='selected'] {
+      background: var(--et-theme-pick);
+      box-shadow: none;
+    }
+  }
+}

@@ -1,0 +1,8 @@
+/* A tag being edited draws its edge with a shorthand, which cannot take the three colours a
+   focused field's border is here (theme.css): it is drawn again from its parts, in the blue
+   of that edge's bottom, all round. */
+[data-empty-tortilla-component-name='tag-input'] [data-part='tags'] [data-part='tag-edit-input'] {
+  border-width: var(--et-border-width);
+  border-style: var(--et-border-style);
+  border-color: var(--et-accent);
+}

@@ -1,0 +1,26 @@
+/* The card's buttons are typed as the button component's are: [ BACK ] [ NEXT ]; skipping is
+   quiet and has none. Pointed at, BACK is shown in inverse video, its text turned dark with
+   the fill (the shared rule fills it and leaves the text the fill's colour). */
+[data-empty-tortilla-component-name='tour']
+  > empty-tortilla-popover
+  > [data-empty-tortilla-component-name='popover']
+  > [data-part='panel']
+  > div
+  > [data-part='step-panel']
+  > slot-fb[name='controls']
+  > [data-part='controls'] {
+  > button:not([data-part='skip-button']) {
+    &::before {
+      content: '[' / '';
+    }
+    &::after {
+      content: ']' / '';
+    }
+  }
+  > button:not([data-part='skip-button'], [data-part='next-button']):hover:not(:disabled) {
+    color: var(--et-button-hover-fg);
+  }
+  > [data-part='next-button'] {
+    text-shadow: none;
+  }
+}

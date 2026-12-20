@@ -1,0 +1,12 @@
+/* The green pill swells a little under the pointer and gives when it is pressed; a reader who
+   asks for less motion gets neither (the colour still changes). */
+@media (prefers-reduced-motion: no-preference) {
+  empty-tortilla-button[data-variant='primary'] > [data-empty-tortilla-component-name='button'] {
+    &[data-state='default']:hover {
+      scale: var(--et-theme-swell);
+    }
+    &[data-state='default']:active {
+      scale: var(--et-theme-give);
+    }
+  }
+}

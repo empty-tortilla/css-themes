@@ -1,0 +1,26 @@
+/* Tabs are a segmented control: one shiny bar in a dark rim, cut into segments by hairlines;
+   the chosen segment is the blue, pressed in, its word engraved. */
+[data-empty-tortilla-component-name='tabs'] {
+  > [data-part='list'] {
+    background-image: var(--et-theme-gloss);
+    box-shadow: var(--et-theme-raised);
+  }
+  > [data-part='list'] [data-part='tab'] {
+    &:not(:first-child) {
+      border-inline-start: 1px solid light-dark(#9eacb9, #171f23);
+    }
+    &[data-state='selected'] {
+      background-image: var(--et-theme-gloss);
+      text-shadow: var(--et-theme-engraved);
+    }
+    /* The ring is pulled inside the segment, where on the blue it would be lost: a line of
+       the opposite tone runs inside it. */
+    &:focus-visible {
+      box-shadow: inset 0 0 0 calc(var(--et-ring-width) + 2px) light-dark(#ffffff, #061b2d);
+    }
+  }
+  > [data-part='list'][aria-orientation='vertical'] [data-part='tab']:not(:first-child) {
+    border-inline-start: 0;
+    border-block-start: 1px solid light-dark(#9eacb9, #171f23);
+  }
+}

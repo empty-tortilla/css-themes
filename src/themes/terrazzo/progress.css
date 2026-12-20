@@ -1,0 +1,33 @@
+/* The track is white with violet polka dots in its outline; the fill is candy-striped, and
+   ends in an ink line so where it stops is drawn, not left to two colours to tell apart. */
+[data-empty-tortilla-component-name='progress'] {
+  > [data-part='track'] {
+    background:
+      radial-gradient(circle, var(--et-theme-violet) 0 1.5px, transparent 2px) 0 50% / 0.5rem 0.5rem
+        repeat-x,
+      var(--et-track-bg);
+  }
+  > [data-part='track'] > [data-part='bar'],
+  > [data-part='track'] > [data-part='bar'][data-state='indeterminate']::before {
+    background:
+      repeating-linear-gradient(
+        -45deg,
+        transparent 0 0.3125rem,
+        color-mix(in srgb, var(--et-theme-on-bright) 18%, transparent) 0.3125rem 0.625rem
+      ),
+      var(--_et-fill);
+  }
+  > [data-part='track'] > [data-part='bar'][data-state='indeterminate'] {
+    background: none;
+  }
+  > [data-part='track'] > [data-part='bar'][data-state='determinate'] {
+    border-inline-end: 2px solid var(--et-theme-ink);
+  }
+  > [data-part='track'][data-percent='0'] > [data-part='bar'],
+  > [data-part='track'][data-percent='100'] > [data-part='bar'] {
+    border-inline-end-width: 0;
+  }
+  > [data-part='track'] > [data-part='bar'][data-state='indeterminate']::before {
+    border-inline: 2px solid var(--et-theme-ink);
+  }
+}

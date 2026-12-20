@@ -1,0 +1,378 @@
+/* Broadsheet: a newspaper. Black ink on newsprint, one sober spot colour (a deep navy) for
+   links and whatever is chosen, and rules where other themes have boxes and shadows: a thick
+   rule and a thin one over a card as over an article, hairlines between rows, a short rule
+   centred between two blocks. Headlines are a display serif, large and tight; the text is
+   a book serif; labels, table headers, badges, tabs and buttons are set in small spaced
+   capitals. There is no radius anywhere a corner can be square, and no shadow at all.
+
+   Buttons are capitals in a hairline box; the primary one is a solid block of ink. A field
+   is the line it is written on, its label in capitals above. Tabs are the section bar under a
+   masthead: capitals between two full-width rules, the section you are in bold with a thick
+   rule over it. An alert is a boxed notice with a bold kicker.
+
+   The light scheme is the home one. The dark one is the night edition: warm off-white ink on
+   a near-black page, the navy turned to a pale ink-blue. */
+:where(:root, [data-et-scope]) {
+  /* ── Paper and ink ───────────────────────────────────────────────────────────────────── */
+  --et-theme-paper: light-dark(#f7f3ea, #14120f);
+  --et-theme-ink: light-dark(#17140f, #eee7d8);
+  --et-theme-ink-hover: light-dark(#3a342a, #ffffff);
+  /* The rules: a thick one and a thin one, always in ink. */
+  --et-theme-rule-thick: 3px;
+  --et-theme-rule-thin: 1px;
+  --et-theme-rule-gap: 2px;
+
+  /* ── Colour ─────────────────────────────────────────────────────────────────────────── */
+  --et-bg: var(--et-theme-paper);
+  --et-surface: var(--et-theme-paper);
+  --et-subtle: light-dark(#f0eadd, #1b1915);
+  --et-muted: light-dark(#e7e0d0, #25221d);
+  --et-emphasis: light-dark(#d9d0bc, #35312a);
+
+  --et-fg: var(--et-theme-ink);
+  --et-fg-muted: light-dark(#38332b, #d3cbb9);
+  --et-fg-subtle: light-dark(#585145, #aba390);
+  --et-fg-disabled: light-dark(#9c9482, #6c665a);
+  --et-fg-hover: var(--et-theme-ink-hover);
+
+  --et-line: light-dark(#bdb39e, #4a453c);
+  --et-line-strong: light-dark(#2d2820, #cfc6b3);
+
+  --et-accent: light-dark(#1d3a66, #a9c2e8);
+  --et-accent-hover: light-dark(#122a4e, #c7d7f0);
+  --et-on-accent: light-dark(#ffffff, #10141b);
+  --et-accent-fg: light-dark(#1d3a66, #b4cbec);
+  --et-accent-soft: light-dark(rgb(29 58 102 / 0.1), rgb(169 194 232 / 0.14));
+  --et-ring: light-dark(#1d3a66, #b4cbec);
+
+  --et-danger: light-dark(#a3241a, #f08f80);
+  --et-danger-hover: light-dark(#821a12, #f6aea2);
+  --et-on-danger: light-dark(#ffffff, #1f0b08);
+  --et-danger-fg: light-dark(#931f16, #f4a194);
+  --et-danger-soft: light-dark(rgb(163 36 26 / 0.1), rgb(240 143 128 / 0.14));
+
+  --et-success: light-dark(#2d5d30, #9ccf90);
+  --et-success-hover: light-dark(#21482a, #b6ddac);
+  --et-on-success: light-dark(#ffffff, #0d1a0c);
+  --et-success-fg: light-dark(#28552b, #a6d49b);
+  --et-success-soft: light-dark(rgb(45 93 48 / 0.1), rgb(156 207 144 / 0.13));
+
+  --et-warning: light-dark(#875900, #e3bd66);
+  --et-warning-hover: light-dark(#6b4600, #ecce8c);
+  --et-on-warning: light-dark(#ffffff, #1c1404);
+  --et-warning-fg: light-dark(#714a00, #e8c677);
+  --et-warning-soft: light-dark(rgb(160 110 10 / 0.13), rgb(227 189 102 / 0.13));
+
+  --et-info: light-dark(#1f5582, #93c0e6);
+  --et-info-hover: light-dark(#163f62, #b2d2ee);
+  --et-on-info: light-dark(#ffffff, #0b1620);
+  --et-info-fg: light-dark(#1b4c75, #a1c8ea);
+  --et-info-soft: light-dark(rgb(31 85 130 / 0.1), rgb(147 192 230 / 0.13));
+
+  /* A highlighter run over the page. */
+  --et-highlight: light-dark(rgb(242 205 80 / 0.55), rgb(227 189 102 / 0.3));
+
+  /* Charts in the inks a newspaper prints its graphics with. */
+  --et-cat-1: light-dark(#1d3a66, #a9c2e8);
+  --et-cat-2: light-dark(#a3241a, #f08f80);
+  --et-cat-3: light-dark(#875900, #e3bd66);
+  --et-cat-4: light-dark(#2d5d30, #9ccf90);
+  --et-cat-5: light-dark(#5b5347, #c9c0ad);
+  --et-cat-6: light-dark(#6b2f5d, #d7a6cb);
+  --et-cat-7: light-dark(#1f6a6a, #8fd0cc);
+  --et-cat-8: light-dark(#9a4a12, #eba679);
+
+  --et-overlay: light-dark(rgb(23 20 15 / 0.4), rgb(0 0 0 / 0.66));
+
+  /* ── No shadows: a newspaper has no light source. ───────────────────────────────────── */
+  --et-shadow-color: transparent;
+  --et-shadow-sm: none;
+  --et-shadow: none;
+  --et-shadow-up: none;
+  --et-shadow-lg: none;
+
+  /* ── Shape: square. Only what has to be round (a radio, a dot, a spinner) stays so. ─── */
+  --et-radius-sm: 0px;
+  --et-radius: 0px;
+  --et-radius-lg: 0px;
+  --et-radius-xl: 0px;
+
+  /* ── Type ───────────────────────────────────────────────────────────────────────────── */
+  --et-font: 'Source Serif 4', serif;
+  --et-font-heading: 'Playfair Display', 'Source Serif 4', serif;
+  --et-font-mono: ui-monospace, monospace;
+  /* Headlines a size up the scale, set tight. */
+  --et-text-2xl: 1.625rem;
+  --et-text-3xl: 2.125rem;
+  --et-text-4xl: 2.875rem;
+  --et-leading: 1.5;
+  --et-leading-tight: 1.12;
+  --et-weight-normal: 400;
+  --et-weight-medium: 500;
+  --et-weight-bold: 700;
+  --et-tracking: normal;
+  --et-heading-weight: 700;
+  --et-heading-tracking: -0.012em;
+  /* The small capitals that labels, headers, tabs, badges and buttons are set in. */
+  --et-theme-caps-tracking: 0.09em;
+
+  /* ── Motion: quick; nothing bounces in print. ───────────────────────────────────────── */
+  --et-duration-fast: 90ms;
+  --et-duration: 150ms;
+  --et-duration-slow: 240ms;
+  --et-ease: cubic-bezier(0.3, 0, 0.2, 1);
+  --et-ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --et-ease-spring: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --et-ring-width: 2px;
+  --et-ring-offset: 2px;
+
+  --et-disabled-opacity: 0.45;
+
+  /* ── Controls ───────────────────────────────────────────────────────────────────────── */
+  --et-control-height-sm: 1.875rem;
+  --et-control-height: 2.375rem;
+  --et-control-height-lg: 2.875rem;
+  --et-control-padding-sm: 0.625rem;
+  --et-control-padding: 0.875rem;
+  --et-control-padding-lg: 1.25rem;
+
+  /* A button is its label in capitals in a hairline box; the primary one is solid ink. */
+  --et-button-bg: transparent;
+  --et-button-border-color: var(--et-line-strong);
+  --et-button-font-weight: 600;
+  --et-button-transform: uppercase;
+  --et-button-tracking: var(--et-theme-caps-tracking);
+  --et-button-hover-bg: var(--et-muted);
+  --et-button-hover-border-color: var(--et-theme-ink);
+  --et-button-active-bg: var(--et-emphasis);
+  --et-button-primary-bg: var(--et-theme-ink);
+  --et-button-primary-fg: var(--et-theme-paper);
+  --et-button-primary-border-color: var(--et-theme-ink);
+  --et-button-primary-hover-bg: var(--et-theme-ink-hover);
+  --et-button-primary-active-bg: var(--et-theme-ink);
+  --et-button-danger-border-color: var(--et-danger);
+  --et-button-soft-bg: var(--et-accent-soft);
+  --et-button-soft-fg: var(--et-accent-fg);
+  --et-button-soft-border-color: var(--et-accent);
+  --et-button-soft-hover-bg: light-dark(rgb(29 58 102 / 0.17), rgb(169 194 232 / 0.22));
+  --et-button-ghost-hover-bg: var(--et-muted);
+
+  --et-icon-button-hover-bg: var(--et-muted);
+
+  /* A pressed toggle is inked in. */
+  --et-toggle-on-bg: var(--et-theme-ink);
+  --et-toggle-on-fg: var(--et-theme-paper);
+  --et-toggle-on-border-color: var(--et-theme-ink);
+  --et-toggle-on-hover-bg: var(--et-theme-ink-hover);
+
+  /* A field is the line it is written on: a hairline under it, twice as heavy with focus. */
+  --et-field-bg: transparent;
+  --et-field-padding: 0.5rem;
+  --et-field-border-width: 0 0 1px;
+  --et-field-border-color: var(--et-line-strong);
+  --et-field-hover-bg: var(--et-subtle);
+  --et-field-hover-border-color: var(--et-theme-ink);
+  --et-field-focus-bg: var(--et-subtle);
+  --et-field-focus-border-color: var(--et-theme-ink);
+  --et-field-focus-shadow: inset 0 -1px 0 var(--et-theme-ink);
+  --et-field-readonly-bg: transparent;
+  --et-field-adornment-fg: var(--et-fg-muted);
+  --et-input-group-addon-bg: transparent;
+
+  --et-label-fg: var(--et-fg-muted);
+  --et-label-font-size: 0.71875rem;
+  --et-label-font-weight: var(--et-weight-bold);
+  --et-label-transform: uppercase;
+  --et-label-tracking: var(--et-theme-caps-tracking);
+  --et-label-gap: 0.375rem;
+
+  --et-check-size: 1.0625rem;
+  --et-check-bg: transparent;
+  --et-check-border-width: 1.5px;
+  --et-check-border-color: var(--et-line-strong);
+  --et-check-hover-border-color: var(--et-theme-ink);
+  --et-check-checked-bg: var(--et-theme-ink);
+  --et-check-checked-border-color: var(--et-theme-ink);
+  --et-check-checked-fg: var(--et-theme-paper);
+
+  /* A switch is a slot ruled round, and a block of ink in it; on, the slot is inked too. */
+  --et-switch-width: 2.625rem;
+  --et-switch-height: 1.375rem;
+  --et-switch-padding: 0.1875rem;
+  --et-switch-radius: 0px;
+  --et-switch-bg: transparent;
+  --et-switch-border: 1.5px solid var(--et-line-strong);
+  --et-switch-checked-bg: var(--et-accent);
+  --et-switch-checked-border-color: var(--et-accent);
+  --et-switch-thumb-bg: var(--et-line-strong);
+  --et-switch-thumb-checked-bg: var(--et-on-accent);
+  --et-switch-thumb-radius: 0px;
+  --et-switch-thumb-shadow: none;
+
+  --et-track-size: 0.25rem;
+  --et-track-bg: var(--et-emphasis);
+  --et-track-radius: 0px;
+  --et-thumb-size: 1.125rem;
+  --et-thumb-bg: var(--et-theme-paper);
+  --et-thumb-border: 2px solid var(--et-theme-ink);
+  --et-thumb-radius: 0px;
+  --et-thumb-shadow: none;
+  --et-slider-thumb-hover-shadow: 0 0 0 4px var(--et-accent-soft);
+
+  /* A card is an article: card.css rules it over with a thick and a thin rule and sets its
+     words flush with the rule's ends. What else is drawn as a card (a calendar, a statistic,
+     a toolbar) is a box ruled round in a hairline. */
+  --et-card-border: 1px solid var(--et-line-strong);
+  --et-card-padding: var(--et-space-4);
+  --et-card-divider: 1px solid var(--et-line);
+
+  --et-popup-bg: var(--et-theme-paper);
+  --et-popup-border: 1px solid var(--et-line-strong);
+  --et-popup-padding: 0.25rem;
+
+  --et-item-height: 2.125rem;
+  --et-item-padding: 0.75rem;
+  --et-item-hover-bg: var(--et-muted);
+  --et-item-active-bg: var(--et-emphasis);
+  --et-item-selected-bg: var(--et-accent-soft);
+  --et-item-selected-fg: var(--et-accent-fg);
+  --et-item-selected-active-bg: light-dark(rgb(29 58 102 / 0.18), rgb(169 194 232 / 0.24));
+  --et-group-label-fg: var(--et-fg-subtle);
+  --et-group-label-font-size: 0.6875rem;
+  --et-group-label-transform: uppercase;
+  --et-group-label-tracking: var(--et-theme-caps-tracking);
+
+  /* A dialog is a boxed item: a double rule all round. */
+  --et-modal-bg: var(--et-theme-paper);
+  --et-modal-border: 4px double var(--et-theme-ink);
+  --et-modal-padding: var(--et-space-6);
+
+  --et-title-font-size: var(--et-text-xl);
+  --et-title-font-weight: var(--et-heading-weight);
+  --et-description-fg: var(--et-fg-muted);
+
+  /* A tooltip is a caption reversed out of a block of ink. */
+  --et-tooltip-bg: var(--et-theme-ink);
+  --et-tooltip-fg: var(--et-theme-paper);
+  --et-tooltip-padding: 0.3125rem 0.625rem;
+
+  --et-badge-bg: transparent;
+  --et-badge-fg: var(--et-fg);
+  --et-badge-border: 1px solid var(--et-line-strong);
+  --et-badge-padding: 0.0625rem 0.4375rem;
+  --et-badge-font-size: 0.6875rem;
+  --et-badge-font-weight: var(--et-weight-bold);
+  --et-badge-transform: uppercase;
+  --et-badge-tracking: var(--et-theme-caps-tracking);
+  --et-badge-radius: 0px;
+  --et-chip-height: 1.75rem;
+  --et-chip-bg: transparent;
+  --et-chip-border: 1px solid var(--et-line-strong);
+  --et-chip-radius: 0px;
+
+  /* Tabs are the section bar: capitals between two rules (tabs.css puts the thick rule over
+     the section you are in, and sets it bold). */
+  --et-tabs-gap: 0;
+  --et-tabs-list-border-width: 1px 0;
+  --et-tabs-list-border-color: var(--et-theme-ink);
+  --et-tabs-list-vertical-border-width: 1px 0;
+  --et-tab-padding: 0.875rem;
+  --et-tab-fg: var(--et-fg-muted);
+  --et-tab-font-weight: var(--et-weight-medium);
+  --et-tab-transform: uppercase;
+  --et-tab-tracking: var(--et-theme-caps-tracking);
+  --et-tab-hover-bg: var(--et-subtle);
+  --et-tab-hover-fg: var(--et-theme-ink);
+  --et-tab-selected-fg: var(--et-theme-ink);
+  --et-tab-indicator-size: var(--et-theme-rule-thick);
+  --et-tab-indicator-bg: var(--et-theme-ink);
+
+  /* Tables are ruled across and never down (data-table-primitive.css). */
+  --et-table-bg: transparent;
+  --et-table-border-color: var(--et-line);
+  --et-table-cell-padding: 0.5rem 0.75rem;
+  --et-table-header-bg: var(--et-theme-paper);
+  --et-table-header-fg: var(--et-fg);
+  --et-table-header-font-size: 0.6875rem;
+  --et-table-header-font-weight: var(--et-weight-bold);
+  --et-table-header-transform: uppercase;
+  --et-table-header-tracking: var(--et-theme-caps-tracking);
+  --et-table-row-hover-bg: var(--et-subtle);
+  --et-table-row-selected-bg: var(--et-accent-soft);
+
+  --et-descriptions-term-fg: var(--et-fg-muted);
+  --et-descriptions-term-font-size: 0.6875rem;
+  --et-descriptions-term-font-weight: var(--et-weight-bold);
+  --et-descriptions-term-transform: uppercase;
+  --et-descriptions-term-tracking: var(--et-theme-caps-tracking);
+
+  --et-day-hover-bg: var(--et-muted);
+  --et-day-selected-bg: var(--et-theme-ink);
+  --et-day-selected-fg: var(--et-theme-paper);
+  --et-day-today-fg: var(--et-accent-fg);
+  --et-day-today-border-color: var(--et-accent);
+
+  --et-link-underline-offset: 0.16em;
+  --et-link-underline-thickness: 1px;
+
+  --et-avatar-radius: 0px;
+  --et-avatar-bg: var(--et-muted);
+  --et-avatar-fg: var(--et-fg);
+  --et-avatar-border: 1px solid var(--et-line-strong);
+  --et-avatar-font-weight: var(--et-weight-bold);
+
+  --et-kbd-bg: transparent;
+  --et-kbd-border: 1px solid var(--et-line-strong);
+
+  --et-code-bg: var(--et-subtle);
+  --et-code-border: 1px solid var(--et-line);
+
+  --et-skeleton-bg: var(--et-muted);
+  --et-skeleton-shine: light-dark(rgb(255 255 255 / 0.55), rgb(255 255 255 / 0.06));
+
+  --et-spinner-track: var(--et-emphasis);
+  --et-spinner-thickness: 2px;
+
+  /* An alert is a boxed notice (alert.css heads it with a bold kicker and a rule in its
+     tone). */
+  --et-alert-bg: var(--et-theme-paper);
+  --et-alert-border-color: var(--et-line-strong);
+  --et-alert-tint: 0;
+
+  --et-scrollbar-radius: 0px;
+  --et-scrollbar-thumb: light-dark(#a69c86, #5a544a);
+
+  /* Components' own. */
+  --et-mark-padding: 0.08em;
+  --et-fieldset-border: 1px solid var(--et-line-strong);
+  --et-fieldset-padding: var(--et-space-4);
+  --et-fieldset-legend-font-size: var(--et-text-lg);
+  --et-breadcrumb-separator: '·';
+  --et-statistic-value-font-size: var(--et-text-4xl);
+  --et-stepper-indicator-radius: 0px;
+  --et-fab-radius: 0px;
+  --et-toolbar-border: 1px solid var(--et-line-strong);
+  --et-sidebar-border-color: var(--et-line-strong);
+  --et-floating-panel-header-bg: transparent;
+}
+
+/* Forced colours keep every rule (they are borders) but drop the ink that fills a pressed
+   toggle, a selected day or a checked box: those keep a border in the reader's highlight. */
+@media (forced-colors: active) {
+  :root,
+  [data-et-scope] {
+    --et-toggle-on-border-color: Highlight;
+    --et-tabs-list-border-color: CanvasText;
+  }
+}
+
+:where(
+  [data-et-page],
+  [data-et-page] *,
+  [data-empty-tortilla-component-name],
+  [data-empty-tortilla-component-name] *
+)::selection {
+  background: light-dark(rgb(29 58 102 / 0.2), rgb(169 194 232 / 0.32));
+  color: inherit;
+}

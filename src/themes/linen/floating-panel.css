@@ -1,0 +1,19 @@
+/* A floating panel is a dialog: its bar is the same navigation bar (dialog.css, and the bar's
+   colours through the panel's own header properties), edged in the bar's dark line, the grip
+   in the bar's ink. */
+[data-empty-tortilla-component-name='floating-panel']
+  > empty-tortilla-dialog
+  > [data-empty-tortilla-component-name='dialog']
+  > [data-part='overlay']
+  > [data-part='panel']
+  > empty-tortilla-focus-trap
+  > [data-empty-tortilla-component-name='focus-trap']
+  > [data-part='header'] {
+  min-block-size: 2.5rem;
+  border-block-end-color: var(--et-theme-bar-edge);
+
+  > [data-part='move-handle'] {
+    color: var(--et-theme-bar-fg);
+    filter: drop-shadow(var(--et-theme-bar-emboss));
+  }
+}

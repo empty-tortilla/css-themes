@@ -1,0 +1,29 @@
+/* The trail is a row of black underlined links, a chevron between them, the page you are on
+   plain at the end. The underline gets heavy under the pointer, and the keyboard turns a link
+   into the same yellow block with a black line under it as a link in a sentence. */
+[data-empty-tortilla-component-name='breadcrumb-item'] {
+  --et-breadcrumb-fg: var(--et-fg);
+  --et-breadcrumb-hover-fg: var(--et-fg);
+  --et-breadcrumb-current-font-weight: var(--et-weight-normal);
+  --et-breadcrumb-separator: '›' / '';
+  --et-breadcrumb-separator-fg: var(--et-fg-muted);
+
+  > a[data-part='link']:not([data-state='active']) {
+    text-decoration-line: underline;
+    text-decoration-thickness: var(--et-link-underline-thickness);
+    text-underline-offset: var(--et-link-underline-offset);
+  }
+  > a[data-part='link']:not([data-state='active']):hover {
+    text-decoration-thickness: max(3px, 0.1875rem, 0.12em);
+  }
+  > a[data-part='link']:focus-visible {
+    outline: 3px solid transparent;
+    outline-offset: 0;
+    background: var(--et-theme-focus);
+    box-shadow:
+      0 -2px var(--et-theme-focus),
+      0 4px var(--et-theme-focus-line);
+    color: var(--et-theme-focus-fg);
+    text-decoration-line: none;
+  }
+}

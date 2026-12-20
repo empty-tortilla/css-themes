@@ -1,0 +1,97 @@
+<section class="demo-section">
+  <h2 class="demo-title">After a failed check: the summary links to each control</h2>
+  <empty-tortilla-form id="demo-form-invalid" class="demo-medium">
+    <div class="demo-grid">
+      <empty-tortilla-text-field
+        name="name"
+        label="Name on the order"
+        required
+      ></empty-tortilla-text-field>
+      <empty-tortilla-text-field
+        name="email"
+        label="Email"
+        type="email"
+        value="lupita@taqueria"
+        required
+        helper-text="The receipt goes here."
+      ></empty-tortilla-text-field>
+    </div>
+    <empty-tortilla-text-field
+      name="guests"
+      label="Guests"
+      type="number"
+      min="10"
+      value="4"
+      helper-text="Catering starts at ten."
+    ></empty-tortilla-text-field>
+    <empty-tortilla-checkbox
+      name="allergens"
+      value="read"
+      label="I have read the allergen list"
+      required
+    ></empty-tortilla-checkbox>
+    <div class="demo-row">
+      <empty-tortilla-button
+        type="submit"
+        data-variant="primary"
+        label="Send the order"
+      ></empty-tortilla-button>
+      <empty-tortilla-button
+        type="reset"
+        data-variant="ghost"
+        label="Start over"
+      ></empty-tortilla-button>
+    </div>
+  </empty-tortilla-form>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Busy: the controls wait under a veil</h2>
+  <empty-tortilla-form class="demo-medium" busy busy-label="Sending the order">
+    <div class="demo-grid">
+      <empty-tortilla-text-field
+        name="name"
+        label="Name on the order"
+        value="Lupita Ramos"
+      ></empty-tortilla-text-field>
+      <empty-tortilla-text-field
+        name="email"
+        label="Email"
+        type="email"
+        value="lupita@taqueria.example"
+      ></empty-tortilla-text-field>
+    </div>
+    <empty-tortilla-textarea
+      name="notes"
+      label="Notes for the kitchen"
+      value="Salsa macha on the side, no onion on six of them."
+    ></empty-tortilla-textarea>
+    <div class="demo-row">
+      <empty-tortilla-button
+        type="submit"
+        data-variant="primary"
+        label="Send the order"
+      ></empty-tortilla-button>
+    </div>
+  </empty-tortilla-form>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Disabled</h2>
+  <empty-tortilla-form class="demo-medium" disabled>
+    <empty-tortilla-text-field
+      name="code"
+      label="Promo code"
+      value="MARTES2X1"
+    ></empty-tortilla-text-field>
+    <empty-tortilla-button type="submit" label="Apply"></empty-tortilla-button>
+  </empty-tortilla-form>
+</section>
+
+<script type="module">
+  // A check without a submit: the summary shows, and focus stays where it was.
+  const form = document.getElementById('demo-form-invalid');
+  await customElements.whenDefined('empty-tortilla-form');
+  await form.componentOnReady?.();
+  requestAnimationFrame(() => form.validate());
+</script>

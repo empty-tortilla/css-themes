@@ -1,0 +1,30 @@
+/* A quarter of a circle in the top corner at the end: blue, the circle's colour; red and
+   yellow for the second and third of a row of cards. It is never larger than the card's
+   padding, so it stands in the corner of the padding and no word can run under it. */
+[data-empty-tortilla-component-name='card'] {
+  position: relative;
+
+  /* The title hangs half a padding out from the body's edge: set off, as on a printed page
+     of the period, not centred over it. */
+  > [data-part='header'] {
+    padding-inline-start: calc(var(--et-card-padding) / 2);
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+    inline-size: min(var(--et-card-padding), 1.5rem);
+    block-size: min(var(--et-card-padding), 1.5rem);
+    border-end-start-radius: 100%;
+    background: var(--et-theme-blue);
+    pointer-events: none;
+  }
+}
+empty-tortilla-card:nth-of-type(3n + 2) > [data-empty-tortilla-component-name='card']::before {
+  background: var(--et-theme-red);
+}
+empty-tortilla-card:nth-of-type(3n) > [data-empty-tortilla-component-name='card']::before {
+  background: var(--et-theme-yellow);
+}

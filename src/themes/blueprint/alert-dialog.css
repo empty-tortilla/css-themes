@@ -1,0 +1,18 @@
+/* The mark before an alert dialog's title is drawn as an alert's is: a circle in the tone's
+   ink with the mark inside it, nothing filled in. */
+[data-empty-tortilla-component-name='alert-dialog'][data-tone]
+  > empty-tortilla-dialog
+  > [data-empty-tortilla-component-name='dialog']
+  > [data-part='overlay']
+  > [data-part='panel']
+  > empty-tortilla-focus-trap
+  > [data-empty-tortilla-component-name='focus-trap']
+  > [data-part='header'] {
+  &::before {
+    border: 1px solid var(--_et-tone);
+    background: transparent;
+  }
+  &::after {
+    background: var(--_et-tone);
+  }
+}

@@ -1,0 +1,59 @@
+/* Tabs as folder boxes. A row is ruled along its foot; the selected tab is a box on that
+   rule, open at the bottom, so it runs into the content under it. The rule is painted in
+   the list's background, because the list scrolls and so clips anything a tab could lay
+   over its border; the selected tab's own bottom edge, in the page's colour, covers it. The
+   other tabs are blue words that grow a pale box under the pointer. Vertical tabs are pills. */
+[data-empty-tortilla-component-name='tabs'] {
+  > [data-part='list']:not([aria-orientation='vertical']) {
+    background: linear-gradient(var(--et-line), var(--et-line)) bottom / 100% var(--et-border-width)
+      no-repeat;
+
+    /* Forced colours drop the painted rule: the list's own border stands in for it. */
+    @media (forced-colors: active) {
+      border-width: 0 0 var(--et-border-width);
+    }
+  }
+  > [data-part='list']:not([aria-orientation='vertical']) [data-part='tab'] {
+    border: var(--et-border-width) var(--et-border-style) transparent;
+
+    &[data-state='default']:hover {
+      border-color: var(--et-muted) var(--et-muted) var(--et-line);
+    }
+    &[data-state='selected'] {
+      border-color: var(--et-line) var(--et-line) var(--et-tab-selected-bg);
+    }
+  }
+
+  /* The "more" button of a row that folds into a menu is one more tab, boxed the same way
+     while the selected tab is in its menu. */
+  > [data-part='list']
+    [data-empty-tortilla-component-name='overflow-list']
+    [data-part='more']
+    > empty-tortilla-popover
+    > [data-empty-tortilla-component-name='popover']
+    > [data-part='trigger']
+    > [data-part='trigger-button'] {
+    --_et-hover-border-color: var(--et-line);
+
+    border-width: var(--et-border-width);
+
+    /* Said outright: the button's border shorthand takes one colour from its variables. */
+    &[data-selected='true'],
+    &[data-selected='true']:hover {
+      border-color: var(--et-line) var(--et-line) var(--et-tab-selected-bg);
+    }
+  }
+
+  /* Pills down the side: the selected one solid blue. */
+  > [data-part='list'][aria-orientation='vertical'] [data-part='tab'] {
+    border-radius: var(--et-radius);
+
+    &[data-state='default']:hover {
+      background: var(--et-muted);
+    }
+    &[data-state='selected'] {
+      background: var(--et-accent);
+      color: var(--et-on-accent);
+    }
+  }
+}

@@ -1,0 +1,120 @@
+<section class="demo-section">
+  <h2 class="demo-title">Plain text, with files</h2>
+  <div class="demo-medium">
+    <empty-tortilla-chat-composer
+      id="demo-composer-files"
+      label="Message to the kitchen"
+      placeholder="Ask about an order…"
+      value="Table 4 would like the al pastor without onion, and the salsa on the side."
+      show-count
+      maxlength="280"
+      helper-text="Enter sends, Shift+Enter starts a new line."
+    >
+      <empty-tortilla-icon
+        slot="attach-icon"
+        icon="lucide:paperclip"
+        size="16"
+      ></empty-tortilla-icon>
+      <empty-tortilla-icon slot="send-icon" icon="lucide:send" size="16"></empty-tortilla-icon>
+    </empty-tortilla-chat-composer>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Rich text</h2>
+  <div class="demo-medium demo-stack">
+    <empty-tortilla-chat-composer
+      aria-label="Message to the team"
+      rich-text
+      show-count
+      maxlength="500"
+      placeholder="Write to the team…"
+      value="&lt;p&gt;Tonight's special is &lt;b&gt;cochinita pibil&lt;/b&gt;. Before service:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;warm the tortillas&lt;/li&gt;&lt;li&gt;taste the &lt;code&gt;habanero&lt;/code&gt; salsa&lt;/li&gt;&lt;/ul&gt;"
+    >
+      <empty-tortilla-icon
+        slot="attach-icon"
+        icon="lucide:paperclip"
+        size="16"
+      ></empty-tortilla-icon>
+    </empty-tortilla-chat-composer>
+    <empty-tortilla-chat-composer
+      id="demo-composer-link"
+      label="With the link panel open"
+      rich-text
+      attachments="false"
+      value="&lt;p&gt;The new menu is on the site.&lt;/p&gt;"
+    ></empty-tortilla-chat-composer>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">States</h2>
+  <div class="demo-medium demo-stack">
+    <empty-tortilla-chat-composer
+      aria-label="Empty: nothing to send yet"
+      placeholder="Empty: nothing to send yet"
+    ></empty-tortilla-chat-composer>
+    <empty-tortilla-chat-composer
+      aria-label="A reply on its way"
+      value="Is the mole ready?"
+      busy
+    ></empty-tortilla-chat-composer>
+    <empty-tortilla-chat-composer
+      label="Invalid"
+      value="Tacos"
+      invalid
+      error-text="Say which table the order is for."
+    ></empty-tortilla-chat-composer>
+    <empty-tortilla-chat-composer
+      label="Read-only"
+      value="The kitchen closed at eleven."
+      readonly
+    ></empty-tortilla-chat-composer>
+    <empty-tortilla-chat-composer
+      label="Disabled"
+      value="The kitchen closed at eleven."
+      disabled
+    ></empty-tortilla-chat-composer>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Without tools: one row</h2>
+  <div class="demo-narrow demo-stack">
+    <empty-tortilla-chat-composer
+      aria-label="Quick reply"
+      placeholder="Reply…"
+      value="On its way!"
+      attachments="false"
+      hide-send-label
+    >
+      <empty-tortilla-icon slot="send-icon" icon="lucide:arrow-up" size="16"></empty-tortilla-icon>
+    </empty-tortilla-chat-composer>
+    <empty-tortilla-chat-composer
+      label="Note for the driver"
+      value="Ring the second bell, the first one is the bakery's. If nobody answers, leave the bag with the florist next door."
+      attachments="false"
+      show-count
+      maxlength="160"
+    ></empty-tortilla-chat-composer>
+  </div>
+</section>
+
+<script type="module">
+  await customElements.whenDefined('empty-tortilla-chat-composer');
+
+  // Two files, as if they had been dropped on the box; the second is still on its way.
+  const withFiles = document.getElementById('demo-composer-files');
+  await withFiles.componentOnReady?.();
+  const upload = withFiles.querySelector('empty-tortilla-file-upload');
+  await upload?.componentOnReady?.();
+  const menu = new File(['menu'], 'menu-de-noviembre.pdf', { type: 'application/pdf' });
+  const photo = new File(['photo'.repeat(4000)], 'cochinita.jpg', { type: 'image/jpeg' });
+  await upload?.addFiles?.([menu, photo]);
+  await upload?.setFileState?.(photo, 'uploading', { progress: 0.4 });
+
+  // The link panel, open.
+  const withLink = document.getElementById('demo-composer-link');
+  await withLink.componentOnReady?.();
+  requestAnimationFrame(() => withLink.applyFormat?.('link'));
+</script>

@@ -1,0 +1,8 @@
+/* A toast floats: a white panel on the lift (in the dark, the lighter navy of what floats),
+   untinted, unlike an alert on the page. Its kind is told by its mark, in the tone's colour,
+   and by the countdown along its foot. Its title is a step smaller than a panel's: a line of
+   news, not a heading. */
+[data-empty-tortilla-component-name='toast'] {
+  --et-alert-bg: var(--et-theme-raised);
+  --et-title-font-size: var(--et-text-md);
+}

@@ -1,0 +1,11 @@
+/* The track stands on a ledge: grey while off, blue while on. */
+[data-empty-tortilla-component-name='switch']
+  > [data-part='track']
+  > [data-empty-tortilla-component-name='toggle'] {
+  border-block-end-color: var(--et-theme-ledge);
+
+  &[aria-checked='true'] {
+    border-block-end-color: var(--et-theme-sky-ledge);
+    box-shadow: 0 var(--et-theme-lip) 0 var(--et-theme-sky-ledge);
+  }
+}

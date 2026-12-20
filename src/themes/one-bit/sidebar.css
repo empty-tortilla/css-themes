@@ -1,0 +1,11 @@
+/* Where the reader is: the row is inverted, as a chosen row is everywhere here. */
+[data-empty-tortilla-component-name='sidebar'] > [data-part='content'] {
+  & a:not([data-empty-tortilla-component-name], & [data-empty-tortilla-component-name] *) {
+    &[aria-current]:not([aria-current='false']),
+    &[aria-current]:not([aria-current='false']):hover,
+    &[aria-current]:not([aria-current='false']):focus-visible {
+      background: var(--et-theme-ink);
+      color: var(--et-theme-paper);
+    }
+  }
+}

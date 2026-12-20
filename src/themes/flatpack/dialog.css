@@ -1,0 +1,17 @@
+/* A dialog (and the alert dialog, the sheet and the floating panel, which are built from it)
+   has a large bold title, with the close button centred on its first line. */
+[data-empty-tortilla-component-name='dialog']
+  > [data-part='overlay']
+  > [data-part='panel']
+  > empty-tortilla-focus-trap
+  > [data-empty-tortilla-component-name='focus-trap'] {
+  > [data-part='header'] > [data-part='title'] {
+    font-size: var(--et-text-2xl);
+    font-weight: 700;
+  }
+  > [data-part='header'] > [data-part='close-button'] {
+    margin-block: calc(
+      (var(--et-text-2xl) * var(--et-leading-tight) - var(--et-icon-button-size)) / 2
+    );
+  }
+}

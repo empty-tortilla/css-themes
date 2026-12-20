@@ -1,0 +1,13 @@
+/* The box is a small well. Checked, the well is filled with blue: the blue is pressed in as
+   the grey was, its rims a darker and a lighter veil of itself. */
+[data-empty-tortilla-component-name='checkbox'] [data-part='input'] {
+  transition:
+    background-color var(--et-duration-fast) var(--et-ease),
+    border-color var(--et-duration-fast) var(--et-ease),
+    box-shadow var(--et-duration-fast) var(--et-ease);
+
+  &:checked,
+  &:indeterminate {
+    box-shadow: var(--et-theme-well-fill);
+  }
+}

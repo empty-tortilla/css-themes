@@ -1,0 +1,32 @@
+/* A modal's header and footer are ruled off and run to the panel's edges: the header a cap
+   with a hairline under it, the footer a hairline over the buttons. They take back the
+   panel's padding with negative margins, and the panel's rounded, scrolling box clips the
+   cap's corners. The same panel is the alert dialog's and the sheet's, so they match.
+   Opening, the panel drops a little way from above as it fades in. */
+[data-empty-tortilla-component-name='dialog'] > [data-part='overlay'] > [data-part='panel'] {
+  &:not([data-side]) {
+    --_et-from-translate: 0 calc(var(--et-space-8) * -1);
+    --_et-from-scale: 1;
+  }
+
+  > empty-tortilla-focus-trap > [data-empty-tortilla-component-name='focus-trap'] {
+    > [data-part='header'] {
+      margin: calc(var(--et-modal-padding) * -1) calc(var(--et-modal-padding) * -1)
+        var(--et-modal-padding);
+      padding: var(--et-modal-padding);
+      border-block-end: var(--et-border-width) var(--et-border-style) var(--et-line);
+      background: var(--et-theme-cap);
+    }
+    > [data-part='header'] + [data-part='description'] {
+      margin-block-start: 0;
+    }
+    > [data-part='footer'] {
+      gap: var(--et-space-2);
+      margin: var(--et-modal-padding) calc(var(--et-modal-padding) * -1)
+        calc(var(--et-modal-padding) * -1);
+      padding: var(--et-space-3) var(--et-modal-padding);
+      border-block-start: var(--et-border-width) var(--et-border-style) var(--et-line);
+      background: var(--et-modal-bg);
+    }
+  }
+}

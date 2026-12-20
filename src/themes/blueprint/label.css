@@ -1,0 +1,4 @@
+/* A label is lettered by hand, in capitals, as the names on a drawing are. */
+[data-empty-tortilla-component-name='label'] {
+  font-family: var(--et-theme-hand);
+}

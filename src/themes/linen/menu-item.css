@@ -1,0 +1,15 @@
+/* The keyboard's row (and a checked row under the pointer) is a tapped row of the time: a
+   blue gradient, the words white and engraved. A row that destroys keeps its pale red. */
+[data-empty-tortilla-component-name='menu-item'] {
+  &:focus-visible,
+  &[aria-checked='true']:hover,
+  &[aria-checked='true']:focus-visible {
+    background-image: var(--et-theme-row-gloss);
+    text-shadow: var(--et-theme-engraved);
+  }
+}
+empty-tortilla-menu-item[data-variant='danger']
+  > [data-empty-tortilla-component-name='menu-item']:focus-visible {
+  background-image: none;
+  text-shadow: none;
+}

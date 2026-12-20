@@ -1,0 +1,178 @@
+/* Carousel: one slide at a time, with the controls to change it. A region holding, in this
+   order:
+
+     button[data-part='play-pause-button']   only with `autoplay`; `data-state="playing | paused"`
+     [data-part='viewport']                  the slides the page slots in; one tab stop, the
+                                             arrow keys change slide
+     button[data-part='previous-button']     `data-state="disabled"` (and `aria-disabled`) at
+     button[data-part='next-button']         either end when `loop` is off
+     [data-part='indicators']                a toolbar of button[data-part='indicator'], one
+                                             per slide; `data-state="active | inactive"`
+
+   Drawn as the slides, then a row of controls under them, where they cover nothing a slide
+   may show: the play/pause button and the arrows at its start, the dots at its end.
+
+   The arrows hold a "‹" and a "›", the play/pause button a "⏸" or a "▶", and the dots hold
+   nothing: all three are drawn here. What a page slots into a button is left as it is.
+
+   The slides are `empty-tortilla-carousel-slide` (see its stylesheet). */
+empty-tortilla-carousel {
+  display: block;
+  min-inline-size: 0;
+}
+
+[data-empty-tortilla-component-name='carousel'] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--et-space-2);
+  min-inline-size: 0;
+
+  > [data-part='viewport'] {
+    /* One cell, shared by every slide: as tall as the tallest. */
+    display: grid;
+    flex: 0 0 100%;
+    /* Drawn before the play/pause button. That button stays the first Tab stop, as it is the
+       first thing in the markup: whoever needs the slides to hold still meets it first. */
+    order: -1;
+    min-inline-size: 0;
+    overflow: hidden;
+    border-radius: var(--et-carousel-radius, var(--et-card-radius));
+
+    > empty-tortilla-carousel-slide {
+      grid-area: 1 / 1;
+    }
+  }
+
+  /* The arrows and the play/pause button: icon buttons. */
+  > [data-part='previous-button'],
+  > [data-part='next-button'],
+  > [data-part='play-pause-button'] {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    inline-size: var(--et-icon-button-size);
+    block-size: var(--et-icon-button-size);
+    margin: 0;
+    padding: 0;
+    border: var(--et-icon-button-border);
+    border-radius: var(--et-icon-button-radius);
+    background: var(--et-icon-button-bg);
+    box-shadow: var(--et-icon-button-shadow);
+    color: var(--et-icon-button-fg);
+    font: inherit;
+    line-height: 1;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      background-color var(--et-duration-fast) var(--et-ease),
+      color var(--et-duration-fast) var(--et-ease);
+
+    &:hover:not([aria-disabled='true']) {
+      background: var(--et-icon-button-hover-bg);
+      color: var(--et-icon-button-hover-fg);
+    }
+    &:active:not([aria-disabled='true']) {
+      background: var(--et-icon-button-active-bg);
+      box-shadow: var(--et-icon-button-active-shadow);
+    }
+    &[aria-disabled='true'] {
+      opacity: var(--et-disabled-opacity);
+      cursor: not-allowed;
+    }
+    /* The character the component writes, when the page slotted nothing in its place. */
+    > slot-fb {
+      display: none;
+    }
+  }
+
+  /* A chevron: two borders of a small box, turned 45 degrees. Logical borders, so it points
+     the other way on a right-to-left page. Moved a little towards its open side: the point
+     of a chevron is not its middle. */
+  > [data-part='previous-button']:has(> slot-fb:not([hidden]))::before,
+  > [data-part='next-button']:has(> slot-fb:not([hidden]))::before {
+    content: '';
+    inline-size: 0.5rem;
+    block-size: 0.5rem;
+    border: 0 solid currentColor;
+    border-block-end-width: 0.125rem;
+  }
+  > [data-part='previous-button']:has(> slot-fb:not([hidden]))::before {
+    border-inline-start-width: 0.125rem;
+    rotate: 45deg;
+    translate: 0.125rem 0;
+  }
+  > [data-part='next-button']:has(> slot-fb:not([hidden]))::before {
+    border-inline-end-width: 0.125rem;
+    rotate: -45deg;
+    translate: -0.125rem 0;
+  }
+  > [data-part='previous-button']:dir(rtl)::before {
+    rotate: -45deg;
+    translate: -0.125rem 0;
+  }
+  > [data-part='next-button']:dir(rtl)::before {
+    rotate: 45deg;
+    translate: 0.125rem 0;
+  }
+
+  > [data-part='play-pause-button'] {
+    /* Playing: the button pauses, two bars. Paused: it plays, a triangle. */
+    &:has(> slot-fb:not([hidden]))::before {
+      content: '';
+      inline-size: 0.5625rem;
+      block-size: 0.625rem;
+    }
+    &[data-state='playing']::before {
+      border-inline: 0.1875rem solid currentColor;
+    }
+    &[data-state='paused']::before {
+      background: currentColor;
+      clip-path: polygon(0 0, 100% 50%, 0 100%);
+      translate: 0.0625rem 0;
+    }
+    &[data-state='paused']:dir(rtl)::before {
+      scale: -1 1;
+      translate: -0.0625rem 0;
+    }
+  }
+
+  > [data-part='indicators'] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    min-inline-size: 0;
+    margin-inline-start: auto;
+  }
+  /* A dot in a larger button: `--et-carousel-indicator-target` is what a finger hits, the
+     padding what is left around the dot, which is the content box and the only part painted.
+     The one showing is longer as well as darker: its state is not carried by colour alone. */
+  > [data-part='indicators'] > [data-part='indicator'] {
+    --_et-target: var(--et-carousel-indicator-target, 1.5rem);
+    --_et-dot: var(--et-carousel-indicator-size, 0.5rem);
+
+    flex: none;
+    inline-size: var(--_et-target);
+    block-size: var(--_et-target);
+    margin: 0;
+    padding: calc((var(--_et-target) - var(--_et-dot)) / 2);
+    border: 0;
+    border-radius: var(--et-carousel-indicator-radius, var(--et-radius-full));
+    background-color: var(--et-carousel-indicator-bg, var(--et-line-strong));
+    background-clip: content-box;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      background-color var(--et-duration) var(--et-ease),
+      inline-size var(--et-duration) var(--et-ease);
+
+    &:hover {
+      background-color: var(--et-carousel-indicator-hover-bg, var(--et-fg-subtle));
+    }
+    &[data-state='active'] {
+      inline-size: calc(var(--_et-target) + var(--_et-dot) * 1.5);
+      background-color: var(--et-carousel-indicator-active-bg, var(--et-accent));
+    }
+  }
+}

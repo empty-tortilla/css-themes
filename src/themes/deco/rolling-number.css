@@ -1,0 +1,9 @@
+/* The titles' face has figures of very different widths, and a rolling figure stands in a
+   column as wide as the widest: a figure is centred in its column, as on an odometer, so a
+   narrow one does not leave a gap on one side only. */
+[data-empty-tortilla-component-name='rolling-number']
+  > [data-part='digit']
+  > [data-part='strip']
+  > span {
+  text-align: center;
+}

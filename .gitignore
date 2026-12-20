@@ -1,0 +1,17 @@
+node_modules/
+dist/
+site/dist/
+.DS_Store
+*.log
+.vite/
+.cache/
+test-results/
+shots/
+# The packed core in vendor/ is tracked on purpose (see README: "The core package").
+*.tgz
+!vendor/*.tgz
+.env
+.env.*
+.idea/
+.vscode/
+**/.claude/settings.local.json

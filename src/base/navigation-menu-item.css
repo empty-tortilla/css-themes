@@ -1,0 +1,311 @@
+/* Navigation menu item: one entry of a navigation menu. With nothing in its `content` slot it
+   is a plain entry, the link the page slots as `trigger`. With content it is a title that
+   opens a panel, and the pair is a collapsible the menu keeps the state of:
+
+     empty-tortilla-navigation-menu-item[data-state="open | closed"]
+       [navigation-menu-item]            role="listitem", data-state, data-current="true"
+         a plain entry:
+           div[data-part="trigger"]      holds the page's <a slot="trigger">
+         an entry that opens:
+           collapsible
+             [data-part="heading"]
+               button[data-part="trigger"]   `aria-expanded`; `aria-current="true"` while a
+                                             link in its panel is the current page
+                 [data-part="trigger-icon"]  the chevron (collapsible.css draws and turns it)
+             [data-part="content"]           the panel: `hidden` while closed
+
+   The collapsible is a card on its own (collapsible.css). Here it is only the wiring: the
+   title is a quiet button in a row of them, and the panel is a popup that floats under it.
+   In a vertical menu the title is a row of a list and the panel opens in place, indented.
+
+   The links are the page's own <a>: the one slotted as `trigger` is drawn as the titles are,
+   the ones in a panel as the rows of a menu. `aria-current` marks where the reader is. */
+empty-tortilla-navigation-menu-item {
+  display: block;
+  min-inline-size: 0;
+}
+
+[data-empty-tortilla-component-name='navigation-menu-item'] {
+  /* What the orientations below change. */
+  --_et-nav-height: var(--et-control-height);
+  --_et-nav-padding: 0 var(--et-control-padding);
+  --_et-nav-radius: var(--et-button-radius);
+  --_et-nav-font-size: var(--et-control-font-size);
+  --_et-nav-hover-bg: var(--et-button-ghost-hover-bg);
+  --_et-nav-hover-fg: var(--et-button-ghost-fg);
+  /* Where the reader is (see below), and under the pointer. */
+  --_et-nav-current-fg: var(--et-navigation-menu-current-fg, var(--et-accent-fg));
+  --_et-nav-current-hover-bg: var(--_et-nav-hover-bg);
+  --_et-nav-current-hover-fg: var(--_et-nav-current-fg);
+  /* The gap between a title and the panel under it. */
+  --_et-nav-offset: var(--et-navigation-menu-offset, var(--et-space-1));
+
+  position: relative;
+
+  /* No card: the collapsible keeps nothing but its parts, and no longer clips them. */
+  > empty-tortilla-collapsible > [data-empty-tortilla-component-name='collapsible'] {
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    color: inherit;
+    font-size: inherit;
+    line-height: inherit;
+  }
+
+  /* A title: the button of an entry that opens, the link of a plain one. */
+  > empty-tortilla-collapsible
+    > [data-empty-tortilla-component-name='collapsible']
+    > [data-part='heading']
+    > [data-part='trigger'],
+  > [data-part='trigger'] a {
+    position: relative;
+    display: flex;
+    /* Said here because a slotted <a> is the page's: the foundation sized only the parts. */
+    box-sizing: border-box;
+    align-items: center;
+    gap: var(--et-control-gap);
+    inline-size: 100%;
+    min-block-size: var(--_et-nav-height);
+    padding: var(--_et-nav-padding);
+    border: 0;
+    border-radius: var(--_et-nav-radius);
+    background: transparent;
+    color: inherit;
+    font-size: var(--_et-nav-font-size);
+    font-weight: var(--et-control-font-weight);
+    line-height: var(--et-leading-tight);
+    text-align: start;
+    text-decoration-line: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      background-color var(--et-duration-fast) var(--et-ease),
+      color var(--et-duration-fast) var(--et-ease);
+
+    &:hover:not(:disabled) {
+      background: var(--_et-nav-hover-bg);
+      color: var(--_et-nav-hover-fg);
+      text-decoration-line: none;
+    }
+    /* The next title is a hair away: the ring is pulled inside. */
+    &:focus-visible {
+      outline-offset: calc(var(--et-ring-width) * -1);
+    }
+    &:disabled {
+      cursor: not-allowed;
+    }
+
+    /* Where the reader is: the page itself, or the section it belongs to. The colour, and a
+       bar drawn as the indicator of a selected tab is (a theme with no indicator has none
+       here either). In a row a title has no fill of its own, so its colour is not the
+       selected row's (that is for the selected row's fill) but `--et-accent-fg`, or the
+       menu's own `--et-navigation-menu-current-fg`; in a column it is a selected row. */
+    &[aria-current]:not([aria-current='false']) {
+      color: var(--_et-nav-current-fg);
+    }
+    &[aria-current]:not([aria-current='false']):hover:not(:disabled) {
+      background: var(--_et-nav-current-hover-bg);
+      color: var(--_et-nav-current-hover-fg);
+    }
+    &[aria-current]:not([aria-current='false'])::after {
+      content: '';
+      position: absolute;
+      border-radius: var(--et-tab-indicator-radius);
+      background: var(--et-tab-indicator-bg);
+
+      /* Forced colours drop the fill the bar is: it is painted in the system's selection
+         colour, which they keep. */
+      @media (forced-colors: active) {
+        background: Highlight;
+      }
+    }
+  }
+
+  /* The panel: what it holds, wherever it opens. */
+  > empty-tortilla-collapsible
+    > [data-empty-tortilla-component-name='collapsible']
+    > [data-part='content'] {
+    padding: var(--et-popup-padding);
+    color: var(--et-popup-fg);
+    font-size: var(--et-item-font-size);
+    line-height: var(--et-leading-tight);
+
+    /* A list of links is a list of rows. */
+    :is(ul, ol) {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    /* The page's links: the rows of a menu (the item family). */
+    a:not([data-empty-tortilla-component-name]) {
+      display: flex;
+      box-sizing: border-box;
+      align-items: center;
+      gap: var(--et-item-gap);
+      min-block-size: var(--et-item-height);
+      padding: var(--et-space-1) var(--et-item-padding);
+      border-width: var(--et-item-border-width);
+      border-style: var(--et-border-style);
+      border-color: var(--et-item-border-color);
+      border-radius: var(--et-item-radius);
+      color: var(--et-item-fg);
+      text-decoration-line: none;
+      transition: background-color var(--et-duration-fast) var(--et-ease);
+
+      &:hover {
+        border-color: var(--et-item-active-border-color);
+        background: var(--et-item-hover-bg);
+        color: var(--et-item-hover-fg);
+      }
+      /* The ring inside the row, in the colour a theme with strong fills gives it. */
+      &:focus-visible {
+        border-color: var(--et-item-active-border-color);
+        outline-color: var(--et-item-ring, var(--et-ring));
+        outline-offset: calc(var(--et-ring-width) * -1);
+        background: var(--et-item-active-bg);
+        color: var(--et-item-active-fg);
+      }
+      &[aria-current]:not([aria-current='false']) {
+        border-color: var(--et-item-selected-border-color);
+        background: var(--et-item-selected-bg);
+        color: var(--et-item-selected-fg);
+        font-weight: var(--et-item-selected-font-weight);
+      }
+      &[aria-current]:not([aria-current='false']):hover,
+      &[aria-current]:not([aria-current='false']):focus-visible {
+        border-color: var(--et-item-active-border-color);
+        background: var(--et-item-selected-active-bg);
+        color: var(--et-item-selected-active-fg);
+      }
+    }
+  }
+}
+
+/* In a row: a title is as wide as its text, and its panel is a popup under it. */
+[data-empty-tortilla-component-name='navigation-menu'][data-orientation='horizontal']
+  > [data-part='list']
+  > empty-tortilla-navigation-menu-item
+  > [data-empty-tortilla-component-name='navigation-menu-item'] {
+  > empty-tortilla-collapsible
+    > [data-empty-tortilla-component-name='collapsible']
+    > [data-part='heading']
+    > [data-part='trigger'],
+  > [data-part='trigger'] a {
+    white-space: nowrap;
+
+    /* Held down while its panel floats under it: the pressed fill and its text colour, but
+       where the reader is keeps its own colour. */
+    &[aria-expanded='true'],
+    &[aria-expanded='true']:hover {
+      background: var(--et-button-active-bg);
+      color: var(--et-button-active-fg, var(--et-button-hover-fg));
+    }
+    &[aria-expanded='true'][aria-current]:not([aria-current='false']) {
+      color: var(--_et-nav-current-fg);
+    }
+
+    /* Under the text, between the paddings. */
+    &[aria-current]:not([aria-current='false'])::after {
+      inset-block-end: 0;
+      inset-inline: var(--et-control-padding);
+      block-size: var(--et-tab-indicator-size);
+    }
+  }
+
+  > empty-tortilla-collapsible
+    > [data-empty-tortilla-component-name='collapsible']
+    > [data-part='content'] {
+    position: absolute;
+    inset-block-start: calc(100% + var(--_et-nav-offset));
+    inset-inline-start: 0;
+    z-index: var(--et-z-popup);
+    inline-size: max-content;
+    min-inline-size: var(--et-navigation-menu-panel-min-width, 11rem);
+    max-inline-size: min(24rem, calc(100vw - var(--et-space-4)));
+    border: var(--et-popup-border);
+    border-radius: var(--et-popup-radius);
+    background: var(--et-popup-bg);
+    box-shadow: var(--et-popup-shadow);
+    backdrop-filter: var(--et-popup-backdrop);
+
+    /* Nothing, as tall as the gap above the panel: the pointer crosses from the title to
+       the panel without ever leaving the item, so the menu does not start to close it. */
+    &::before {
+      content: '';
+      position: absolute;
+      inset-block-end: 100%;
+      inset-inline: 0;
+      block-size: var(--_et-nav-offset);
+    }
+  }
+
+  /* A narrow screen: the panel is placed against the bar (see navigation-menu.css), under
+     all of it and as wide as it is. */
+  @media (max-width: 40rem) {
+    position: static;
+
+    > empty-tortilla-collapsible
+      > [data-empty-tortilla-component-name='collapsible']
+      > [data-part='content'] {
+      inset-inline: 0;
+      inline-size: auto;
+      max-inline-size: none;
+    }
+  }
+}
+
+/* In a column: a title is a row of the list, and its panel opens in place under it, set in
+   from a rule that ties its links to the title. */
+[data-empty-tortilla-component-name='navigation-menu'][data-orientation='vertical']
+  > [data-part='list']
+  > empty-tortilla-navigation-menu-item
+  > [data-empty-tortilla-component-name='navigation-menu-item'] {
+  --_et-nav-height: var(--et-item-height);
+  --_et-nav-padding: var(--et-space-1) var(--et-item-padding);
+  --_et-nav-radius: var(--et-item-radius);
+  --_et-nav-font-size: var(--et-item-font-size);
+  --_et-nav-hover-bg: var(--et-item-hover-bg);
+  --_et-nav-hover-fg: var(--et-item-hover-fg);
+  /* Where the reader is: a selected row, its fill and its text colour.
+     `--et-navigation-menu-current-fg` is for a title in a row, which has no fill: it would
+     not be chosen to stand on this one. */
+  --_et-nav-current-fg: var(--et-item-selected-fg);
+  --_et-nav-current-hover-bg: var(--et-item-selected-active-bg);
+  --_et-nav-current-hover-fg: var(--et-item-selected-active-fg);
+
+  > empty-tortilla-collapsible
+    > [data-empty-tortilla-component-name='collapsible']
+    > [data-part='heading']
+    > [data-part='trigger'],
+  > [data-part='trigger'] a {
+    &[aria-current]:not([aria-current='false']) {
+      background: var(--et-item-selected-bg);
+    }
+    /* The filled row's ring, in the colour a theme with strong fills gives it. (A row with
+       the focus and no fill keeps the ring of everything else.) */
+    &[aria-current]:not([aria-current='false']):focus-visible {
+      outline-color: var(--et-item-ring, var(--et-ring));
+    }
+    &[aria-current]:not([aria-current='false']):hover:not(:disabled) {
+      background: var(--_et-nav-current-hover-bg);
+    }
+    /* At the start of the row, clear of its corners. */
+    &[aria-current]:not([aria-current='false'])::after {
+      inset-block: var(--et-space-1);
+      inset-inline-start: 0;
+      inline-size: var(--et-tab-indicator-size);
+    }
+  }
+
+  > empty-tortilla-collapsible
+    > [data-empty-tortilla-component-name='collapsible']
+    > [data-part='content'] {
+    margin-block: var(--et-space-1);
+    margin-inline-start: calc(var(--et-item-padding) + var(--et-space-1));
+    padding-block: 0;
+    padding-inline: var(--et-space-2) 0;
+    border-inline-start: var(--et-border-width) var(--et-border-style) var(--et-line);
+  }
+}

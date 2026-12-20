@@ -1,0 +1,7 @@
+/* The plain button is a dark block in both schemes, so "copied" is said in a green that
+   reads on the block, not in the page's success text colour (which is dark on white). */
+empty-tortilla-copy-button[data-state='copied']:not([data-variant])
+  [data-empty-tortilla-component-name='button'] {
+  --_et-fg: var(--et-theme-success-on-block);
+  --_et-hover-fg: var(--et-theme-success-on-block);
+}

@@ -1,0 +1,14 @@
+/* With no picture yet, the place it will take has a solid edge: dashed here says disabled,
+   and it is not. In error it is the danger colour, solid and thick. */
+[data-empty-tortilla-component-name='image-cropper'] {
+  &:not([data-loaded='true']) [data-part='stage'] {
+    outline-style: solid;
+  }
+  &[data-state='invalid']:not([data-loaded='true']) [data-part='stage'] {
+    outline: var(--et-theme-edge) solid var(--et-field-invalid-border-color);
+    outline-offset: calc(var(--et-theme-edge) * -1);
+  }
+  &[data-state='disabled']:not([data-loaded='true']) [data-part='stage'] {
+    outline-style: dashed;
+  }
+}

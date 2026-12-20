@@ -1,0 +1,17 @@
+/* Tabs are bold words with the pink bar under the chosen one (theme.css). The pointer
+   underlines a word rather than lighting a box behind it. In a column the words keep clear of
+   the bar beside them. */
+[data-empty-tortilla-component-name='tabs'] {
+  > [data-part='list'] [data-part='tab'] {
+    text-decoration: underline 2px transparent;
+    text-underline-offset: 0.3em;
+
+    &[data-state='default']:hover {
+      text-decoration-color: currentColor;
+    }
+  }
+  > [data-part='list'][aria-orientation='vertical'] [data-part='tab'] {
+    min-block-size: var(--et-control-height);
+    padding-inline: var(--et-space-3) var(--et-space-4);
+  }
+}

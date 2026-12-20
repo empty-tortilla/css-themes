@@ -1,0 +1,49 @@
+<section class="demo-section">
+  <h2 class="demo-title">A label, a control, and the text under it</h2>
+  <div class="demo-stack demo-narrow">
+    <empty-tortilla-field label="Station" helper-text="Where this ticket prints.">
+      <empty-tortilla-select>
+        <option>Grill</option>
+        <option>Fryer</option>
+        <option>Cold line</option>
+      </empty-tortilla-select>
+    </empty-tortilla-field>
+    <empty-tortilla-field label="Covers" required helper-text="How many guests at the table.">
+      <empty-tortilla-number-field value="4" min="1" max="12"></empty-tortilla-number-field>
+    </empty-tortilla-field>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Invalid: the error is read out, under the helper</h2>
+  <div class="demo-stack demo-narrow">
+    <empty-tortilla-field
+      label="Email for the receipt"
+      required
+      invalid
+      helper-text="We send one message, with the receipt."
+      error-text="Enter an email address."
+    >
+      <empty-tortilla-text-field value="frida@" invalid></empty-tortilla-text-field>
+    </empty-tortilla-field>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Disabled, and a label kept for screen readers only</h2>
+  <div class="demo-stack demo-narrow">
+    <empty-tortilla-field label="Tip" disabled helper-text="Tips are off for delivery orders.">
+      <empty-tortilla-slider value="10" disabled aria-label="Tip"></empty-tortilla-slider>
+    </empty-tortilla-field>
+    <empty-tortilla-field
+      label="Search the menu"
+      hide-label
+      helper-text="By dish or by ingredient."
+    >
+      <empty-tortilla-text-field
+        type="search"
+        placeholder="Search the menu"
+      ></empty-tortilla-text-field>
+    </empty-tortilla-field>
+  </div>
+</section>

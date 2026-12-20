@@ -1,0 +1,207 @@
+/* Popconfirm: a question asked beside the control that raised it ("Delete this row?"), for
+   an action too small for a dialog over the whole page. It is a popover (popover.css draws
+   the panel that floats and places it) around a prompt with two buttons of its own.
+
+     empty-tortilla-popconfirm
+       [popconfirm]                       data-state="open | closed"; `data-pending` from the
+                                          confirm until the page calls `resolve()`
+         popover
+           [data-part="trigger"]          what the page slots as `trigger`
+           [data-part="panel"]            the popup panel
+             [data-part="prompt"]         role="alertdialog"; `aria-busy` while pending
+               [data-part="heading"]      the question
+               [data-part="description"]  only with a description
+               [data-part="actions"]      the two buttons, or what the page slots as `actions`
+                 button[data-part="cancel-button"]
+                 button[data-part="confirm-button"]   both `aria-disabled` while pending
+
+   The parts are reached with child combinators: what the page slots as its trigger or its
+   actions has parts of its own.
+
+   On the tag:
+     data-variant="danger"   the confirm button, for an action that destroys (none: primary)
+     data-size="sm | lg" */
+empty-tortilla-popconfirm {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+[data-empty-tortilla-component-name='popconfirm']
+  > empty-tortilla-popover
+  > [data-empty-tortilla-component-name='popover']
+  > [data-part='panel'] {
+  /* The same room on every side: the buttons stand as far from the corner as the question. */
+  padding: var(--et-popconfirm-padding, var(--et-space-4));
+
+  > [data-part='prompt'] {
+    /* As wide as its words and buttons need, between two widths a short question reads well
+       at. Lengths, not percentages: the panel takes its own width from this box, and a
+       percentage of that would leave the panel wider than what it holds. */
+    min-inline-size: var(--et-popconfirm-min-width, 13rem);
+    max-inline-size: var(--et-popconfirm-width, 19rem);
+
+    > [data-part='heading'] {
+      margin: 0;
+      color: inherit;
+      font-family: var(--et-title-font);
+      font-size: var(--et-title-font-size);
+      font-weight: var(--et-title-font-weight);
+      line-height: var(--et-leading-tight);
+      letter-spacing: var(--et-title-tracking);
+      text-transform: var(--et-title-transform);
+      overflow-wrap: anywhere;
+    }
+    > [data-part='description'] {
+      margin: var(--et-space-1) 0 0;
+      color: var(--et-description-fg);
+      font-size: var(--et-description-font-size);
+      line-height: var(--et-leading);
+      overflow-wrap: anywhere;
+    }
+
+    /* At the end of the line; the one that confirms comes last. */
+    > [data-part='actions'] {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: var(--et-space-2);
+      margin-block-start: var(--et-space-4);
+
+      > [data-part='cancel-button'],
+      > [data-part='confirm-button'] {
+        /* What the confirm button, and the variant on the tag, change. */
+        --_et-bg: var(--et-button-bg);
+        --_et-fg: var(--et-button-fg);
+        --_et-border-color: var(--et-button-border-color);
+        --_et-shadow: var(--et-button-shadow);
+        --_et-hover-bg: var(--et-button-hover-bg);
+        --_et-hover-fg: var(--et-button-hover-fg);
+        --_et-hover-border-color: var(--et-button-hover-border-color);
+        --_et-hover-shadow: var(--et-button-hover-shadow);
+        --_et-active-bg: var(--et-button-active-bg);
+        --_et-active-fg: var(--et-button-active-fg, var(--_et-hover-fg));
+        --_et-active-shadow: var(--et-button-active-shadow);
+
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: var(--et-control-gap);
+        min-block-size: var(--et-control-height);
+        margin: 0;
+        padding: 0 var(--et-control-padding);
+        border-width: var(--et-button-border-width);
+        border-style: var(--et-button-border-style);
+        border-color: var(--_et-border-color);
+        border-radius: var(--et-button-radius);
+        background: var(--_et-bg);
+        box-shadow: var(--_et-shadow);
+        color: var(--_et-fg);
+        font: inherit;
+        font-family: var(--et-button-font, inherit);
+        font-size: var(--et-control-font-size);
+        font-weight: var(--et-button-font-weight);
+        line-height: var(--et-leading-tight);
+        letter-spacing: var(--et-button-tracking);
+        text-transform: var(--et-button-transform);
+        white-space: nowrap;
+        cursor: pointer;
+        transition:
+          background-color var(--et-duration-fast) var(--et-ease),
+          border-color var(--et-duration-fast) var(--et-ease),
+          color var(--et-duration-fast) var(--et-ease),
+          box-shadow var(--et-duration-fast) var(--et-ease);
+
+        &:hover:not([aria-disabled='true']) {
+          border-color: var(--_et-hover-border-color);
+          background: var(--_et-hover-bg);
+          box-shadow: var(--_et-hover-shadow);
+          color: var(--_et-hover-fg);
+        }
+        &:active:not([aria-disabled='true']) {
+          background: var(--_et-active-bg);
+          box-shadow: var(--_et-active-shadow);
+          color: var(--_et-active-fg);
+        }
+        /* Pending: neither can be pressed again. They are waiting, not forbidden. */
+        &[aria-disabled='true'] {
+          cursor: progress;
+        }
+      }
+      > [data-part='confirm-button'] {
+        --_et-bg: var(--et-button-primary-bg);
+        --_et-fg: var(--et-button-primary-fg);
+        --_et-border-color: var(--et-button-primary-border-color);
+        --_et-shadow: var(--et-button-primary-shadow);
+        --_et-hover-bg: var(--et-button-primary-hover-bg);
+        --_et-hover-fg: var(--et-button-primary-hover-fg, var(--et-button-primary-fg));
+        --_et-hover-border-color: var(--et-button-primary-border-color);
+        --_et-hover-shadow: var(--et-button-primary-hover-shadow);
+        --_et-active-bg: var(--et-button-primary-active-bg);
+        --_et-active-fg: var(--et-button-primary-active-fg, var(--_et-hover-fg));
+        --_et-active-shadow: var(--et-button-primary-active-shadow);
+      }
+      /* The way back is out of reach while the answer is being acted on: a disabled button,
+         as button.css draws one (the colours with no more weight than the button's own). */
+      > [data-part='cancel-button'][aria-disabled='true'] {
+        opacity: var(--et-button-disabled-opacity, var(--et-disabled-opacity));
+      }
+      > [data-part='cancel-button']:where([aria-disabled='true']) {
+        border-color: var(--et-button-disabled-border-color, var(--_et-border-color));
+        background: var(--et-button-disabled-bg, var(--_et-bg));
+        box-shadow: var(--et-button-disabled-shadow, var(--_et-shadow));
+        color: var(--et-button-disabled-fg, var(--_et-fg));
+      }
+      /* The answer that was given says it is at work: a ring that turns, in the button's own
+         text colour. Standing still it would say nothing, so it is not timed by the
+         contract's durations (reduced motion would stop it): it keeps its own time, and turns
+         three times slower when motion is to be reduced. */
+      > [data-part='confirm-button'][aria-disabled='true']::before {
+        content: '';
+        flex: none;
+        /* Wide enough to stay a ring under a theme that draws its spinners thick. */
+        inline-size: max(0.875rem, calc(var(--et-spinner-thickness) * 4.5));
+        aspect-ratio: 1;
+        border: var(--et-spinner-thickness) solid color-mix(in srgb, currentColor 35%, transparent);
+        border-block-start-color: currentColor;
+        border-radius: var(--et-radius-full);
+        animation: et-popconfirm-turn var(--et-spinner-duration, 0.8s) linear infinite;
+
+        @media (prefers-reduced-motion: reduce) {
+          animation-duration: calc(var(--et-spinner-duration, 0.8s) * 3);
+        }
+        @media (forced-colors: active) {
+          border-block-start-style: none;
+        }
+      }
+    }
+  }
+}
+
+/* The variant, said on the tag, is the confirm button's. It is named by the whole path the
+   rules above name it by, so these win over the values it starts from. */
+empty-tortilla-popconfirm[data-variant='danger']
+  > [data-empty-tortilla-component-name='popconfirm']
+  > empty-tortilla-popover
+  > [data-empty-tortilla-component-name='popover']
+  > [data-part='panel']
+  > [data-part='prompt']
+  > [data-part='actions']
+  > [data-part='confirm-button'] {
+  --_et-bg: var(--et-button-danger-bg);
+  --_et-fg: var(--et-button-danger-fg);
+  --_et-border-color: var(--et-button-danger-border-color);
+  --_et-shadow: var(--et-button-danger-shadow);
+  --_et-hover-bg: var(--et-button-danger-hover-bg);
+  --_et-hover-fg: var(--et-button-danger-hover-fg, var(--et-button-danger-fg));
+  --_et-hover-border-color: var(--et-button-danger-border-color);
+  --_et-hover-shadow: var(--et-button-danger-hover-shadow);
+  --_et-active-bg: var(--et-button-danger-hover-bg);
+  --_et-active-fg: var(--_et-hover-fg);
+  --_et-active-shadow: var(--et-button-danger-active-shadow);
+}
+
+@keyframes et-popconfirm-turn {
+  to {
+    rotate: 1turn;
+  }
+}

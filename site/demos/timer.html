@@ -1,0 +1,98 @@
+<section class="demo-section">
+  <h2 class="demo-title">Not started, counting, paused, time up</h2>
+  <div class="demo-row end">
+    <div>
+      <p class="demo-text">Tortilla press</p>
+      <empty-tortilla-timer duration="90000" label="Tortilla press"></empty-tortilla-timer>
+    </div>
+    <empty-tortilla-separator orientation="vertical"></empty-tortilla-separator>
+    <div>
+      <p class="demo-text">Carnitas</p>
+      <empty-tortilla-timer duration="754000" autostart label="Carnitas"></empty-tortilla-timer>
+    </div>
+    <empty-tortilla-separator orientation="vertical"></empty-tortilla-separator>
+    <div>
+      <p class="demo-text">Salsa roja</p>
+      <empty-tortilla-timer
+        id="demo-timer-paused"
+        duration="300000"
+        label="Salsa roja"
+      ></empty-tortilla-timer>
+    </div>
+    <empty-tortilla-separator orientation="vertical"></empty-tortilla-separator>
+    <div>
+      <p class="demo-text">Rice</p>
+      <empty-tortilla-timer id="demo-timer-done" duration="40" label="Rice"></empty-tortilla-timer>
+    </div>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Sizes, hours and tenths</h2>
+  <div class="demo-row end">
+    <empty-tortilla-timer
+      data-size="sm"
+      duration="5400000"
+      autostart
+      label="Barbacoa"
+    ></empty-tortilla-timer>
+    <empty-tortilla-timer
+      duration="45000"
+      show-milliseconds
+      autostart
+      label="Sear"
+    ></empty-tortilla-timer>
+    <empty-tortilla-timer
+      data-size="lg"
+      duration="1500000"
+      show-hours
+      autostart
+      label="Next seating"
+    ></empty-tortilla-timer>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">To a moment, in words</h2>
+  <div class="demo-stack">
+    <p class="demo-text">
+      Happy hour:
+      <empty-tortilla-timer
+        mode="relative"
+        data-demo-offset="4980"
+        autostart
+      ></empty-tortilla-timer>
+    </p>
+    <p class="demo-text">
+      The masa order closes with
+      <empty-tortilla-timer
+        mode="relative"
+        data-demo-offset="187200"
+        unit-display="short"
+        autostart
+      ></empty-tortilla-timer>
+    </p>
+    <p class="demo-text">
+      Table 7's order is
+      <empty-tortilla-timer
+        mode="relative"
+        data-demo-offset="-765"
+        announce-overdue-on-start="false"
+        autostart
+      ></empty-tortilla-timer>
+    </p>
+  </div>
+</section>
+<script type="module">
+  // Deadlines are counted from now, so the demo reads the same whenever it is opened.
+  for (const timer of document.querySelectorAll('empty-tortilla-timer[data-demo-offset]')) {
+    timer.datetime = new Date(Date.now() + Number(timer.dataset.demoOffset) * 1000).toISOString();
+  }
+  await customElements.whenDefined('empty-tortilla-timer');
+  // Paused: started, then stopped a moment later.
+  const paused = document.getElementById('demo-timer-paused');
+  await paused.start();
+  setTimeout(() => paused.pause(), 30);
+  // Time up: a countdown too short to see.
+  document.getElementById('demo-timer-done').start();
+</script>

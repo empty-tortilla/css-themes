@@ -1,0 +1,38 @@
+/* A thick bar, sixteen pixels, with six-pixel corners, and diagonal stripes of white running
+   along its fill. The stripes stand still for whoever asks for less motion. */
+empty-tortilla-progress {
+  &[data-size='sm'] > [data-empty-tortilla-component-name='progress'] {
+    --_et-size: 0.5rem;
+  }
+  &[data-size='lg'] > [data-empty-tortilla-component-name='progress'] {
+    --_et-size: 1.5rem;
+  }
+}
+
+[data-empty-tortilla-component-name='progress'] {
+  --_et-size: 1rem;
+
+  > [data-part='track'] {
+    border-radius: var(--et-radius);
+  }
+  > [data-part='track'] > [data-part='bar']:not([data-state='indeterminate']),
+  > [data-part='track'] > [data-part='bar'][data-state='indeterminate']::before {
+    background:
+      linear-gradient(
+          45deg,
+          rgb(255 255 255 / 0.15) 25%,
+          transparent 25% 50%,
+          rgb(255 255 255 / 0.15) 50% 75%,
+          transparent 75%
+        )
+        0 0 / 1rem 1rem,
+      var(--_et-fill);
+  }
+  > [data-part='track'] > [data-part='bar']:not([data-state='indeterminate']) {
+    animation: et-scaffold-stripes 1s linear infinite;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
+  }
+}

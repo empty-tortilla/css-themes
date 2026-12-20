@@ -1,0 +1,7 @@
+/* The page numbers are round slots a little smaller than the tall controls, so a row of nine
+   still fits a narrow column; the current page fills near-black, as a pressed toggle does.
+   A pagination given a size of its own keeps that size's height. */
+empty-tortilla-pagination:not([data-size], [data-size] *)
+  [data-empty-tortilla-component-name='pagination'] {
+  --et-control-height: 2.5rem;
+}

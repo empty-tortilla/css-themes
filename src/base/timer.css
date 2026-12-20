@@ -1,0 +1,72 @@
+/* Timer: a countdown, as text. A <time> (`display`) holding `unit`s with `separator`s between
+   them, in one of two modes (`data-mode`):
+
+     countdown   digits, "01:30": a clock face, in the monospace font with tabular figures, so
+                 nothing moves sideways as it counts. Tenths (`showMilliseconds`) are smaller.
+     relative    words, "2 days, 4 hours left": a phrase in the font of the text around it,
+                 with the counted units a little heavier. Past the deadline
+                 (`data-direction="overdue"` on the display) it turns to the danger colour.
+
+   States, on the outer element: `idle`, `running`, `paused` (dimmed: it is not counting) and
+   `complete` (time is up: the danger colour, or `--et-timer-complete-fg`).
+
+   On the tag: data-size="sm | lg" for a smaller or a larger face (countdown only). */
+empty-tortilla-timer {
+  display: inline-block;
+
+  &[data-size='sm'] > [data-empty-tortilla-component-name='timer'] {
+    --_et-size: var(--et-font-size);
+  }
+  &[data-size='lg'] > [data-empty-tortilla-component-name='timer'] {
+    --_et-size: var(--et-text-4xl);
+  }
+}
+
+[data-empty-tortilla-component-name='timer'] {
+  --_et-size: var(--et-timer-font-size, var(--et-text-2xl));
+
+  > [data-part='display'] {
+    display: inline-flex;
+    align-items: baseline;
+    font-family: var(--et-font-mono);
+    font-size: var(--_et-size);
+    font-weight: var(--et-weight-medium);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--et-leading-tight);
+    transition: color var(--et-duration) var(--et-ease);
+  }
+  > [data-part='display'] > [data-part='separator'] {
+    color: var(--et-fg-subtle);
+  }
+  > [data-part='display'] > [data-unit='milliseconds'] {
+    color: var(--et-fg-subtle);
+    font-size: 0.6em;
+  }
+
+  &[data-state='paused'] > [data-part='display'] {
+    color: var(--et-fg-subtle);
+  }
+  &[data-state='complete'] > [data-part='display'],
+  &[data-state='complete'] > [data-part='display'] > [data-part] {
+    color: var(--et-timer-complete-fg, var(--et-danger-fg));
+  }
+
+  /* Words: a phrase in a line of text, in that text's own font and size. */
+  &[data-mode='relative'] > [data-part='display'] {
+    display: inline;
+    font: inherit;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: inherit;
+
+    > [data-part='separator'] {
+      color: inherit;
+    }
+    > [data-part='unit'] {
+      font-weight: var(--et-weight-medium);
+    }
+    &[data-direction='overdue'],
+    &[data-direction='overdue'] > [data-part] {
+      color: var(--et-timer-complete-fg, var(--et-danger-fg));
+    }
+  }
+}

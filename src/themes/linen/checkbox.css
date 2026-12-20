@@ -1,0 +1,9 @@
+/* The box shines; checked, it is the blue, shining the more. */
+[data-empty-tortilla-component-name='checkbox'] [data-part='input'] {
+  background-image: var(--et-theme-gloss-soft);
+
+  &:checked,
+  &:indeterminate {
+    background-image: var(--et-theme-gloss);
+  }
+}

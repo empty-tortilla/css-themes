@@ -1,0 +1,10 @@
+/* Text that can be edited stands on a line of ink, as a ghost button does: here every
+   control has an edge, and this one is the line it is written on. Read-only, it is text
+   and has none. */
+[data-empty-tortilla-component-name='editable'] [data-part='display'] {
+  border-radius: 0;
+
+  &:not([data-state='readonly'], [data-state='invalid']) {
+    border-block-end-color: currentColor;
+  }
+}

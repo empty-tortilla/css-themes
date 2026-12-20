@@ -1,0 +1,34 @@
+/* Four dots in a square, each a little fainter than the one before, the square turning. */
+[data-empty-tortilla-component-name='spinner'] {
+  border: 0;
+  border-radius: 0;
+  background:
+    radial-gradient(circle closest-side, var(--et-spinner-color) 90%, transparent) 0 0 / 42% 42%
+      no-repeat,
+    radial-gradient(
+        circle closest-side,
+        color-mix(in srgb, var(--et-spinner-color) 75%, transparent) 90%,
+        transparent
+      )
+      100% 0 / 42% 42% no-repeat,
+    radial-gradient(
+        circle closest-side,
+        color-mix(in srgb, var(--et-spinner-color) 50%, transparent) 90%,
+        transparent
+      )
+      100% 100% / 42% 42% no-repeat,
+    radial-gradient(
+        circle closest-side,
+        color-mix(in srgb, var(--et-spinner-color) 30%, transparent) 90%,
+        transparent
+      )
+      0 100% / 42% 42% no-repeat;
+
+  /* Forced colours keep the ring the dots stand in for. */
+  @media (forced-colors: active) {
+    border: var(--et-spinner-thickness) solid;
+    border-block-start-style: none;
+    border-radius: 50%;
+    background: none;
+  }
+}

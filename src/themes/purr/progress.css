@@ -1,0 +1,23 @@
+/* A pill in a pill: the fill is a round bar held a little clear of the track's edge all
+   round, as if it sat in a soft sleeve. */
+[data-empty-tortilla-component-name='progress'] {
+  --_et-size: calc(var(--et-track-size) * 1.25);
+
+  > [data-part='track'] {
+    padding: 3px;
+  }
+  > [data-part='track'] > [data-part='bar'],
+  > [data-part='track'] > [data-part='bar'][data-state='indeterminate']::before {
+    border-radius: var(--et-radius-full);
+  }
+}
+
+/* The sleeve keeps three pixels a side: the sizes keep room for a bar inside it. */
+empty-tortilla-progress {
+  &[data-size='sm'] > [data-empty-tortilla-component-name='progress'] {
+    --_et-size: var(--et-track-size);
+  }
+  &[data-size='lg'] > [data-empty-tortilla-component-name='progress'] {
+    --_et-size: calc(var(--et-track-size) * 1.75);
+  }
+}

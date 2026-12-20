@@ -1,0 +1,24 @@
+/* A badge is a strip of embossed label tape: always the tone's solid colour, the letters
+   pressed up out of it (the light catching the lower edge of each), the plastic catching it
+   along the strip's top edge. A ghost badge is the outline a strip would leave, and keeps the tone's ink. */
+[data-empty-tortilla-component-name='badge'] {
+  /* The neutral strip is the text colour; its outline, with no strip, reads in it too. */
+  --_et-ink: var(--et-fg);
+  --_et-bg: var(--_et-fill);
+  --_et-fg: var(--_et-on-fill);
+
+  box-shadow: var(--et-theme-tape);
+  font-family: var(--et-font-mono);
+  text-shadow: 0 1px 0 rgb(255 255 255 / 0.3);
+
+  &:empty {
+    box-shadow: none;
+  }
+}
+
+empty-tortilla-badge[data-variant='ghost'] > [data-empty-tortilla-component-name='badge'] {
+  --_et-fg: var(--_et-ink);
+
+  box-shadow: none;
+  text-shadow: none;
+}

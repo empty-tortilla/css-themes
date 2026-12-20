@@ -1,0 +1,15 @@
+/* The boxes of a checkable tree are crossed, as a checkbox is; the twisty is inverted under
+   the pointer rather than tinted grey. */
+[data-empty-tortilla-component-name='tree-item'] {
+  > [data-part='item'] > [data-part='checkbox'] {
+    --et-check-mark: var(--et-theme-cross);
+    --et-check-mark-scale: 0.86;
+  }
+  > [data-part='item'] > [data-part='indicator']:hover {
+    background: currentColor;
+
+    &::before {
+      filter: invert(1);
+    }
+  }
+}

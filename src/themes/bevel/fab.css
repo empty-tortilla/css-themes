@@ -1,0 +1,5 @@
+/* The floating button is a big square default button (theme.css squares it and raises
+   it): pressed, its bevel turns in, as every button's does. */
+[data-empty-tortilla-component-name='fab'] [data-empty-tortilla-component-name='button'] {
+  --_et-active-shadow: var(--et-theme-pressed);
+}

@@ -1,0 +1,17 @@
+/* An alert: the tone's palest tint in a stroke of the tone mixed light, the icon in the tone,
+   and the title semibold at the size of the text over the message. */
+[data-empty-tortilla-component-name='alert'] {
+  --et-alert-border-color: color-mix(in srgb, var(--_et-tone) 35%, var(--et-surface));
+  --_et-line: calc(var(--et-text-sm) * var(--et-leading));
+
+  > [data-part='title'] {
+    font-family: var(--et-font);
+    font-size: var(--et-text-sm);
+    font-weight: var(--et-weight-bold);
+    line-height: var(--et-leading);
+    letter-spacing: var(--et-tracking);
+  }
+  > [data-part='description'] {
+    color: inherit;
+  }
+}

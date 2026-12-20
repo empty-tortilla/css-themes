@@ -1,0 +1,9 @@
+/* The pager's previous and next are buttons: the words in the pixel face. */
+[data-empty-tortilla-component-name='data-table'] {
+  [data-part='pagination-previous-button'],
+  [data-part='pagination-next-button'] {
+    font-family: var(--et-theme-pixel);
+    font-size: 0.625rem;
+    line-height: 1;
+  }
+}

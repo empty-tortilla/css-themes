@@ -1,0 +1,61 @@
+<section class="demo-section">
+  <h2 class="demo-title">In a line of text</h2>
+  <div class="demo-stack">
+    <p class="demo-text">
+      Order 1042 was placed
+      <empty-tortilla-relative-time
+        data-demo-offset="-180"
+        variant="body"
+      ></empty-tortilla-relative-time>
+      and the rider leaves
+      <empty-tortilla-relative-time
+        data-demo-offset="720"
+        variant="body"
+      ></empty-tortilla-relative-time
+      >.
+    </p>
+    <p class="demo-text">
+      Menu last edited
+      <empty-tortilla-relative-time data-demo-offset="-86400"></empty-tortilla-relative-time>
+    </p>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">From seconds to a date</h2>
+  <div class="demo-row">
+    <empty-tortilla-relative-time data-demo-offset="-5"></empty-tortilla-relative-time>
+    <empty-tortilla-relative-time data-demo-offset="-2700"></empty-tortilla-relative-time>
+    <empty-tortilla-relative-time data-demo-offset="-18000"></empty-tortilla-relative-time>
+    <empty-tortilla-relative-time data-demo-offset="-259200"></empty-tortilla-relative-time>
+    <empty-tortilla-relative-time data-demo-offset="172800"></empty-tortilla-relative-time>
+    <empty-tortilla-relative-time data-demo-offset="-2592000"></empty-tortilla-relative-time>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Short and narrow units</h2>
+  <div class="demo-row">
+    <empty-tortilla-relative-time
+      data-demo-offset="-2700"
+      unit-style="short"
+      numeric="always"
+    ></empty-tortilla-relative-time>
+    <empty-tortilla-relative-time
+      data-demo-offset="-2700"
+      unit-style="narrow"
+      numeric="always"
+    ></empty-tortilla-relative-time>
+    <empty-tortilla-relative-time
+      data-demo-offset="-86400"
+      unit-style="narrow"
+      numeric="always"
+    ></empty-tortilla-relative-time>
+  </div>
+</section>
+<script type="module">
+  // The instants are counted from now, so the demo reads the same whenever it is opened.
+  for (const time of document.querySelectorAll('empty-tortilla-relative-time[data-demo-offset]')) {
+    time.datetime = new Date(Date.now() + Number(time.dataset.demoOffset) * 1000).toISOString();
+  }
+</script>

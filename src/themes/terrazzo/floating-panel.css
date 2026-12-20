@@ -1,0 +1,14 @@
+/* A floating panel's bar covers the top of the panel, where a dialog wears its pink fringe
+   (dialog.css): the bar wears it instead, above its own pale yellow. */
+[data-empty-tortilla-component-name='floating-panel']
+  > empty-tortilla-dialog
+  > [data-empty-tortilla-component-name='dialog']
+  > [data-part='overlay']
+  > [data-part='panel']
+  > empty-tortilla-focus-trap
+  > [data-empty-tortilla-component-name='focus-trap']
+  > [data-part='header'] {
+  padding-block-start: calc(var(--_et-bar-padding) + 0.875rem);
+  border-block-end: var(--et-theme-line);
+  background: var(--et-theme-fringe), var(--et-theme-band);
+}

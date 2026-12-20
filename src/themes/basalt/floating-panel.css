@@ -1,0 +1,21 @@
+/* A floating panel is a window: its bar is the black title bar (the header properties), so
+   the grip on it is drawn in the bar's white, and the ring of anything on the bar is white
+   too, where the scheme's black ring would not show. */
+[data-empty-tortilla-component-name='floating-panel']
+  > empty-tortilla-dialog
+  > [data-empty-tortilla-component-name='dialog']
+  > [data-part='overlay']
+  > [data-part='panel']
+  > empty-tortilla-focus-trap
+  > [data-empty-tortilla-component-name='focus-trap']
+  > [data-part='header'] {
+  > [data-part='move-handle'],
+  > [data-part='move-handle']:hover,
+  > [data-part='move-handle']:focus-visible {
+    color: var(--et-theme-on-title);
+  }
+  > [data-part='move-handle']:focus-visible,
+  > [data-part='close-button']:focus-visible {
+    outline-color: var(--et-theme-on-title);
+  }
+}

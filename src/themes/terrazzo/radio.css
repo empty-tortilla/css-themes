@@ -1,0 +1,10 @@
+/* A radio is a teal disc in its outline with an ink dot, on a pink block: the checkbox's
+   colours the other way round. */
+[data-empty-tortilla-component-name='radio'] [data-part='input'] {
+  box-shadow: 2px 2px 0 var(--et-theme-pink);
+
+  &:checked,
+  &:checked:hover:not(:disabled) {
+    background: var(--et-theme-teal);
+  }
+}

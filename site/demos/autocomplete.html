@@ -1,0 +1,132 @@
+<section class="demo-section demo-room tall">
+  <h2 class="demo-title">Suggestions for what was typed</h2>
+  <div class="demo-row start">
+    <empty-tortilla-autocomplete
+      id="demo-autocomplete-dish"
+      class="demo-narrow"
+      label="Dish"
+      value="ta"
+      highlight-matches
+    ></empty-tortilla-autocomplete>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Closed</h2>
+  <div class="demo-grid">
+    <empty-tortilla-autocomplete
+      id="demo-autocomplete-street"
+      label="Street"
+      placeholder="Start typing a street"
+    ></empty-tortilla-autocomplete>
+    <empty-tortilla-autocomplete
+      id="demo-autocomplete-salsa"
+      label="Salsa"
+      value="Salsa macha"
+      helper-text="Pick a suggestion or keep what you typed."
+    ></empty-tortilla-autocomplete>
+    <empty-tortilla-autocomplete
+      id="demo-autocomplete-custom"
+      label="Anything else"
+      value="Extra limes, please"
+      helper-text="Not on the list, and still the value."
+    ></empty-tortilla-autocomplete>
+  </div>
+</section>
+
+<section class="demo-section demo-room">
+  <h2 class="demo-title">Loading</h2>
+  <div class="demo-row start">
+    <empty-tortilla-autocomplete
+      id="demo-autocomplete-loading"
+      class="demo-narrow"
+      label="Supplier"
+      value="mol"
+      filter-mode="none"
+      loading
+      loading-text="Looking for suppliers…"
+    ></empty-tortilla-autocomplete>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">States</h2>
+  <div class="demo-grid">
+    <empty-tortilla-autocomplete
+      id="demo-autocomplete-invalid"
+      label="Invalid"
+      value="Sushi"
+      invalid
+      error-text="We only deliver what is on the menu."
+    ></empty-tortilla-autocomplete>
+    <empty-tortilla-autocomplete
+      id="demo-autocomplete-readonly"
+      label="Read-only"
+      value="Tacos al pastor"
+      readonly
+    ></empty-tortilla-autocomplete>
+    <empty-tortilla-autocomplete
+      id="demo-autocomplete-disabled"
+      label="Disabled"
+      value="Tacos al pastor"
+      disabled
+    ></empty-tortilla-autocomplete>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Sizes</h2>
+  <div class="demo-grid">
+    <empty-tortilla-autocomplete
+      data-size="sm"
+      label="Small"
+      placeholder="Small"
+    ></empty-tortilla-autocomplete>
+    <empty-tortilla-autocomplete label="Medium" placeholder="Medium"></empty-tortilla-autocomplete>
+    <empty-tortilla-autocomplete
+      data-size="lg"
+      label="Large"
+      placeholder="Large"
+    ></empty-tortilla-autocomplete>
+  </div>
+</section>
+<script type="module">
+  const dishes = [
+    'Tacos al pastor',
+    'Tacos de carnitas',
+    'Tacos de barbacoa',
+    'Tostada de tinga',
+    'Quesadilla de flor de calabaza',
+    'Gordita de chicharrón',
+    'Sopa de tortilla',
+  ];
+  const salsas = ['Salsa verde', 'Salsa roja', 'Salsa macha', 'Pico de gallo'];
+  const streets = ['Calle Regina', 'Calle Madero', 'Avenida Juárez', 'Calle Tacuba'];
+
+  await Promise.all([
+    customElements.whenDefined('empty-tortilla-autocomplete'),
+    customElements.whenDefined('empty-tortilla-combobox'),
+  ]);
+  // Once it is ready: a list given earlier is lost to the component's own empty one.
+  const set = async (id, suggestions) => {
+    const autocomplete = document.getElementById(`demo-autocomplete-${id}`);
+    await autocomplete.componentOnReady?.();
+    autocomplete.suggestions = suggestions;
+    await autocomplete.querySelector('empty-tortilla-combobox')?.componentOnReady?.();
+    return autocomplete;
+  };
+  await set('street', streets);
+  await set('salsa', salsas);
+  await set('custom', salsas);
+  await set('invalid', dishes);
+  await set('readonly', dishes);
+  await set('disabled', dishes);
+
+  // An autocomplete opens when something is typed. Nothing is typed in a demo, so the two
+  // lists shown open are opened here: one by the event typing sends, one through the combobox
+  // it is drawn with.
+  const dish = await set('dish', dishes);
+  dish.querySelector('input').dispatchEvent(new Event('input', { bubbles: true }));
+  const loading = await set('loading', []);
+  loading.querySelector('empty-tortilla-combobox').open = true;
+</script>

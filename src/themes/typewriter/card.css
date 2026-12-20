@@ -1,0 +1,15 @@
+/* A card is a sheet of paper: a faint edge, a faint shadow, and two punch holes down its
+   start edge, in the margin before the text. The holes show the desk under the sheet. */
+[data-empty-tortilla-component-name='card'] {
+  background:
+    var(--et-theme-hole) 0.3125rem 0.875rem / 0.75rem 0.75rem no-repeat,
+    var(--et-theme-hole) 0.3125rem calc(100% - 0.875rem) / 0.75rem 0.75rem no-repeat,
+    var(--et-card-bg);
+
+  &:dir(rtl) {
+    background:
+      var(--et-theme-hole) calc(100% - 0.3125rem) 0.875rem / 0.75rem 0.75rem no-repeat,
+      var(--et-theme-hole) calc(100% - 0.3125rem) calc(100% - 0.875rem) / 0.75rem 0.75rem no-repeat,
+      var(--et-card-bg);
+  }
+}

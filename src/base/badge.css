@@ -1,0 +1,132 @@
+/* Badge: a few characters in a pill, beside the thing they are about (a status, a count, a
+   "new"). One <span>, holding the `label` or whatever is slotted.
+
+   On the tag:
+     data-tone="accent | success | warning | danger | info"   (none: neutral)
+     data-variant="primary | ghost"   (none, or `soft`: a tint of the tone)
+       primary   the tone's fill, for the one badge that must be seen (an unread count)
+       ghost     no fill, an edge in the tone's colour
+
+   A badge with nothing in it is a dot.
+
+   `--et-badge-font` sets badges in a typeface of their own (unset: the text around them).
+
+   The tag is a flex box: an inline one would set the pill on a line of text, whose height
+   follows the page's line height and not the pill's. */
+empty-tortilla-badge {
+  display: inline-flex;
+  max-inline-size: 100%;
+  vertical-align: middle;
+
+  &[data-tone='accent'] > [data-empty-tortilla-component-name='badge'] {
+    --_et-soft: var(--et-accent-soft);
+    --_et-ink: var(--et-accent-fg);
+    --_et-fill: var(--et-accent);
+    --_et-on-fill: var(--et-on-accent);
+    --_et-edge: var(--et-accent);
+  }
+  &[data-tone='success'] > [data-empty-tortilla-component-name='badge'] {
+    --_et-soft: var(--et-success-soft);
+    --_et-ink: var(--et-success-fg);
+    --_et-fill: var(--et-success);
+    --_et-on-fill: var(--et-on-success);
+    --_et-edge: var(--et-success);
+  }
+  &[data-tone='warning'] > [data-empty-tortilla-component-name='badge'] {
+    --_et-soft: var(--et-warning-soft);
+    --_et-ink: var(--et-warning-fg);
+    --_et-fill: var(--et-warning);
+    --_et-on-fill: var(--et-on-warning);
+    --_et-edge: var(--et-warning);
+  }
+  &[data-tone='danger'] > [data-empty-tortilla-component-name='badge'] {
+    --_et-soft: var(--et-danger-soft);
+    --_et-ink: var(--et-danger-fg);
+    --_et-fill: var(--et-danger);
+    --_et-on-fill: var(--et-on-danger);
+    --_et-edge: var(--et-danger);
+  }
+  &[data-tone='info'] > [data-empty-tortilla-component-name='badge'] {
+    --_et-soft: var(--et-info-soft);
+    --_et-ink: var(--et-info-fg);
+    --_et-fill: var(--et-info);
+    --_et-on-fill: var(--et-on-info);
+    --_et-edge: var(--et-info);
+  }
+
+  &[data-variant='primary'] > [data-empty-tortilla-component-name='badge'] {
+    --_et-bg: var(--_et-fill);
+    --_et-fg: var(--_et-on-fill);
+  }
+  &[data-variant='ghost'] > [data-empty-tortilla-component-name='badge'] {
+    --_et-bg: transparent;
+    --_et-border: var(
+      --et-badge-ghost-border,
+      var(--et-border-width) var(--et-border-style) var(--_et-edge)
+    );
+  }
+  /* With no fill and no tone the words are in the page's text colour: `--et-badge-fg` is the
+     colour that reads on `--et-badge-bg`, and a theme whose plain badge is dark with light
+     words would write them light on the page. */
+  &[data-variant='ghost']:not([data-tone]) > [data-empty-tortilla-component-name='badge'] {
+    --_et-ink: var(--et-fg);
+  }
+}
+
+[data-empty-tortilla-component-name='badge'] {
+  /* What the tones above change: a tint and the text that reads on it, a fill and the text
+     that reads on that, and the edge of the one with no fill. */
+  --_et-soft: var(--et-badge-bg);
+  --_et-ink: var(--et-badge-fg);
+  --_et-fill: var(--et-fg);
+  --_et-on-fill: var(--et-bg);
+  --_et-edge: var(--et-line-strong);
+  /* What the variants pick from them. */
+  --_et-bg: var(--_et-soft);
+  --_et-fg: var(--_et-ink);
+  --_et-border: var(--et-badge-border);
+  --_et-size: var(--et-badge-height, 1.25rem);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--et-space-1);
+  max-inline-size: 100%;
+  /* A count of one digit is a circle, not a sliver. */
+  min-inline-size: var(--_et-size);
+  min-block-size: var(--_et-size);
+  padding: var(--et-badge-padding);
+  border: var(--_et-border);
+  border-radius: var(--et-badge-radius);
+  background: var(--_et-bg);
+  color: var(--_et-fg);
+  font-family: var(--et-badge-font, inherit);
+  font-size: var(--et-badge-font-size);
+  font-weight: var(--et-badge-font-weight);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--et-leading-tight);
+  letter-spacing: var(--et-badge-tracking);
+  text-transform: var(--et-badge-transform);
+  white-space: nowrap;
+
+  /* A slotted icon keeps its size when the text has to give way. */
+  > empty-tortilla-icon {
+    flex: none;
+  }
+  /* Nothing in it: a dot in the tone's colour, whatever the variant. */
+  &:empty {
+    min-inline-size: 0;
+    min-block-size: 0;
+    inline-size: var(--et-badge-dot-size, 0.5rem);
+    block-size: var(--et-badge-dot-size, 0.5rem);
+    padding: 0;
+    border: 0;
+    background: var(--_et-edge);
+
+    /* Forced colours drop fills: the dot keeps one, in the system's text colour. */
+    @media (forced-colors: active) {
+      background: CanvasText;
+      forced-color-adjust: none;
+    }
+  }
+}

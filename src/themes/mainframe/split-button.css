@@ -1,0 +1,103 @@
+/* The plain split button gets the joint the variants have: a hairline of the label's colour
+   between the action and the caret. */
+empty-tortilla-split-button:not([data-variant])
+  > [data-empty-tortilla-component-name='split-button']
+  [data-part='menu']
+  [data-empty-tortilla-component-name='dropdown-menu']
+  > empty-tortilla-popover
+  > [data-empty-tortilla-component-name='popover']
+  > [data-part='trigger'] {
+  > [data-part='trigger-button'],
+  [data-empty-tortilla-component-name='button'] {
+    &,
+    &:hover:not(:disabled) {
+      border-inline-start-color: color-mix(in srgb, currentColor 30%, transparent);
+    }
+  }
+}
+
+/* Disabled, both halves take the flat grey every disabled button has here, whatever the
+   variant, and neither fades. */
+empty-tortilla-split-button
+  > [data-empty-tortilla-component-name='split-button']
+  :is(
+    [data-empty-tortilla-component-name='button'][data-state='disabled'],
+    [data-empty-tortilla-component-name='dropdown-menu']
+      > empty-tortilla-popover
+      > [data-empty-tortilla-component-name='popover']
+      > [data-part='trigger']
+      > [data-part='trigger-button']:disabled
+  ) {
+  --_et-bg: var(--et-theme-disabled-bg);
+  --_et-fg: var(--et-theme-disabled-fg);
+  --_et-border-color: transparent;
+
+  border-color: transparent;
+  background: var(--_et-bg);
+  color: var(--_et-fg);
+  opacity: 1;
+}
+empty-tortilla-split-button[data-variant='ghost']
+  > [data-empty-tortilla-component-name='split-button']
+  :is(
+    [data-empty-tortilla-component-name='button'][data-state='disabled'],
+    [data-empty-tortilla-component-name='dropdown-menu']
+      > empty-tortilla-popover
+      > [data-empty-tortilla-component-name='popover']
+      > [data-part='trigger']
+      > [data-part='trigger-button']:disabled
+  ) {
+  --_et-bg: transparent;
+  --_et-fg: var(--et-fg-disabled);
+}
+empty-tortilla-split-button[data-variant='soft']
+  > [data-empty-tortilla-component-name='split-button']
+  :is(
+    [data-empty-tortilla-component-name='button'][data-state='disabled'],
+    [data-empty-tortilla-component-name='dropdown-menu']
+      > empty-tortilla-popover
+      > [data-empty-tortilla-component-name='popover']
+      > [data-part='trigger']
+      > [data-part='trigger-button']:disabled
+  ) {
+  --_et-bg: transparent;
+  --_et-border-color: var(--et-theme-disabled-bg);
+
+  border-color: var(--_et-border-color);
+}
+
+/* The soft pair fills with blue under the pointer and while the menu is open, its text
+   turning white with it; the ghost pair is held down in grey. */
+empty-tortilla-split-button[data-variant='soft']
+  > [data-empty-tortilla-component-name='split-button']
+  :is(
+    [data-empty-tortilla-component-name='button'],
+    [data-empty-tortilla-component-name='dropdown-menu']
+      > empty-tortilla-popover
+      > [data-empty-tortilla-component-name='popover']
+      > [data-part='trigger']
+      > [data-part='trigger-button']
+  ) {
+  --_et-hover-bg: var(--et-theme-tertiary-fill);
+  --_et-hover-fg: var(--et-theme-on-tertiary);
+  --_et-hover-border-color: var(--et-theme-tertiary-fill);
+  --_et-active-bg: var(--et-theme-tertiary-press);
+
+  &[data-state='open'] {
+    border-color: var(--_et-active-bg);
+    color: var(--_et-hover-fg);
+  }
+}
+empty-tortilla-split-button[data-variant='ghost']
+  > [data-empty-tortilla-component-name='split-button']
+  :is(
+    [data-empty-tortilla-component-name='button'],
+    [data-empty-tortilla-component-name='dropdown-menu']
+      > empty-tortilla-popover
+      > [data-empty-tortilla-component-name='popover']
+      > [data-part='trigger']
+      > [data-part='trigger-button']
+  ) {
+  --_et-hover-fg: light-dark(#005590, #96ccfb);
+  --_et-active-bg: var(--et-emphasis);
+}

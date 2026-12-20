@@ -1,0 +1,12 @@
+/* The composer is the field box, and the text field in it gives its own up: so it gives up
+   the squiggle under its well too (text-field.css), which would be drawn across the middle
+   of the box. The composer's own line says invalid. */
+[data-empty-tortilla-component-name='chat-composer'] {
+  &[data-mode='plain'] > [data-part='field'] {
+    [data-empty-tortilla-component-name='text-field'] [data-empty-tortilla-component-name='field'] {
+      > [data-part='control'] > [data-part='input-wrapper']::after {
+        content: none;
+      }
+    }
+  }
+}

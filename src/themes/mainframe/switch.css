@@ -1,0 +1,26 @@
+/* The small toggle: when it is on, its white knob carries a tick in the toggle's green, so
+   on is a mark as well as a colour. */
+[data-empty-tortilla-component-name='switch'] {
+  [data-part='thumb'] {
+    display: grid;
+    place-items: center;
+
+    &::before {
+      content: '';
+      inline-size: 70%;
+      block-size: 70%;
+      background: var(--et-theme-toggle-on);
+      clip-path: var(--et-check-mark);
+      scale: 0;
+      transition: scale var(--et-duration) var(--et-ease);
+
+      @media (forced-colors: active) {
+        background: Canvas;
+        forced-color-adjust: none;
+      }
+    }
+  }
+  [aria-checked='true'] > [data-part='thumb']::before {
+    scale: 1;
+  }
+}

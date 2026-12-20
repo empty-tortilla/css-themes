@@ -1,0 +1,12 @@
+/* An invalid group, nothing picked yet: the typed ( ) of each choice turns the error's
+   colour, as the box of an invalid field does (the shared rule rules an edge round it, and
+   these have none). */
+[data-empty-tortilla-component-name='radio-group'] {
+  [data-empty-tortilla-component-name='fieldset'][data-state='invalid']
+    > [data-part='items']
+    [data-empty-tortilla-component-name='radio']
+    [data-part='input']:not(:checked, :disabled) {
+    border-color: transparent;
+    color: var(--et-danger-fg);
+  }
+}

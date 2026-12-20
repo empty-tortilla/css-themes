@@ -1,0 +1,45 @@
+/* A panel is the body of the white card its tabs make (tabs.css): the card's padding around
+   its content. The keyboard's ring, when the panel itself takes focus, is drawn inside the
+   card. Where the tabs make no card (inside a card or a dialog), the panel keeps only the
+   room on the side its tabs are on. */
+[data-empty-tortilla-component-name='tabs'] > empty-tortilla-tab-panel {
+  padding: var(--et-card-padding);
+  border-radius: 0;
+  border-end-start-radius: var(--et-card-radius);
+  border-end-end-radius: var(--et-card-radius);
+
+  &:focus-visible {
+    outline-offset: calc(var(--et-ring-width) * -1);
+  }
+  &[hidden] {
+    padding: 0;
+  }
+}
+
+[data-empty-tortilla-component-name='tabs']:has(> [data-part='list'][aria-orientation='vertical'])
+  > empty-tortilla-tab-panel {
+  border-end-start-radius: 0;
+  border-start-end-radius: var(--et-card-radius);
+}
+
+:is(
+    [data-empty-tortilla-component-name='card'],
+    [data-empty-tortilla-component-name='dialog'],
+    [data-empty-tortilla-component-name='popover'],
+    [data-empty-tortilla-component-name='tabs']
+  )
+  [data-empty-tortilla-component-name='tabs']
+  > empty-tortilla-tab-panel {
+  padding: var(--et-space-4) 0 0;
+}
+:is(
+    [data-empty-tortilla-component-name='card'],
+    [data-empty-tortilla-component-name='dialog'],
+    [data-empty-tortilla-component-name='popover'],
+    [data-empty-tortilla-component-name='tabs']
+  )
+  [data-empty-tortilla-component-name='tabs']:has(> [data-part='list'][aria-orientation='vertical'])
+  > empty-tortilla-tab-panel {
+  padding: 0;
+  padding-inline-start: var(--et-space-4);
+}

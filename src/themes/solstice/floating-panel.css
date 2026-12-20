@@ -1,0 +1,32 @@
+/* The bar is the dialog's strip of tabs (dialog.css), with the grip before the tab: the bar
+   drops its own line and padding below for the strip's, and the close button goes back to
+   the far end, which the bar's own rule takes it away from. */
+[data-empty-tortilla-component-name='floating-panel']
+  > empty-tortilla-dialog
+  > [data-empty-tortilla-component-name='dialog']
+  > [data-part='overlay']
+  > [data-part='panel']
+  > empty-tortilla-focus-trap
+  > [data-empty-tortilla-component-name='focus-trap']
+  > [data-part='header'] {
+  align-items: stretch;
+  padding-block: var(--et-space-1) 0;
+  padding-inline: var(--et-space-1);
+  border-block-end: 0;
+
+  > [data-part='title'] {
+    padding: var(--et-space-1) var(--et-space-3);
+  }
+  > [data-part='move-handle'] {
+    align-self: center;
+    margin-block-end: var(--et-space-1);
+  }
+  > [data-part='close-button'] {
+    align-self: center;
+    margin-block-end: var(--et-space-1);
+    margin-inline-start: auto;
+  }
+  @media (forced-colors: active) {
+    border-block-end: 1px solid CanvasText;
+  }
+}

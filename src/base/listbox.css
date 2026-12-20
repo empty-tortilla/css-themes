@@ -1,0 +1,155 @@
+/* Listbox: a list to choose from that is always on the page (a popup's list is the same
+   component, restyled by whatever opens it). Rows are either slotted
+   (`empty-tortilla-listbox-option`, see its stylesheet) or rendered from `options`, as
+   `[data-part='option']`, with headings as `[data-part='group']`.
+
+   Standing on the page it is a box of its own, `--et-listbox-border`; whatever opens it in a
+   popup takes the box away. Its rows are `--et-item-spacing` apart. How a theme tells the
+   tick of a chosen row from the box of a row checked among several: see listbox-option.css. */
+empty-tortilla-listbox {
+  display: block;
+  min-inline-size: 0;
+}
+
+[data-empty-tortilla-component-name='listbox'] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--et-item-spacing);
+  max-block-size: 20rem;
+  margin: 0;
+  padding: var(--et-popup-padding);
+  overflow: auto;
+  border: var(--et-listbox-border);
+  border-radius: var(--et-popup-radius);
+  --et-scrollbar-round: var(--et-popup-radius);
+  background: var(--et-popup-bg);
+  color: var(--et-popup-fg);
+  font-size: var(--et-item-font-size);
+  list-style: none;
+
+  &[data-orientation='horizontal'] {
+    flex-direction: row;
+    max-block-size: none;
+  }
+  &[data-layout='grid'] {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(6rem, 1fr));
+    gap: var(--et-space-1);
+  }
+  &[data-state='disabled'] {
+    opacity: var(--et-disabled-opacity);
+  }
+  &[data-state='readonly'] {
+    background: var(--et-field-readonly-bg);
+  }
+  &[data-state='disabled'] [role='option'],
+  &[data-state='readonly'] [role='option'] {
+    cursor: default;
+  }
+  /* The keyboard's cursor is ringed while the list itself has focus: inside the row, in the
+     colour a theme with strong fills gives it (`--et-item-ring`). */
+  &:focus-visible [role='option'][data-state~='active'] {
+    outline: var(--et-ring-width) var(--et-ring-style) var(--et-item-ring, var(--et-ring));
+    outline-offset: calc(var(--et-ring-width) * -1);
+  }
+
+  /* A row rendered from `options`: the item, as in listbox-option's stylesheet. */
+  [data-part='option'] {
+    display: flex;
+    align-items: center;
+    gap: var(--et-item-gap);
+    min-block-size: var(--et-item-height);
+    padding: var(--et-space-1) var(--et-item-padding);
+    border-width: var(--et-item-border-width);
+    border-style: var(--et-border-style);
+    border-color: var(--et-item-border-color);
+    border-radius: var(--et-item-radius);
+    color: var(--et-item-fg);
+    line-height: var(--et-leading-tight);
+    cursor: pointer;
+    user-select: none;
+
+    &:hover {
+      border-color: var(--et-item-active-border-color);
+      background: var(--et-item-hover-bg);
+      color: var(--et-item-hover-fg);
+    }
+    &[data-state~='active'] {
+      border-color: var(--et-item-active-border-color);
+      background: var(--et-item-active-bg);
+      color: var(--et-item-active-fg);
+    }
+    &[aria-selected='true'] {
+      border-color: var(--et-item-selected-border-color);
+      background: var(--et-item-selected-bg);
+      color: var(--et-item-selected-fg);
+      font-weight: var(--et-item-selected-font-weight);
+    }
+    &[aria-selected='true']:hover,
+    &[aria-selected='true'][data-state~='active'] {
+      border-color: var(--et-item-active-border-color);
+      background: var(--et-item-selected-active-bg);
+      color: var(--et-item-selected-active-fg);
+    }
+    &::after {
+      content: '';
+      flex: none;
+      inline-size: var(--et-item-check-size);
+      block-size: var(--et-item-check-size);
+      margin-inline-start: auto;
+      background: currentColor;
+      clip-path: var(--et-item-check-mark);
+      opacity: 0;
+    }
+    &[aria-selected='true']::after {
+      opacity: 1;
+    }
+    &[aria-disabled='true'],
+    &[aria-disabled='true']:hover {
+      border-color: var(--et-item-border-color);
+      background: transparent;
+      color: var(--et-item-disabled-fg);
+      cursor: not-allowed;
+    }
+
+    /* Forced colours drop the fill the tick is cut from: it is painted in the text's system
+       colour, which they keep. */
+    @media (forced-colors: active) {
+      &::after {
+        background: CanvasText;
+      }
+      &[aria-disabled='true']::after {
+        background: GrayText;
+      }
+    }
+  }
+
+  /* A heading row, and the options it wraps when the group is wrapped. */
+  [data-part='group'] {
+    display: flex;
+    flex-direction: column;
+    gap: var(--et-item-spacing);
+
+    &:not(:first-child) {
+      margin-block-start: var(--et-space-1);
+      padding-block-start: var(--et-space-1);
+      border-block-start: var(--et-border-width) var(--et-border-style) var(--et-line);
+    }
+  }
+  [data-part='group-label'] {
+    padding: var(--et-space-1) var(--et-item-padding);
+    color: var(--et-group-label-fg);
+    font-size: var(--et-group-label-font-size);
+    font-weight: var(--et-weight-medium);
+    letter-spacing: var(--et-group-label-tracking);
+    text-transform: var(--et-group-label-transform);
+  }
+  [data-part='group-options'] {
+    display: flex;
+    flex-direction: column;
+    gap: var(--et-item-spacing);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+}

@@ -1,0 +1,206 @@
+/* Tree: nested `empty-tortilla-tree-item`s in a `role="tree"` box. The box is only a column
+   with no chrome of its own (it sits in a sidebar, a card, a popup); the rows, their
+   indentation, the twisty and the checkbox are the item's: see tree-item.css.
+
+   What is here is what the tree decides for all of its items:
+     disabled                   the whole tree dims, and no row answers the pointer
+     orientation="horizontal"   a chart read from the top: siblings side by side, children
+                                below, joined by connectors; each row becomes a small card */
+empty-tortilla-tree {
+  display: block;
+  min-inline-size: 0;
+}
+
+[data-empty-tortilla-component-name='tree'] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--et-item-spacing);
+  min-inline-size: 0;
+  color: var(--et-item-fg);
+  font-size: var(--et-item-font-size);
+  line-height: var(--et-leading-tight);
+
+  /* The box takes focus only to hand it to a row at once: the row wears the ring. */
+  &:focus-visible {
+    outline: none;
+  }
+  &[data-state='disabled'] {
+    opacity: var(--et-disabled-opacity);
+  }
+  &[data-state='disabled'] [data-empty-tortilla-component-name='tree-item'] > [data-part='item'],
+  &[data-state='disabled']
+    [data-empty-tortilla-component-name='tree-item']
+    > [data-part='item']
+    > [data-part] {
+    cursor: not-allowed;
+  }
+  &[data-state='disabled']
+    [data-empty-tortilla-component-name='tree-item']
+    > [data-part='item']
+    > [data-part='indicator']:hover {
+    background: transparent;
+    color: var(--et-fg-subtle);
+  }
+  &[data-state='disabled']
+    [data-empty-tortilla-component-name='tree-item']
+    > [data-part='item']
+    > [data-part='checkbox']:not([data-state='checked'], [data-state='indeterminate']):hover {
+    border-color: var(--et-check-border-color);
+  }
+
+  /* ── A chart ────────────────────────────────────────────────────────────────────────────
+     Every item is a column: its card, then its children in a row. The connectors are drawn
+     on the item's rendered element: a stem into the card (::before) from a bar across its
+     siblings (::after), which is half as long for the first and the last of them. */
+  &[aria-orientation='horizontal'] {
+    --_et-stem: var(--et-tree-chart-gap, var(--et-space-5));
+    --_et-wire: var(--et-tree-connector-width, max(1px, var(--et-border-width)));
+    --_et-wire-color: var(--et-tree-connector-color, var(--et-line-strong));
+
+    flex-direction: row;
+    gap: 0;
+    /* Room for the cards' shadows and rings, which the scroll box would cut. */
+    padding: var(--et-space-2);
+    overflow-x: auto;
+
+    empty-tortilla-tree-item {
+      flex: none;
+    }
+    /* Centred while it fits; auto margins give way once it scrolls, so its start stays in reach. */
+    > empty-tortilla-tree-item {
+      margin-inline: auto;
+    }
+
+    [data-empty-tortilla-component-name='tree-item'] {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: var(--_et-stem) var(--et-space-2) 0;
+
+      &::before {
+        content: '';
+        position: absolute;
+        inset-block-start: 0;
+        inset-inline-start: calc(50% - var(--_et-wire) / 2);
+        inline-size: var(--_et-wire);
+        block-size: var(--_et-stem);
+        background: var(--_et-wire-color);
+      }
+      &::after {
+        content: '';
+        position: absolute;
+        inset-block-start: 0;
+        inset-inline: 0;
+        block-size: var(--_et-wire);
+        background: var(--_et-wire-color);
+      }
+    }
+    empty-tortilla-tree-item:first-child > [data-empty-tortilla-component-name='tree-item']::after {
+      inset-inline-start: calc(50% - var(--_et-wire) / 2);
+    }
+    empty-tortilla-tree-item:last-child > [data-empty-tortilla-component-name='tree-item']::after {
+      inset-inline-end: calc(50% - var(--_et-wire) / 2);
+    }
+    /* Nothing to join: an only child keeps its stem, a root has neither. */
+    empty-tortilla-tree-item:only-child > [data-empty-tortilla-component-name='tree-item']::after,
+    > empty-tortilla-tree-item > [data-empty-tortilla-component-name='tree-item']::before,
+    > empty-tortilla-tree-item > [data-empty-tortilla-component-name='tree-item']::after {
+      display: none;
+    }
+    > empty-tortilla-tree-item > [data-empty-tortilla-component-name='tree-item'] {
+      padding-block-start: 0;
+    }
+
+    /* The card. Above the connectors, so a stem never shows through it. */
+    [data-empty-tortilla-component-name='tree-item'] > [data-part='item'] {
+      position: relative;
+      z-index: 1;
+      flex-direction: column;
+      justify-content: center;
+      gap: var(--et-space-1);
+      inline-size: var(--et-tree-node-width, 9rem);
+      padding: var(--et-space-2) var(--et-space-3);
+      border: var(--et-card-border);
+      border-radius: var(--et-card-radius);
+      background: var(--et-card-bg);
+      box-shadow: var(--et-card-shadow);
+      color: var(--et-card-fg);
+      text-align: center;
+      transition:
+        background-color var(--et-duration-fast) var(--et-ease),
+        border-color var(--et-duration-fast) var(--et-ease);
+
+      /* No tick at the end, and a leaf needs no room for a twisty: nothing lines up here. */
+      &::after {
+        display: none;
+      }
+      &:not([aria-expanded]) {
+        padding-inline-start: var(--et-space-3);
+      }
+      /* The card has room around it: the ring goes back outside. */
+      &:focus-visible {
+        outline-offset: var(--et-ring-offset);
+        background: var(--et-card-bg);
+        color: var(--et-card-fg);
+      }
+      &:hover:not(
+          [aria-disabled='true'],
+          :where([data-empty-tortilla-component-name='tree'][data-state='disabled']) *
+        ) {
+        background: var(--et-item-hover-bg);
+        color: var(--et-item-hover-fg);
+      }
+      /* Selected, it is a pressed toggle: the accent edge on the tint. */
+      &[aria-selected='true'],
+      &[aria-selected='true']:focus-visible,
+      &[aria-selected='true']:hover:not(
+          [aria-disabled='true'],
+          :where([data-empty-tortilla-component-name='tree'][data-state='disabled']) *
+        ) {
+        border-color: var(--et-toggle-on-border-color);
+        background: var(--et-toggle-on-bg);
+        color: var(--et-toggle-on-fg);
+      }
+      &[aria-disabled='true'] {
+        color: var(--et-item-disabled-fg);
+      }
+
+      /* The twisty goes under the name, pulled in so the card stays compact. */
+      > [data-part='indicator'] {
+        order: 1;
+        margin-block: calc(var(--et-space-1) * -1);
+
+        &::after {
+          inset: calc(var(--et-space-1) * -1);
+        }
+      }
+      > [data-part='label'] {
+        flex: none;
+        flex-direction: column;
+        gap: var(--et-space-1);
+      }
+    }
+
+    /* The children in a row, with the stem down from the card to their bar. */
+    [data-empty-tortilla-component-name='tree-item'] > [data-part='children'] {
+      position: relative;
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 0;
+      margin: 0;
+      padding: var(--_et-stem) 0 0;
+      border: 0;
+
+      &::before {
+        content: '';
+        position: absolute;
+        inset-block-start: 0;
+        inset-inline-start: calc(50% - var(--_et-wire) / 2);
+        inline-size: var(--_et-wire);
+        block-size: var(--_et-stem);
+        background: var(--_et-wire-color);
+      }
+    }
+  }
+}

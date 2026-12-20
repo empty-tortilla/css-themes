@@ -1,0 +1,96 @@
+<section class="demo-section demo-room">
+  <h2 class="demo-title">Variants</h2>
+  <div class="demo-row">
+    <empty-tortilla-split-button label="Send to kitchen" menu-label="More ways to send">
+      <empty-tortilla-menu-item value="rush">Send as a rush order</empty-tortilla-menu-item>
+      <empty-tortilla-menu-item value="hold">Send and hold the drinks</empty-tortilla-menu-item>
+      <empty-tortilla-menu-item value="later">Send at a set time…</empty-tortilla-menu-item>
+    </empty-tortilla-split-button>
+    <empty-tortilla-split-button
+      id="demo-split-open"
+      data-variant="primary"
+      label="Print the ticket"
+      menu-label="More ways to print"
+    >
+      <empty-tortilla-menu-item value="kitchen">
+        <empty-tortilla-icon slot="icon" icon="lucide:chef-hat" size="16"></empty-tortilla-icon>
+        Print for the kitchen
+      </empty-tortilla-menu-item>
+      <empty-tortilla-menu-item value="bar">
+        <empty-tortilla-icon slot="icon" icon="lucide:cup-soda" size="16"></empty-tortilla-icon>
+        Print for the bar
+      </empty-tortilla-menu-item>
+      <empty-tortilla-menu-item value="email">
+        <empty-tortilla-icon slot="icon" icon="lucide:mail" size="16"></empty-tortilla-icon>
+        Email the receipt
+      </empty-tortilla-menu-item>
+    </empty-tortilla-split-button>
+    <empty-tortilla-split-button
+      data-variant="soft"
+      label="Add a table"
+      menu-label="More ways to add"
+    >
+      <empty-tortilla-menu-item value="terrace">Add on the terrace</empty-tortilla-menu-item>
+      <empty-tortilla-menu-item value="join">Join two tables</empty-tortilla-menu-item>
+    </empty-tortilla-split-button>
+    <empty-tortilla-split-button
+      data-variant="ghost"
+      label="Export"
+      menu-label="More export formats"
+    >
+      <empty-tortilla-menu-item value="csv">As a spreadsheet</empty-tortilla-menu-item>
+      <empty-tortilla-menu-item value="pdf">As a PDF</empty-tortilla-menu-item>
+    </empty-tortilla-split-button>
+    <empty-tortilla-split-button
+      data-variant="danger"
+      label="Cancel the order"
+      menu-label="More ways to cancel"
+    >
+      <empty-tortilla-menu-item value="refund">Cancel and refund</empty-tortilla-menu-item>
+      <empty-tortilla-menu-item value="void">Void without a refund</empty-tortilla-menu-item>
+    </empty-tortilla-split-button>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Sizes, an icon in the label, and disabled</h2>
+  <div class="demo-row">
+    <empty-tortilla-split-button data-size="sm" label="Small" menu-label="More options, small">
+      <empty-tortilla-menu-item value="a">Another way</empty-tortilla-menu-item>
+    </empty-tortilla-split-button>
+    <empty-tortilla-split-button data-variant="primary" menu-label="More ways to pay">
+      <span slot="label" class="demo-row" style="gap: var(--et-control-gap)">
+        <empty-tortilla-icon icon="lucide:credit-card" size="16"></empty-tortilla-icon>
+        Take payment
+      </span>
+      <empty-tortilla-menu-item value="cash">Paid in cash</empty-tortilla-menu-item>
+      <empty-tortilla-menu-item value="split">Split the bill</empty-tortilla-menu-item>
+    </empty-tortilla-split-button>
+    <empty-tortilla-split-button data-size="lg" label="Large" menu-label="More options, large">
+      <empty-tortilla-menu-item value="a">Another way</empty-tortilla-menu-item>
+    </empty-tortilla-split-button>
+    <empty-tortilla-split-button disabled label="Disabled" menu-label="More options, disabled">
+      <empty-tortilla-menu-item value="a">Another way</empty-tortilla-menu-item>
+    </empty-tortilla-split-button>
+    <empty-tortilla-split-button
+      disabled
+      data-variant="primary"
+      label="Disabled"
+      menu-label="More options, disabled"
+    >
+      <empty-tortilla-menu-item value="a">Another way</empty-tortilla-menu-item>
+    </empty-tortilla-split-button>
+  </div>
+</section>
+<script type="module">
+  // One menu open, so the page shows it: the caret is pressed once everything has rendered.
+  const open = document.getElementById('demo-split-open');
+  await Promise.all(
+    ['split-button', 'dropdown-menu', 'popover', 'menu', 'menu-item'].map((name) =>
+      customElements.whenDefined(`empty-tortilla-${name}`),
+    ),
+  );
+  await open.componentOnReady?.();
+  await open.querySelector('empty-tortilla-dropdown-menu')?.componentOnReady?.();
+  requestAnimationFrame(() => open.querySelector('[data-part="trigger-button"]')?.click());
+</script>

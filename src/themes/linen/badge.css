@@ -1,0 +1,20 @@
+/* A filled badge is the notification badge of the time: a shiny lozenge of colour in a white
+   ring, standing off the page on a small shadow, its words engraved. */
+empty-tortilla-badge[data-variant='primary'] > [data-empty-tortilla-component-name='badge'] {
+  border: 2px solid light-dark(#ffffff, #e7ebf3);
+  background-image: var(--et-theme-gloss);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.45);
+  text-shadow: var(--et-theme-engraved);
+
+  @media (forced-colors: active) {
+    border-color: CanvasText;
+  }
+}
+/* A dot is a bead of the same: shiny, ringed. */
+[data-empty-tortilla-component-name='badge']:empty {
+  background-image: radial-gradient(
+    circle at 50% 30%,
+    rgb(255 255 255 / 0.6),
+    rgb(255 255 255 / 0) 60%
+  );
+}

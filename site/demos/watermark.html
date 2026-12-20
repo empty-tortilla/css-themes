@@ -1,0 +1,55 @@
+<section class="demo-section">
+  <h2 class="demo-title">Over a document</h2>
+  <div class="demo-grid">
+    <empty-tortilla-watermark text="DRAFT">
+      <empty-tortilla-card>
+        <h3 slot="header">Spring menu</h3>
+        <p slot="header">Not for print yet.</p>
+        <div class="demo-stack">
+          <p class="demo-text">
+            Tacos de jamaica, with hibiscus flowers stewed in chipotle and a lime crema.
+          </p>
+          <p class="demo-text">Tostadas de atún, seared rare, with avocado and salsa macha.</p>
+          <p class="demo-text">Esquites with epazote, by the cup.</p>
+        </div>
+        <empty-tortilla-button
+          slot="footer"
+          data-variant="primary"
+          label="Send for approval"
+        ></empty-tortilla-button>
+      </empty-tortilla-card>
+    </empty-tortilla-watermark>
+
+    <empty-tortilla-watermark
+      texts='["La Tortilla Vacía","Do not share"]'
+      gap-x="200"
+      gap-y="130"
+      rotate="-18"
+    >
+      <empty-tortilla-card>
+        <h3 slot="header">Supplier prices</h3>
+        <p slot="header">Two lines, tiled wider.</p>
+        <div class="demo-stack">
+          <p class="demo-text">Blue corn masa: $1.85 a kilo, Molino San Pedro.</p>
+          <p class="demo-text">Pork shoulder: $6.40 a kilo, Carnicería Don Beto.</p>
+          <p class="demo-text">Dried chiles, mixed: $11.20 a kilo, Mercado de Jamaica.</p>
+        </div>
+        <empty-tortilla-button slot="footer" label="Still clickable"></empty-tortilla-button>
+      </empty-tortilla-card>
+    </empty-tortilla-watermark>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Over anything</h2>
+  <empty-tortilla-watermark
+    class="demo-medium"
+    text="SPECIMEN"
+    font-size="20"
+    font-weight="600"
+    gap-x="220"
+    gap-y="90"
+  >
+    <div class="demo-box">A gift card, a receipt, a photograph of the patio</div>
+  </empty-tortilla-watermark>
+</section>

@@ -1,0 +1,21 @@
+/* Input mask: a text field that writes what is typed into a pattern (a phone number, a card
+   number, a date). It is a text field one level down: the box, its states and the <input> are
+   drawn by text-field.css, the label, the helper and the error text by the field. `data-state`
+   on the outer element repeats the field's (`default`, `invalid`, `readonly`, `disabled`).
+
+   What is here is only what a mask asks for on top: digits of one width each. The mask
+   rewrites the text at every key, and with proportional figures the groups already typed
+   would shift under the caret as each slot fills; with `maskPlaceholder` the empty slots
+   would not line up with the characters that replace them. */
+empty-tortilla-input-mask {
+  display: block;
+  min-inline-size: 0;
+}
+
+[data-empty-tortilla-component-name='input-mask'] {
+  min-inline-size: 0;
+
+  [data-empty-tortilla-component-name='text-field'] [data-part='input'] {
+    font-variant-numeric: tabular-nums;
+  }
+}

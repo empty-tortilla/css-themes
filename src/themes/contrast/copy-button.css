@@ -1,0 +1,11 @@
+/* A ghost copy button keeps an edge, as a ghost button does (button.css): a line of ink
+   under it, the accent's under the pointer. */
+[data-empty-tortilla-component-name='copy-button'][data-variant='ghost']
+  [data-empty-tortilla-component-name='button'] {
+  border-radius: 0;
+  border-block-end-color: var(--et-theme-ink);
+
+  &[data-state='default']:hover {
+    border-block-end-color: var(--et-accent);
+  }
+}

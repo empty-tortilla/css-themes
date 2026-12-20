@@ -1,0 +1,313 @@
+/* Midnight: Tokyo Night's colours, as signage seen at night through a terminal. The page is
+   the night, and what holds a value is a step deeper: fields, popups, tooltips, code.
+   Everything is drawn in hairlines of a blue-tinted grey, with three-pixel corners and
+   nothing round; controls are compact (30px) and the text is a 13px neutral sans. What
+   names a thing is set in capitals of the mono, widely spaced: a field's label, a tab, a
+   badge, a table's head. Light is spent where it means something: the selected tab's line,
+   the ring of focus, a switch that is on and a bar that is filling glow, a little, in their
+   own colour. Floating things wear the cyan edge that Tokyo Night gives its floating windows.
+
+   Light is Tokyo Night Day. Its text blue, its muted greys and its accent blue are a little
+   too light for 4.5:1 on the day's greys: they are taken a little darker, along their own
+   hue, to the nearest value that reads; the night's colours are the real ones throughout
+   except the comment grey, lifted to read as text. */
+:where(:root, [data-et-scope]) {
+  /* ── Helpers ──────────────────────────────────────────────────────────────────────────── */
+  /* What a lit thing glows with: its colour half-strength at night; by day the same colour
+     mixed into the page, so the glow is a faint haze and not a smudge. */
+  --et-theme-haze: light-dark(#e1e2e7, transparent);
+  --et-theme-glow: color-mix(in srgb, var(--et-accent) 55%, var(--et-theme-haze));
+  /* The deeper well a value sits in, and the edge of a floating window. */
+  --et-theme-deep: light-dark(#f2f2f5, #16161e);
+  --et-theme-float-edge: light-dark(#4f8fa0, #27a1b9);
+  /* The signage: small mono capitals, widely spaced. */
+  --et-theme-caps-size: 0.6875rem;
+  --et-theme-caps-tracking: 0.1em;
+
+  /* ── Colour ─────────────────────────────────────────────────────────────────────────── */
+  --et-bg: light-dark(#e1e2e7, #1a1b26);
+  --et-surface: light-dark(#e9e9ed, #1f2335);
+  --et-subtle: light-dark(#dbdde5, #24283b);
+  --et-muted: light-dark(#d5d8e2, #292e42);
+  --et-emphasis: light-dark(#cfd2e1, #343a55);
+
+  --et-fg: light-dark(#3256ac, #c0caf5);
+  --et-fg-muted: light-dark(#4b5888, #a9b1d6);
+  --et-fg-subtle: light-dark(#52587a, #8e96bf);
+  --et-fg-disabled: light-dark(#a1a6c5, #545c7e);
+
+  --et-line: light-dark(#c4c8da, #2f3450);
+  --et-line-strong: light-dark(#797f9e, #636c96);
+
+  --et-accent: light-dark(#2a73d6, #7aa2f7);
+  --et-accent-hover: light-dark(#2365c0, #8fb1f8);
+  --et-on-accent: light-dark(#ffffff, #16161e);
+  --et-accent-fg: light-dark(#2159a5, #7aa2f7);
+  --et-accent-soft: light-dark(#cfd9f0, #283457);
+  --et-ring: var(--et-accent);
+
+  --et-danger: light-dark(#c64343, #f7768e);
+  --et-danger-hover: light-dark(#b13a3a, #f98ea1);
+  --et-on-danger: light-dark(#ffffff, #16161e);
+  --et-danger-fg: light-dark(#a63838, #f7768e);
+  --et-danger-soft: light-dark(#f0d6d8, #3a2433);
+
+  --et-success: light-dark(#4d6632, #9ece6a);
+  --et-success-hover: light-dark(#42582b, #addb7f);
+  --et-on-success: light-dark(#ffffff, #16161e);
+  --et-success-fg: light-dark(#4a6130, #9ece6a);
+  --et-success-soft: light-dark(#d6e0cb, #253328);
+
+  --et-warning: light-dark(#914b00, #ff9e64);
+  --et-warning-hover: light-dark(#7d4100, #ffb07f);
+  --et-on-warning: light-dark(#ffffff, #16161e);
+  --et-warning-fg: light-dark(#8a4700, #ff9e64);
+  --et-warning-soft: light-dark(#eedbca, #3a2c28);
+
+  --et-info: light-dark(#006688, #7dcfff);
+  --et-info-hover: light-dark(#005875, #97d9ff);
+  --et-on-info: light-dark(#ffffff, #16161e);
+  --et-info-fg: light-dark(#006182, #7dcfff);
+  --et-info-soft: light-dark(#c8e0ea, #1c3346);
+
+  /* Tokyo Night's search highlight, a shade deeper so its text reads. */
+  --et-highlight: light-dark(#ead7a8, #385294);
+
+  /* Blue with its partners magenta and cyan first, then the rest of the night's colours. */
+  --et-cat-1: light-dark(#2e7de9, #7aa2f7);
+  --et-cat-2: light-dark(#9854f1, #bb9af7);
+  --et-cat-3: light-dark(#007197, #7dcfff);
+  --et-cat-4: light-dark(#587539, #9ece6a);
+  --et-cat-5: light-dark(#b15c00, #ff9e64);
+  --et-cat-6: light-dark(#f52a65, #f7768e);
+  --et-cat-7: light-dark(#8c6c3e, #e0af68);
+  --et-cat-8: light-dark(#387068, #73daca);
+
+  --et-overlay: light-dark(rgb(52 59 88 / 0.35), rgb(0 0 0 / 0.6));
+
+  /* ── Elevation: lines, and a shadow only under what floats. ─────────────────────────── */
+  --et-shadow-color: light-dark(rgb(52 59 88 / 0.18), rgb(0 0 0 / 0.5));
+  --et-shadow-sm: none;
+  --et-shadow: 0 4px 14px var(--et-shadow-color);
+  --et-shadow-up: 0 -6px 18px var(--et-shadow-color);
+  --et-shadow-lg: 0 14px 36px var(--et-shadow-color), 0 0 1px var(--et-shadow-color);
+
+  /* ── Shape: three pixels, and nothing round but a radio. ────────────────────────────── */
+  --et-radius-sm: 2px;
+  --et-radius: 3px;
+  --et-radius-lg: 3px;
+  --et-radius-xl: 3px;
+  --et-radius-full: 3px;
+  --et-radio-radius: 50%;
+
+  /* ── Type: a neutral sans for text, a mono for what names things. ───────────────────── */
+  --et-font: 'Inter', system-ui, sans-serif;
+  --et-font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --et-text-xs: 0.6875rem;
+  --et-text-sm: 0.8125rem;
+  --et-text-md: 0.875rem;
+  --et-text-lg: 1rem;
+  --et-text-xl: 1.125rem;
+  --et-text-2xl: 1.375rem;
+  --et-text-3xl: 1.75rem;
+  --et-text-4xl: 2.25rem;
+  --et-page-font-size: var(--et-text-sm);
+  --et-leading: 1.5;
+  --et-leading-tight: 1.2;
+  --et-heading-weight: 600;
+  --et-heading-tracking: -0.01em;
+
+  /* ── Motion: quick and level, nothing that overshoots. ──────────────────────────────── */
+  --et-duration-fast: 80ms;
+  --et-duration: 140ms;
+  --et-duration-slow: 220ms;
+  --et-ease: cubic-bezier(0.2, 0, 0, 1);
+  --et-ease-spring: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Focus is a crisp line a step away from the thing, and a faint glow (button.css, the
+     field's focus shadow, tabs.css). */
+  --et-ring-width: 1px;
+  --et-ring-offset: 2px;
+
+  /* ── Controls: compact. ─────────────────────────────────────────────────────────────── */
+  --et-control-height-sm: 1.5rem;
+  --et-control-height: 1.875rem;
+  --et-control-height-lg: 2.25rem;
+  --et-control-padding-sm: 0.5rem;
+  --et-control-padding: 0.75rem;
+  --et-control-padding-lg: 1rem;
+
+  /* Buttons are outlined in the accent; under the pointer one lights, filling with a haze of
+     the accent and glowing, and pressed (or held open, a menu's trigger) it sinks to the
+     accent's full tint. The text stays the accent's throughout, so whatever pairs the
+     pointer's fill with the resting text still reads. The primary one is filled. */
+  --et-button-bg: transparent;
+  --et-button-fg: var(--et-accent-fg);
+  --et-button-border-color: var(--et-accent);
+  --et-button-hover-bg: color-mix(in srgb, var(--et-accent-soft) 60%, transparent);
+  --et-button-hover-shadow: 0 0 10px var(--et-theme-glow);
+  --et-button-active-bg: var(--et-accent-soft);
+  --et-button-primary-hover-shadow: var(--et-button-hover-shadow);
+  --et-button-primary-border-color: var(--et-accent);
+  --et-button-primary-active-bg: var(--et-accent);
+  --et-button-danger-border-color: var(--et-danger);
+  --et-button-soft-bg: var(--et-accent-soft);
+  --et-button-soft-hover-bg: color-mix(in srgb, var(--et-accent-soft), var(--et-accent) 18%);
+  --et-button-ghost-fg: var(--et-accent-fg);
+  --et-button-ghost-hover-bg: var(--et-subtle);
+
+  --et-icon-button-size: 1.75rem;
+  --et-icon-button-hover-bg: var(--et-subtle);
+  --et-icon-button-active-bg: var(--et-muted);
+
+  /* A field is deeper than the page, with a hairline that lights on focus; a read-only one
+     is raised instead (the default tint), so the two are told apart by depth. */
+  --et-field-bg: var(--et-theme-deep);
+  --et-field-border-color: var(--et-line-strong);
+  --et-field-hover-border-color: var(--et-fg-subtle);
+  --et-field-focus-shadow: 0 0 10px var(--et-theme-glow);
+  --et-field-focus-outline-offset: -1px;
+
+  --et-label-fg: var(--et-fg-muted);
+  --et-label-font-size: var(--et-theme-caps-size);
+  --et-label-transform: uppercase;
+  --et-label-tracking: var(--et-theme-caps-tracking);
+
+  --et-check-size: 0.875rem;
+  --et-check-bg: var(--et-theme-deep);
+  --et-check-border-width: 1px;
+  --et-check-mark-scale: 0.66;
+
+  /* A switch is drawn as the slider is: a thin line with a small square frame on it, which
+     slides along and lights when the line fills (switch.css). */
+  --et-switch-width: 2rem;
+  --et-switch-height: 0.25rem;
+  --et-switch-padding: -0.3125rem;
+  --et-switch-radius: 1px;
+  --et-switch-thumb-bg: var(--et-theme-deep);
+  --et-switch-thumb-checked-bg: var(--et-theme-deep);
+  --et-switch-thumb-radius: 2px;
+  --et-switch-thumb-shadow: none;
+
+  /* A track is a thin line; a slider's thumb is a small lit frame on it. */
+  --et-track-size: 0.1875rem;
+  --et-track-bg: var(--et-muted);
+  --et-thumb-size: 0.875rem;
+  --et-thumb-bg: var(--et-theme-deep);
+  --et-thumb-border: 1px solid var(--et-accent);
+  --et-thumb-radius: 2px;
+  --et-thumb-shadow: 0 0 6px var(--et-theme-glow);
+
+  --et-card-border: 1px solid var(--et-line);
+
+  /* What floats is deep, with the cyan edge. */
+  --et-popup-bg: var(--et-theme-deep);
+  --et-popup-border: 1px solid var(--et-theme-float-edge);
+  --et-popup-padding: 0.25rem;
+  --et-item-height: 1.75rem;
+  --et-item-padding: 0.625rem;
+  --et-item-radius: 2px;
+  --et-item-hover-bg: var(--et-subtle);
+  --et-item-active-bg: var(--et-accent-soft);
+  --et-item-selected-active-bg: var(--et-accent-soft);
+  --et-group-label-transform: uppercase;
+  --et-group-label-tracking: var(--et-theme-caps-tracking);
+
+  --et-modal-bg: var(--et-theme-deep);
+  --et-modal-border: 1px solid var(--et-theme-float-edge);
+  --et-modal-padding: var(--et-space-5);
+  --et-title-font-size: var(--et-text-md);
+
+  --et-tooltip-bg: var(--et-theme-deep);
+  --et-tooltip-fg: var(--et-fg);
+  --et-tooltip-border: 1px solid var(--et-theme-float-edge);
+  --et-tooltip-padding: 0.25rem 0.5rem;
+  --et-tooltip-font-weight: var(--et-weight-normal);
+
+  /* Badges are outlined, in mono capitals (badge.css). */
+  --et-badge-bg: transparent;
+  --et-badge-fg: var(--et-fg-muted);
+  --et-badge-radius: 2px;
+  --et-badge-padding: 0 0.375rem;
+  --et-badge-font-size: 0.625rem;
+  --et-badge-font-weight: var(--et-weight-medium);
+  --et-badge-transform: uppercase;
+  --et-badge-tracking: 0.08em;
+  --et-badge-height: 1.125rem;
+  --et-chip-height: 1.5rem;
+  --et-chip-bg: transparent;
+  --et-chip-border: 1px solid var(--et-line-strong);
+  --et-chip-radius: 2px;
+  --et-chip-font-size: var(--et-text-xs);
+
+  /* Tabs are mono capitals on one hairline; the selected one's line glows (tabs.css). */
+  --et-tabs-gap: 0px;
+  --et-tabs-list-border-color: var(--et-line);
+  --et-tab-padding: 0.875rem;
+  --et-tab-fg: var(--et-fg-subtle);
+  --et-tab-font-weight: var(--et-weight-medium);
+  --et-tab-transform: uppercase;
+  --et-tab-tracking: var(--et-theme-caps-tracking);
+  --et-tab-hover-fg: var(--et-fg);
+  --et-tab-selected-fg: var(--et-fg);
+  --et-tab-indicator-size: 1px;
+
+  --et-table-cell-padding: 0.4375rem 0.75rem;
+  --et-table-header-bg: var(--et-surface);
+  --et-table-header-font-size: 0.625rem;
+  --et-table-header-font-weight: var(--et-weight-medium);
+  --et-table-header-transform: uppercase;
+  --et-table-header-tracking: var(--et-theme-caps-tracking);
+  --et-table-row-hover-bg: var(--et-subtle);
+
+  --et-day-size: 1.875rem;
+  --et-day-hover-bg: var(--et-subtle);
+
+  --et-link-underline-offset: 0.22em;
+
+  --et-avatar-size: 2rem;
+  --et-avatar-bg: var(--et-muted);
+  --et-avatar-fg: var(--et-fg);
+
+  --et-kbd-bg: var(--et-theme-deep);
+  --et-kbd-border: 1px solid var(--et-line-strong);
+  --et-kbd-shadow: none;
+
+  /* Code is Tokyo Night's own. */
+  --et-code-bg: var(--et-theme-deep);
+  --et-code-comment-fg: light-dark(#5d6488, #7a83ad);
+  --et-code-punctuation-fg: light-dark(#006182, #89ddff);
+  --et-code-keyword-fg: light-dark(#7742bc, #bb9af7);
+  --et-code-string-fg: light-dark(#4a6130, #9ece6a);
+  --et-code-number-fg: light-dark(#8a4700, #ff9e64);
+  --et-code-function-fg: light-dark(#2159a5, #7aa2f7);
+  --et-code-deleted-fg: light-dark(#a63838, #f7768e);
+
+  --et-skeleton-bg: var(--et-subtle);
+  --et-skeleton-shine: color-mix(in srgb, var(--et-muted) 80%, transparent);
+  --et-spinner-thickness: 1.5px;
+  --et-spinner-track: var(--et-line);
+
+  --et-alert-stripe: 2px;
+  --et-alert-tint: 0.35;
+
+  --et-scrollbar-inset: 1px;
+  --et-scrollbar-thumb: var(--et-emphasis);
+
+  --et-descriptions-term-transform: uppercase;
+  --et-descriptions-term-tracking: var(--et-theme-caps-tracking);
+}
+
+:where([data-et-page]) {
+  caret-color: var(--et-accent);
+}
+
+:where(
+  [data-et-page],
+  [data-et-page] *,
+  [data-empty-tortilla-component-name],
+  [data-empty-tortilla-component-name] *
+)::selection {
+  background: light-dark(#b9c6e8, #283457);
+  color: inherit;
+}

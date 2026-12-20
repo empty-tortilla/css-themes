@@ -1,0 +1,28 @@
+/* A table in a gold frame, its header and its footer each closed by a gold double rule (a
+   line, a gap, a line), as a ledger's totals are. */
+[data-empty-tortilla-component-name='data-table-primitive'] {
+  > [data-part='wrapper'] {
+    border-color: var(--et-line-strong);
+  }
+  > [data-part='wrapper'] > [data-part='table'] {
+    > [data-part='caption'] {
+      font-family: var(--et-title-font);
+      font-weight: var(--et-title-font-weight);
+      letter-spacing: var(--et-title-tracking);
+      text-align: center;
+      text-transform: var(--et-title-transform);
+    }
+    > thead > tr > th,
+    > thead > tr > td {
+      border-block-end: 3px double var(--et-theme-gold);
+    }
+    > tfoot > tr > td,
+    > tfoot > tr > th {
+      border-block-start: 3px double var(--et-theme-gold);
+    }
+  }
+  /* The ring that turns while it loads is a spinner's, and round. */
+  > [data-part='wrapper'] > [data-part='loading']:empty::before {
+    corner-shape: round;
+  }
+}

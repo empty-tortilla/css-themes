@@ -1,0 +1,4 @@
+/* An e-paper screen has no colour to show a picture in: it comes out in greys. */
+[data-empty-tortilla-component-name='image'] > [data-part='image'] {
+  filter: grayscale(1);
+}

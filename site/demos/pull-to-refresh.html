@@ -1,0 +1,280 @@
+<section class="demo-section">
+  <h2 class="demo-title">At rest: pull the list down from its top, or press Refresh</h2>
+  <div
+    class="demo-narrow"
+    style="
+      box-sizing: border-box;
+      block-size: 17rem;
+      padding: var(--et-space-3) var(--et-space-4);
+      border: var(--et-card-border);
+      border-radius: var(--et-card-radius);
+      background: var(--et-card-bg);
+    "
+  >
+    <empty-tortilla-pull-to-refresh id="demo-pull-to-refresh-live" content-label="Orders waiting">
+      <ul
+        id="demo-pull-to-refresh-orders"
+        class="demo-stack"
+        style="margin: 0; padding: 0; list-style: none"
+      >
+        <li>
+          <strong>Order 2048</strong>
+          <p class="demo-text">Table 7 · two tacos al pastor, one horchata</p>
+        </li>
+        <li>
+          <strong>Order 2047</strong>
+          <p class="demo-text">To take away · three quesadillas</p>
+        </li>
+        <li>
+          <strong>Order 2046</strong>
+          <p class="demo-text">Table 2 · churros for four</p>
+        </li>
+        <li>
+          <strong>Order 2045</strong>
+          <p class="demo-text">Delivery · Calle Luna 14</p>
+        </li>
+        <li>
+          <strong>Order 2044</strong>
+          <p class="demo-text">Table 5 · the tasting menu</p>
+        </li>
+        <li>
+          <strong>Order 2043</strong>
+          <p class="demo-text">Table 1 · two aguas frescas</p>
+        </li>
+      </ul>
+    </empty-tortilla-pull-to-refresh>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Pulled a little, pulled far enough to let go, refreshing</h2>
+  <div class="demo-grid">
+    <div
+      style="
+        box-sizing: border-box;
+        block-size: 12rem;
+        padding: var(--et-space-3) var(--et-space-4);
+        border: var(--et-card-border);
+        border-radius: var(--et-card-radius);
+        background: var(--et-card-bg);
+      "
+    >
+      <empty-tortilla-pull-to-refresh
+        id="demo-pull-to-refresh-pulling"
+        refresh-button="false"
+        content-label="Today's specials"
+      >
+        <ul class="demo-stack" style="margin: 0; padding: 0; list-style: none">
+          <li>
+            <strong>Tacos de birria</strong>
+            <p class="demo-text">With consommé for dipping</p>
+          </li>
+          <li>
+            <strong>Sopa de lima</strong>
+            <p class="demo-text">Chicken, lime, fried tortilla</p>
+          </li>
+          <li>
+            <strong>Flan de cajeta</strong>
+            <p class="demo-text">Made this morning</p>
+          </li>
+        </ul>
+      </empty-tortilla-pull-to-refresh>
+    </div>
+    <div
+      style="
+        box-sizing: border-box;
+        block-size: 12rem;
+        padding: var(--et-space-3) var(--et-space-4);
+        border: var(--et-card-border);
+        border-radius: var(--et-card-radius);
+        background: var(--et-card-bg);
+      "
+    >
+      <empty-tortilla-pull-to-refresh
+        id="demo-pull-to-refresh-ready"
+        refresh-button="false"
+        content-label="Today's specials"
+      >
+        <ul class="demo-stack" style="margin: 0; padding: 0; list-style: none">
+          <li>
+            <strong>Tacos de birria</strong>
+            <p class="demo-text">With consommé for dipping</p>
+          </li>
+          <li>
+            <strong>Sopa de lima</strong>
+            <p class="demo-text">Chicken, lime, fried tortilla</p>
+          </li>
+          <li>
+            <strong>Flan de cajeta</strong>
+            <p class="demo-text">Made this morning</p>
+          </li>
+        </ul>
+      </empty-tortilla-pull-to-refresh>
+    </div>
+    <div
+      style="
+        box-sizing: border-box;
+        block-size: 12rem;
+        padding: var(--et-space-3) var(--et-space-4);
+        border: var(--et-card-border);
+        border-radius: var(--et-card-radius);
+        background: var(--et-card-bg);
+      "
+    >
+      <empty-tortilla-pull-to-refresh
+        refreshing
+        refresh-button="false"
+        refreshing-label="Asking the kitchen"
+        content-label="Today's specials"
+      >
+        <ul class="demo-stack" style="margin: 0; padding: 0; list-style: none">
+          <li>
+            <strong>Tacos de birria</strong>
+            <p class="demo-text">With consommé for dipping</p>
+          </li>
+          <li>
+            <strong>Sopa de lima</strong>
+            <p class="demo-text">Chicken, lime, fried tortilla</p>
+          </li>
+          <li>
+            <strong>Flan de cajeta</strong>
+            <p class="demo-text">Made this morning</p>
+          </li>
+        </ul>
+      </empty-tortilla-pull-to-refresh>
+    </div>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">
+    Refreshing with the button, an indicator of the page's own, and disabled
+  </h2>
+  <div class="demo-grid">
+    <div
+      style="
+        box-sizing: border-box;
+        block-size: 12rem;
+        padding: var(--et-space-3) var(--et-space-4);
+        border: var(--et-card-border);
+        border-radius: var(--et-card-radius);
+        background: var(--et-card-bg);
+      "
+    >
+      <empty-tortilla-pull-to-refresh
+        refreshing
+        refresh-label="Refresh the menu"
+        content-label="Drinks"
+      >
+        <ul class="demo-stack" style="margin: 0; padding: 0; list-style: none">
+          <li>
+            <strong>Horchata</strong>
+            <p class="demo-text">Rice, cinnamon, vanilla</p>
+          </li>
+          <li>
+            <strong>Agua de jamaica</strong>
+            <p class="demo-text">Hibiscus, served cold</p>
+          </li>
+        </ul>
+      </empty-tortilla-pull-to-refresh>
+    </div>
+    <div
+      style="
+        box-sizing: border-box;
+        block-size: 12rem;
+        padding: var(--et-space-3) var(--et-space-4);
+        border: var(--et-card-border);
+        border-radius: var(--et-card-radius);
+        background: var(--et-card-bg);
+      "
+    >
+      <empty-tortilla-pull-to-refresh refreshing refresh-button="false" content-label="Drinks">
+        <span slot="indicator">Checking what is left in the cooler…</span>
+        <ul class="demo-stack" style="margin: 0; padding: 0; list-style: none">
+          <li>
+            <strong>Horchata</strong>
+            <p class="demo-text">Rice, cinnamon, vanilla</p>
+          </li>
+          <li>
+            <strong>Agua de jamaica</strong>
+            <p class="demo-text">Hibiscus, served cold</p>
+          </li>
+        </ul>
+      </empty-tortilla-pull-to-refresh>
+    </div>
+    <div
+      style="
+        box-sizing: border-box;
+        block-size: 12rem;
+        padding: var(--et-space-3) var(--et-space-4);
+        border: var(--et-card-border);
+        border-radius: var(--et-card-radius);
+        background: var(--et-card-bg);
+      "
+    >
+      <empty-tortilla-pull-to-refresh disabled content-label="Drinks">
+        <ul class="demo-stack" style="margin: 0; padding: 0; list-style: none">
+          <li>
+            <strong>Horchata</strong>
+            <p class="demo-text">Rice, cinnamon, vanilla</p>
+          </li>
+          <li>
+            <strong>Agua de jamaica</strong>
+            <p class="demo-text">Hibiscus, served cold</p>
+          </li>
+        </ul>
+      </empty-tortilla-pull-to-refresh>
+    </div>
+  </div>
+</section>
+
+<script type="module">
+  await customElements.whenDefined('empty-tortilla-pull-to-refresh');
+
+  // The first list answers a refresh: a moment later a new order is on top and the list is
+  // told the content is fresh.
+  const live = document.getElementById('demo-pull-to-refresh-live');
+  const orders = document.getElementById('demo-pull-to-refresh-orders');
+  let next = 2049;
+  live.addEventListener('emptyTortillaPullToRefreshRefresh', () => {
+    setTimeout(() => {
+      const order = document.createElement('li');
+      const name = document.createElement('strong');
+      name.textContent = `Order ${next}`;
+      const what = document.createElement('p');
+      what.className = 'demo-text';
+      what.textContent = 'Just in · still being written down';
+      order.append(name, what);
+      orders.prepend(order);
+      next += 1;
+      live.refreshing = false;
+    }, 1500);
+  });
+
+  // A pull is a gesture, and no attribute holds one half way: these two are pulled here, with
+  // the pointer events a finger would send, and left there.
+  const hold = async (id, by) => {
+    const list = document.getElementById(id);
+    await list.componentOnReady?.();
+    const content = list.querySelector('[data-part="content"]');
+    const box = content.getBoundingClientRect();
+    const at = (type, y) =>
+      new PointerEvent(type, {
+        bubbles: true,
+        cancelable: true,
+        composed: true,
+        pointerId: 1,
+        pointerType: 'touch',
+        isPrimary: true,
+        button: 0,
+        buttons: 1,
+        clientX: box.left + box.width / 2,
+        clientY: box.top + 8 + y,
+      });
+    content.dispatchEvent(at('pointerdown', 0));
+    for (let y = 12; y <= by; y += 12) content.dispatchEvent(at('pointermove', y));
+    content.dispatchEvent(at('pointermove', by));
+  };
+  await hold('demo-pull-to-refresh-pulling', 70);
+  await hold('demo-pull-to-refresh-ready', 150);
+</script>

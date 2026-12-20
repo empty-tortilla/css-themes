@@ -1,0 +1,21 @@
+/* As the checkbox: a dark well, lit pink when chosen, and a label in the text's own case. */
+[data-empty-tortilla-component-name='radio'] {
+  --et-label-fg: var(--et-fg);
+  --et-label-font-size: var(--et-text-sm);
+  --et-label-font-weight: var(--et-weight-normal);
+  --et-label-transform: none;
+  --et-label-tracking: normal;
+
+  [data-part='input'] {
+    &:checked {
+      border-color: var(--et-theme-pink);
+      box-shadow: var(--et-theme-glow-pink);
+    }
+    &:focus-visible {
+      box-shadow: var(--et-theme-focus-glow);
+    }
+    &:disabled {
+      box-shadow: none;
+    }
+  }
+}

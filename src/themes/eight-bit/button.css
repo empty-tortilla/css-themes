@@ -1,0 +1,20 @@
+/* A button's label is set in the pixel face, a size under the control's (it is twice as wide
+   as the running text). */
+[data-empty-tortilla-component-name='button'] {
+  font-family: var(--et-theme-pixel);
+  font-size: calc(var(--et-control-font-size) * 0.75);
+  line-height: 1;
+}
+
+empty-tortilla-button {
+  /* A button that cannot be pressed has no ledge to be pressed onto, and no shade. */
+  &:not([data-variant='ghost'])
+    > [data-empty-tortilla-component-name='button'][data-state='disabled'] {
+    box-shadow: var(--et-theme-frame);
+  }
+  /* Ghost: no frame until the pointer is over it, then the frame alone, with no ledge. */
+  &[data-variant='ghost'] > [data-empty-tortilla-component-name='button'] {
+    --_et-hover-shadow: var(--et-theme-frame);
+    --_et-active-shadow: var(--et-theme-shade-in), var(--et-theme-frame);
+  }
+}

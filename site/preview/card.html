@@ -1,0 +1,82 @@
+<!doctype html>
+<!-- A theme reaches nothing that is not the library's unless it is asked to: `data-et-scheme`
+     says the page follows the system's light or dark, `data-et-page` that it takes the
+     theme's ground, text and type. -->
+<html lang="en" data-et-scheme="auto">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Theme specimen</title>
+    <script>
+      // The theme's stylesheet, written by the parser so it blocks the first paint, and the
+      // scheme the page that frames this one is in.
+      (function () {
+        var query = new URLSearchParams(location.search);
+        var theme = (query.get('theme') || '%DEFAULT_THEME%').replace(/[^a-z0-9-]/g, '');
+        var scheme = query.get('scheme');
+        if (scheme === 'light' || scheme === 'dark')
+          document.documentElement.style.colorScheme = scheme;
+        document.write(
+          '<link id="et-theme" rel="stylesheet" href="../themes/' + theme + '.css" />',
+        );
+      })();
+    </script>
+    <link rel="stylesheet" href="../src/prehydrate.css" />
+    <link rel="stylesheet" href="../src/preview/preview.css" />
+    <link rel="stylesheet" href="../src/preview/card.css" />
+  </head>
+  <body data-et-page>
+    <!-- A small job sheet from the demo's bike workshop: enough kinds of control to tell one
+         theme from another at a glance. Nothing here carries a class of the theme's; the
+         layout classes are the page's. -->
+    <main class="spec">
+      <empty-tortilla-tabs default-value="repairs" class="spec-tabs">
+        <button slot="tabs" data-tab-id="repairs">Repairs</button>
+        <button slot="tabs" data-tab-id="parts">Parts</button>
+        <button slot="tabs" data-tab-id="bikes">Bikes</button>
+        <empty-tortilla-tab-panel tab-id="repairs">
+          <div class="spec-body">
+            <div class="spec-head">
+              <empty-tortilla-text class="spec-title" as="h2" variant="h5"
+                >Full service</empty-tortilla-text
+              >
+              <empty-tortilla-badge label="New" data-tone="accent"></empty-tortilla-badge>
+              <empty-tortilla-badge label="Urgent" data-tone="danger"></empty-tortilla-badge>
+            </div>
+            <div class="spec-cols">
+              <empty-tortilla-text-field
+                label="Name on the job"
+                value="Dana"
+              ></empty-tortilla-text-field>
+              <empty-tortilla-select label="Bike">
+                <option>City</option>
+                <option>Road</option>
+              </empty-tortilla-select>
+            </div>
+            <div class="spec-row">
+              <empty-tortilla-checkbox label="Wash" checked></empty-tortilla-checkbox>
+              <empty-tortilla-checkbox label="Test ride"></empty-tortilla-checkbox>
+              <empty-tortilla-switch label="Text when ready" checked></empty-tortilla-switch>
+            </div>
+            <empty-tortilla-slider
+              aria-label="Time on the stand"
+              value="60"
+            ></empty-tortilla-slider>
+            <div class="spec-row">
+              <empty-tortilla-button
+                data-variant="primary"
+                label="Check in"
+              ></empty-tortilla-button>
+              <empty-tortilla-button label="Save for later"></empty-tortilla-button>
+              <empty-tortilla-button data-variant="ghost" label="Cancel"></empty-tortilla-button>
+            </div>
+          </div>
+        </empty-tortilla-tab-panel>
+        <empty-tortilla-tab-panel tab-id="parts"></empty-tortilla-tab-panel>
+        <empty-tortilla-tab-panel tab-id="bikes"></empty-tortilla-tab-panel>
+      </empty-tortilla-tabs>
+    </main>
+    <script type="module" src="../src/preview/card.ts"></script>
+  </body>
+</html>

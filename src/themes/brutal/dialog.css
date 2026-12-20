@@ -1,0 +1,30 @@
+/* The header is a yellow band across the top of the panel, ruled off in ink. */
+[data-empty-tortilla-component-name='dialog']
+  > [data-part='overlay']
+  > [data-part='panel']
+  > empty-tortilla-focus-trap
+  > [data-empty-tortilla-component-name='focus-trap'] {
+  > [data-part='header'] {
+    align-items: center;
+    margin: calc(var(--et-modal-padding) * -1) calc(var(--et-modal-padding) * -1) var(--et-space-5);
+    padding: var(--et-space-3) var(--et-modal-padding);
+    border-block-end: 3px solid var(--et-theme-ink);
+    background: var(--et-accent);
+    color: var(--et-on-accent);
+
+    > [data-part='close-button'] {
+      margin-block: 0;
+      border: 3px solid #000000;
+      background: #ffffff;
+      color: #000000;
+
+      &:hover {
+        background: #000000;
+        color: #ffffff;
+      }
+    }
+  }
+  > [data-part='header'] + [data-part='description'] {
+    margin-block-start: 0;
+  }
+}

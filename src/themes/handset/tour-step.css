@@ -1,0 +1,7 @@
+/* A step of a tour reads as an alert does: its title and its words centred. */
+[data-empty-tortilla-component-name='tour-step'] {
+  > [data-part='title'],
+  > [data-part='description'] {
+    text-align: center;
+  }
+}

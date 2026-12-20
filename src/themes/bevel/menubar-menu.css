@@ -1,0 +1,18 @@
+/* A title in a menu bar is flat until the pointer is over it, when it rises by a pixel; its
+   menu open, it is selected (navy, from theme.css), as the row the pointer is on below. */
+[data-empty-tortilla-component-name='menubar-menu']
+  > [data-empty-tortilla-component-name='dropdown-menu']
+  > empty-tortilla-popover
+  > [data-empty-tortilla-component-name='popover']
+  > [data-part='trigger']
+  > [data-part='trigger-button'] {
+  --_et-hover-bg: transparent;
+  --_et-hover-shadow: var(--et-theme-thin-raised);
+
+  &[aria-expanded='true'] {
+    box-shadow: none;
+  }
+  &[aria-expanded='true']:focus-visible {
+    outline-color: var(--et-theme-on-select);
+  }
+}

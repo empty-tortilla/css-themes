@@ -1,0 +1,123 @@
+<section class="demo-section">
+  <h2 class="demo-title">Side by side: drag the handle, or focus it and use the arrow keys</h2>
+  <div
+    class="demo-medium"
+    style="
+      block-size: 13rem;
+      box-sizing: border-box;
+      border: var(--et-card-border);
+      border-radius: var(--et-card-radius);
+      background: var(--et-card-bg);
+      overflow: hidden;
+    "
+  >
+    <empty-tortilla-resizable-group>
+      <empty-tortilla-resizable-panel default-size="38" min-size="25">
+        <div class="demo-stack" style="padding: var(--et-space-4)">
+          <empty-tortilla-text weight="bold">Open tickets</empty-tortilla-text>
+          <p class="demo-text">Table 7 · two al pastor</p>
+          <p class="demo-text">Table 2 · pozole rojo</p>
+          <p class="demo-text">Terrace · four horchatas</p>
+        </div>
+      </empty-tortilla-resizable-panel>
+      <empty-tortilla-resizable-handle
+        resize-label="Resize the list of tickets"
+      ></empty-tortilla-resizable-handle>
+      <empty-tortilla-resizable-panel min-size="30">
+        <div class="demo-stack" style="padding: var(--et-space-4)">
+          <empty-tortilla-text weight="bold">Table 7</empty-tortilla-text>
+          <p class="demo-text">
+            Two tacos al pastor, no onion on the second. One agua de jamaica. Sent to the kitchen
+            eleven minutes ago.
+          </p>
+          <div class="demo-row">
+            <empty-tortilla-button
+              data-variant="primary"
+              label="Mark as ready"
+            ></empty-tortilla-button>
+          </div>
+        </div>
+      </empty-tortilla-resizable-panel>
+    </empty-tortilla-resizable-group>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Stacked</h2>
+  <div
+    class="demo-narrow"
+    style="
+      block-size: 15rem;
+      box-sizing: border-box;
+      border: var(--et-card-border);
+      border-radius: var(--et-card-radius);
+      background: var(--et-card-bg);
+      overflow: hidden;
+    "
+  >
+    <empty-tortilla-resizable-group orientation="vertical">
+      <empty-tortilla-resizable-panel default-size="60" min-size="30">
+        <div class="demo-stack" style="padding: var(--et-space-4)">
+          <empty-tortilla-text weight="bold">On the plancha</empty-tortilla-text>
+          <p class="demo-text">Six tortillas, two quesadillas and the nopales for table 2.</p>
+        </div>
+      </empty-tortilla-resizable-panel>
+      <empty-tortilla-resizable-handle
+        resize-label="Resize the plancha"
+      ></empty-tortilla-resizable-handle>
+      <empty-tortilla-resizable-panel min-size="20">
+        <div class="demo-stack" style="padding: var(--et-space-4)">
+          <empty-tortilla-text weight="bold">Waiting</empty-tortilla-text>
+          <p class="demo-text">Nothing. Enjoy it.</p>
+        </div>
+      </empty-tortilla-resizable-panel>
+    </empty-tortilla-resizable-group>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">A group in a group</h2>
+  <div
+    style="
+      block-size: 16rem;
+      box-sizing: border-box;
+      border: var(--et-card-border);
+      border-radius: var(--et-card-radius);
+      background: var(--et-card-bg);
+      overflow: hidden;
+    "
+  >
+    <empty-tortilla-resizable-group>
+      <empty-tortilla-resizable-panel default-size="28" min-size="18">
+        <div class="demo-stack" style="padding: var(--et-space-4)">
+          <empty-tortilla-text weight="bold">Line</empty-tortilla-text>
+          <p class="demo-text">Plancha</p>
+          <p class="demo-text">Trompo</p>
+          <p class="demo-text">Bar</p>
+        </div>
+      </empty-tortilla-resizable-panel>
+      <empty-tortilla-resizable-handle
+        resize-label="Resize the line"
+      ></empty-tortilla-resizable-handle>
+      <empty-tortilla-resizable-panel>
+        <empty-tortilla-resizable-group orientation="vertical">
+          <empty-tortilla-resizable-panel default-size="55" min-size="25">
+            <div class="demo-stack" style="padding: var(--et-space-4)">
+              <empty-tortilla-text weight="bold">Trompo</empty-tortilla-text>
+              <p class="demo-text">Carved to order. Nine tacos al pastor in the queue.</p>
+            </div>
+          </empty-tortilla-resizable-panel>
+          <empty-tortilla-resizable-handle
+            resize-label="Resize the queue"
+          ></empty-tortilla-resizable-handle>
+          <empty-tortilla-resizable-panel min-size="25">
+            <div class="demo-stack" style="padding: var(--et-space-4)">
+              <empty-tortilla-text weight="bold">Notes from the floor</empty-tortilla-text>
+              <p class="demo-text">Table 4 would like the salsa macha on the side.</p>
+            </div>
+          </empty-tortilla-resizable-panel>
+        </empty-tortilla-resizable-group>
+      </empty-tortilla-resizable-panel>
+    </empty-tortilla-resizable-group>
+  </div>
+</section>

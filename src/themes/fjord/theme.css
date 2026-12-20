@@ -1,0 +1,319 @@
+/* Fjord: the Nord palette, arctic and calm. Its night slates for the dark scheme (its
+   home), its snow whites for the light one, its frost blues for whatever is chosen and its
+   bright accents for the tones.
+
+   Nothing casts a shadow: a thing that floats is told from the page by a one-pixel line and
+   a step of slate, never by a blur. Controls are flat fills with six-pixel corners; a field
+   is a step of tint from whatever it sits on, with no edge until focus draws a frost line
+   round it. Type is a soft sans in its light weights, a little open. What is selected is
+   marked with a small frost dot (a tab, an option, a menu's checked row); a badge carries
+   one too. Everything fades, slowly; nothing springs.
+
+   Where Nord's own colours fall short of contrast they are moved a step along their own
+   ramp: the accent red and the comment grey are lifted for the dark scheme, and the frost
+   and accent fills are deepened for the light one. */
+:where(:root, [data-et-scope]) {
+  /* ── The palette's own names, for the theme's files ─────────────────────────────────── */
+  /* A fill one step from whatever is under it: a field, a quiet button, a chip. Tints of the
+     text colour, so a field on a card is still a step from the card. */
+  --et-theme-step: color-mix(in srgb, var(--et-fg) 7%, transparent);
+  --et-theme-step-2: color-mix(in srgb, var(--et-fg) 11%, transparent);
+  --et-theme-step-3: color-mix(in srgb, var(--et-fg) 16%, transparent);
+  /* The ledge the actions of a card, a dialog or a popup stand on: the page's own slate. */
+  --et-theme-ledge: light-dark(#e5e9f0, #2e3440);
+  /* The dot that marks a selection. */
+  --et-theme-dot: 0.375rem;
+  --et-theme-frost: light-dark(#4c6e99, #88c0d0);
+
+  /* ── Colour ─────────────────────────────────────────────────────────────────────────── */
+  --et-bg: light-dark(#eceff4, #2e3440);
+  --et-surface: light-dark(#f8f9fb, #3b4252);
+  --et-subtle: light-dark(#e5e9f0, #353b49);
+  --et-muted: light-dark(#e5e9f0, #434c5e);
+  --et-emphasis: light-dark(#d8dee9, #4c566a);
+
+  --et-fg: light-dark(#2e3440, #eceff4);
+  --et-fg-muted: light-dark(#3b4252, #d8dee9);
+  --et-fg-subtle: light-dark(#4c566a, #b8c0cf);
+  --et-fg-disabled: light-dark(#9aa3b5, #6b768a);
+  --et-fg-hover: light-dark(#3b4252, #d8dee9);
+
+  --et-line: light-dark(#d8dee9, #4c566a);
+  --et-line-strong: light-dark(#7a8599, #8a96ad);
+
+  --et-accent: var(--et-theme-frost);
+  --et-accent-hover: light-dark(#3e5d85, #9fcfdc);
+  --et-on-accent: light-dark(#ffffff, #2e3440);
+  --et-accent-fg: light-dark(#41678f, #88c0d0);
+  --et-accent-soft: light-dark(#dde6f0, #374552);
+
+  /* The tones: the palette's bright accents. */
+  --et-danger: light-dark(#b04a54, #dc8b92);
+  --et-danger-hover: light-dark(#953d46, #e6a2a8);
+  --et-on-danger: light-dark(#ffffff, #2e3440);
+  --et-danger-fg: light-dark(#a5434c, #e8a2a8);
+  --et-danger-soft: light-dark(#f3e1e3, #4b3a43);
+
+  --et-success: light-dark(#4f7038, #a3be8c);
+  --et-success-hover: light-dark(#3f5a2c, #b5cca1);
+  --et-on-success: light-dark(#ffffff, #2e3440);
+  --et-success-fg: light-dark(#4a6a34, #a3be8c);
+  --et-success-soft: light-dark(#e3ebdc, #3e4a42);
+
+  --et-warning: light-dark(#7d5f14, #ebcb8b);
+  --et-warning-hover: light-dark(#654c0f, #f0d7a4);
+  --et-on-warning: light-dark(#ffffff, #2e3440);
+  --et-warning-fg: light-dark(#735712, #ebcb8b);
+  --et-warning-soft: light-dark(#f4ebd5, #4a4a45);
+
+  --et-info: light-dark(#3f7372, #8fbcbb);
+  --et-info-hover: light-dark(#325c5b, #a6cbca);
+  --et-on-info: light-dark(#ffffff, #2e3440);
+  --et-info-fg: light-dark(#3a6a69, #8fbcbb);
+  --et-info-soft: light-dark(#dceaea, #33454a);
+
+  --et-highlight: light-dark(#f3e3b5, #5f5843);
+
+  --et-cat-1: light-dark(#4c6e99, #88c0d0);
+  --et-cat-2: light-dark(#8a6a16, #ebcb8b);
+  --et-cat-3: light-dark(#b04a54, #dc8b92);
+  --et-cat-4: light-dark(#5e81ac, #81a1c1);
+  --et-cat-5: light-dark(#8a5e84, #b48ead);
+  --et-cat-6: light-dark(#a95a3d, #d08770);
+  --et-cat-7: light-dark(#4f7038, #a3be8c);
+  --et-cat-8: light-dark(#3f7372, #8fbcbb);
+
+  --et-overlay: light-dark(rgb(46 52 64 / 0.4), rgb(25 29 36 / 0.72));
+
+  /* ── Elevation: none. What floats has a line round it. ──────────────────────────────── */
+  --et-shadow-color: transparent;
+  --et-shadow-sm: none;
+  --et-shadow: none;
+  --et-shadow-up: none;
+  --et-shadow-lg: none;
+
+  /* ── Shape: six pixels, everywhere a corner is. ─────────────────────────────────────── */
+  --et-radius-sm: 4px;
+  --et-radius: 6px;
+  --et-radius-lg: 6px;
+  --et-radius-xl: 6px;
+
+  /* ── Type: a soft sans, light, a little open. ───────────────────────────────────────── */
+  --et-font: 'Rubik', system-ui, sans-serif;
+  --et-font-mono: 'DM Mono', ui-monospace, monospace;
+  --et-leading: 1.55;
+  --et-leading-tight: 1.25;
+  --et-weight-normal: 300;
+  --et-weight-medium: 400;
+  --et-weight-bold: 500;
+  --et-tracking: 0.015em;
+  --et-heading-weight: 400;
+  --et-heading-tracking: 0.005em;
+
+  /* ── Space: airy. ───────────────────────────────────────────────────────────────────── */
+  --et-space-3: 0.8125rem;
+  --et-space-4: 1.125rem;
+  --et-space-5: 1.375rem;
+  --et-space-6: 1.75rem;
+
+  /* ── Motion: slow, eased fades. Nothing overshoots. ─────────────────────────────────── */
+  --et-duration-fast: 180ms;
+  --et-duration: 300ms;
+  --et-duration-slow: 460ms;
+  --et-ease: cubic-bezier(0.45, 0, 0.25, 1);
+  --et-ease-out: cubic-bezier(0.2, 0.6, 0.3, 1);
+  --et-ease-spring: cubic-bezier(0.2, 0.6, 0.3, 1);
+
+  --et-ring-offset: 3px;
+
+  /* ── Controls ───────────────────────────────────────────────────────────────────────── */
+  --et-control-height-sm: 2rem;
+  --et-control-height: 2.5rem;
+  --et-control-height-lg: 3rem;
+  --et-control-padding-sm: 0.75rem;
+  --et-control-padding: 1.125rem;
+  --et-control-padding-lg: 1.5rem;
+  --et-control-font-weight: 400;
+
+  /* A button is a flat fill and nothing else: no edge, no shadow. The plain one is a step
+     of tint; the primary one is the accent: pale frost with night slate on it in the dark,
+     deep frost with snow white on it in the light. */
+  --et-button-bg: var(--et-theme-step-2);
+  --et-button-border-color: transparent;
+  --et-button-tracking: 0.03em;
+  --et-button-hover-bg: var(--et-theme-step-3);
+  --et-button-active-bg: color-mix(in srgb, var(--et-fg) 22%, transparent);
+  --et-button-soft-hover-bg: light-dark(#cfdbe8, #3e5060);
+  --et-button-ghost-hover-bg: var(--et-theme-step);
+
+  --et-icon-button-hover-bg: var(--et-theme-step-2);
+  --et-icon-button-active-bg: var(--et-theme-step-3);
+  --et-icon-button-radius: var(--et-radius);
+
+  /* A pressed toggle (and the current page of a pagination) is a tint of frost with a
+     frost hairline round it: the edge says pressed, not only the hue. */
+  --et-toggle-on-bg: color-mix(in srgb, var(--et-theme-frost) 24%, transparent);
+  --et-toggle-on-fg: var(--et-fg);
+  --et-toggle-on-border-color: var(--et-theme-frost);
+  --et-toggle-on-hover-bg: color-mix(in srgb, var(--et-theme-frost) 32%, transparent);
+
+  /* A field: a step of tint, no edge until focus draws one in frost (border and a line of
+     the same width round it; the ring itself stays for forced colours, transparent). */
+  --et-field-bg: var(--et-theme-step);
+  --et-field-border-color: transparent;
+  --et-field-hover-bg: var(--et-theme-step-2);
+  --et-field-hover-border-color: transparent;
+  --et-field-focus-border-color: var(--et-theme-frost);
+  --et-field-focus-shadow: 0 0 0 1px var(--et-theme-frost);
+  --et-field-focus-outline: 2px solid transparent;
+  --et-field-readonly-bg: color-mix(in srgb, var(--et-fg) 3%, transparent);
+
+  --et-label-fg: var(--et-fg-muted);
+  --et-label-font-weight: 400;
+  --et-label-gap: 0.5rem;
+
+  /* A checkbox: a hairline square, filled with frost when checked, a thin tick. */
+  --et-check-bg: var(--et-theme-step);
+  --et-check-border-width: 1px;
+  --et-check-mark: polygon(4% 56%, 38% 88%, 96% 22%, 88% 14%, 38% 72%, 12% 48%);
+  --et-check-mark-scale: 0.66;
+  --et-radio-dot-size: 38%;
+
+  /* A switch is a soft-cornered slot, not a pill. Off, a slate thumb on a pale slot; on, a
+     night-slate thumb on frost. */
+  --et-switch-width: 2.625rem;
+  --et-switch-height: 1.375rem;
+  --et-switch-padding: 0.1875rem;
+  --et-switch-radius: var(--et-radius);
+  --et-switch-bg: light-dark(#d8dee9, #4c566a);
+  --et-switch-thumb-bg: light-dark(#4c566a, #d8dee9);
+  --et-switch-thumb-checked-bg: light-dark(#ffffff, #2e3440);
+  --et-switch-thumb-radius: 3px;
+  --et-switch-thumb-shadow: none;
+
+  /* Tracks are thin; the thumb is a ring of frost around the page's own colour. */
+  --et-track-size: 0.25rem;
+  --et-track-bg: var(--et-emphasis);
+  --et-thumb-size: 1.125rem;
+  --et-thumb-bg: var(--et-bg);
+  --et-thumb-border: 2px solid var(--et-theme-frost);
+  --et-slider-thumb-hover-shadow: 0 0 0 0.3125rem
+    color-mix(in srgb, var(--et-theme-frost) 22%, transparent);
+  --et-slider-thumb-active-scale: 1;
+
+  --et-card-padding: var(--et-space-5);
+
+  --et-popup-padding: 0.375rem;
+  --et-item-height: 2.25rem;
+  --et-item-padding: 0.75rem;
+  --et-item-hover-bg: var(--et-theme-step-2);
+  --et-item-active-bg: var(--et-theme-step-2);
+  --et-item-selected-font-weight: 400;
+  --et-item-selected-active-fg: var(--et-fg);
+  --et-group-label-transform: uppercase;
+  --et-group-label-tracking: 0.1em;
+
+  --et-modal-padding: var(--et-space-6);
+
+  --et-title-font-size: var(--et-text-xl);
+  --et-title-font-weight: 400;
+
+  --et-tooltip-bg: light-dark(#3b4252, #4c566a);
+  --et-tooltip-fg: #eceff4;
+  --et-tooltip-radius: var(--et-radius-sm);
+  --et-tooltip-padding: 0.375rem 0.75rem;
+  --et-tooltip-font-weight: 400;
+
+  /* A badge is a small pill with a dot before its words (badge.css). */
+  --et-badge-bg: var(--et-theme-step-2);
+  --et-badge-padding: 0.125rem 0.5625rem;
+  --et-badge-font-weight: 400;
+  --et-badge-tracking: 0.03em;
+  --et-chip-bg: var(--et-theme-step-2);
+  --et-chip-radius: var(--et-radius);
+  --et-chip-font-weight: 400;
+
+  /* Tabs: plain labels, and a frost dot under the selected one that glides to the next. */
+  --et-tabs-gap: 0.25rem;
+  --et-tabs-list-border-width: 0;
+  --et-tab-padding: 0.875rem;
+  --et-tab-fg: var(--et-fg-subtle);
+  --et-tab-font-weight: 400;
+  --et-tab-tracking: 0.03em;
+  --et-tab-indicator-size: var(--et-theme-dot);
+  --et-tab-indicator-bg: radial-gradient(
+    closest-side circle,
+    var(--et-theme-frost) 0 82%,
+    transparent 100%
+  );
+
+  /* A table is open: the header is the table's own colour, in small capitals ruled off by
+     a hairline. */
+  --et-table-radius: var(--et-radius);
+  --et-table-cell-padding: 0.75rem 0.875rem;
+  --et-table-header-bg: var(--et-surface);
+  --et-table-header-fg: var(--et-fg-subtle);
+  --et-table-header-font-weight: 400;
+  --et-table-header-transform: uppercase;
+  --et-table-header-tracking: 0.1em;
+  --et-table-row-hover-bg: var(--et-theme-step);
+
+  /* Days are round: a selected day is a frost disc. */
+  --et-day-radius: var(--et-radius-full);
+  --et-day-hover-bg: var(--et-theme-step-2);
+
+  --et-link-underline-offset: 0.25em;
+
+  --et-breadcrumb-separator: '·';
+
+  --et-avatar-bg: var(--et-emphasis);
+  --et-avatar-font-weight: 400;
+
+  --et-kbd-shadow: none;
+
+  /* Code in Nord's own syntax colours, lifted or deepened to read on the well. */
+  --et-code-bg: light-dark(#f8f9fb, #353b49);
+  --et-code-keyword-fg: light-dark(#4c6e99, #8fadcc);
+  --et-code-string-fg: light-dark(#4f7038, #a3be8c);
+  --et-code-number-fg: light-dark(#8a5e84, #c0a3bd);
+  --et-code-function-fg: light-dark(#3f7372, #88c0d0);
+  --et-code-comment-fg: light-dark(#5d6678, #a0aabb);
+
+  --et-spinner-thickness: 2px;
+  --et-spinner-duration: 1.2s;
+
+  /* An alert is a quiet tint of its tone, with no edge. */
+  --et-alert-border-width: 0;
+  --et-alert-tint: 0.85;
+  --et-alert-padding: var(--et-space-4) var(--et-space-5);
+
+  --et-stepper-indicator-size: 1.75rem;
+
+  /* Stars in the palette's yellow: ochre on snow, the palette's own on the night slate. */
+  --et-rating-color: light-dark(#a87d24, #ebcb8b);
+  --et-rating-empty-color: light-dark(#a9b3c4, #4c566a);
+
+  --et-scrollbar-inset: 1px;
+  --et-scrollbar-thumb: var(--et-emphasis);
+}
+
+/* Forced colours: a field's edge is only drawn on focus, and the step of tint that tells a
+   field or a button from the page is gone. Give them their edges back. */
+@media (forced-colors: active) {
+  :root,
+  [data-et-scope] {
+    --et-button-border-color: ButtonText;
+    --et-field-border-color: CanvasText;
+    --et-alert-border-width: 1px;
+  }
+}
+
+:where(
+  [data-et-page],
+  [data-et-page] *,
+  [data-empty-tortilla-component-name],
+  [data-empty-tortilla-component-name] *
+)::selection {
+  background: light-dark(#c6d8e6, #4c6178);
+  color: var(--et-fg);
+}

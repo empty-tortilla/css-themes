@@ -1,0 +1,381 @@
+/* Command palette: a search box over the page and the commands it finds. It is a dialog with
+   no header (dialog.css draws the scrim and the panel) around a listbox the palette fills
+   itself (listbox.css draws the list). Here is what the two do differently in a palette, and
+   the parts that are its own.
+
+     empty-tortilla-command-palette          `data-shortcut`: its keys as the reader's platform
+                                             writes them ("⌥K", "Alt+K"), for a hint of yours
+       [command-palette]                     no box (`display: contents`)
+         span                                hidden: the page's items and groups, read as data
+         empty-tortilla-dialog
+           [dialog]
+             [data-part="overlay"]
+               [data-part="panel"]           the modal panel, near the top of the window
+                 focus-trap, then a wrapper: neither draws a box
+                   [data-part="input-wrapper"]   a field box: a search glyph drawn here,
+                     input[data-part="input"]    the text, and
+                     button[data-part="clear-button"]   only once something is typed
+                   empty-tortilla-listbox[data-part="list"]
+                     ul[listbox]
+                       li[data-part="option"]        data-state="default | active | recent |
+                                                     disabled"; the row under the cursor is
+                                                     `active`, and `aria-selected` follows it
+                         [data-part="item-label"]
+                         [data-part="item-description"]   only with a description
+                         [data-part="item-shortcut"]      only with one; a copy of what the
+                                                          item slots as `shortcut`
+                       li[data-part="group"] > [data-part="group-label"] + ul[data-part="group-options"]
+                   [data-part="loading"]     `hidden` unless `loading`
+                   [data-part="empty"]       `hidden` while there are results
+         [data-part="close-announcer"]       for screen readers; hidden by the component
+
+   The trigger is the page's own (a button, usually). */
+empty-tortilla-command-palette {
+  /* The trigger stands in the page as if nothing were around it; the rest is out of flow. */
+  display: contents;
+}
+
+[data-empty-tortilla-component-name='command-palette']
+  > empty-tortilla-dialog
+  > [data-empty-tortilla-component-name='dialog']
+  > [data-part='overlay'] {
+  /* Near the top, not in the middle: the box typed in stays where it is while the list under
+     it grows and shrinks. */
+  place-items: start center;
+  padding-block-start: var(--et-command-palette-offset, min(12vh, 6rem));
+
+  > [data-part='panel'] {
+    /* What the field and the rows keep clear of the panel's edge, so their boxes line up. */
+    --_et-inset: var(--et-command-palette-padding, var(--et-space-2));
+
+    /* A column: the field keeps its height, the list takes what the window leaves. */
+    display: flex;
+    flex-direction: column;
+    inline-size: min(var(--et-command-palette-width, 36rem), 100%);
+    /* Nothing but a frame a theme draws inside the panel's edge: the list's scrollbar stands
+       inside it. */
+    padding: var(--et-modal-inset);
+    overflow: hidden;
+
+    /* The dialog's body is this component's own parts, laid out by the panel: no box. */
+    > empty-tortilla-focus-trap
+      > [data-empty-tortilla-component-name='focus-trap']
+      > div:not([data-part]) {
+      display: contents !important;
+      margin: 0;
+      padding: 0;
+      overflow: visible;
+    }
+    > empty-tortilla-focus-trap > [data-empty-tortilla-component-name='focus-trap'] > div {
+      /* ── The search box: a field, with a glyph of its own before the text ───────────── */
+      > [data-part='input-wrapper'] {
+        --_et-height: var(--et-command-palette-input-height, var(--et-control-height-lg));
+        --_et-glyph: 1rem;
+
+        position: relative;
+        display: flex;
+        flex: none;
+        align-items: center;
+        min-block-size: var(--_et-height);
+        margin: var(--_et-inset) var(--_et-inset) 0;
+        border-width: var(--et-field-border-width);
+        border-style: var(--et-field-border-style);
+        border-color: var(--et-field-border-color);
+        border-radius: var(--et-field-radius);
+        background: var(--et-field-bg);
+        box-shadow: var(--et-field-shadow);
+        color: var(--et-field-fg);
+        transition:
+          background-color var(--et-duration-fast) var(--et-ease),
+          border-color var(--et-duration-fast) var(--et-ease),
+          box-shadow var(--et-duration-fast) var(--et-ease);
+
+        &:hover {
+          border-color: var(--et-field-hover-border-color);
+          background: var(--et-field-hover-bg);
+        }
+        /* The field wears the ring for its input, which has focus for as long as the palette
+           is open. */
+        &:focus-within {
+          border-color: var(--et-field-focus-border-color);
+          background: var(--et-field-focus-bg);
+          box-shadow: var(--et-field-focus-shadow);
+          outline: var(--et-field-focus-outline);
+          outline-offset: var(--et-field-focus-outline-offset);
+        }
+
+        /* A magnifying glass: a ring, and a short bar turned 45 degrees for its handle. The
+           ring's margins make it a square the size of the glyph, the ring in its first
+           corner. */
+        &::before {
+          content: '';
+          flex: none;
+          inline-size: calc(var(--_et-glyph) * 0.6875);
+          block-size: calc(var(--_et-glyph) * 0.6875);
+          margin-block: 0 calc(var(--_et-glyph) * 0.3125);
+          margin-inline: var(--et-field-padding) calc(var(--_et-glyph) * 0.3125);
+          border: 0.09375rem solid var(--et-field-adornment-fg);
+          border-radius: var(--et-radius-full);
+        }
+        &::after {
+          content: '';
+          position: absolute;
+          inset-block-start: calc(50% + var(--_et-glyph) * 0.2);
+          inset-inline-start: calc(var(--et-field-padding) + var(--_et-glyph) * 0.52);
+          inline-size: calc(var(--_et-glyph) * 0.45);
+          block-size: 0.09375rem;
+          border-radius: var(--et-radius-full);
+          background: var(--et-field-adornment-fg);
+          rotate: 45deg;
+
+          /* Forced colours keep no fill: the handle in the text's colour. */
+          @media (forced-colors: active) {
+            background: CanvasText;
+          }
+        }
+        &:dir(rtl)::after {
+          rotate: -45deg;
+        }
+
+        > [data-part='input'] {
+          flex: 1;
+          align-self: stretch;
+          min-inline-size: 0;
+          margin: 0;
+          padding: 0 var(--et-field-padding) 0 calc(var(--et-field-padding) / 2);
+          border: 0;
+          border-radius: inherit;
+          /* The wrapper wears the ring; forced-colors mode still shows this one. */
+          outline: 2px solid transparent;
+          outline-offset: -2px;
+          background: transparent;
+          color: inherit;
+          font: inherit;
+          font-size: var(--et-command-palette-input-font-size, var(--et-text-md));
+          line-height: var(--et-leading-tight);
+          letter-spacing: inherit;
+
+          &:dir(rtl) {
+            padding: 0 calc(var(--et-field-padding) / 2) 0 var(--et-field-padding);
+          }
+          &::placeholder {
+            color: var(--et-field-placeholder);
+            opacity: 1;
+          }
+        }
+        /* Beside the clear button the text keeps half its padding. */
+        > [data-part='input']:has(+ [data-part='clear-button']) {
+          padding-inline-end: calc(var(--et-field-padding) / 2);
+        }
+
+        /* Clear: a small icon button inside the box. Not a Tab stop. */
+        > [data-part='clear-button'] {
+          --_et-size: calc(var(--_et-height) - var(--et-space-3));
+
+          display: inline-grid;
+          place-items: center;
+          flex: none;
+          inline-size: var(--_et-size);
+          block-size: var(--_et-size);
+          margin: 0;
+          /* Less the box's edge: the one-length width, as `--et-field-border-width` may list
+             one for each side. */
+          margin-inline-end: calc(var(--et-space-3) / 2 - var(--et-border-width));
+          padding: 0;
+          border: var(--et-icon-button-border);
+          border-radius: var(--et-icon-button-radius);
+          background: var(--et-icon-button-bg);
+          color: var(--et-field-adornment-fg);
+          font: inherit;
+          line-height: 1;
+          cursor: pointer;
+          transition:
+            background-color var(--et-duration-fast) var(--et-ease),
+            color var(--et-duration-fast) var(--et-ease);
+
+          &:hover {
+            background: var(--et-icon-button-hover-bg);
+            color: var(--et-icon-button-hover-fg);
+          }
+          &:active {
+            background: var(--et-icon-button-active-bg);
+          }
+          /* Inside the field box, clear of its edge. */
+          &:focus-visible {
+            outline-offset: calc(var(--et-ring-width) * -1);
+          }
+          /* The component writes a "✕" character, whose weight and size change with the
+             font. It is `aria-hidden` already; the mark is drawn here instead. */
+          > [aria-hidden='true'] {
+            display: none;
+          }
+          &::before {
+            content: '';
+            inline-size: 0.625rem;
+            block-size: 0.625rem;
+            background: currentColor;
+            clip-path: polygon(
+              0 11%,
+              11% 0,
+              50% 39%,
+              89% 0,
+              100% 11%,
+              61% 50%,
+              100% 89%,
+              89% 100%,
+              50% 61%,
+              11% 100%,
+              0 89%,
+              39% 50%
+            );
+
+            /* Forced colours keep no fill: the cross in the button's text colour. */
+            @media (forced-colors: active) {
+              background: ButtonText;
+            }
+          }
+        }
+      }
+
+      /* ── The results ─────────────────────────────────────────────────────────────────── */
+      /* The list is all the panel holds under the field: the panel is the box, the list only
+         the rows, and the one part that scrolls. */
+      > empty-tortilla-listbox[data-part='list'] {
+        display: flex;
+        flex-direction: column;
+        min-block-size: 0;
+
+        > [data-empty-tortilla-component-name='listbox'] {
+          min-block-size: 0;
+          max-block-size: var(--et-command-palette-list-height, 22rem);
+          padding: var(--_et-inset);
+          border: 0;
+          border-radius: 0;
+          background: transparent;
+          scroll-padding-block: var(--_et-inset);
+          /* It ends in the panel's two bottom corners. */
+          --et-scrollbar-round: var(--et-modal-radius);
+
+          /* No rows (still loading, or nothing found): no room kept for them. */
+          &:empty {
+            display: none;
+          }
+
+          /* The list is a column that may be shorter than its rows are tall: they keep
+             their height, and the list scrolls. */
+          [data-part='option'],
+          [data-part='group'] {
+            flex: none;
+          }
+
+          /* A command: its label, a description under it, its shortcut at the end and in
+             the middle of both. */
+          [data-part='option'] {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            gap: 0 var(--et-space-4);
+            /* The lines are packed in the middle of the row, not stretched over it: a label
+               alone stands on the centre line. */
+            align-content: center;
+            align-items: center;
+            padding-block: var(--et-command-palette-item-padding, var(--et-space-2));
+
+            /* A palette picks nothing: the mark of a chosen row has no place here. */
+            &::after {
+              content: none;
+            }
+            /* `aria-selected` follows the cursor here, so the row under it is the active
+               row, not a chosen one: listbox.css's selected look is taken back. */
+            &[aria-selected='true'],
+            &[aria-selected='true']:hover,
+            &[aria-selected='true'][data-state~='active'] {
+              background: var(--et-item-active-bg);
+              color: var(--et-item-active-fg);
+              font-weight: inherit;
+            }
+
+            > [data-part='item-label'] {
+              grid-column: 1;
+              min-inline-size: 0;
+              overflow-wrap: anywhere;
+            }
+            /* The row's own colour, quieter, so it follows the row through the cursor and
+               the disabled state. */
+            > [data-part='item-description'] {
+              grid-column: 1;
+              min-inline-size: 0;
+              margin-block-start: 0.125rem;
+              color: var(
+                --et-command-palette-description-fg,
+                color-mix(in srgb, currentColor 75%, transparent)
+              );
+              font-size: var(--et-text-xs);
+              line-height: var(--et-leading);
+              overflow-wrap: anywhere;
+            }
+            > [data-part='item-shortcut'] {
+              display: inline-flex;
+              grid-area: 1 / 2 / span 2;
+              align-items: center;
+              gap: var(--et-space-1);
+              color: var(
+                --et-command-palette-shortcut-fg,
+                color-mix(in srgb, currentColor 75%, transparent)
+              );
+              font-size: var(--et-text-xs);
+
+              /* A plain <kbd> slotted as the shortcut is the hint's text, not a key cap. */
+              > kbd {
+                font: inherit;
+              }
+            }
+          }
+        }
+      }
+
+      /* Instead of the rows: one line in the middle, quieter than a command. */
+      > [data-part='loading'],
+      > [data-part='empty'] {
+        padding: var(--et-space-8) var(--et-space-4);
+        color: var(--et-fg-subtle);
+        font-size: var(--et-font-size);
+        line-height: var(--et-leading);
+        text-align: center;
+        overflow-wrap: anywhere;
+      }
+      > [data-part='loading'] {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: var(--et-control-gap);
+
+        /* A ring that turns. Standing still it would say nothing, so it is not timed by the
+           contract's durations (reduced motion would stop it): it keeps its own time, and
+           turns three times slower when motion is to be reduced. */
+        &::before {
+          content: '';
+          flex: none;
+          inline-size: 0.875rem;
+          block-size: 0.875rem;
+          border: var(--et-spinner-thickness) solid var(--et-spinner-track);
+          border-block-start-color: var(--et-spinner-color);
+          border-radius: var(--et-radius-full);
+          animation: et-command-palette-turn var(--et-spinner-duration, 0.8s) linear infinite;
+
+          @media (prefers-reduced-motion: reduce) {
+            animation-duration: calc(var(--et-spinner-duration, 0.8s) * 3);
+          }
+          @media (forced-colors: active) {
+            border-block-start-style: none;
+          }
+        }
+      }
+    }
+  }
+}
+
+@keyframes et-command-palette-turn {
+  to {
+    rotate: 1turn;
+  }
+}

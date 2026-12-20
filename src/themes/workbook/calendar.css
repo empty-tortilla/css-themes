@@ -1,0 +1,36 @@
+/* Today is a blue disc behind its number, white on it, whatever else the day is; the picked
+   day is a pale blue square in a blue stroke, its number semibold, so it is told from today
+   by its shape and its edge and not by a hue. */
+[data-empty-tortilla-component-name='calendar'] {
+  [data-part='day-button'] {
+    position: relative;
+    isolation: isolate;
+
+    &[data-today='true'] {
+      border-color: transparent;
+      color: var(--et-on-accent);
+    }
+    &[data-today='true']::before {
+      content: '';
+      position: absolute;
+      inset: 12%;
+      z-index: -1;
+      border-radius: 50%;
+      background: var(--et-accent);
+      pointer-events: none;
+    }
+    &[data-today='true'][aria-disabled='true']::before {
+      opacity: var(--et-disabled-opacity);
+    }
+  }
+  [data-part='day-button'][data-state='selected'],
+  [data-part='day-cell'][aria-selected='true']:not([data-range='middle'])
+    > [data-part='day-button']:disabled {
+    border-color: var(--et-accent);
+    font-weight: var(--et-weight-bold);
+
+    &[data-today='true'] {
+      color: var(--et-on-accent);
+    }
+  }
+}

@@ -1,0 +1,15 @@
+/* A card is a pane of the editor: its header is the pane's title bar, a band of the well's
+   colour, and its footer the pane's status line. */
+[data-empty-tortilla-component-name='card'] {
+  > [data-part='header'] {
+    border-start-start-radius: inherit;
+    border-start-end-radius: inherit;
+    background: var(--et-subtle);
+    font-size: var(--et-text-sm);
+  }
+  > [data-part='footer'] {
+    border-end-start-radius: inherit;
+    border-end-end-radius: inherit;
+    background: var(--et-subtle);
+  }
+}

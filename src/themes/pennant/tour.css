@@ -1,0 +1,27 @@
+/* A tour step is a small window: its title is the yellow tab, tucked into the corner of the
+   frame (a popover cuts off what leaves it, so the tab cannot stand on top of it). */
+[data-empty-tortilla-component-name='tour']
+  > empty-tortilla-popover
+  > [data-empty-tortilla-component-name='popover']
+  > [data-part='panel']
+  > div
+  > [data-part='step-panel']
+  > [data-part='body']
+  > empty-tortilla-tour-step
+  > [data-empty-tortilla-component-name='tour-step']
+  > [data-part='title'] {
+  --_et-pad: var(--et-tour-padding, var(--et-space-4));
+
+  inline-size: max-content;
+  max-inline-size: calc(100% + var(--_et-pad));
+  box-sizing: border-box;
+  margin: calc(var(--_et-pad) * -1) 0 var(--et-space-3) calc(var(--_et-pad) * -1);
+  padding: 0.1875rem 0.75rem;
+  border-inline-end: 1px solid var(--et-theme-frame-edge);
+  border-block-end: 1px solid var(--et-theme-frame-edge);
+  background: var(--et-theme-tab);
+  box-shadow: inset 1px 1px 0 var(--et-theme-tab-hi);
+  color: var(--et-theme-on-tab);
+  font-size: var(--et-text-sm);
+  font-weight: var(--et-weight-bold);
+}

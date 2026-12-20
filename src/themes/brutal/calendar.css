@@ -1,0 +1,9 @@
+/* The picked day is a yellow square framed in ink, as a pressed yellow button is: yellow on
+   white alone has no edge. */
+[data-empty-tortilla-component-name='calendar'] [data-part='day-button'][data-state='selected'],
+[data-empty-tortilla-component-name='calendar']
+  [data-part='day-cell'][aria-selected='true']:not([data-range='middle'])
+  > [data-part='day-button']:disabled {
+  border-color: var(--et-theme-ink);
+  font-weight: var(--et-weight-bold);
+}

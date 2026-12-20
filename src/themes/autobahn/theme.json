@@ -1,0 +1,15 @@
+{
+  "name": "Autobahn",
+  "summary": "A black showroom: wide light headings, small tracked capitals, 1px white lines and square corners, with one red kept for the needle.",
+  "inspiredBy": "Two car makers' design systems",
+  "group": "Design systems",
+  "tags": ["dark", "wide type", "hairlines", "square", "instruments"],
+  "fonts": [
+    "https://fonts.googleapis.com/css2?family=Encode+Sans+Expanded:wght@200;300;400;500;600&family=Encode+Sans:wght@300..700&display=swap"
+  ],
+  "fontNote": "Encode Sans and Encode Sans Expanded, both under the SIL Open Font License.",
+  "order": 123,
+  "contrastNotes": {
+    "check-checked-bg on bg": "A checked box is not filled: it keeps its 1px edge, which turns from grey to the text colour, and gains a fine tick in the text colour."
+  }
+}

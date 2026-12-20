@@ -1,0 +1,23 @@
+/* A number field is a pill, with a round minus and plus on a pale grey disc at either end. */
+[data-empty-tortilla-component-name='number-field'] {
+  --et-field-radius: var(--et-radius-full);
+
+  [data-part='decrement-button'],
+  [data-part='increment-button'] {
+    border-radius: var(--et-radius-full);
+    background: var(--et-muted);
+    color: var(--et-fg);
+
+    &[data-state='default']:hover,
+    &[data-state='focused']:hover,
+    &[data-state='invalid']:hover {
+      background: var(--et-emphasis);
+      color: var(--et-fg);
+    }
+    &[data-state='default']:active,
+    &[data-state='focused']:active,
+    &[data-state='invalid']:active {
+      background: var(--et-line-strong);
+    }
+  }
+}

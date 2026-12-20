@@ -1,0 +1,81 @@
+/* A rocker switch. The slot is sunk into the panel; the block in it covers half the slot
+   and rocks from one half to the other. The half it leaves bare is printed with what the
+   switch is now: a ring for off, a bar for on, so the state is never only the orange. */
+[data-empty-tortilla-component-name='switch'] {
+  > [data-part='track'] > [data-empty-tortilla-component-name='toggle'] {
+    isolation: isolate;
+
+    /* "O", on the end the block leaves bare while the switch is off. */
+    &::before {
+      content: '';
+      position: absolute;
+      inset-block: 0;
+      inset-inline-end: 0;
+      inline-size: 50%;
+      background: radial-gradient(
+        circle at center,
+        transparent 0 0.17rem,
+        var(--et-fg-subtle) 0.2rem 0.3rem,
+        transparent 0.33rem
+      );
+      pointer-events: none;
+    }
+    /* "I", on the other end: bare while it is on, on the orange. */
+    &::after {
+      content: '';
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: 0;
+      inline-size: 50%;
+      background: linear-gradient(var(--et-on-accent), var(--et-on-accent)) center / 0.125rem
+        0.625rem no-repeat;
+      pointer-events: none;
+    }
+
+    @media (forced-colors: active) {
+      &::before {
+        background: radial-gradient(
+          circle at center,
+          transparent 0 0.17rem,
+          CanvasText 0.2rem 0.3rem,
+          transparent 0.33rem
+        );
+      }
+      &::after {
+        background: linear-gradient(HighlightText, HighlightText) center / 0.125rem 0.625rem
+          no-repeat;
+      }
+    }
+  }
+
+  /* The block: half the slot, with two ridges across its middle to push on. */
+  [data-part='thumb'] {
+    --_et-ridge: light-dark(rgb(60 56 54 / 0.35), rgb(40 40 40 / 0.4));
+
+    z-index: 1;
+    inline-size: calc(50% - var(--et-switch-padding));
+    aspect-ratio: auto;
+    background:
+      linear-gradient(
+          90deg,
+          transparent calc(50% - 0.1875rem),
+          var(--_et-ridge) calc(50% - 0.1875rem) calc(50% - 0.0625rem),
+          transparent calc(50% - 0.0625rem) calc(50% + 0.0625rem),
+          var(--_et-ridge) calc(50% + 0.0625rem) calc(50% + 0.1875rem),
+          transparent calc(50% + 0.1875rem)
+        )
+        center calc(50% - 1px) / 100% 45% no-repeat,
+      var(--_et-thumb-bg);
+
+    @media (forced-colors: active) {
+      background: ButtonText;
+    }
+  }
+  [aria-checked='true'] > [data-part='thumb'] {
+    translate: 100% 0;
+
+    &:dir(rtl) {
+      translate: -100% 0;
+    }
+  }
+}

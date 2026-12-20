@@ -1,0 +1,352 @@
+/* Slider: a `header` (the label, and the value as an `output`) over a `control`. The control
+   holds a `track` with the `range` (the fill) and one `thumb`, or two in range mode, then the
+   `marks`, then the native `<input type="range">` (two in range mode), which does the work:
+   it lies over the whole control, paints nothing, and takes the pointer and the keys.
+
+   The component places the fill, the thumbs and the marks in percent of the track (from the
+   inline start, or from the bottom when vertical). A native thumb never leaves its input, so
+   its centre travels from half a thumb inside one end to half a thumb inside the other: the
+   `track` is that travel exactly (inset by half a thumb at each end), and what is painted as
+   the track is its ::before, which reaches the ends of the control. A press on a painted
+   thumb then lands on the native one under it.
+
+   On the tag:
+     data-size="sm | lg"   a thinner or a thicker track, a smaller or a larger thumb
+
+   Vertical (`data-orientation="vertical"`) stands on `--et-slider-length`.
+
+   The track is as thick as `--et-slider-track-size`, unset the track family's
+   `--et-track-size` (which progress and meter read too). */
+empty-tortilla-slider {
+  display: block;
+  min-inline-size: 0;
+
+  /* A fader is as wide as its thumb: several stand in a row. */
+  &:has(> [data-orientation='vertical']) {
+    display: inline-block;
+    vertical-align: top;
+  }
+  &[data-size='sm'] > [data-empty-tortilla-component-name='slider'] {
+    --_et-track: calc(var(--et-slider-track-size, var(--et-track-size)) * 0.5);
+    --_et-thumb: calc(var(--et-thumb-size) * 0.8);
+  }
+  &[data-size='lg'] > [data-empty-tortilla-component-name='slider'] {
+    --_et-track: calc(var(--et-slider-track-size, var(--et-track-size)) * 1.5);
+    --_et-thumb: calc(var(--et-thumb-size) * 1.2);
+  }
+}
+
+[data-empty-tortilla-component-name='slider'] {
+  /* What the sizes above change. */
+  --_et-track: var(--et-slider-track-size, var(--et-track-size));
+  --_et-thumb: var(--et-thumb-size);
+  /* Across the track: the thumb, or the track where a theme makes that the thicker one. */
+  --_et-room: max(var(--_et-thumb), var(--_et-track));
+  --_et-dot: min(var(--_et-track) / 2, 0.25rem);
+  /* A line of mark labels, and the space between it and the control. */
+  --_et-labels: calc(var(--et-text-xs) * var(--et-leading-tight) + var(--et-space-1));
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--et-label-gap);
+  min-inline-size: 0;
+
+  /* ── Label and value ──────────────────────────────────────────────────────────────── */
+  > [data-part='header'] {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--et-space-3);
+    min-inline-size: 0;
+
+    /* No label and no value: the line is not there, and takes no gap. */
+    &:not(:has(> [data-part='output'])):has(
+        > empty-tortilla-label > [data-empty-tortilla-component-name='label']:empty
+      ) {
+      display: none;
+    }
+    > [data-part='output'] {
+      margin-inline-start: auto;
+      color: var(--et-fg-muted);
+      font-size: var(--et-label-font-size);
+      font-variant-numeric: tabular-nums;
+      line-height: var(--et-leading-tight);
+    }
+  }
+
+  /* ── The control ──────────────────────────────────────────────────────────────────── */
+  > [data-part='control'] {
+    position: relative;
+    block-size: var(--_et-room);
+
+    /* Labelled marks hang under the control: room for their line. */
+    &:has(> [data-part='marks'] [data-part='mark-label']) {
+      margin-block-end: var(--_et-labels);
+    }
+  }
+
+  /* The travel of the thumbs' centres. Unpainted: the track that shows is its ::before. */
+  > [data-part='control'] > [data-part='track'] {
+    position: absolute;
+    inset-block-start: calc(50% - var(--_et-track) / 2);
+    inset-inline: calc(var(--_et-thumb) / 2);
+    block-size: var(--_et-track);
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset-block: 0;
+      inset-inline: calc(var(--_et-thumb) / -2);
+      border: var(--et-track-border);
+      border-radius: var(--et-track-radius);
+      background: var(--et-track-bg);
+      /* Forced-colors mode drops fills: these edges are what it keeps of the track. */
+      outline: var(--et-border-width) solid transparent;
+      outline-offset: calc(var(--et-border-width) * -1);
+    }
+
+    /* The fill. The component sets where it starts and how long it is; both its ends are
+       under a thumb, or (below) at the end of the track. */
+    > [data-part='range'] {
+      position: absolute;
+      inset-block: 0;
+      background: var(--et-fill-bg);
+      outline: calc(var(--_et-track) / 2) solid transparent;
+      outline-offset: calc(var(--_et-track) / -2);
+    }
+    > [data-part='thumb'] {
+      position: absolute;
+      /* The component sets `inset-inline-start`: the thumb is centred on that point. */
+      inset-block-start: calc(50% - var(--_et-thumb) / 2);
+      margin-inline-start: calc(var(--_et-thumb) / -2);
+      inline-size: var(--_et-thumb);
+      block-size: var(--_et-thumb);
+      border: var(--et-thumb-border);
+      border-radius: var(--et-thumb-radius);
+      background: var(--et-thumb-bg);
+      box-shadow: var(--et-thumb-shadow);
+      transition:
+        box-shadow var(--et-duration-fast) var(--et-ease),
+        scale var(--et-duration-fast) var(--et-ease);
+    }
+  }
+  /* One thumb: the fill starts at the end of the track, half a thumb before the travel. */
+  &:not([data-range]) > [data-part='control'] > [data-part='track'] > [data-part='range']::before {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 100%;
+    inline-size: calc(var(--_et-thumb) / 2);
+    border-start-start-radius: var(--et-track-radius);
+    border-end-start-radius: var(--et-track-radius);
+    background: inherit;
+  }
+
+  /* ── The native input ─────────────────────────────────────────────────────────────── */
+  > [data-part='control'] > [data-part='input'] {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    margin: 0;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    appearance: none;
+    cursor: pointer;
+    /* The painted thumb wears the ring for it (below). */
+    outline: none;
+
+    /* One rule per engine: a list that names both is dropped by each of them. The thumb
+       keeps the painted one's size, so the two travel together. */
+    &::-webkit-slider-runnable-track {
+      border: 0;
+      background: transparent;
+    }
+    &::-moz-range-track {
+      border: 0;
+      background: transparent;
+    }
+    &::-webkit-slider-thumb {
+      inline-size: var(--_et-thumb);
+      block-size: var(--_et-thumb);
+      border: 0;
+      background: transparent;
+      appearance: none;
+    }
+    &::-moz-range-thumb {
+      inline-size: var(--_et-thumb);
+      block-size: var(--_et-thumb);
+      border: 0;
+      background: transparent;
+      appearance: none;
+    }
+  }
+
+  /* Focus: the ring goes around the thumb whose input has it. */
+  > [data-part='control']:has(> [data-part='input']:not([data-thumb]):focus-visible)
+    > [data-part='track']
+    > [data-part='thumb'],
+  > [data-part='control']:has(> [data-part='input'][data-thumb='start']:focus-visible)
+    > [data-part='track']
+    > [data-part='thumb'][data-thumb='start'],
+  > [data-part='control']:has(> [data-part='input'][data-thumb='end']:focus-visible)
+    > [data-part='track']
+    > [data-part='thumb'][data-thumb='end'] {
+    outline: var(--et-ring-width) var(--et-ring-style) var(--et-ring);
+    outline-offset: var(--et-ring-offset);
+  }
+
+  /* Hover and press, on the thumb the pointer would move: the only one, or in range mode
+     the one the component marks as nearest. */
+  &[data-state='default'] > [data-part='control']:hover > [data-part='track'] {
+    > [data-part='thumb']:not([data-thumb]),
+    > [data-part='thumb'][data-active='true'] {
+      box-shadow: var(
+        --et-slider-thumb-hover-shadow,
+        var(--et-thumb-shadow),
+        0 0 0 0.25rem color-mix(in srgb, var(--et-ring) 16%, transparent)
+      );
+    }
+  }
+  &[data-state='default']
+    > [data-part='control']:has(> [data-part='input']:active)
+    > [data-part='track'] {
+    > [data-part='thumb']:not([data-thumb]),
+    > [data-part='thumb'][data-active='true'] {
+      scale: var(--et-slider-thumb-active-scale, 1.1);
+    }
+  }
+
+  /* ── Marks ────────────────────────────────────────────────────────────────────────── */
+  /* The same travel as the track's, so a mark sits where the thumb's centre stops. */
+  > [data-part='control'] > [data-part='marks'] {
+    position: absolute;
+    inset-block: 0;
+    inset-inline: calc(var(--_et-thumb) / 2);
+    pointer-events: none;
+
+    /* A dot on the track. */
+    > [data-part='mark'] {
+      position: absolute;
+      inset-block-start: calc(50% - var(--_et-dot) / 2);
+      margin-inline-start: calc(var(--_et-dot) / -2);
+      inline-size: var(--_et-dot);
+      block-size: var(--_et-dot);
+      border-radius: var(--et-radius-full);
+      background: var(--et-slider-mark-bg, var(--et-fg-subtle));
+
+      &[data-in-range='true'] {
+        background: var(--et-slider-mark-on-bg, var(--et-on-accent));
+      }
+    }
+    > [data-part='mark'] > [data-part='mark-label'] {
+      position: absolute;
+      inset-block-start: calc(var(--_et-dot) / 2 + var(--_et-room) / 2 + var(--et-space-1));
+      inset-inline-start: 50%;
+      translate: -50% 0;
+      color: var(--et-fg-muted);
+      font-size: var(--et-text-xs);
+      font-variant-numeric: tabular-nums;
+      line-height: var(--et-leading-tight);
+      white-space: nowrap;
+
+      &:dir(rtl) {
+        translate: 50% 0;
+      }
+    }
+  }
+
+  /* ── Vertical ─────────────────────────────────────────────────────────────────────── */
+  /* The minimum is at the bottom whatever the direction of the page; the component places
+     everything from there (`bottom`, and `height` for the fill). */
+  &[data-orientation='vertical'] {
+    display: inline-flex;
+    align-items: center;
+
+    > [data-part='header'] {
+      flex-direction: column;
+      align-items: center;
+      gap: calc(var(--et-label-gap) / 2);
+
+      > [data-part='output'] {
+        margin-inline-start: 0;
+      }
+    }
+    > [data-part='control'] {
+      inline-size: var(--_et-room);
+      block-size: var(--et-slider-length, 12rem);
+
+      /* The labels stand beside the track, not under it. */
+      &:has(> [data-part='marks'] [data-part='mark-label']) {
+        margin-block-end: 0;
+      }
+    }
+    > [data-part='control'] > [data-part='track'] {
+      inset-block: calc(var(--_et-thumb) / 2);
+      inset-inline: calc(50% - var(--_et-track) / 2) auto;
+      inline-size: var(--_et-track);
+      block-size: auto;
+
+      &::before {
+        inset-block: calc(var(--_et-thumb) / -2);
+        inset-inline: 0;
+      }
+      > [data-part='range'] {
+        inset-block: auto;
+        inset-inline: 0;
+      }
+      > [data-part='thumb'] {
+        inset-block-start: auto;
+        inset-inline-start: calc(50% - var(--_et-thumb) / 2);
+        margin-block-end: calc(var(--_et-thumb) / -2);
+        margin-inline-start: 0;
+      }
+    }
+    &:not([data-range])
+      > [data-part='control']
+      > [data-part='track']
+      > [data-part='range']::before {
+      inset-block: 100% auto;
+      inset-inline: 0;
+      inline-size: auto;
+      block-size: calc(var(--_et-thumb) / 2);
+      border-radius: 0;
+      border-end-start-radius: var(--et-track-radius);
+      border-end-end-radius: var(--et-track-radius);
+    }
+    > [data-part='control'] > [data-part='marks'] {
+      inset-block: calc(var(--_et-thumb) / 2);
+      inset-inline: 0;
+
+      > [data-part='mark'] {
+        inset-block-start: auto;
+        inset-inline-start: calc(50% - var(--_et-dot) / 2);
+        margin-block-end: calc(var(--_et-dot) / -2);
+        margin-inline-start: 0;
+      }
+      > [data-part='mark'] > [data-part='mark-label'] {
+        inset-block-start: 50%;
+        inset-inline-start: calc(var(--_et-dot) / 2 + var(--_et-room) / 2 + var(--et-space-2));
+        translate: 0 -50%;
+      }
+    }
+  }
+
+  /* ── Read-only and disabled ───────────────────────────────────────────────────────── */
+  &[data-state='readonly'] > [data-part='control'] > [data-part='input'] {
+    cursor: default;
+  }
+  &[data-state='disabled'] {
+    > [data-part='header'] [data-empty-tortilla-component-name='label'],
+    > [data-part='header'] > [data-part='output'] {
+      color: var(--et-fg-disabled);
+    }
+    > [data-part='control'] {
+      opacity: var(--et-disabled-opacity);
+    }
+    > [data-part='control'] > [data-part='input'] {
+      cursor: not-allowed;
+    }
+  }
+}

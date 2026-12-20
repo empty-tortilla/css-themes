@@ -1,0 +1,12 @@
+{
+  "name": "Gel",
+  "summary": "Lozenge buttons of glossy gel, clear blue for the default, brushed title bars with red, yellow and green buttons, pinstriped pages.",
+  "inspiredBy": "A glossy desktop of the early 2000s",
+  "group": "Desktops",
+  "tags": ["glossy", "skeuomorphic", "retro", "pinstripes"],
+  "fonts": [
+    "https://fonts.googleapis.com/css2?family=Istok+Web:ital,wght@0,400;0,700;1,400&display=swap"
+  ],
+  "fontNote": "Istok Web, a humanist sans and an open stand-in for the original's own typeface, under the SIL Open Font License.",
+  "order": 204
+}

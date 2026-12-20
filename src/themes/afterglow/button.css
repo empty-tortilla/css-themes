@@ -1,0 +1,36 @@
+/* A button leans forward: the box is a parallelogram, the label and the icons stand upright
+   in it. The focus ring leans with it, and gets the blurred copy of itself that makes a
+   tube of it. Danger glows red, not the sunset's pink. */
+[data-empty-tortilla-component-name='button'] {
+  transform: skewX(var(--et-theme-slant));
+
+  > [data-part] {
+    transform: skewX(calc(var(--et-theme-slant) * -1));
+  }
+  &:dir(rtl) {
+    transform: skewX(calc(var(--et-theme-slant) * -1));
+  }
+  &:dir(rtl) > [data-part] {
+    transform: skewX(var(--et-theme-slant));
+  }
+  &:focus-visible {
+    box-shadow: var(--_et-shadow), var(--et-theme-focus-glow);
+  }
+  /* Pressed, the lit tube dims to a tint: the label goes back to its own colour. */
+  &[data-state='default']:active {
+    color: var(--_et-fg);
+  }
+}
+
+empty-tortilla-button {
+  &[data-variant='danger'] > [data-empty-tortilla-component-name='button'] {
+    --_et-shadow: var(--et-theme-glow-red);
+    --_et-hover-shadow: var(--et-theme-glow-red);
+    --_et-active-shadow: none;
+  }
+  /* A ghost is unlit until pointed at; then its label glows a little. */
+  &[data-variant='ghost']
+    > [data-empty-tortilla-component-name='button'][data-state='default']:hover {
+    text-shadow: 0 0 10px light-dark(transparent, rgb(255 46 151 / 0.7));
+  }
+}

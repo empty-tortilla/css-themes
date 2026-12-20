@@ -1,0 +1,45 @@
+/* Navigation menu: a site's main navigation. A <nav> around a `list` that the page fills
+   with `empty-tortilla-navigation-menu-item`: a plain link, or a title that opens a panel of
+   links (see that stylesheet for both, and for the panel).
+
+     nav[navigation-menu]   data-orientation="horizontal | vertical"
+       [data-part="list"]   role="list"
+
+   Horizontal, it is a row of quiet buttons with no box of its own: it sits in a page's
+   header, which is the box. Vertical, it is a column of rows whose sections open in place (a
+   sidebar's navigation).
+
+   On the tag:
+     data-size="sm | lg"   the foundation's: smaller or larger titles in the row */
+empty-tortilla-navigation-menu {
+  display: block;
+  min-inline-size: 0;
+}
+
+[data-empty-tortilla-component-name='navigation-menu'] {
+  color: var(--et-navigation-menu-fg, var(--et-fg));
+  font-size: var(--et-font-size);
+
+  > [data-part='list'] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--et-navigation-menu-gap, var(--et-space-1));
+    margin: 0;
+    padding: 0;
+  }
+  &[data-orientation='vertical'] > [data-part='list'] {
+    flex-flow: column nowrap;
+    align-items: stretch;
+    gap: var(--et-item-spacing);
+  }
+
+  /* On a narrow screen a panel opens under the whole bar, as wide as the bar, and not under
+     its own title: a title near the end of the row would push its panel off the screen. The
+     bar is then what the panels are placed against (see navigation-menu-item.css). */
+  @media (max-width: 40rem) {
+    &[data-orientation='horizontal'] > [data-part='list'] {
+      position: relative;
+    }
+  }
+}

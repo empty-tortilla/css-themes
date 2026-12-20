@@ -1,0 +1,10 @@
+/* A menu on the page has the outline of one that floats. Inside a panel, the panel has it. */
+[data-empty-tortilla-component-name='menu'] {
+  box-shadow: var(--et-theme-float);
+}
+[data-empty-tortilla-component-name='popover']
+  > [data-part='panel']
+  > empty-tortilla-menu
+  > [data-empty-tortilla-component-name='menu'] {
+  box-shadow: none;
+}

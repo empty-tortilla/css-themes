@@ -1,0 +1,30 @@
+/* The fill brightens toward its end and glows; the thumb is a bead of glass over it, the
+   fill blurred through it. */
+[data-empty-tortilla-component-name='slider'] {
+  > [data-part='control'] > [data-part='track'] {
+    > [data-part='range'] {
+      background:
+        linear-gradient(to right, transparent, rgb(255 255 255 / 0.28)), var(--et-fill-bg);
+      box-shadow: var(--et-theme-glow-sm);
+    }
+    > [data-part='thumb'] {
+      backdrop-filter: blur(3px) saturate(160%);
+    }
+  }
+  /* The rounded start of a single fill is the fill's colour, without the brightening. */
+  &:not([data-range]) > [data-part='control'] > [data-part='track'] > [data-part='range']::before {
+    background: var(--et-fill-bg);
+  }
+  &:dir(rtl) > [data-part='control'] > [data-part='track'] > [data-part='range'] {
+    background: linear-gradient(to left, transparent, rgb(255 255 255 / 0.28)), var(--et-fill-bg);
+  }
+  &[data-orientation='vertical']
+    > [data-part='control']
+    > [data-part='track']
+    > [data-part='range'] {
+    background: linear-gradient(to top, transparent, rgb(255 255 255 / 0.28)), var(--et-fill-bg);
+  }
+  &[data-state='disabled'] > [data-part='control'] > [data-part='track'] > [data-part='range'] {
+    box-shadow: none;
+  }
+}

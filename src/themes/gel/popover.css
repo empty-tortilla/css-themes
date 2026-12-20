@@ -1,0 +1,5 @@
+/* Every panel that pops up (menus, the lists of a select or a combobox, a plain popover) is
+   translucent white with faint pinstripes, and lies a little above the window. */
+[data-empty-tortilla-component-name='popover'] > [data-part='panel'] {
+  background: var(--et-theme-menu-stripes), var(--et-popup-bg);
+}

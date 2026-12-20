@@ -1,0 +1,118 @@
+<section class="demo-section">
+  <h2 class="demo-title">
+    Following: the log stays on the latest message, and marks a reply that is still being written
+  </h2>
+  <div
+    class="demo-medium"
+    style="
+      box-sizing: border-box;
+      block-size: 17rem;
+      overflow: hidden;
+      border: var(--et-card-border);
+      border-radius: var(--et-card-radius);
+      --et-scrollbar-round: var(--et-card-radius);
+      background: var(--et-card-bg);
+    "
+  >
+    <empty-tortilla-chat-scroller id="demo-chat-scroller-following" label="The kitchen channel">
+      <ol>
+        <li>
+          <strong>Ana, at the pass</strong>
+          <p class="demo-text">Table 7 wants the pastor without pineapple.</p>
+        </li>
+        <li>
+          <strong>Luis, on the grill</strong>
+          <p class="demo-text">Heard. Two minutes.</p>
+        </li>
+        <li>
+          <strong>Ana, at the pass</strong>
+          <p class="demo-text">And table 4 is asking about the churros.</p>
+        </li>
+        <li>
+          <strong>Marta, on the fryer</strong>
+          <p class="demo-text">Oil is up to heat. First basket goes in now.</p>
+        </li>
+        <li>
+          <strong>Luis, on the grill</strong>
+          <p class="demo-text">Pastor for 7 is on the pass.</p>
+        </li>
+        <li>
+          <strong>Ana, at the pass</strong>
+          <p class="demo-text">Running it. We are nearly out of limes.</p>
+        </li>
+        <li id="demo-chat-scroller-streaming">
+          <strong>Marta, on the fryer</strong>
+          <p class="demo-text">There is a crate in the walk-in, behind the</p>
+        </li>
+      </ol>
+    </empty-tortilla-chat-scroller>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">
+    Scrolled back: the log stops following, and a button jumps to the latest message
+  </h2>
+  <div
+    class="demo-medium"
+    style="
+      box-sizing: border-box;
+      block-size: 17rem;
+      overflow: hidden;
+      border: var(--et-card-border);
+      border-radius: var(--et-card-radius);
+      --et-scrollbar-round: var(--et-card-radius);
+      background: var(--et-card-bg);
+    "
+  >
+    <empty-tortilla-chat-scroller label="Order 2048" follow="false" jump-mode="paused">
+      <ol>
+        <li>
+          <strong>You</strong>
+          <p class="demo-text">Can I add guacamole to the order I just placed?</p>
+        </li>
+        <li>
+          <strong>Taquería Luna</strong>
+          <p class="demo-text">Of course. One portion or two?</p>
+        </li>
+        <li>
+          <strong>You</strong>
+          <p class="demo-text">Two, please. And extra limes.</p>
+        </li>
+        <li>
+          <strong>Taquería Luna</strong>
+          <p class="demo-text">Added. Your total is now $36.50.</p>
+        </li>
+        <li>
+          <strong>You</strong>
+          <p class="demo-text">Thank you! How long will it be?</p>
+        </li>
+        <li>
+          <strong>Taquería Luna</strong>
+          <p class="demo-text">About twenty minutes. Ana leaves as soon as it is packed.</p>
+        </li>
+        <li>
+          <strong>Taquería Luna</strong>
+          <p class="demo-text">She is on her way.</p>
+        </li>
+      </ol>
+    </empty-tortilla-chat-scroller>
+  </div>
+</section>
+
+<script type="module">
+  // A reply still being written marks itself busy as it arrives. The log notices the marker
+  // being set (it watches its messages from a moment after it has rendered), so the marker is
+  // set here, once the log is watching, and not in the markup.
+  const log = document.getElementById('demo-chat-scroller-following');
+  const message = document.getElementById('demo-chat-scroller-streaming');
+  await customElements.whenDefined('empty-tortilla-chat-scroller');
+  await log.componentOnReady?.();
+  const root = log.querySelector('[data-empty-tortilla-component-name="chat-scroller"]');
+  for (let tries = 0; tries < 20 && root?.getAttribute('data-streaming') !== 'true'; tries += 1) {
+    message.removeAttribute('aria-busy');
+    await new Promise((done) => setTimeout(done, 50));
+    message.setAttribute('aria-busy', 'true');
+    await new Promise((done) => setTimeout(done, 50));
+  }
+</script>

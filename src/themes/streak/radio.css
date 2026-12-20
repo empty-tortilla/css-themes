@@ -1,0 +1,22 @@
+/* The circle stands on its own small ledge (the bottom border is the ledge's colour).
+   Checked, it is a chosen answer: tint, sky edge, a blue ledge, a blue dot, and its words
+   blue and bold beside it. */
+[data-empty-tortilla-component-name='radio'] {
+  [data-part='input'] {
+    border-block-end-color: var(--et-theme-ledge);
+
+    &:hover:not(:disabled) {
+      border-block-end-color: var(--et-theme-ledge);
+    }
+    &:checked,
+    &:checked:hover:not(:disabled) {
+      border-block-end-color: var(--et-theme-sky-ledge);
+      box-shadow: 0 var(--et-theme-lip) 0 var(--et-theme-sky-ledge);
+    }
+  }
+  [data-part='field']:has(> [data-part='input']:checked:not(:disabled))
+    [data-empty-tortilla-component-name='label'] {
+    color: var(--et-accent-fg);
+    font-weight: var(--et-weight-bold);
+  }
+}

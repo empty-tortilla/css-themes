@@ -1,0 +1,12 @@
+/* A tour's step is titled as a dialog is: swiped with the highlighter, as wide as its words. */
+[data-empty-tortilla-component-name='tour-step'] > [data-part='title'] {
+  inline-size: fit-content;
+  padding-inline: 0.25rem;
+  background: linear-gradient(
+      178deg,
+      transparent 50%,
+      var(--et-theme-swipe) 50% 88%,
+      transparent 88%
+    )
+    0 0 / 100% 1lh repeat-y;
+}

@@ -1,0 +1,73 @@
+/* Menu: a list of actions. A <div role="menu"> that the page fills with
+   `empty-tortilla-menu-item` (see its stylesheet for the rows) and `empty-tortilla-separator`.
+
+   On its own it is a box on the page. Whatever opens it as a popup (a dropdown menu, and
+   through it a context menu and a menubar) lets the popover's panel be the box and takes this
+   one's border and fill away: see dropdown-menu.css.
+
+   `data-orientation="horizontal"` lays the items in a row that wraps. */
+empty-tortilla-menu {
+  display: block;
+  min-inline-size: 0;
+}
+
+[data-empty-tortilla-component-name='menu'] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--et-item-spacing);
+  max-block-size: var(--et-menu-max-height, none);
+  margin: 0;
+  padding: var(--et-popup-padding);
+  overflow: auto;
+  border: var(--et-popup-border);
+  border-radius: var(--et-popup-radius);
+  --et-scrollbar-round: var(--et-popup-radius);
+  background: var(--et-popup-bg);
+  color: var(--et-popup-fg);
+  font-size: var(--et-item-font-size);
+  line-height: var(--et-leading-tight);
+
+  &[data-orientation='horizontal'] {
+    flex-flow: row wrap;
+    align-items: center;
+    inline-size: fit-content;
+    max-inline-size: 100%;
+  }
+
+  /* Items the page wraps in a `role="group"` (a set of radios) stay rows of the same list. */
+  > [role='group'] {
+    display: flex;
+    flex-flow: inherit;
+    align-items: inherit;
+    gap: inherit;
+  }
+
+  /* One item with an icon or a mark, and every item keeps the icon's column: the labels of a
+     list line up. A row of items has nothing to line up. */
+  &[data-orientation='vertical']:has(
+      [data-empty-tortilla-component-name='menu-item'] > [data-part='icon']:not(:empty),
+      [data-empty-tortilla-component-name='menu-item'][aria-checked]
+    )
+    [data-empty-tortilla-component-name='menu-item']
+    > [data-part='icon']:empty {
+    display: inline-flex;
+  }
+
+  /* A separator between two sets of items: from edge to edge of the box, and closer to the
+     rows than it is to anything on a page. */
+  > empty-tortilla-separator > [data-empty-tortilla-component-name='separator'] {
+    margin: var(--et-space-1) calc(var(--et-popup-padding) * -1);
+  }
+  /* In a row it stands upright between its neighbours, whatever its own orientation says. */
+  &[data-orientation='horizontal'] > empty-tortilla-separator {
+    display: flex;
+    align-self: stretch;
+
+    > [data-empty-tortilla-component-name='separator'] {
+      margin: var(--et-space-1);
+      border: 0;
+      border-inline-start: var(--et-separator-size) var(--et-separator-style)
+        var(--et-separator-color);
+    }
+  }
+}

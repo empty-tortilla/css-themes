@@ -1,0 +1,64 @@
+<section class="demo-section">
+  <h2 class="demo-title">Tonight, against last Friday</h2>
+  <div class="demo-grid">
+    <empty-tortilla-statistic
+      label="Orders"
+      value="1,284"
+      trend="up"
+      trend-value="12.4%"
+      description="118 more than last Friday"
+    ></empty-tortilla-statistic>
+    <empty-tortilla-statistic
+      label="Average ticket"
+      value="18.60"
+      value-prefix="$"
+      trend="down"
+      trend-value="2.1%"
+      description="Fewer drinks per table"
+    ></empty-tortilla-statistic>
+    <empty-tortilla-statistic
+      label="Time to the table"
+      value="11"
+      value-suffix="min"
+      trend="flat"
+      trend-value="0%"
+      description="The same as last Friday"
+    ></empty-tortilla-statistic>
+    <empty-tortilla-statistic
+      data-tone="danger"
+      label="Refunds"
+      value="7"
+      trend="up"
+      trend-value="3"
+      description="Up is the wrong way here: the tone says so"
+    ></empty-tortilla-statistic>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Sizes, and a figure alone</h2>
+  <div class="demo-grid">
+    <empty-tortilla-statistic
+      data-size="sm"
+      label="Tables seated"
+      value="46"
+      value-suffix="of 52"
+    ></empty-tortilla-statistic>
+    <empty-tortilla-statistic label="Tortillas pressed" value="3,920"></empty-tortilla-statistic>
+    <empty-tortilla-statistic
+      data-size="lg"
+      label="Tips"
+      value-prefix="$"
+      trend="up"
+      trend-value="$212"
+      trend-label="Up by"
+    >
+      <empty-tortilla-rolling-number slot="value" value="1846"></empty-tortilla-rolling-number>
+      <empty-tortilla-icon
+        slot="trend-icon"
+        icon="lucide:trending-up"
+        size="14"
+      ></empty-tortilla-icon>
+    </empty-tortilla-statistic>
+  </div>
+</section>

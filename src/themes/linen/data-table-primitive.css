@@ -1,0 +1,12 @@
+/* A table is a grouped table: its head a pale bar that shines a little at the top. */
+[data-empty-tortilla-component-name='data-table-primitive']
+  > [data-part='wrapper']
+  > [data-part='table']
+  > thead
+  > tr
+  > :is(th, td) {
+  background-image: linear-gradient(
+    light-dark(rgb(255 255 255 / 0.7), rgb(255 255 255 / 0.1)),
+    rgb(255 255 255 / 0)
+  );
+}

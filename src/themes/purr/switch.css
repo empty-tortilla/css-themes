@@ -1,0 +1,37 @@
+/* A round switch with a springy thumb: it overshoots where it is going and settles back.
+   Held down, the thumb stretches toward the end it will travel to, as a finger on a soft
+   thing would push it out of round. */
+[data-empty-tortilla-component-name='switch'] {
+  > [data-part='track'] > [data-empty-tortilla-component-name='toggle'] {
+    /* The thumb's own size, and how much it stretches. */
+    --_et-round: calc(var(--et-switch-height) - var(--et-switch-padding) * 2);
+    --_et-stretch: calc(var(--_et-round) * 0.3);
+  }
+
+  [data-part='thumb'] {
+    transition:
+      translate var(--et-duration-slow) var(--et-ease-spring),
+      inline-size var(--et-duration) var(--et-ease-spring),
+      background-color var(--et-duration) var(--et-ease);
+  }
+
+  > [data-part='track']
+    > [data-empty-tortilla-component-name='toggle']:active:not(:disabled, [aria-readonly='true'])
+    > [data-part='thumb'] {
+    aspect-ratio: auto;
+    inline-size: calc(var(--_et-round) + var(--_et-stretch));
+  }
+  /* On, it stretches back toward the start, so its far end stays where it was. */
+  > [data-part='track']
+    > [data-empty-tortilla-component-name='toggle'][aria-checked='true']:active:not(
+      :disabled,
+      [aria-readonly='true']
+    )
+    > [data-part='thumb'] {
+    translate: calc(var(--_et-travel) - var(--_et-stretch)) 0;
+
+    &:dir(rtl) {
+      translate: calc((var(--_et-travel) - var(--_et-stretch)) * -1) 0;
+    }
+  }
+}

@@ -1,0 +1,24 @@
+/* Progress is a hatched section in an outlined strip, closed at the value by a line in the
+   same ink: how far it has come is drawn, not shaded. */
+[data-empty-tortilla-component-name='progress'] {
+  > [data-part='label'] {
+    font-family: var(--et-theme-hand);
+  }
+  > [data-part='track'] > [data-part='bar'] {
+    border-inline-end: 1px solid var(--_et-fill);
+    background: repeating-linear-gradient(-45deg, var(--_et-fill) 0 1px, transparent 1px 4px);
+  }
+  > [data-part='track'][data-percent='0'] > [data-part='bar'],
+  > [data-part='track'][data-percent='100'] > [data-part='bar'] {
+    border-inline-end-width: 0;
+  }
+  > [data-part='track'] > [data-part='bar'][data-state='indeterminate'] {
+    border-inline-end-width: 0;
+    background: none;
+
+    &::before {
+      border-inline: 1px solid var(--_et-fill);
+      background: repeating-linear-gradient(-45deg, var(--_et-fill) 0 1px, transparent 1px 4px);
+    }
+  }
+}

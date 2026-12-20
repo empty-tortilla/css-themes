@@ -1,0 +1,48 @@
+/* The ring a knob turns in is drawn as a slider's track is here: yellow up to the value,
+   white for the rest, inside three pixels of ink on both of its edges and across both of its
+   ends (a white ring on the cream page had no edge at all). The ink edges are a radial
+   gradient over the fill; a second mask keeps all of it inside the sweep, so the square end
+   caps are not needed. */
+[data-empty-tortilla-component-name='knob'] {
+  [data-part='dial'] > [data-part='track'] {
+    --_et-edge: 3px;
+    /* How wide, in degrees, three pixels are at the ring's inner edge. */
+    --_et-end: 6deg;
+
+    background:
+      radial-gradient(
+        farthest-side,
+        transparent calc(100% - var(--_et-track)),
+        var(--et-theme-ink) 0 calc(100% - var(--_et-track) + var(--_et-edge)),
+        transparent 0 calc(100% - var(--_et-edge)),
+        var(--et-theme-ink) 0
+      ),
+      conic-gradient(
+        from var(--_et-start),
+        var(--et-theme-ink) 0 var(--_et-end),
+        var(--et-fill-bg) 0
+          calc(var(--empty-tortilla-knob-angle, var(--_et-start)) - var(--_et-start)),
+        var(--et-track-bg) 0 calc(var(--_et-sweep) - var(--_et-end)),
+        var(--et-theme-ink) 0 var(--_et-sweep),
+        transparent 0
+      );
+    mask-image:
+      radial-gradient(
+        farthest-side,
+        transparent calc(100% - var(--_et-track) - 0.5px),
+        currentColor calc(100% - var(--_et-track))
+      ),
+      conic-gradient(from var(--_et-start), currentColor var(--_et-sweep), transparent 0);
+    mask-composite: intersect;
+
+    &::before,
+    &::after {
+      content: none;
+    }
+
+    @media (forced-colors: active) {
+      background: none;
+      mask-image: none;
+    }
+  }
+}

@@ -1,0 +1,145 @@
+/* Toggle group: toggles side by side that make one choice (a segmented control, `single`) or
+   any number of them (`multiple`). Each child is a toggle group item, which wraps a toggle;
+   toggle.css draws the button and its pressed state, and this file joins them into one
+   control: neighbours share an edge, and only the outer ends have corners.
+
+   The tag is the box a page lays out. Left alone it is as wide as its items; given a width,
+   the items share it.
+
+   Vertical: the component says so as `aria-orientation` in `single` mode only (a `group` has
+   no orientation in ARIA), so the `orientation` attribute on the tag is read as well.
+
+   On the tag:
+     data-size="sm | lg"   (the foundation's) */
+empty-tortilla-toggle-group {
+  display: inline-block;
+  max-inline-size: 100%;
+  vertical-align: middle;
+}
+
+[data-empty-tortilla-component-name='toggle-group'] {
+  display: flex;
+  inline-size: 100%;
+  /* Which toggle lies over its neighbours' edges is settled in here. */
+  isolation: isolate;
+  border-radius: var(--et-button-radius);
+  /* The control casts one shadow, not one for each toggle. */
+  box-shadow: var(--et-button-shadow);
+
+  > empty-tortilla-toggle-group-item [data-empty-tortilla-component-name='toggle'] {
+    position: relative;
+    border-radius: 0;
+
+    /* One control: its toggles do not lift, sink or cast a shadow one by one. */
+    &,
+    &:hover:not(:disabled, [aria-disabled='true']),
+    &:active:not(:disabled, [aria-disabled='true']) {
+      box-shadow: none;
+      translate: none;
+    }
+    /* A pressed one keeps its own shadow (it may be an inset), and its edge shows whole
+       over its neighbours'. */
+    &:is([aria-pressed='true'], [aria-checked='true']) {
+      &,
+      &:hover:not(:disabled, [aria-disabled='true']),
+      &:active:not(:disabled, [aria-disabled='true']) {
+        z-index: 1;
+        box-shadow: var(--et-toggle-on-shadow);
+        translate: none;
+
+        @media (forced-colors: active) {
+          box-shadow: none;
+        }
+      }
+    }
+    /* So does the ring. */
+    &:focus-visible {
+      z-index: 2;
+    }
+    /* An item that is off but still takes focus (`focusableWhenDisabled`). */
+    &[data-soft-disabled] {
+      opacity: var(--et-button-disabled-opacity, var(--et-disabled-opacity));
+      cursor: not-allowed;
+    }
+  }
+
+  /* Joined: two neighbours share one edge, and the corners are the control's. */
+  > empty-tortilla-toggle-group-item + empty-tortilla-toggle-group-item {
+    margin-inline-start: calc(var(--et-button-border-width) * -1);
+  }
+  > empty-tortilla-toggle-group-item:first-of-type [data-empty-tortilla-component-name='toggle'] {
+    border-start-start-radius: var(--et-button-radius);
+    border-end-start-radius: var(--et-button-radius);
+  }
+  > empty-tortilla-toggle-group-item:last-of-type [data-empty-tortilla-component-name='toggle'] {
+    border-start-end-radius: var(--et-button-radius);
+    border-end-end-radius: var(--et-button-radius);
+  }
+
+  /* ── Vertical ─────────────────────────────────────────────────────────────────────── */
+  &[aria-orientation='vertical'],
+  empty-tortilla-toggle-group[orientation='vertical'] > & {
+    flex-direction: column;
+
+    > empty-tortilla-toggle-group-item + empty-tortilla-toggle-group-item {
+      margin-block-start: calc(var(--et-button-border-width) * -1);
+      margin-inline-start: 0;
+    }
+    /* The first keeps the top corners, the last the bottom ones (an only item, all four). */
+    > empty-tortilla-toggle-group-item:first-of-type [data-empty-tortilla-component-name='toggle'] {
+      border-start-end-radius: var(--et-button-radius);
+    }
+    > empty-tortilla-toggle-group-item:first-of-type:not(:last-of-type)
+      [data-empty-tortilla-component-name='toggle'] {
+      border-end-start-radius: 0;
+    }
+    > empty-tortilla-toggle-group-item:last-of-type [data-empty-tortilla-component-name='toggle'] {
+      border-end-start-radius: var(--et-button-radius);
+    }
+    > empty-tortilla-toggle-group-item:last-of-type:not(:first-of-type)
+      [data-empty-tortilla-component-name='toggle'] {
+      border-start-end-radius: 0;
+    }
+  }
+
+  /* ── Read-only and disabled ───────────────────────────────────────────────────────── */
+  /* Read-only: the toggles keep their focus and their look, and answer to nothing. */
+  &[data-readonly]
+    > empty-tortilla-toggle-group-item
+    [data-empty-tortilla-component-name='toggle'] {
+    cursor: default;
+
+    &:hover:not(:disabled, [aria-disabled='true']),
+    &:active:not(:disabled, [aria-disabled='true']) {
+      border-color: var(--et-button-border-color);
+      background: var(--et-button-bg);
+      color: var(--et-button-fg);
+    }
+    &:is([aria-pressed='true'], [aria-checked='true']):hover:not(:disabled, [aria-disabled='true']),
+    &:is([aria-pressed='true'], [aria-checked='true']):active:not(
+        :disabled,
+        [aria-disabled='true']
+      ) {
+      border-color: var(--et-toggle-on-border-color);
+      background: var(--et-toggle-on-bg);
+      color: var(--et-toggle-on-fg);
+
+      /* Pressed is the system's selection under forced colours (toggle.css). */
+      @media (forced-colors: active) {
+        border-color: Highlight;
+        background: Highlight;
+        color: HighlightText;
+      }
+    }
+  }
+  /* Disabled as a whole: the control fades once, not toggle by toggle (the shared edges
+     would show twice as strong). */
+  &[data-disabled] {
+    opacity: var(--et-button-disabled-opacity, var(--et-disabled-opacity));
+
+    > empty-tortilla-toggle-group-item [data-empty-tortilla-component-name='toggle'] {
+      opacity: 1;
+      cursor: not-allowed;
+    }
+  }
+}

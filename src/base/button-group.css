@@ -1,0 +1,135 @@
+/* Button group: buttons that read as one control. A <div role="group"> with
+   `data-orientation="horizontal | vertical"` around the page's `empty-tortilla-button`s
+   (and, if it likes, an `empty-tortilla-dropdown-menu`, whose trigger is a button too).
+
+   The buttons keep everything button.css gives them. Here they are joined: each overlaps the
+   border of the one before it, and only the group's outer corners stay round. Nothing is
+   selected in a button group: that is a toggle group.
+
+   The tag is as wide as its buttons; give the tag a width and they share it. */
+empty-tortilla-button-group {
+  display: inline-block;
+  max-inline-size: 100%;
+  vertical-align: middle;
+}
+
+[data-empty-tortilla-component-name='button-group'] {
+  display: flex;
+  inline-size: 100%;
+
+  > * {
+    /* The corners of the button this child is; the ones that meet a neighbour are cut
+       below. */
+    --_et-ss: var(--et-button-radius);
+    --_et-se: var(--et-button-radius);
+    --_et-es: var(--et-button-radius);
+    --_et-ee: var(--et-button-radius);
+    /* What a button of a variant has for a border: see the joints, at the end. */
+    --_et-variant-edge: transparent;
+
+    flex: 1 1 auto;
+    min-inline-size: 0;
+  }
+  > [data-variant='primary'] {
+    --_et-variant-edge: var(--et-button-primary-border-color);
+  }
+  > [data-variant='danger'] {
+    --_et-variant-edge: var(--et-button-danger-border-color);
+  }
+  > [data-variant='soft'] {
+    --_et-variant-edge: var(--et-button-soft-border-color);
+  }
+
+  &[data-orientation='horizontal'] {
+    > :not(:first-child) {
+      --_et-ss: 0;
+      --_et-es: 0;
+
+      margin-inline-start: calc(var(--et-button-border-width) * -1);
+    }
+    > :not(:last-child) {
+      --_et-se: 0;
+      --_et-ee: 0;
+    }
+  }
+  &[data-orientation='vertical'] {
+    flex-direction: column;
+
+    > :not(:first-child) {
+      --_et-ss: 0;
+      --_et-se: 0;
+
+      margin-block-start: calc(var(--et-button-border-width) * -1);
+    }
+    > :not(:last-child) {
+      --_et-es: 0;
+      --_et-ee: 0;
+    }
+  }
+
+  /* The button each child is: a button's own element, a dropdown menu's trigger. */
+  > empty-tortilla-button > [data-empty-tortilla-component-name='button'],
+  > empty-tortilla-dropdown-menu
+    > empty-tortilla-popover
+    > [data-empty-tortilla-component-name='popover']
+    > [data-part='trigger']
+    > [data-part='trigger-button'] {
+    border-start-start-radius: var(--_et-ss);
+    border-start-end-radius: var(--_et-se);
+    border-end-start-radius: var(--_et-es);
+    border-end-end-radius: var(--_et-ee);
+  }
+
+  /* Borders overlap, so the button under the pointer, and above it the one with the
+     keyboard's focus, comes forward: its whole border and its ring show. A dropdown menu
+     raises its trigger and not itself, or its open menu would be held at that level. */
+  > empty-tortilla-button:hover {
+    z-index: 1;
+  }
+  > empty-tortilla-button:focus-within {
+    z-index: 2;
+  }
+  > empty-tortilla-dropdown-menu
+    > empty-tortilla-popover
+    > [data-empty-tortilla-component-name='popover']
+    > [data-part='trigger']
+    > [data-part='trigger-button'] {
+    position: relative;
+
+    &:hover {
+      z-index: 1;
+    }
+    &:focus-visible {
+      z-index: 2;
+    }
+  }
+
+  /* The joint between two buttons is the one border they share. A variant's border is
+     usually transparent, which would leave two fills with nothing between them: the joint
+     takes a share of the label's colour. Mixed into the variant's border colour, so a theme
+     that does draw that border keeps it nearly as it is. */
+  &[data-orientation='horizontal']
+    > :is([data-variant='primary'], [data-variant='danger'], [data-variant='soft']):not(
+      :first-child
+    ) {
+    > [data-empty-tortilla-component-name='button'],
+    > empty-tortilla-popover
+      > [data-empty-tortilla-component-name='popover']
+      > [data-part='trigger']
+      > [data-part='trigger-button'] {
+      border-inline-start-color: color-mix(in srgb, currentColor 30%, var(--_et-variant-edge));
+    }
+  }
+  &[data-orientation='vertical']
+    > :is([data-variant='primary'], [data-variant='danger'], [data-variant='soft']):not(
+      :first-child
+    ) {
+    > [data-empty-tortilla-component-name='button'],
+    > empty-tortilla-popover
+      > [data-empty-tortilla-component-name='popover']
+      > [data-part='trigger']
+      > [data-part='trigger-button'] {
+      border-block-start-color: color-mix(in srgb, currentColor 30%, var(--_et-variant-edge));
+    }
+  }
+}

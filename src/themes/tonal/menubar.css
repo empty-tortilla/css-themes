@@ -1,0 +1,5 @@
+/* A menubar's triggers are text buttons set close together, as on an app bar: they keep a
+   pill's wash, at half a button's padding. */
+[data-empty-tortilla-component-name='menubar'] {
+  --et-control-padding: var(--et-space-3);
+}

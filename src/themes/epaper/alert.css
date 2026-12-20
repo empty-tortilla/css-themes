@@ -1,0 +1,56 @@
+/* With no colour, a tone is its form (the tone on the tag, or else the variant):
+     information   a double line
+     success       a solid stroke, and the solid mark with a tick in it
+     warning       a dashed stroke
+     danger        inverted: paper words on ink, in a heavy edge with a hairline of paper
+                   inside it
+     accent        a hairline, as a plain box
+   Each keeps the mark of its variant. A toast is this box (toast.css).
+
+   The title stands over a hairline, as a window's does, when words follow it. */
+[data-empty-tortilla-component-name='alert'] {
+  > [data-part='title']:has(+ [data-part='description']:not(:empty)) {
+    padding-block-end: var(--et-space-1);
+    border-block-end: 1px solid currentColor;
+  }
+}
+
+empty-tortilla-alert {
+  &:not([data-tone]) > [data-empty-tortilla-component-name='alert']:not([data-variant]),
+  &:not([data-tone]) > [data-empty-tortilla-component-name='alert'][data-variant='info'],
+  &[data-tone='info'] > [data-empty-tortilla-component-name='alert'] {
+    border: 4px double var(--et-theme-ink);
+  }
+  &:not([data-tone]) > [data-empty-tortilla-component-name='alert'][data-variant='success'],
+  &[data-tone='success'] > [data-empty-tortilla-component-name='alert'] {
+    border: var(--et-theme-stroke);
+  }
+  &:not([data-tone]) > [data-empty-tortilla-component-name='alert'][data-variant='warning'],
+  &[data-tone='warning'] > [data-empty-tortilla-component-name='alert'] {
+    border: 2px dashed var(--et-theme-ink);
+  }
+
+  /* Inverted. Everything inside reads the page's colours, so what sits on the ink is told
+     the other way round: the mark (a paper disc), the words, the close button, a link, the
+     focus ring, and a ghost button's words (a plain button stays a paper key). */
+  &:not([data-tone]) > [data-empty-tortilla-component-name='alert'][data-variant='error'],
+  &[data-tone='danger'] > [data-empty-tortilla-component-name='alert'] {
+    --_et-tone: var(--et-theme-paper);
+    --_et-on-tone: var(--et-theme-ink);
+    --et-description-fg: var(--et-theme-paper);
+    --et-icon-button-fg: var(--et-theme-paper);
+    --et-icon-button-hover-bg: var(--et-theme-graphite);
+    --et-icon-button-hover-fg: var(--et-theme-paper);
+    --et-link-fg: var(--et-theme-paper);
+    --et-link-hover-fg: var(--et-theme-paper);
+    --et-button-ghost-fg: var(--et-theme-paper);
+    --et-button-ghost-hover-bg: var(--et-theme-graphite);
+    --et-ring: var(--et-theme-paper);
+
+    border: 3px solid var(--et-theme-ink);
+    background: var(--et-theme-ink);
+    color: var(--et-theme-paper);
+    outline: 1px solid var(--et-theme-paper);
+    outline-offset: -5px;
+  }
+}

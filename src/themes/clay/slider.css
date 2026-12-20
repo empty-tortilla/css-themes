@@ -1,0 +1,45 @@
+/* The track is a groove pressed into the clay; the fill is a puffed violet roll lying in it,
+   with a line of light along its top; the thumb is a white ball (the properties), which
+   squashes when it is gripped. */
+[data-empty-tortilla-component-name='slider'] {
+  > [data-part='control'] > [data-part='track']::before {
+    box-shadow: var(--et-theme-well-sm);
+  }
+  > [data-part='control'] > [data-part='track'] > [data-part='range'],
+  &:not([data-range]) > [data-part='control'] > [data-part='track'] > [data-part='range']::before {
+    box-shadow:
+      inset 0 2px 0 var(--et-theme-gloss),
+      inset 0 -2px 0 var(--et-theme-dent-deep);
+  }
+  > [data-part='control'] > [data-part='track'] > [data-part='range'] {
+    border-radius: var(--et-radius-full);
+  }
+  /* One thumb: the fill is round at the end it starts from, and runs under the thumb. */
+  &:not([data-range]) > [data-part='control'] > [data-part='track'] > [data-part='range'] {
+    border-start-start-radius: 0;
+    border-end-start-radius: 0;
+  }
+  > [data-part='control'] > [data-part='track'] > [data-part='thumb'] {
+    transition:
+      box-shadow var(--et-duration-fast) var(--et-ease),
+      scale var(--et-duration) var(--et-ease-spring);
+  }
+
+  /* A fader: the light falls along its side instead. */
+  &[data-orientation='vertical'] {
+    > [data-part='control'] > [data-part='track'] > [data-part='range'],
+    &:not([data-range])
+      > [data-part='control']
+      > [data-part='track']
+      > [data-part='range']::before {
+      box-shadow:
+        inset 2px 0 0 var(--et-theme-gloss),
+        inset -2px 0 0 var(--et-theme-dent-deep);
+    }
+    &:not([data-range]) > [data-part='control'] > [data-part='track'] > [data-part='range'] {
+      border-radius: var(--et-radius-full);
+      border-end-start-radius: 0;
+      border-end-end-radius: 0;
+    }
+  }
+}

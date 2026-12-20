@@ -1,0 +1,52 @@
+/* A meter is an instrument: the hairline and its 2px fill, a row of fine ticks under the
+   scale (a tenth apart, longer at the ends and the middle), and at the reading the red
+   needle, standing across the line. */
+[data-empty-tortilla-component-name='meter'] {
+  > [data-part='meter'] {
+    padding-block-end: 0.5rem;
+  }
+  > [data-part='meter'] > [data-part='track'] {
+    position: relative;
+    background: linear-gradient(var(--et-track-bg), var(--et-track-bg)) center / 100%
+      var(--et-border-width) no-repeat;
+
+    /* The ticks: one every tenth, and the three long ones. */
+    &::after {
+      content: '';
+      position: absolute;
+      inset-inline: 0;
+      inset-block-start: calc(100% + 0.1875rem);
+      block-size: 0.375rem;
+      background:
+        linear-gradient(to right, var(--et-theme-tick) 1px, transparent 0) 0 0 / 10% 0.1875rem
+          repeat-x,
+        linear-gradient(to left, var(--et-theme-tick) 1px, transparent 0) 0 0 / 100% 100% no-repeat,
+        linear-gradient(to right, var(--et-theme-tick) 1px, transparent 0) 0 0 / 100% 100% no-repeat,
+        linear-gradient(
+            to right,
+            transparent 50%,
+            var(--et-theme-tick) 0 calc(50% + 1px),
+            transparent 0
+          )
+          0 0 / 100% 100% no-repeat;
+      pointer-events: none;
+    }
+  }
+  /* The needle, at the end of the fill. */
+  > [data-part='meter'] > [data-part='track'] > [data-part='fill'] {
+    position: relative;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset-inline-end: -1px;
+      inset-block: -0.3125rem;
+      inline-size: 2px;
+      background: var(--et-theme-needle);
+      pointer-events: none;
+    }
+    &[style*='size: 0%']::after {
+      inset-inline-end: -2px;
+    }
+  }
+}

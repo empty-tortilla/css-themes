@@ -1,0 +1,17 @@
+/* Mixed is not a bar on blue: the box stays white in its grey edge, with a blue square in the
+   middle of it. */
+[data-empty-tortilla-component-name='checkbox'] [data-part='input'] {
+  &:indeterminate {
+    border-color: var(--et-check-border-color);
+    background: var(--et-check-bg);
+    color: var(--et-accent);
+  }
+  &:indeterminate:hover:not(:disabled) {
+    border-color: var(--et-check-hover-border-color);
+  }
+  &:indeterminate::before {
+    inline-size: 50%;
+    block-size: 50%;
+    border-radius: 0;
+  }
+}

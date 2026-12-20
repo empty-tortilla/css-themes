@@ -1,0 +1,121 @@
+/* Copy button: a button that copies its `value` and says so for a moment. It renders no
+   element of its own, only an `empty-tortilla-button` (button.css draws it) and a status for
+   screen readers, so the tag is the outer element: it carries the name and
+   `data-state="default | copied | disabled"`.
+
+     empty-tortilla-copy-button[data-state]
+       empty-tortilla-button
+         button
+           [data-part="label"]
+             [data-part="copy-label"]     what it says; visually hidden while copied (inline)
+             [data-part="copied-label"]   what it says while copied; `display: none` (inline) until then
+       [data-part="status"]               for screen readers only (inline)
+
+   What is added here: the two labels line an icon up with its text, the copied state reads
+   as a success on a quiet button, and a button whose only content is an icon is a square.
+
+   On the tag:
+     data-variant="primary | soft | ghost | danger"   as on a button (none: the secondary one)
+     data-size="sm | lg" */
+empty-tortilla-copy-button {
+  display: inline-block;
+  vertical-align: middle;
+
+  /* The tag has no `data-variant` of its own to give the button it renders: the button's
+     private values are set from here, as button.css sets them from its own tag. */
+  &[data-variant='primary'] [data-empty-tortilla-component-name='button'] {
+    --_et-bg: var(--et-button-primary-bg);
+    --_et-fg: var(--et-button-primary-fg);
+    --_et-border-color: var(--et-button-primary-border-color);
+    --_et-shadow: var(--et-button-primary-shadow);
+    --_et-hover-bg: var(--et-button-primary-hover-bg);
+    --_et-hover-fg: var(--et-button-primary-hover-fg, var(--et-button-primary-fg));
+    --_et-hover-border-color: var(--et-button-primary-border-color);
+    --_et-hover-shadow: var(--et-button-primary-hover-shadow);
+    --_et-active-bg: var(--et-button-primary-active-bg);
+    --_et-active-fg: var(--et-button-primary-active-fg, var(--_et-hover-fg));
+    --_et-active-shadow: var(--et-button-primary-active-shadow);
+  }
+  &[data-variant='danger'] [data-empty-tortilla-component-name='button'] {
+    --_et-bg: var(--et-button-danger-bg);
+    --_et-fg: var(--et-button-danger-fg);
+    --_et-border-color: var(--et-button-danger-border-color);
+    --_et-shadow: var(--et-button-danger-shadow);
+    --_et-hover-bg: var(--et-button-danger-hover-bg);
+    --_et-hover-fg: var(--et-button-danger-hover-fg, var(--et-button-danger-fg));
+    --_et-hover-border-color: var(--et-button-danger-border-color);
+    --_et-hover-shadow: var(--et-button-danger-hover-shadow);
+    --_et-active-bg: var(--et-button-danger-hover-bg);
+    --_et-active-fg: var(--_et-hover-fg);
+    --_et-active-shadow: var(--et-button-danger-active-shadow);
+  }
+  &[data-variant='soft'] [data-empty-tortilla-component-name='button'] {
+    --_et-bg: var(--et-button-soft-bg);
+    --_et-fg: var(--et-button-soft-fg);
+    --_et-border-color: var(--et-button-soft-border-color);
+    --_et-hover-bg: var(--et-button-soft-hover-bg);
+    --_et-hover-fg: var(--et-button-soft-hover-fg, var(--et-button-soft-fg));
+    --_et-hover-border-color: var(--et-button-soft-border-color);
+    --_et-active-bg: var(--et-button-soft-hover-bg);
+    --_et-active-fg: var(--_et-hover-fg);
+  }
+  /* Its shadows, with no more weight than the button's own (button.css). */
+  &:where([data-variant='soft']) [data-empty-tortilla-component-name='button'] {
+    --_et-shadow: var(--et-button-soft-shadow);
+    --_et-hover-shadow: var(--et-button-soft-hover-shadow);
+    --_et-active-shadow: var(--et-button-soft-active-shadow);
+  }
+  &[data-variant='ghost'] [data-empty-tortilla-component-name='button'] {
+    --_et-bg: transparent;
+    --_et-fg: var(--et-button-ghost-fg);
+    --_et-border-color: transparent;
+    --_et-shadow: none;
+    --_et-hover-bg: var(--et-button-ghost-hover-bg);
+    --_et-hover-fg: var(--et-button-ghost-hover-fg, var(--et-button-ghost-fg));
+    --_et-hover-border-color: transparent;
+    --_et-hover-shadow: none;
+    --_et-active-bg: var(--et-button-active-bg);
+    --_et-active-fg: var(--et-button-active-fg, var(--_et-hover-fg));
+    --_et-active-shadow: none;
+    /* Disabled, it keeps no plate and no edge, whatever a theme gives a disabled button. */
+    --_et-disabled-bg: transparent;
+    --_et-disabled-border-color: transparent;
+    --_et-disabled-shadow: none;
+  }
+
+  /* The button is all the tag holds: it fills it, with no line of text around it. */
+  > empty-tortilla-button {
+    display: block;
+  }
+}
+
+[data-empty-tortilla-component-name='copy-button'] {
+  /* An icon slotted beside the text sits on its centre line, a gap away. Flex boxes all the
+     way down from the button, so no line of text is built around the icon to lift it. */
+  [data-empty-tortilla-component-name='button'] > [data-part='label'],
+  [data-part='copy-label'],
+  [data-part='copied-label'] {
+    display: flex;
+    align-items: center;
+    gap: var(--et-control-gap);
+  }
+
+  /* Copied: the text turns to the success colour for as long as it says so. Only where it is
+     set on a surface (the secondary and the ghost button): on a fill the text keeps the
+     colour that reads on that fill. */
+  &[data-state='copied']:is(:not([data-variant]), [data-variant='ghost'])
+    [data-empty-tortilla-component-name='button'] {
+    --_et-fg: var(--et-copy-button-copied-fg, var(--et-success-fg));
+    --_et-hover-fg: var(--et-copy-button-copied-fg, var(--et-success-fg));
+  }
+
+  /* Nothing but an icon in it, and a name given apart (`aria-label`): a square, as button.css
+     makes of a button with no label. Its own rule cannot tell: here the label part is never
+     empty, it holds the two labels above. */
+  [data-empty-tortilla-component-name='button'][aria-label]:has(
+      > [data-part='label'] > [data-part='copy-label'] > :is(empty-tortilla-icon, svg):only-child
+    ) {
+    min-inline-size: var(--_et-height);
+    padding: 0;
+  }
+}

@@ -1,0 +1,25 @@
+/* The fill of a slider is a fat round bar too, with the same highlight along its top as a
+   progress bar's (progress.css); the thumb covers its end. (The colour picker's strips hide
+   their fill, and the highlight with it.) */
+[data-empty-tortilla-component-name='slider']
+  > [data-part='control']
+  > [data-part='track']
+  > [data-part='range']::after {
+  content: '';
+  position: absolute;
+  inset-block-start: 20%;
+  inset-inline: 0.25rem;
+  block-size: 24%;
+  border-radius: var(--et-radius-full);
+  background: var(--et-theme-gleam);
+  pointer-events: none;
+}
+[data-empty-tortilla-component-name='slider'][data-orientation='vertical']
+  > [data-part='control']
+  > [data-part='track']
+  > [data-part='range']::after {
+  inset-block: 0.25rem;
+  inset-inline: 20% auto;
+  inline-size: 24%;
+  block-size: auto;
+}

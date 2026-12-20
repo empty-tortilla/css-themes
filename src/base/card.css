@@ -1,0 +1,89 @@
+/* Card: a container that sits on the page. A header (rendered only when something is slotted
+   into it), a body, and a footer (the same).
+
+     [data-part='header']   the title's type; a hairline under it
+     [data-part='body']     the content, with the card's padding
+     [data-part='footer']   actions, at the end of the row; a hairline over it
+
+   The hairlines are `--et-card-divider`: a theme that wants one open surface sets it to
+   `0 solid transparent`. */
+empty-tortilla-card {
+  display: block;
+  min-inline-size: 0;
+}
+
+[data-empty-tortilla-component-name='card'] {
+  --_et-divider: var(
+    --et-card-divider,
+    var(--et-border-width) var(--et-border-style) var(--et-line)
+  );
+  /* The header and the footer are a band, not a room: less padding above and below. */
+  --_et-band-padding: var(--et-card-band-padding, calc(var(--et-card-padding) * 0.75));
+
+  display: flex;
+  flex-direction: column;
+  /* In a row of cards the tag is stretched to the tallest: the card fills its tag. */
+  block-size: 100%;
+  min-inline-size: 0;
+  border: var(--et-card-border);
+  border-radius: var(--et-card-radius);
+  background: var(--et-card-bg);
+  box-shadow: var(--et-card-shadow);
+  color: var(--et-card-fg);
+  font-size: var(--et-font-size);
+  line-height: var(--et-leading);
+
+  /* Child combinators: what is slotted in may have a header or a body of its own. */
+  > [data-part='header'] {
+    padding: var(--_et-band-padding) var(--et-card-padding);
+    border-block-end: var(--_et-divider);
+    font-family: var(--et-title-font);
+    font-size: var(--et-title-font-size);
+    font-weight: var(--et-title-font-weight);
+    line-height: var(--et-leading-tight);
+    letter-spacing: var(--et-title-tracking);
+    text-transform: var(--et-title-transform);
+
+    /* A heading slotted in is the title already: the type above, not the browser's. */
+    :is(h1, h2, h3, h4, h5, h6) {
+      margin: 0;
+      font: inherit;
+      letter-spacing: inherit;
+    }
+    /* A paragraph beside it is the description. */
+    p {
+      margin: var(--et-space-1) 0 0;
+      color: var(--et-description-fg);
+      font-family: var(--et-font);
+      font-size: var(--et-description-font-size);
+      font-weight: var(--et-weight-normal);
+      line-height: var(--et-leading);
+      letter-spacing: var(--et-tracking);
+      text-transform: none;
+    }
+  }
+
+  > [data-part='body'] {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    padding: var(--et-card-padding);
+
+    /* Prose pasted in starts and ends at the padding, not at its own margins. */
+    > :first-child {
+      margin-block-start: 0;
+    }
+    > :last-child {
+      margin-block-end: 0;
+    }
+  }
+
+  > [data-part='footer'] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--et-space-2);
+    padding: var(--_et-band-padding) var(--et-card-padding);
+    border-block-start: var(--_et-divider);
+  }
+}

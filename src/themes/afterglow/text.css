@@ -1,0 +1,17 @@
+/* Headings are the titles of the page: italic capitals with the bloom. */
+[data-empty-tortilla-component-name='text'] {
+  &:is(
+    [data-variant='h1'],
+    [data-variant='h2'],
+    [data-variant='h3'],
+    [data-variant='h4'],
+    [data-variant='h5'],
+    [data-variant='h6']
+  ) {
+    font-style: italic;
+    text-shadow: var(--et-theme-bloom);
+  }
+  &[data-variant='blockquote'] {
+    border-inline-start-color: var(--et-theme-pink);
+  }
+}

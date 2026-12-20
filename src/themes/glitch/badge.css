@@ -1,0 +1,37 @@
+/* A badge is a tag printed in the machine's type, with its bottom end corner cut. The edge is
+   four straight lines and a diagonal, painted, so it follows the cut whether the tag is
+   filled, tinted or (ghost) empty. A dot stays a plain square. */
+[data-empty-tortilla-component-name='badge'] {
+  --_et-cut: var(--et-theme-cut-sm);
+  --_et-line: var(--_et-edge);
+
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--_et-line) 0 0) 0 0 / 100% 1px no-repeat border-box,
+    linear-gradient(var(--_et-line) 0 0) 0 0 / 1px 100% no-repeat border-box,
+    linear-gradient(var(--_et-line) 0 0) 100% 0 / 1px calc(100% - var(--_et-cut)) no-repeat
+      border-box,
+    linear-gradient(var(--_et-line) 0 0) 0 100% / calc(100% - var(--_et-cut)) 1px no-repeat
+      border-box,
+    linear-gradient(
+        315deg,
+        transparent calc(var(--_et-cut) * 0.7071 - 1px),
+        var(--_et-line) 0 calc(var(--_et-cut) * 0.7071),
+        transparent 0
+      )
+      border-box,
+    linear-gradient(315deg, transparent calc(var(--_et-cut) * 0.7071), var(--_et-bg) 0) border-box;
+  font-family: var(--et-font-mono);
+  padding-inline-end: calc(0.5rem + var(--_et-cut) / 2);
+
+  &:empty {
+    border: 0;
+    background: var(--_et-edge);
+  }
+}
+
+empty-tortilla-badge {
+  &[data-variant='primary'] > [data-empty-tortilla-component-name='badge'] {
+    --_et-line: var(--_et-fill);
+  }
+}

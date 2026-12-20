@@ -1,0 +1,19 @@
+{
+  "name": "Brutal",
+  "summary": "Three-pixel ink borders, hard shadows that never blur, a yellow that shouts. Buttons lift when you point and slam flat when you press.",
+  "inspiredBy": "Neo-brutalist web design",
+  "group": "Movements",
+  "tags": ["loud", "thick borders", "hard shadows", "square"],
+  "fonts": [
+    "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&family=Space+Mono:wght@400;700&display=swap"
+  ],
+  "fontNote": "Space Grotesk and Space Mono, both under the SIL Open Font License.",
+  "order": 400,
+  "contrastNotes": {
+    "accent on bg": "No fill here is without its three-pixel ink border: the border, at 17:1 or more, is what draws the shape.",
+    "accent on surface": "No fill here is without its three-pixel ink border: the border, at 17:1 or more, is what draws the shape.",
+    "check-checked-bg on bg": "The box keeps its three-pixel ink border when checked, and the mark is ink on yellow.",
+    "switch-checked-bg on bg": "The track keeps its three-pixel ink border, and the ink thumb moves to the other end.",
+    "fill-bg on track-bg": "The track has a three-pixel ink border, and so has the fill along its whole length (slider.css); a progress bar's fill ends in an ink line (progress.css)."
+  }
+}

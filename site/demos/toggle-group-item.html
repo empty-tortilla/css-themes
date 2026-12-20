@@ -1,0 +1,61 @@
+<section class="demo-section">
+  <h2 class="demo-title">A label, an icon, or both</h2>
+  <div class="demo-row">
+    <empty-tortilla-toggle-group aria-label="Order" value="pickup">
+      <empty-tortilla-toggle-group-item
+        value="pickup"
+        label="Pickup"
+      ></empty-tortilla-toggle-group-item>
+      <empty-tortilla-toggle-group-item value="delivery">
+        <empty-tortilla-icon icon="lucide:bike" size="16"></empty-tortilla-icon>
+        Delivery
+      </empty-tortilla-toggle-group-item>
+      <empty-tortilla-toggle-group-item value="table" aria-label="At the table">
+        <empty-tortilla-icon icon="lucide:utensils" size="16"></empty-tortilla-icon>
+      </empty-tortilla-toggle-group-item>
+    </empty-tortilla-toggle-group>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Pressed, off, and disabled</h2>
+  <div class="demo-row">
+    <empty-tortilla-toggle-group type="multiple" aria-label="Salsas" value="verde,macha">
+      <empty-tortilla-toggle-group-item
+        value="verde"
+        label="Verde"
+      ></empty-tortilla-toggle-group-item>
+      <empty-tortilla-toggle-group-item
+        value="roja"
+        label="Roja"
+      ></empty-tortilla-toggle-group-item>
+      <empty-tortilla-toggle-group-item
+        value="macha"
+        label="Macha"
+      ></empty-tortilla-toggle-group-item>
+      <empty-tortilla-toggle-group-item
+        value="habanero"
+        label="Habanero"
+        disabled
+      ></empty-tortilla-toggle-group-item>
+    </empty-tortilla-toggle-group>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">An only item</h2>
+  <div class="demo-row">
+    <empty-tortilla-toggle-group type="multiple" aria-label="Extras" value="cheese">
+      <empty-tortilla-toggle-group-item
+        value="cheese"
+        label="Extra cheese"
+      ></empty-tortilla-toggle-group-item>
+    </empty-tortilla-toggle-group>
+    <empty-tortilla-toggle-group type="multiple" orientation="vertical" aria-label="More extras">
+      <empty-tortilla-toggle-group-item
+        value="guacamole"
+        label="Guacamole"
+      ></empty-tortilla-toggle-group-item>
+    </empty-tortilla-toggle-group>
+  </div>
+</section>

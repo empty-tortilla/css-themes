@@ -1,0 +1,106 @@
+<section class="demo-section">
+  <h2 class="demo-title">Default, and copied</h2>
+  <div class="demo-row">
+    <empty-tortilla-copy-button
+      value="Calle Regina 42, Centro Histórico"
+    ></empty-tortilla-copy-button>
+    <empty-tortilla-copy-button value="Calle Regina 42, Centro Histórico" label="Copy the address">
+      <empty-tortilla-icon slot="start-icon" icon="lucide:map-pin" size="16"></empty-tortilla-icon>
+    </empty-tortilla-copy-button>
+    <empty-tortilla-copy-button id="demo-copy-copied" value="TACO-TUESDAY" reset-delay="86400000">
+      <empty-tortilla-icon icon="lucide:copy" size="16"></empty-tortilla-icon>
+      Copy the code
+      <empty-tortilla-icon slot="copied" icon="lucide:check" size="16"></empty-tortilla-icon>
+      <span slot="copied">Copied</span>
+    </empty-tortilla-copy-button>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Variants</h2>
+  <div class="demo-row">
+    <empty-tortilla-copy-button
+      value="+52 55 5512 0042"
+      label="Secondary"
+    ></empty-tortilla-copy-button>
+    <empty-tortilla-copy-button
+      data-variant="primary"
+      value="+52 55 5512 0042"
+      label="Primary"
+    ></empty-tortilla-copy-button>
+    <empty-tortilla-copy-button
+      data-variant="soft"
+      value="+52 55 5512 0042"
+      label="Soft"
+    ></empty-tortilla-copy-button>
+    <empty-tortilla-copy-button
+      data-variant="ghost"
+      value="+52 55 5512 0042"
+      label="Ghost"
+    ></empty-tortilla-copy-button>
+    <empty-tortilla-copy-button
+      data-variant="danger"
+      value="+52 55 5512 0042"
+      label="Danger"
+    ></empty-tortilla-copy-button>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Only an icon, beside what it copies</h2>
+  <div class="demo-row">
+    <empty-tortilla-kbd>TACO-TUESDAY</empty-tortilla-kbd>
+    <empty-tortilla-copy-button
+      data-variant="ghost"
+      value="TACO-TUESDAY"
+      aria-label="Copy the promo code"
+    >
+      <empty-tortilla-icon icon="lucide:copy" size="16"></empty-tortilla-icon>
+      <empty-tortilla-icon slot="copied" icon="lucide:check" size="16"></empty-tortilla-icon>
+    </empty-tortilla-copy-button>
+    <empty-tortilla-copy-button value="TACO-TUESDAY" aria-label="Copy the promo code">
+      <empty-tortilla-icon icon="lucide:copy" size="16"></empty-tortilla-icon>
+      <empty-tortilla-icon slot="copied" icon="lucide:check" size="16"></empty-tortilla-icon>
+    </empty-tortilla-copy-button>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2 class="demo-title">Sizes and disabled</h2>
+  <div class="demo-row">
+    <empty-tortilla-copy-button
+      data-size="sm"
+      value="Order 2048"
+      label="Small"
+    ></empty-tortilla-copy-button>
+    <empty-tortilla-copy-button value="Order 2048" label="Medium"></empty-tortilla-copy-button>
+    <empty-tortilla-copy-button
+      data-size="lg"
+      value="Order 2048"
+      label="Large"
+    ></empty-tortilla-copy-button>
+    <empty-tortilla-copy-button
+      disabled
+      value="Order 2048"
+      label="Disabled"
+    ></empty-tortilla-copy-button>
+  </div>
+</section>
+<script type="module">
+  // The copied state, held for the picture: one click whose writing to the clipboard does
+  // nothing, so the demo never touches yours.
+  const copied = document.getElementById('demo-copy-copied');
+  await Promise.all([
+    customElements.whenDefined('empty-tortilla-copy-button'),
+    customElements.whenDefined('empty-tortilla-button'),
+  ]);
+  await copied.componentOnReady?.();
+  await copied.querySelector('empty-tortilla-button')?.componentOnReady?.();
+  const clipboard = navigator.clipboard;
+  if (clipboard) {
+    const write = clipboard.writeText;
+    clipboard.writeText = async () => {};
+    copied.querySelector('button')?.click();
+    clipboard.writeText = write;
+  }
+</script>

@@ -1,0 +1,39 @@
+/* A floating panel is a window you move: its bar is the yellow tab, standing on the frame's
+   top edge at its left (dialog.css), and it is by the tab that it is dragged. The panel no
+   longer cuts off what leaves it, so the tab can stand outside; its body scrolls itself. */
+[data-empty-tortilla-component-name='floating-panel']
+  > empty-tortilla-dialog
+  > [data-empty-tortilla-component-name='dialog']
+  > [data-part='overlay']
+  > [data-part='panel'] {
+  overflow: visible;
+
+  > empty-tortilla-focus-trap > [data-empty-tortilla-component-name='focus-trap'] {
+    > [data-part='header'] {
+      padding: 0.125rem 0.75rem 0.125rem 0.25rem;
+      border: 1px solid var(--et-theme-frame-edge);
+      border-block-end: 0;
+
+      > [data-part='title'] {
+        padding-inline: 0;
+      }
+      /* The grip and its ring keep to the tab's black and blue. */
+      > [data-part='move-handle'] {
+        inline-size: 1.25rem;
+        block-size: 1.25rem;
+        border: 0;
+        color: var(--et-theme-on-tab);
+
+        &:hover,
+        &:focus-visible {
+          color: var(--et-theme-on-tab);
+        }
+      }
+      > [data-part='move-handle']:focus-visible,
+      > [data-part='close-button']:focus-visible {
+        outline-color: #014383;
+        outline-offset: 0px;
+      }
+    }
+  }
+}

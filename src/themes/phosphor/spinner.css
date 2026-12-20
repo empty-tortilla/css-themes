@@ -1,0 +1,29 @@
+/* The spinner is a character that turns through | / - \ in steps, the way a terminal shows
+   it is busy. The ring is not drawn (its border stays for forced colours, which show it). The
+   character is sized by the box (a size written on the spinner sets the box alone), and
+   under reduced motion it stands still, an asterisk. */
+[data-empty-tortilla-component-name='spinner'] {
+  display: grid;
+  place-items: center;
+  container-type: size;
+  border-color: transparent;
+  color: var(--et-spinner-color);
+  font-family: var(--et-font);
+  font-weight: var(--et-weight-bold);
+  animation: none;
+
+  &::before {
+    content: '|' / '';
+    font-size: 125cqb;
+    line-height: 1;
+    /* The face sits its strokes a little under the middle of the line. */
+    translate: 0 -0.1em;
+    animation: et-theme-phosphor-spin var(--et-spinner-duration, 0.8s) steps(1, end) infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &::before {
+      content: '*' / '';
+      animation: none;
+    }
+  }
+}

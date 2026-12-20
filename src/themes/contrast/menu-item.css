@@ -1,0 +1,16 @@
+/* The keyboard's cursor fills the row with the accent, and a ring of the accent inside it
+   would vanish. On a row the ring is drawn in the fill's own text colour (a black frame in a
+   yellow row, a white one in a blue row: `--et-item-ring`), and a ring's width in from the
+   row's edge, so the fill shows on both sides of it whatever the row stands on. */
+[data-empty-tortilla-component-name='menu-item']:focus-visible {
+  outline-offset: calc(var(--et-ring-width) * -2);
+}
+
+/* Forced colours drop the fill a checked row's tick is drawn with: it is drawn again in the
+   system's text colour. */
+@media (forced-colors: active) {
+  [data-empty-tortilla-component-name='menu-item'][aria-checked]
+    > [data-part='icon']:empty::before {
+    background: CanvasText;
+  }
+}

@@ -1,0 +1,13 @@
+/* Markers are squares, not dots; the current event's is framed in ink instead of a pale halo
+   (a yellow dot in a yellow halo did not stand out from the page). An outline, so forced
+   colours keep it. */
+[data-empty-tortilla-component-name='timeline-item'] {
+  > [data-part='item'] > [data-part='marker'] {
+    border-radius: 0;
+  }
+  > [data-part='item'][data-state='selected'] > [data-part='marker']:not(:empty),
+  > [data-part='item'][data-state='selected'] > [data-part='marker']:empty::before {
+    outline: 3px solid var(--et-theme-ink);
+    box-shadow: none;
+  }
+}
