@@ -27,7 +27,7 @@ export const scheme =
 // ── The theme: one stylesheet, the whole theme, as a page would link it. The inline script
 // in the frame's <head> wrote the <link> while the page was being parsed, so the first paint
 // already has it; an id it could not have known was wrong is put right here.
-const stylesheet = document.getElementById('et-theme') as HTMLLinkElement;
+let stylesheet = document.getElementById('et-theme') as HTMLLinkElement;
 const wanted = `${base}themes/${theme.id}.css`;
 if (new URL(stylesheet.href).pathname !== wanted) stylesheet.href = wanted;
 const themeLoaded = new Promise<void>((resolve) => {
@@ -36,21 +36,15 @@ const themeLoaded = new Promise<void>((resolve) => {
   stylesheet.addEventListener('error', () => resolve());
 });
 
-// While developing: a stylesheet of this frame's theme was saved, and the frame takes the
-// theme again in place, so a dialog that was open to be looked at is still open. (The dev
-// server says which theme changed: a frame in another theme does nothing.)
-if (import.meta.hot) {
-  import.meta.hot.on('et:theme-changed', (changed: { theme: string }) => {
-    if (changed.theme === theme.id)
-      stylesheet.href = `${base}themes/${theme.id}.css?t=${Date.now()}`;
-  });
-}
-
 // A theme names its fonts and never loads them: that is the page's business. Here the page
-// is this frame.
-function loadFonts() {
-  for (const stale of document.head.querySelectorAll('link[data-theme-font]')) stale.remove();
-  for (const href of theme.fonts) {
+// is this frame. While one theme takes over from another the fonts of both are linked: the
+// one still on the page keeps its faces until it goes.
+function loadFonts(...wearing: Theme[]) {
+  const hrefs = new Set(wearing.flatMap(({ fonts }) => fonts));
+  for (const link of document.head.querySelectorAll('link[data-theme-font]')) {
+    if (!hrefs.delete(link.getAttribute('href') ?? '')) link.remove();
+  }
+  for (const href of hrefs) {
     const font = document.createElement('link');
     font.rel = 'stylesheet';
     font.href = href;
@@ -58,20 +52,86 @@ function loadFonts() {
     document.head.append(font);
   }
 }
-loadFonts();
+loadFonts(theme);
 root.dataset.etTheme = theme.id;
+
+// Another stylesheet (another theme, or this one saved again) is fetched beside the one on
+// the page and takes its place only once it is in. Giving the one <link> another href drops
+// its rules at once: the page would stand bare until the new file arrived.
+let worn = theme; // The theme whose stylesheet is on the page; `theme` may still be on its way.
+let arriving: HTMLLinkElement | undefined;
+const restyled = new Set<() => void>();
+
+/** Runs `listener` each time another stylesheet has taken the theme's place. */
+export function onRestyle(listener: () => void) {
+  restyled.add(listener);
+}
+
+/** Whether a <link>'s stylesheet is in and styling the page. (Where the sheet is there from
+    the moment it is asked for, its rules cannot be read until it is whole.) */
+function styling(link: HTMLLinkElement) {
+  try {
+    return Boolean(link.sheet?.cssRules);
+  } catch {
+    return false;
+  }
+}
+
+function wear(next: Theme, href = `${base}themes/${next.id}.css`) {
+  // One asked for before this and not in yet is no longer wanted.
+  arriving?.remove();
+  const link = document.createElement('link');
+  link.rel = 'stylesheet';
+  link.href = href;
+  arriving = link;
+  theme = next;
+  loadFonts(worn, next);
+  const take = () => {
+    if (arriving !== link) return;
+    arriving = undefined;
+    stylesheet.remove();
+    link.id = stylesheet.id;
+    stylesheet = link;
+    worn = next;
+    root.dataset.etTheme = next.id;
+    loadFonts(next);
+    for (const listener of restyled) listener();
+  };
+  link.addEventListener('load', take);
+  // It styles the page from the moment it is in, and `load` says so a task later: a frame
+  // drawn in between would wear both themes. So it is looked for before each frame too.
+  const watch = () => {
+    if (arriving !== link) return;
+    if (styling(link)) take();
+    else requestAnimationFrame(watch);
+  };
+  requestAnimationFrame(watch);
+  // It could not be fetched: the page keeps the theme it has.
+  link.addEventListener('error', () => {
+    if (arriving !== link) return;
+    arriving = undefined;
+    link.remove();
+    theme = worn;
+    loadFonts(worn);
+  });
+  stylesheet.after(link);
+}
+
+// While developing: a stylesheet of this frame's theme was saved, and the frame takes the
+// theme again in place, so a dialog that was open to be looked at is still open. (The dev
+// server says which theme changed: a frame in another theme does nothing.)
+if (import.meta.hot) {
+  import.meta.hot.on('et:theme-changed', (changed: { theme: string }) => {
+    if (changed.theme === theme.id) wear(theme, `${base}themes/${theme.id}.css?t=${Date.now()}`);
+  });
+}
 
 // The page that holds this frame can change the theme and the scheme without loading the
 // frame again: the stylesheet is swapped in place, and whatever is open stays open.
 addEventListener('message', (event) => {
   if (event.origin !== location.origin || event.data?.type !== 'et-preview-set') return;
   const next = themes.find(({ id }) => id === event.data.theme);
-  if (next && next !== theme) {
-    theme = next;
-    stylesheet.href = `${base}themes/${theme.id}.css`;
-    root.dataset.etTheme = theme.id;
-    loadFonts();
-  }
+  if (next && next !== theme) wear(next);
   const wanted = event.data.scheme;
   root.style.colorScheme = wanted === 'light' || wanted === 'dark' ? wanted : '';
 });
