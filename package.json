@@ -1,6 +1,6 @@
 {
   "name": "@empty-tortilla/css-themes",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "CSS themes for empty-tortilla's headless web components: one file per theme, or one per component.",
   "license": "MIT",
   "type": "module",
